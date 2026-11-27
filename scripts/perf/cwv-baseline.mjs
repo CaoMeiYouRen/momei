@@ -136,7 +136,7 @@ export function evaluateCwvGate(report, baseline, limits = CWV_GATE_LIMITS) {
 
 // ── CLI 参数解析 ──────────────────────────────────────
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
     return parseCliOptions(argv, {
         defaults: {
             port: 3000,
@@ -331,7 +331,7 @@ async function runLhciCollect(url, { host, port, runs, workDir, formFactor = 'de
 
 // ── CWV 指标提取 ─────────────────────────────────────
 
-async function readLhrFiles(lhciDir) {
+export async function readLhrFiles(lhciDir) {
     const files = await fs.readdir(lhciDir)
     const lhrFiles = files
         .filter((f) => f.startsWith('lhr-') && f.endsWith('.json'))
@@ -349,7 +349,7 @@ async function readLhrFiles(lhciDir) {
     return results
 }
 
-async function clearLhrFiles(lhciDir) {
+export async function clearLhrFiles(lhciDir) {
     try {
         const files = await fs.readdir(lhciDir)
         for (const file of files) {
@@ -362,7 +362,7 @@ async function clearLhrFiles(lhciDir) {
     }
 }
 
-function rateMetric(value, thresholds) {
+export function rateMetric(value, thresholds) {
     if (value === null || value === undefined) {
         return 'not-measured'
     }
@@ -375,7 +375,7 @@ function rateMetric(value, thresholds) {
     return 'poor'
 }
 
-function extractCwvMetrics(lhr, url) {
+export function extractCwvMetrics(lhr, url) {
     const audits = lhr.audits || {}
 
     return {
@@ -430,7 +430,7 @@ function extractCwvMetrics(lhr, url) {
     }
 }
 
-function median(values) {
+export function median(values) {
     if (values.length === 0) {
         return null
     }
@@ -439,7 +439,7 @@ function median(values) {
     return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid]
 }
 
-function aggregateRuns(runs) {
+export function aggregateRuns(runs) {
     if (runs.length === 0) {
         return null
     }
@@ -459,83 +459,134 @@ function aggregateRuns(runs) {
 
 // ── 主流程 ────────────────────────────────────────────
 
-async function main() {
-    const args = parseArgs(process.argv)
+/**
+ * 逐路由采集并聚合 CWV 指标。
+ *
+ * 依赖通过 `deps` 注入，便于单测覆盖「采集失败 / 无 LHR / 正常聚合」三类分支，
+ * 而不必真的启动 Nuxt 与 Chrome。
+ */
+export async function collectPageResults({ targets, host, port, runs, formFactor, lhciDir, deps = {} }) {
+    const collect = deps.runLhciCollect ?? runLhciCollect
+    const readLhrs = deps.readLhrFiles ?? readLhrFiles
+    const clearLhrs = deps.clearLhrFiles ?? clearLhrFiles
+    const extract = deps.extractCwvMetrics ?? extractCwvMetrics
+    const log = deps.logger ?? console
+
+    const results = {}
+
+    for (const target of targets) {
+        const url = `http://${host}:${port}${target.path}`
+        log.info(`Auditing: ${target.name} (${target.path})`)
+
+        await clearLhrs(lhciDir)
+
+        log.info(`  Running lhci collect (${runs} runs, ${formFactor})...`)
+        try {
+            await collect(target.path, { host, port, runs, workDir: process.cwd(), formFactor })
+        } catch (error) {
+            const message = error instanceof Error ? error.message : String(error)
+            log.warn(`  Failed: ${message}`)
+            results[target.name] = { url, error: message, runs: [] }
+            continue
+        }
+
+        const lhrs = await readLhrs(lhciDir)
+        if (lhrs.length === 0) {
+            log.warn('  Warning: No LHR files generated')
+            results[target.name] = { url, error: 'No LHR files found', runs: [] }
+            continue
+        }
+
+        const pageRuns = lhrs.map((lhr) => extract(lhr, url))
+        pageRuns.forEach((run, index) => {
+            log.info(`  Run ${index + 1}: Perf=${run.performanceScore} LCP=${run.metrics.lcp.displayValue ?? 'N/A'} CLS=${run.metrics.cls.displayValue ?? 'N/A'} TBT=${run.metrics.tbt.displayValue ?? 'N/A'}`)
+        })
+
+        results[target.name] = aggregateRuns(pageRuns)
+        log.info('')
+    }
+
+    return results
+}
+
+/** 把逐路由结果整理为落盘报告（含 summary 与 gate 判定所需字段）。 */
+export function buildCwvReport({ results, mode, formFactor, environment, timestamp = new Date().toISOString() }) {
+    const report = {
+        timestamp,
+        mode,
+        formFactor,
+        environment,
+        pages: results,
+        summary: {},
+    }
+
+    for (const [key, page] of Object.entries(results)) {
+        report.summary[key] = {
+            performance: page.performanceScore,
+            lcp: page.lcpValue,
+            cls: page.clsValue,
+            tbt: page.tbtValue,
+            error: page.error ?? null,
+        }
+    }
+
+    return report
+}
+
+/**
+ * 采集主流程。除 `--assert` 判定外不做策略判断，全部依赖可注入，
+ * 便于在测试里替换服务器、lhci、文件系统与退出码。
+ */
+export async function runCwvBaseline(args, deps = {}) {
+    const startDev = deps.startDevServer ?? startDevServer
+    const startProd = deps.startProdServer ?? startProdServer
+    const waitForReady = deps.waitForServer ?? waitForServer
+    const ensureDir = deps.mkdir ?? fs.mkdir
+    const ensureBuild = deps.access ?? fs.access
+    const writeOutput = deps.writeFile ?? fs.writeFile
+    const readFile = deps.readFile ?? fs.readFile
+    const collectPages = deps.collectPageResults ?? collectPageResults
+    const log = deps.logger ?? console
+    const killTimeoutMs = deps.killTimeoutMs ?? 5000
 
     const modeLabel = args.mode === 'dev' ? 'Nuxt Dev (dev mode)' : 'Nuxt Prod (.output/server)'
     const formFactorLabel = args.formFactor === 'mobile' ? 'Mobile (4G throttling)' : 'Desktop (no throttling)'
-    console.info('=== CWV Baseline Collection ===')
-    console.info(`Mode: ${modeLabel}`)
-    console.info(`Form Factor: ${formFactorLabel}`)
-    console.info(`Target: ${TARGET_URLS.length} pages, ${args.runs} runs each`)
+    log.info('=== CWV Baseline Collection ===')
+    log.info(`Mode: ${modeLabel}`)
+    log.info(`Form Factor: ${formFactorLabel}`)
+    log.info(`Target: ${TARGET_URLS.length} pages, ${args.runs} runs each`)
     if (args.mode === 'dev') {
-        console.info('Note: Dev mode metrics include HMR/dev overhead and may differ from production.')
+        log.info('Note: Dev mode metrics include HMR/dev overhead and may differ from production.')
     }
-    console.info('')
+    log.info('')
 
     const lhciDir = path.resolve('.lighthouseci')
-    await fs.mkdir(lhciDir, { recursive: true })
+    await ensureDir(lhciDir, { recursive: true })
 
-    // 启动服务器
-    console.info('Starting server...')
+    log.info('Starting server...')
     let server
     if (args.mode === 'dev') {
-        server = startDevServer(args.host, args.port)
+        server = startDev(args.host, args.port)
     } else {
-        await fs.access('.output/server/index.mjs')
-        server = startProdServer(args.host, args.port)
+        await ensureBuild('.output/server/index.mjs')
+        server = startProd(args.host, args.port)
     }
 
-    await waitForServer(args.host, args.port)
-    console.info('')
+    await waitForReady(args.host, args.port)
+    log.info('')
 
     try {
-        const results = {}
+        const results = await collectPages({
+            targets: TARGET_URLS,
+            host: args.host,
+            port: args.port,
+            runs: args.runs,
+            formFactor: args.formFactor,
+            lhciDir,
+        })
 
-        for (const target of TARGET_URLS) {
-            const label = `${target.name} (${target.path})`
-            console.info(`Auditing: ${label}`)
-
-            await clearLhrFiles(lhciDir)
-
-            console.info(`  Running lhci collect (${args.runs} runs, ${args.formFactor})...`)
-            try {
-                await runLhciCollect(target.path, { host: args.host, port: args.port, runs: args.runs, workDir: process.cwd(), formFactor: args.formFactor })
-            } catch (err) {
-                console.warn(`  Failed: ${err.message}`)
-                results[target.name] = {
-                    url: `http://${args.host}:${args.port}${target.path}`,
-                    error: err.message,
-                    runs: [],
-                }
-                continue
-            }
-
-            const lhrs = await readLhrFiles(lhciDir)
-            if (lhrs.length === 0) {
-                console.warn(`  Warning: No LHR files generated`)
-                results[target.name] = {
-                    url: `http://${args.host}:${args.port}${target.path}`,
-                    error: 'No LHR files found',
-                    runs: [],
-                }
-                continue
-            }
-
-            const runs = lhrs.map((lhr) => extractCwvMetrics(lhr, `http://${args.host}:${args.port}${target.path}`))
-
-            runs.forEach((run, i) => {
-                console.info(
-                    `  Run ${i + 1}: Perf=${run.performanceScore} LCP=${run.metrics.lcp.displayValue ?? 'N/A'} CLS=${run.metrics.cls.displayValue ?? 'N/A'} TBT=${run.metrics.tbt.displayValue ?? 'N/A'}`,
-                )
-            })
-
-            results[target.name] = aggregateRuns(runs)
-            console.info('')
-        }
-
-        const report = {
-            timestamp: new Date().toISOString(),
+        const report = buildCwvReport({
+            results,
             mode: args.mode,
             formFactor: args.formFactor,
             environment: {
@@ -550,51 +601,39 @@ async function main() {
                 testMode: process.env.TEST_MODE === 'true',
                 commit: process.env.GITHUB_SHA ?? null,
             },
-            pages: results,
-            summary: {},
-        }
-
-        for (const [key, page] of Object.entries(results)) {
-            report.summary[key] = {
-                performance: page.performanceScore,
-                lcp: page.lcpValue,
-                cls: page.clsValue,
-                tbt: page.tbtValue,
-                error: page.error ?? null,
-            }
-        }
+        })
 
         if (args.assertGate) {
             const baselinePath = path.resolve(args.baseline)
             let baseline = null
             try {
-                baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8'))
+                baseline = JSON.parse(await readFile(baselinePath, 'utf8'))
             } catch {
-                console.error(`[cwv-baseline] --assert 需要可读的基线文件：${args.baseline}（缺失时按失败处理，避免空门禁）`)
+                log.error(`[cwv-baseline] --assert 需要可读的基线文件：${args.baseline}（缺失时按失败处理，避免空门禁）`)
                 process.exitCode = 1
             }
             if (baseline) {
                 report.gate = evaluateCwvGate(report, baseline)
-                console.info('=== CWV Gate ===')
+                log.info('=== CWV Gate ===')
                 if (report.gate.passed) {
-                    console.info(`  PASS（${report.gate.checkedPages.length} 页面；绝对上限 LCP≤${CWV_GATE_LIMITS.absolute.lcp}ms / CLS≤${CWV_GATE_LIMITS.absolute.cls} / TBT≤${CWV_GATE_LIMITS.absolute.tbt}ms，有基线时按 max(上限, 基线×${ELEVATED_CEILING_RATIO}) 放大；回归阈值 +${Math.round(CWV_GATE_LIMITS.regression.ratio * 100)}%）`)
+                    log.info(`  PASS（${report.gate.checkedPages.length} 页面；绝对上限 LCP≤${CWV_GATE_LIMITS.absolute.lcp}ms / CLS≤${CWV_GATE_LIMITS.absolute.cls} / TBT≤${CWV_GATE_LIMITS.absolute.tbt}ms，有基线时按 max(上限, 基线×${ELEVATED_CEILING_RATIO}) 放大；回归阈值 +${Math.round(CWV_GATE_LIMITS.regression.ratio * 100)}%）`)
                 } else {
-                    console.error(`  FAIL（${report.gate.failures.length} 项）`)
+                    log.error(`  FAIL（${report.gate.failures.length} 项）`)
                     for (const failure of report.gate.failures) {
-                        console.error(`  - ${failure.page} / ${failure.metric}: ${failure.reason} (current=${failure.current ?? 'N/A'}, baseline=${failure.baseline ?? 'N/A'})`)
+                        log.error(`  - ${failure.page} / ${failure.metric}: ${failure.reason} (current=${failure.current ?? 'N/A'}, baseline=${failure.baseline ?? 'N/A'})`)
                     }
                     process.exitCode = 1
                 }
             }
         }
 
-        await fs.mkdir(path.dirname(path.resolve(args.output)), { recursive: true })
-        await fs.writeFile(path.resolve(args.output), JSON.stringify(report, null, 2), 'utf8')
+        await ensureDir(path.dirname(path.resolve(args.output)), { recursive: true })
+        await writeOutput(path.resolve(args.output), JSON.stringify(report, null, 2), 'utf8')
 
-        console.info('=== CWV Baseline Summary ===')
+        log.info('=== CWV Baseline Summary ===')
         for (const [key, summary] of Object.entries(report.summary)) {
             if (summary.error) {
-                console.info(`  ${key.padEnd(20)} ERROR: ${summary.error}`)
+                log.info(`  ${key.padEnd(20)} ERROR: ${summary.error}`)
                 continue
             }
             const lcp = summary.lcp !== null ? `${(summary.lcp / 1000).toFixed(2)}s` : 'N/A'
@@ -610,25 +649,34 @@ async function main() {
                     rating = '🔴'
                 }
             }
-            console.info(`  ${rating} ${key.padEnd(20)} Perf=${summary.performance} LCP=${lcp} CLS=${cls} TBT=${tbt}`)
+            log.info(`  ${rating} ${key.padEnd(20)} Perf=${summary.performance} LCP=${lcp} CLS=${cls} TBT=${tbt}`)
         }
 
-        console.info(`\nBaseline report written to: ${args.output}`)
+        log.info(`\nBaseline report written to: ${args.output}`)
 
         const erroredPages = Object.values(report.summary).filter((summary) => summary.error)
         if (erroredPages.length === Object.keys(report.summary).length) {
             // 全部路由失败通常意味着 Chrome / 服务不可用；以非零退出暴露，避免 warning 步骤长期静默为空。
-            console.error('[cwv-baseline] all target pages failed; exiting with status 1')
+            log.error('[cwv-baseline] all target pages failed; exiting with status 1')
             process.exitCode = 1
         }
+
+        return report
     } finally {
         server.process.kill('SIGTERM')
-        setTimeout(() => {
-            if (!server.process.killed) {
-                server.process.kill('SIGKILL')
-            }
-        }, 5000)
+        if (killTimeoutMs > 0) {
+            setTimeout(() => {
+                if (!server.process.killed) {
+                    server.process.kill('SIGKILL')
+                }
+            }, killTimeoutMs)
+        }
     }
+}
+
+async function main() {
+    const args = parseArgs(process.argv)
+    await runCwvBaseline(args)
 }
 
 if (isDirectExecution(import.meta.url)) {
