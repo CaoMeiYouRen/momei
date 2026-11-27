@@ -1,72 +1,84 @@
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import { MomeiApiError } from '@momei-blog/api-client'
 import { RateLimiter } from './rate-limiter'
 
+function create429() {
+    return new MomeiApiError(429, 'Too Many Requests', 'rate limited')
+}
+
 describe('RateLimiter', () => {
-    describe('execute', () => {
-        it('should execute a function successfully', async () => {
-            const limiter = new RateLimiter({ rps: 100, concurrency: 10, maxRetries: 0 })
-            const fn = vi.fn().mockResolvedValue('ok')
-            const result = await limiter.execute(fn)
-            expect(result).toBe('ok')
-            expect(fn).toHaveBeenCalledTimes(1)
+    it('直接执行并返回结果', async () => {
+        const limiter = new RateLimiter({ rps: 100, concurrency: 3 })
+
+        await expect(limiter.execute(async () => 'ok')).resolves.toBe('ok')
+    })
+
+    it('429 时按配置重试并最终成功', async () => {
+        const limiter = new RateLimiter({ rps: 100, maxRetries: 1, baseRetryDelayMs: 1 })
+        let calls = 0
+
+        const result = await limiter.execute(async () => {
+            calls += 1
+            if (calls === 1) {
+                throw create429()
+            }
+            return 'recovered'
         })
 
-        it('should retry on 429 errors up to maxRetries times', async () => {
-            const limiter = new RateLimiter({ rps: 100, concurrency: 10, maxRetries: 2, baseRetryDelayMs: 10 })
+        expect(result).toBe('recovered')
+        expect(calls).toBe(2)
+    })
 
-            const fn = vi.fn()
-                .mockRejectedValueOnce(Object.assign(new Error('Too Many Requests'), { status: 429 }))
-                .mockRejectedValueOnce(Object.assign(new Error('Too Many Requests'), { status: 429 }))
-                .mockResolvedValue('ok')
+    it('重试耗尽后抛出最后一次错误', async () => {
+        const limiter = new RateLimiter({ rps: 100, maxRetries: 1, baseRetryDelayMs: 1 })
+        let calls = 0
 
-            const result = await limiter.execute(fn)
-            expect(result).toBe('ok')
-            // 1 initial + 2 retries = 3 total calls
-            expect(fn).toHaveBeenCalledTimes(3)
-        }, 15000)
+        await expect(limiter.execute(async () => {
+            calls += 1
+            throw create429()
+        })).rejects.toThrow('429')
+        expect(calls).toBe(2)
+    })
 
-        it('should throw after exhausting retries', async () => {
-            const limiter = new RateLimiter({ rps: 100, concurrency: 10, maxRetries: 1, baseRetryDelayMs: 10 })
-            const fn = vi.fn().mockRejectedValue(Object.assign(new Error('Too Many Requests'), { status: 429 }))
+    it('不可重试错误立即抛出并释放令牌', async () => {
+        const limiter = new RateLimiter({ rps: 1, concurrency: 1 })
 
-            await expect(limiter.execute(fn)).rejects.toMatchObject({ status: 429 })
-            // 1 initial + 1 retry = 2 total calls before throwing
-            expect(fn).toHaveBeenCalledTimes(2)
-        }, 15000)
+        await expect(limiter.execute(async () => {
+            throw new Error('boom')
+        })).rejects.toThrow('boom')
 
-        it('should not retry non-429 errors', async () => {
-            const limiter = new RateLimiter({ rps: 100, concurrency: 10, maxRetries: 3, baseRetryDelayMs: 10 })
-            const fn = vi.fn().mockRejectedValue(new Error('Bad Request'))
+        await expect(limiter.execute(async () => 'after')).resolves.toBe('after')
+    })
 
-            await expect(limiter.execute(fn)).rejects.toThrow('Bad Request')
-            expect(fn).toHaveBeenCalledTimes(1)
+    it('并发上限之外的任务排队执行', async () => {
+        const limiter = new RateLimiter({ rps: 100, concurrency: 1 })
+        let active = 0
+        let maxActive = 0
+
+        await Promise.all([1, 2, 3].map((value) => limiter.execute(async () => {
+            active += 1
+            maxActive = Math.max(maxActive, active)
+            await new Promise((resolve) => setTimeout(resolve, 5))
+            active -= 1
+            return value
+        })))
+
+        expect(maxActive).toBe(1)
+    })
+
+    it('duck-typing 识别 statusCode 与消息中的 429', async () => {
+        const limiter = new RateLimiter({ rps: 100, maxRetries: 1, baseRetryDelayMs: 1 })
+        let calls = 0
+
+        const result = await limiter.execute(async () => {
+            calls += 1
+            if (calls === 1) {
+                throw Object.assign(new Error('HTTP 429 Too Many Requests'), { statusCode: 429 })
+            }
+            return 'ok'
         })
 
-        it('should limit concurrent requests', async () => {
-            const limiter = new RateLimiter({ rps: 100, concurrency: 2, maxRetries: 0, baseRetryDelayMs: 10 })
-            let concurrent = 0
-            let maxConcurrent = 0
-
-            const fn = vi.fn().mockImplementation(async () => {
-                concurrent++
-                maxConcurrent = Math.max(maxConcurrent, concurrent)
-                await new Promise((resolve) => setTimeout(resolve, 50))
-                concurrent--
-                return 'ok'
-            })
-
-            const results = await Promise.all([
-                limiter.execute(fn),
-                limiter.execute(fn),
-                limiter.execute(fn),
-                limiter.execute(fn),
-            ])
-
-            expect(results).toEqual(['ok', 'ok', 'ok', 'ok'])
-            // With concurrency=2 and 4 tasks, the rate limiter should ensure
-            // at most 2 tasks run concurrently
-            expect(maxConcurrent).toBeLessThanOrEqual(2)
-            expect(fn).toHaveBeenCalledTimes(4)
-        }, 15000)
+        expect(result).toBe('ok')
+        expect(calls).toBe(2)
     })
 })
