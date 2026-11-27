@@ -14,6 +14,7 @@
 
 - **[Backlog 双轴优先级决策](./2026-11-26-backlog-dual-axis-priority)**: issue #1098 的落地依据；记录与 4 维准入矩阵的分工、评分锚点取舍、候选表边界与阶段留痕方式。
 - **[文档规范压缩说明](./2026-11-23-docs-standards-compression)**: `documentation.md` / `planning.md` 回到候选行数线内的压缩理由、逐节映射与影响边界。
+- **[i18n 镜像同步窗口可执行性评估](./2026-11-27-i18n-sync-window-review)**：以 roadmap 源提交间隔与四语 `last_sync` 为样本，判定维持 `must-sync 60 / summary-sync 120`，并给出重开评估的触发条件与「摘要锚点核对」候选。
 - **[文档维护陷阱清单](./documentation-maintenance-traps)**: [文档规范 §5.4](../../standards/documentation.md#54-规划与治理维护陷阱) 的逐项展开，承接 marker 成对、锚点与相对链接深度、表格插入行、数字可复算等长期维护陷阱。
 
 - **[系统配置深度解耦与统一化](./system-config-unification)**: `system.md` 的配置治理补充，聚焦来源解释、锁定与审计口径。
@@ -29,6 +30,8 @@
 - **[发布前安全门禁 dismissed 与 fail-closed 对齐](./2026-11-03-release-security-gate-dismissed-fail-closed)**: `security:alerts` 的 dismissed high+ 与数据源缺口判定口径，规范正文见 [安全开发规范 §5.3](../../standards/security.md)。
 - **[包体余量与 MDI CSS 子集化](./2026-11-27-bundle-budget-mdi-subset)**：keyCss 60.49KiB → 10.92KiB gzip，删除 418KB 未使用图标 CSS；含 top 贡献者与不瘦身实测依据。
 - **[非字阶字号评估与 token 化](./2026-11-27-font-size-tokenization)**: 3 个高频非字阶字号抽为等值 token（+50 条，覆盖率 59.57% → 70.43%），其余 102 条按分组理由保留。
+- **[CWV 断言门禁与移动形态基线](./2026-11-27-cwv-assert-gate-and-mobile-baseline)**：`--assert` 双闸（绝对上限随基线 ×1.5 放大 + 相对基线 25% 回归）、fail-closed 判定、桌面与移动基线文件与共享主机环境边界。
+- **[包体预算重定标与 shared chunk 单列预算](./2026-11-27-bundle-budget-recalibration)**：三项配额按实测收紧（`coreEntryJs` 310KB / `maxAsync` 100KB / `keyCss` 16KB）并新增 shared chunk 192KB 上限；含 top 异步 chunk 归因与 markdown-it 共享包判定。
 - **[CWV 基线采集与周回归接入](./2026-11-26-cwv-baseline-and-weekly-regression)**：5 条公开路由的 LCP / CLS / TBT 双跑基线与 `regression-weekly` warning 接入；含 lhci 路径与 Chrome flags 修复、环境差异边界。
 - **[质量门阈值重定标](./2026-11-05-quality-gate-recalibration)**: 首屏包体、重复代码 clone 数与 E2E 环境性失败的重定标依据（用户确认选项 A）。
 - **[Node 26 运行时基线评估与单点化](./2026-11-14-node-26-runtime-baseline)**: `.nvmrc` 为唯一版本声明，Dockerfile / workflows 为其副本。

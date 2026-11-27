@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-11-27 -->
+## 2026-11-27 第八十七阶段收口（人工回填）
+
+- 执行入口: `pnpm lint` / `lint:css` / `lint:md` / `typecheck` / `pnpm test`（全量单测）/ `test:perf:budget:strict`（构建后）/ `test:perf:cwv:gate`（桌面）/ `test:perf:cwv:mobile`（移动）/ `docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` / `governance:check:{index,scripts}` / `pnpm build`
+- 证据 artifact: `../../../artifacts/review-gate/2026-11-27-phase87-item{1,2,3,4}-*.md`、`../../../artifacts/review-gate/2026-11-27-phase87-item1/bundle-budget-report.json`、`../../../artifacts/review-gate/2026-11-27-phase87-item2/cwv-gate.log`
+- 结果摘要: **Pass**。lint 0 error（10 root + 3 cli 既有 warning）/ lint:css 0 error / lint-md 通过 / typecheck EXIT 0；全量 `pnpm test` **661 文件通过 + 1 跳过，6,274 例通过 + 1 跳过**；`test:perf:budget:strict` Pass（coreEntryJs **294.43 / 310KB**、maxAsync **93.18 / 100KB**、maxShared **183.80 / 192KB**、keyCss **10.91 / 16KB**、prIncrement 0.00 / 20KB）；`test:perf:cwv:gate` **PASS**（5 路由，绝对上限随基线 ×1.5 放大 + 相对 25% 回归）；移动形态基线首次落盘（TBT 299–407ms 证明节流生效）；`pnpm build` Exit 0
+- 性能前后对比: 包体三项配额 335→**310KB**、130→**100KB**、62→**16KB**，新增 shared chunk **192KB**；实测 coreEntryJs 301,492 B、maxAsync 95,415 B、maxShared 188,207 B、keyCss 11,170 B（均为 gzip，构建产物重建后复测）。CWV 桌面 2026-11-26（LCP 3.93–4.53s / 首页 CLS 0.142）→ 2026-11-27 本机（LCP 5.03–13.93s / 首页 CLS 0.241），差异根因为 `hm.baidu.com` 在本机不可达导致首页外链请求挂起（`curl -m 5` → 000），SSR TTFB 6–7ms 与包体指标均未变化
+- 回归窗口: 8 个活动窗口 / 8 条记录（2026-11-22 ~ 2026-11-27），已达 `LOG_WINDOW_LIMITS.maxEntries` 上限，**下一阶段收口前须滚动归档最旧记录**
+- Review Gate: `Pass`（87.1 R1 W1–W3 修复 → R2 Pass；87.2 R1 W1–W4 修复 → R2 Pass；87.3 Pass；87.4 Pass）
+- 未覆盖边界: CWV 绝对值受本机外链可达性与共享主机负载主导，门禁只承诺相对回归拦截，CI weekly 为最终裁决；移动形态为 4G 模拟；INP 未采集；shared chunk 只约束最大一个；3 处死声明删除后若确需底色须另起视觉变更批次
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
+
 <!-- regression-window:start:workflow-precheck:test:2026-11-26 -->
 ## 2026-11-26 workflow pre-check（test，自动回填）
 
