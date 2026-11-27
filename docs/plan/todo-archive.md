@@ -36,6 +36,18 @@
 
 ---
 
+## 第八十七阶段：性能 CWV、包体与文档治理（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第八十七阶段 · 2026-11-27 ~ 2026-11-28
+-   **大条目清单与状态**: 1. 包体预算重定标与 shared chunk 单列预算（2/2，[x]）；2. CWV 回归门禁与移动形态基线（2/2，[x]）；3. 准入前置门禁挂接与幻影 token 清理（2/2，[x]）；4. i18n 镜像同步窗口评估（1/1，[x]，结论维持 60/120）
+-   **提交清单**: `6e24b71d`（立项）；`34dbdb68`（87.1 + 87.2 门禁口径，强耦合合并）；`942b10a6`（CWV 桌面 / 移动基线）；`692f28ce`（87.3.1 准入挂接）；`65473d9e`（87.3.2 死声明清理）；`0a669962`（收口 + backlog 回写 + 87.4 报告）；`a03b1754` / `4c4cadb8`（i18n 镜像同步与链接修正）；`602d2ae4`（提交回填）
+-   **质量门结果**: `pnpm lint` 0 error（root 10 + cli 3 既有 warning）、`lint:css` / `lint:md` / `typecheck` 通过；全量 `pnpm test` **661 文件 / 6,274 例通过（+1 跳过）**；`pnpm build` Exit 0（2m03s）；`test:perf:budget:strict` Pass（coreEntryJs 294.43/310KB、maxAsync 93.18/100KB、maxShared 183.80/192KB、keyCss 10.91/16KB、prIncrement 0.00/20KB）；`test:perf:cwv:gate` **PASS**（5 路由；绝对上限 `max(固定, 基线×1.5)` + 相对 25% 回归）；`docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` 与 `governance:check:{index,scripts}` 全绿；目标测试 26 例（budget 17 + CWV gate 9）通过
+-   **Review Gate 结论与轮次**: 87.1 R1 W1–W3 修复 → R2 Pass；87.2 R1 W1–W4 修复 → R2 Pass；87.3 Pass；87.4 Pass；证据见 `artifacts/review-gate/2026-11-27-phase87-item{1,2,3,4}-*.md` 与 `...-close.md`
+-   **未覆盖边界**: ① 本机 CWV 绝对值受 `hm.baidu.com` 不可达与共享主机负载主导（LCP 3.9s → 5.0–13.9s），门禁只承诺相对回归拦截，CI weekly 为最终裁决；② 移动形态为 Lighthouse 4G 模拟，非真机，INP 未采集；③ shared chunk 只约束最大一个；④ 入口 127 条 `modulepreload` 的按需 hydration 重构仍在 backlog #8；⑤ 回归窗口已达 8/8 条上限，下一阶段收口前须滚动归档最旧记录；⑥ 死声明删除后若确需该底色，须以视觉变更批次重新引入并重采 parity
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-87.md)
+
 ## 第八十六阶段：质量、依赖、移动与性能四线收口（已审计归档）
 
 > **归档块模型**: v1
