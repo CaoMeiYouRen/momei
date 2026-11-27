@@ -1,4 +1,6 @@
+import { createServer } from 'node:http'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import type { AddressInfo } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -13,6 +15,7 @@ import {
     rateMetric,
     readLhrFiles,
     runCwvBaseline,
+    waitForServer,
 } from '@/scripts/perf/cwv-baseline.mjs'
 
 function makeLhr(overrides: { performance?: number, lcp?: number, cls?: number, tbt?: number } = {}) {
@@ -365,5 +368,37 @@ describe('runCwvBaseline', () => {
 
         expect(startDev).toHaveBeenCalled()
         expect(deps.access).not.toHaveBeenCalled()
+    })
+})
+
+describe('waitForServer', () => {
+    it('服务就绪后返回 true，并跳过雷暴式轮询等待', async () => {
+        const server = createServer((request, response) => {
+            response.writeHead(200)
+            response.end('ok')
+        })
+        await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+        const { port } = server.address() as AddressInfo
+
+        const ready = await waitForServer('127.0.0.1', port, 5000, {
+            initialDelayMs: 0,
+            readyDelayMs: 0,
+            retryDelayMs: 1,
+            requestTimeoutMs: 1000,
+            logger: { info: vi.fn() },
+        })
+
+        expect(ready).toBe(true)
+        await new Promise<void>((resolve) => server.close(() => resolve()))
+    })
+
+    it('超时后抛出包含目标地址的错误', async () => {
+        await expect(waitForServer('127.0.0.1', 9, 30, {
+            initialDelayMs: 0,
+            readyDelayMs: 0,
+            retryDelayMs: 1,
+            requestTimeoutMs: 10,
+            logger: { info: vi.fn() },
+        })).rejects.toThrow(/Server did not start within 30ms/)
     })
 })

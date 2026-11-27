@@ -177,10 +177,17 @@ function sleep(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
-async function waitForServer(host, port, timeoutMs = 120000) {
+export async function waitForServer(host, port, timeoutMs = 120000, options = {}) {
+    const sleepFn = options.sleep ?? sleep
+    const initialDelayMs = options.initialDelayMs ?? 10000
+    const readyDelayMs = options.readyDelayMs ?? 5000
+    const retryDelayMs = options.retryDelayMs ?? 2000
+    const requestTimeoutMs = options.requestTimeoutMs ?? 5000
+    const log = options.logger ?? console
+
     const start = Date.now()
     // 先给 dev server 冷启动时间（避免 SSR 编译导致首次连接超时）
-    await sleep(10000)
+    await sleepFn(initialDelayMs)
     while (Date.now() - start < timeoutMs) {
         try {
             await new Promise((resolve, reject) => {
@@ -190,17 +197,17 @@ async function waitForServer(host, port, timeoutMs = 120000) {
                     resolve()
                 })
                 req.on('error', reject)
-                req.setTimeout(5000, () => {
+                req.setTimeout(requestTimeoutMs, () => {
                     req.destroy()
                     reject(new Error('timeout'))
                 })
             })
-            console.info(`  Server ready at http://${host}:${port}/`)
+            log.info(`  Server ready at http://${host}:${port}/`)
             // 就绪后再等 5 秒让 Nuxt 完成冷编译
-            await sleep(5000)
+            await sleepFn(readyDelayMs)
             return true
         } catch {
-            await sleep(2000)
+            await sleepFn(retryDelayMs)
         }
     }
     throw new Error(`Server did not start within ${timeoutMs}ms at http://${host}:${port}/`)
