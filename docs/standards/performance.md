@@ -108,21 +108,43 @@ pnpm build && pnpm test:perf:cwv
 - 核心页面布局或资源加载策略变更后必须重采。
 - 优化前后必须记录对比数据（before / after）。
 
+#### 3.3.1 CWV 回归门禁 (CWV Assert Gate)
+
+`test:perf:cwv` 只负责采集；判定由 `--assert` 模式承担：
+
+```bash
+pnpm test:perf:cwv:gate    # 桌面：--mode=prod --assert，基线 .github/perf/cwv-baseline.json
+pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .github/perf/cwv-baseline.mobile.json
+```
+
+判定分两层，任一命中即 exit 1：
+
+| 层级 | 规则 | 用途 |
+| :--- | :--- | :--- |
+| 绝对上限 | `max(固定上限, 登记基线 × 1.5)`，固定上限为 LCP 6000ms / CLS 0.30 / TBT 800ms | 拦截灾难性退化；随基线放大以吸收本机与 CI runner 之间 2–3 倍的水位差 |
+| 相对回归 | 相对基线增长 > 25% 且超过噪声下限（LCP 300ms / CLS 0.02 / TBT 100ms） | 拦截新增回归，不受既有环境基线高低影响 |
+
+无基线时只用固定上限。固定上限取 "poor" 线的 1.3–1.5 倍，避免环境抖动误判。
+
+采集失败、指标缺失与空报告一律判失败（fail-closed），避免门禁在产物结构或 Chrome 不可用时静默通过。**不得**把 web.dev 的 "good" 线直接当门禁：本地 TEST_MODE 基线长期高于该线（LCP 3.9–4.5s、首页 CLS ≈ 0.14），按 good 判定会把既有环境基线误判为回归。
+
 ## 4. 资源预算标准 (Bundle & Asset Budgets)
 
 ### 4.1 JS/CSS 预算
 
--   核心页面首屏客户端 JS（gzip 合计，口径：Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重）：<= 335KB
--   单异步 Chunk（gzip）：<= 130KB
--   首屏关键 CSS（gzip）：<= 62KB
+-   核心页面首屏客户端 JS（gzip 合计，口径：Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重）：<= 310KB
+-   单异步 Chunk（gzip，排除 admin 专属与共享 chunk）：<= 100KB
+-   单共享 Chunk（gzip，被 >1 个模块导入、非入口 / 非运行时外壳 / 非 admin 专属）：<= 192KB
+-   首屏关键 CSS（gzip）：<= 16KB
+-   单 PR 首屏 JS 增量（gzip，对比登记基线）：<= 20KB
 
-> 以上数值与 `scripts/perf/check-bundle-budget.mjs` 的 `BUDGETS` 保持一致，是**唯一的门禁口径**。
-> 两类变更的来源不同，**不要一并处理**：
+> 以上数值与 `scripts/perf/check-bundle-budget.mjs` 的 `BUDGETS` 保持一致，是**唯一的门禁口径**；修改任一数值必须同步「脚本 `BUDGETS` / `.github/perf/bundle-baseline.json` / 本节」三处，并在 [包体预算重定标（2026-11-27）](../design/governance/2026-11-27-bundle-budget-recalibration.md) 留证，不得无实测依据地机械回落。
 >
-> - **首屏 JS 335KB**：当前配额 `335KB`（343,040 B），度量口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。PrimeVue 卸载后实测 329,891 B，依赖升级批次重建产物后复测 331,206 B（323.44KB），本批收敛前重建复测 331,190 B（−16 B 重建噪声），配额按实测收紧（余约 11.6KB / 3.4%）；后续要收紧应作为独立性能目标（见 [backlog 长期主线 #9](./../plan/backlog.md)），**不得**无实测依据地机械回落（按实测收紧须三处联动并留证）。当前实测 287,359 B（280.62KB），余约 54.4KB / 16.2%：Sentry 客户端在插件内动态导入，SDK chunk 不再进入入口 `preload`；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。配额依据、历次重定标与优化评估见 [质量门阈值重定标（2026-11-05）](../design/governance/2026-11-05-quality-gate-recalibration.md)。
-> - **关键 CSS 预算 62KB（gzip）**：并存期临时配额 85KB 已回落，85KB 仅作沿革保留、不再是门禁值；PrimeVue 卸载后实测 60,482 B（59.06KB）、当前重建实测 60,493 B（59.08KB），配额由 70KB 收紧至 62KB；预算与实测的数值按「脚本 `BUDGETS` / `.github/perf/bundle-baseline.json` / 本节」三处联动同步。组件样式**随消费方 chunk 归属**——入口 `keyCss` 只含基础层 `theme.css` 与全局 token 桥接，消费组件的路由页样式落对应路由 chunk；入口 / 全局壳消费组件时其样式计入 `keyCss`。历史沿革、复测证据与包体归因见 [迁移方案 §8.4.1](../design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md) 与 [回归记录](../reports/regression/current.md)，本规范不复述。
+> - **首屏 JS 310KB**：口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。当前实测 301,492 B（294.43KiB），余量约 15.9KB / 5.0%。入口体积的主要构成是应用启动闭包（含 Nuxt 运行时、全局组件与插件），进一步收敛需要按需 hydration 或拆包预研，属独立性能目标（见 [backlog 长期主线 #8](./../plan/backlog.md)）；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。
+> - **异步与共享 Chunk**：`100KB` 约束单条懒加载路由包；`192KB` 约束被多个 chunk 共用的包。二者口径互斥——共享包不计入单异步 Chunk，避免共享包变大时被单路由包均值掩盖。当前实测最大异步 chunk 95,415 B（93.18KiB）、最大共享 chunk 188,207 B（183.80KiB，markdown-it 渲染栈）。
+> - **关键 CSS 16KB**：MDI 图标 CSS 子集化后实测 11,170 B（10.91KiB），余量约 5.1KB；新增图标必须扩充子集而不是回退到全量字体 CSS（见 [包体余量与 MDI CSS 子集化（2026-11-27）](../design/governance/2026-11-27-bundle-budget-mdi-subset.md)）。组件样式**随消费方 chunk 归属**——入口 `keyCss` 只含基础层 `theme.css` 与全局 token 桥接，路由页消费的组件样式落对应路由 chunk。
 >
-> 配额来源、度量口径修正与回落要求见 [迁移方案 §8.4.1](../design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)；修改任一数值时必须同步脚本、基线与本文件三处，并在 [治理重定标记录](../design/governance/2026-11-05-quality-gate-recalibration.md) 留证。
+> 配额来源、度量口径修正与历次回落见 [迁移方案 §8.4.1](../design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md) 与 [质量门阈值重定标（2026-11-05）](../design/governance/2026-11-05-quality-gate-recalibration.md)。
 
 ### 4.1.1 包体增量的归因纪律
 

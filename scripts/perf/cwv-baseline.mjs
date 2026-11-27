@@ -2,7 +2,7 @@ import { promises as fs } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 import http from 'node:http'
-import { parseCliOptions } from '../shared/cli.mjs'
+import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 
 // ── 配置 ──────────────────────────────────────────────
 
@@ -24,6 +24,116 @@ const CWV_THRESHOLDS = {
     tbt: { good: 200, poor: 600 },
 }
 
+/**
+ * `--assert` 门禁参数。
+ *
+ * 本地 / CI 的 TEST_MODE 基线长期高于 web.dev 的 "good" 线（LCP ≈ 3.9–4.5s、首页 CLS ≈ 0.14），
+ * 直接把 good 线当门禁会在首次接入即全红，无法区分「既有环境基线」与「新增回归」。
+ * 因此门禁分两层：
+ * 1. 绝对上限：只拦灾难性退化（远超 "poor" 线 1.5–3 倍），保证环境抖动不误判；
+ * 2. 相对回归：对上一次登记基线，任一页面任一指标增长超过 25% 且超过噪声下限才判红。
+ */
+export const CWV_GATE_LIMITS = {
+    absolute: { lcp: 6000, cls: 0.3, tbt: 800 },
+    regression: { ratio: 0.25, minDelta: { lcp: 300, cls: 0.02, tbt: 100 } },
+}
+
+/** 绝对上限相对登记基线的放大倍数：用于吸收本机与 CI 之间的环境水位差。 */
+export const ELEVATED_CEILING_RATIO = 1.5
+
+const GATE_METRICS = [
+    { key: 'lcp', unit: 'ms' },
+    { key: 'cls', unit: '' },
+    { key: 'tbt', unit: 'ms' },
+]
+
+/**
+ * 判定 CWV 报告是否通过门禁（纯函数，便于单测）。
+ *
+ * @param {{ pages?: Record<string, { error?: string, lcpValue?: number|null, clsValue?: number|null, tbtValue?: number|null }>, summary?: Record<string, any> }} report 本次采集报告
+ * @param {{ summary?: Record<string, { lcp?: number|null, cls?: number|null, tbt?: number|null }>, pages?: Record<string, any> } | null} baseline 上次登记基线
+ * @param {typeof CWV_GATE_LIMITS} limits 门禁阈值
+ * @returns {{ passed: boolean, checkedPages: string[], failures: Array<{ page: string, metric: string, reason: string, current: number|null, baseline: number|null }> } }}
+ */
+export function evaluateCwvGate(report, baseline, limits = CWV_GATE_LIMITS) {
+    const failures = []
+    const pages = report?.pages ?? {}
+    const current = {}
+    for (const [name, page] of Object.entries(pages)) {
+        current[name] = {
+            error: page?.error ?? null,
+            lcp: page?.lcpValue ?? null,
+            cls: page?.clsValue ?? null,
+            tbt: page?.tbtValue ?? null,
+        }
+    }
+    for (const [name, summary] of Object.entries(report?.summary ?? {})) {
+        if (current[name]) {
+            continue
+        }
+        current[name] = {
+            error: summary?.error ?? null,
+            lcp: summary?.lcp ?? null,
+            cls: summary?.cls ?? null,
+            tbt: summary?.tbt ?? null,
+        }
+    }
+
+    const baselinePages = baseline?.summary ?? baseline?.pages ?? {}
+    const checkedPages = Object.keys(current).toSorted()
+    if (checkedPages.length === 0) {
+        failures.push({ page: '(report)', metric: '-', reason: 'no-pages', current: null, baseline: null })
+    }
+
+    for (const name of checkedPages) {
+        const page = current[name]
+        if (page.error) {
+            failures.push({ page: name, metric: '-', reason: `page-error: ${page.error}`, current: null, baseline: null })
+            continue
+        }
+
+        for (const { key } of GATE_METRICS) {
+            const value = page[key]
+            const ceiling = limits.absolute[key]
+            const previous = baselinePages?.[name]?.[key]
+            if (typeof value !== 'number') {
+                failures.push({ page: name, metric: key, reason: 'metric-missing', current: null, baseline: null })
+                continue
+            }
+            /*
+             * 绝对上限随登记基线放大：`max(固定上限, 基线 × 1.5)`。
+             * 本机 TEST_MODE 与 CI runner 的绝对水位相差可达 2–3 倍，固定上限会把环境差异
+             * 判成回归；按基线放大的上限仍能拦住「相对自身环境再翻倍」的灾难性退化。
+             */
+            const effectiveCeiling = typeof previous === 'number'
+                ? Math.max(ceiling, previous * ELEVATED_CEILING_RATIO)
+                : ceiling
+            if (value > effectiveCeiling) {
+                failures.push({
+                    page: name,
+                    metric: key,
+                    reason: 'absolute-ceiling',
+                    current: value,
+                    baseline: typeof previous === 'number' ? previous : ceiling,
+                    ceiling: effectiveCeiling,
+                })
+                continue
+            }
+
+            if (typeof previous !== 'number' || previous <= 0) {
+                continue
+            }
+            const delta = value - previous
+            const ratioLimit = previous * (1 + limits.regression.ratio)
+            if (delta > limits.regression.minDelta[key] && value > ratioLimit) {
+                failures.push({ page: name, metric: key, reason: 'regression', current: value, baseline: previous })
+            }
+        }
+    }
+
+    return { passed: failures.length === 0, checkedPages, failures }
+}
+
 // ── CLI 参数解析 ──────────────────────────────────────
 
 function parseArgs(argv) {
@@ -32,14 +142,20 @@ function parseArgs(argv) {
             port: 3000,
             host: '127.0.0.1',
             output: '.lighthouseci/cwv-baseline.json',
+            baseline: '.github/perf/cwv-baseline.json',
+            assertGate: false,
             runs: RUNS_PER_URL,
             mode: 'dev',
             formFactor: 'desktop',
+        },
+        flags: {
+            '--assert': { key: 'assertGate', value: true },
         },
         values: {
             '--port': { key: 'port', parse: Number },
             '--host': { key: 'host' },
             '--output': { key: 'output' },
+            '--baseline': { key: 'baseline' },
             '--runs': { key: 'runs', parse: Number },
             '--mode': {
                 key: 'mode',
@@ -448,6 +564,30 @@ async function main() {
             }
         }
 
+        if (args.assertGate) {
+            const baselinePath = path.resolve(args.baseline)
+            let baseline = null
+            try {
+                baseline = JSON.parse(await fs.readFile(baselinePath, 'utf8'))
+            } catch {
+                console.error(`[cwv-baseline] --assert 需要可读的基线文件：${args.baseline}（缺失时按失败处理，避免空门禁）`)
+                process.exitCode = 1
+            }
+            if (baseline) {
+                report.gate = evaluateCwvGate(report, baseline)
+                console.info('=== CWV Gate ===')
+                if (report.gate.passed) {
+                    console.info(`  PASS（${report.gate.checkedPages.length} 页面；绝对上限 LCP≤${CWV_GATE_LIMITS.absolute.lcp}ms / CLS≤${CWV_GATE_LIMITS.absolute.cls} / TBT≤${CWV_GATE_LIMITS.absolute.tbt}ms，有基线时按 max(上限, 基线×${ELEVATED_CEILING_RATIO}) 放大；回归阈值 +${Math.round(CWV_GATE_LIMITS.regression.ratio * 100)}%）`)
+                } else {
+                    console.error(`  FAIL（${report.gate.failures.length} 项）`)
+                    for (const failure of report.gate.failures) {
+                        console.error(`  - ${failure.page} / ${failure.metric}: ${failure.reason} (current=${failure.current ?? 'N/A'}, baseline=${failure.baseline ?? 'N/A'})`)
+                    }
+                    process.exitCode = 1
+                }
+            }
+        }
+
         await fs.mkdir(path.dirname(path.resolve(args.output)), { recursive: true })
         await fs.writeFile(path.resolve(args.output), JSON.stringify(report, null, 2), 'utf8')
 
@@ -491,7 +631,9 @@ async function main() {
     }
 }
 
-main().catch((error) => {
-    console.error(`[cwv-baseline] ${error.message}`)
-    process.exit(1)
-})
+if (isDirectExecution(import.meta.url)) {
+    main().catch((error) => {
+        console.error(`[cwv-baseline] ${error.message}`)
+        process.exit(1)
+    })
+}

@@ -54,38 +54,26 @@ export function collectEntryPayloadFilesFromManifest(manifest) {
 /**
  * 包体预算（gzip 口径）。
  *
- * `keyCssGzipBytes` 曾于 PrimeVue → caomei-ui 迁移并存期临时放开至 85KB：`caomei-ui@0.1.0` 的
- * `styles.css` 是单一全量文件（167KB 原始 / 约 25.8KB gzip），无法按组件裁剪，叠加后实测
- * 59,795 → 75,110 字节。该增长属迁移方案「双库并存期」风险的预期代价。
+ * 各项口径互斥，不可相加：
+ * - `coreEntryJsGzipBytes`：客户端 manifest 的 `entrypoints` + `preload` JS 去重（首屏启动载荷）。
+ * - `maxAsyncChunkJsGzipBytes`：单条异步 chunk 上限，排除 admin 专属、运行时外壳与共享 chunk。
+ * - `maxSharedChunkJsGzipBytes`：被 >1 个模块导入的共享 chunk 上限；共享包不计入单异步 chunk，
+ *   否则共享包变大时会被单路由包的均值掩盖。
+ * - `keyCssGzipBytes`：入口关键 CSS（基础层 `theme.css` 与全局 token 桥接；组件样式随消费方归属）。
+ * - `prIncrementJsGzipBytes`：相对 `.github/perf/bundle-baseline.json` 登记值的入口增量上限。
  *
- * **配额已于 `caomei-ui@0.2.0` 重锚批次回落至 `70 * KB`**：0.2.0 移除单体 `styles.css`，改为
- * 基础层 `theme.css`（gzip ~1KB）+ 逐模块组件样式（未消费则由打包器 tree-shaking 丢弃、消费则随
- * 消费方 chunk 归属）。0.2.0 重锚时点零组件消费，实测 `keyCss` 回落至 60,684 字节（59.26KB），
- * 仅比迁移前 59,795 字节多出基础层约 0.87KB。当前消费面（B2 试点 5 族）的组件样式落路由 chunk，
- * 入口 CSS 只含基础层与全局 token 桥接；入口 / 全局壳消费组件时其样式计入 `keyCss`。0.2.0 与
- * 0.3.0 基础层字节一致，升级本身对指标贡献 0。
- *
- * **第七十二阶段条目 4（PrimeVue 卸载）后重锚至 `62 * KB`**：卸载 `primeicons.css` 与 PrimeVue
- * 运行期注入的组件 / 主题样式后，实测 64,006 → **60,482 字节**（59.06KB，-3,524 B）；按实测
- * 收紧配额到 62KB（63,488 B，余约 2.94KB），避免把释放出的空间长期让渡给后续增量。
- *
- * 依据与验收口径见 `docs/design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md`
- * 的「包体对比」章节（含并存期配额小节）。
+ * 修改任一数值必须同步「本文件 / `.github/perf/bundle-baseline.json` / `docs/standards/performance.md`
+ * §4.1」三处，并留证于 `docs/design/governance/2026-11-27-bundle-budget-recalibration.md`。
  */
 const BUDGETS = {
-    // 入口启动载荷（manifest entrypoints + preload 的 JS，去重后）实测 336,333 B ≈ 328.5KB；
-    // 原 260KB 从未真正生效（旧度量对象错误、检查恒真），故按实测重新定标并留约 10% 余量。
-    // 2026-11-05 收口重新定标：B3 后实测 369,212 B（约 360.56KB），原 360KB
-    // 余量耗尽并越线 572 B；按「先评估优化或重新定标」条款调到 365KB，保留约 4.5KB 余量。
-    // 2026-11-08 条目 5 复算：图标全量替换把全局头部管理菜单的 16 个 lucide 图标带入入口，
-    // 实测 375,368 B（+6,156 B），越 365KB 线 1,608 B；延后加载菜单图标只会把图标推迟到菜单
-    // 展开时出现，属可见劣化，故按同条款重定标到 370KB（约 3.4KB 余量）。
-    // 2026-11-09 条目 4（PrimeVue 卸载）复测：PrimeVue / PrimeUIX 运行期代码与 primeicons 退出
-    // 入口，359,061 → **329,891 B**（322.16KB，-29,170 B）；按实测收紧到 335KB
-    // （343,040 B，余约 12.8KB / 3.9%），不再沿用迁移期的 370KB 临时配额。
-    coreEntryJsGzipBytes: 335 * KB,
-    maxAsyncChunkJsGzipBytes: 130 * KB,
-    keyCssGzipBytes: 62 * KB,
+    // 实测（2026-11-27，第八十七阶段条目 1）：coreEntryJs 301,492 B（294.43KiB）、
+    // maxAsync 95,415 B（93.18KiB）、最大 shared chunk 188,207 B（183.80KiB）、keyCss 11,170 B（10.91KiB）。
+    // 配额按实测收紧并各留 4–7% 余量；数值来源与前后对比见
+    // `docs/design/governance/2026-11-27-bundle-budget-recalibration.md`。
+    coreEntryJsGzipBytes: 310 * KB,
+    maxAsyncChunkJsGzipBytes: 100 * KB,
+    keyCssGzipBytes: 16 * KB,
+    maxSharedChunkJsGzipBytes: 192 * KB,
     prIncrementJsGzipBytes: 20 * KB,
 }
 
@@ -431,6 +419,27 @@ export async function main() {
         )
         : { file: '', gzipBytes: 0 }
 
+    /*
+     * shared chunk（非入口、非运行时外壳、非 admin 专属、被 >1 个模块导入）长期混在异步面里，
+     * 只由 `maxAsyncChunkJsGzipBytes` 合并度量，无法区分「单路由懒加载包」与「多路由共享包」。
+     * 共享包被任一异步面途经时都会被下载，因此单列预算，避免共享包变大时被单路由包均值掩盖。
+     */
+    const maxSharedChunkJs = [...sharedChunkFiles]
+        .map((file) => jsWithSize.find((item) => item.file === file))
+        .filter(Boolean)
+        .reduce(
+            (max, item) => item.gzipBytes > max.gzipBytes ? item : max,
+            { file: '', gzipBytes: 0 },
+        )
+
+    const topAsyncChunks = [...asyncChunkCandidates]
+        .sort((a, b) => b.gzipBytes - a.gzipBytes)
+        .slice(0, 5)
+        .map((item) => ({
+            file: rel(path.relative(process.cwd(), item.file)),
+            gzipBytes: item.gzipBytes,
+        }))
+
     const keyCssCandidates = cssWithSize.filter((item) => /^(entry|app|index)\..+\.css$/i.exec(path.basename(item.file)))
     const keyCss = (keyCssCandidates.length > 0 ? keyCssCandidates : cssWithSize).reduce(
         (max, item) => item.gzipBytes > max.gzipBytes ? item : max,
@@ -472,6 +481,13 @@ export async function main() {
             file: rel(path.relative(process.cwd(), maxAsyncChunkJs.file)),
         },
         {
+            key: 'maxSharedChunkJsGzipBytes',
+            expected: BUDGETS.maxSharedChunkJsGzipBytes,
+            actual: maxSharedChunkJs.gzipBytes,
+            passed: maxSharedChunkJs.gzipBytes <= BUDGETS.maxSharedChunkJsGzipBytes,
+            file: rel(path.relative(process.cwd(), maxSharedChunkJs.file)),
+        },
+        {
             key: 'keyCssGzipBytes',
             expected: BUDGETS.keyCssGzipBytes,
             actual: keyCss.gzipBytes,
@@ -504,6 +520,7 @@ export async function main() {
         metrics: {
             coreEntryJsGzipBytes,
             maxAsyncChunkJsGzipBytes: maxAsyncChunkJs.gzipBytes,
+            maxSharedChunkJsGzipBytes: maxSharedChunkJs.gzipBytes,
             keyCssGzipBytes: keyCss.gzipBytes,
             prIncrementJsGzipBytes,
             entryCalculation: {
@@ -517,6 +534,11 @@ export async function main() {
                 file: rel(path.relative(process.cwd(), maxAsyncChunkJs.file)),
                 gzipBytes: maxAsyncChunkJs.gzipBytes,
             },
+            largestSharedChunk: {
+                file: rel(path.relative(process.cwd(), maxSharedChunkJs.file)),
+                gzipBytes: maxSharedChunkJs.gzipBytes,
+            },
+            topAsyncChunks,
             asyncChunkCalculation: {
                 excludedVendorChunks: true,
                 excludedRuntimeShellChunks: [...runtimeShellFiles].map((file) => rel(path.relative(process.cwd(), file))),
@@ -544,6 +566,7 @@ export async function main() {
         ? '- coreEntryJs: skipped (未能识别入口 chunk)'
         : `- coreEntryJs: ${toKBString(coreEntryJsGzipBytes)} / ${toKBString(BUDGETS.coreEntryJsGzipBytes)}`)
     console.info(`- maxAsyncChunkJs: ${toKBString(maxAsyncChunkJs.gzipBytes)} / ${toKBString(BUDGETS.maxAsyncChunkJsGzipBytes)} (${rel(path.relative(process.cwd(), maxAsyncChunkJs.file))})`)
+    console.info(`- maxSharedChunkJs: ${toKBString(maxSharedChunkJs.gzipBytes)} / ${toKBString(BUDGETS.maxSharedChunkJsGzipBytes)} (${rel(path.relative(process.cwd(), maxSharedChunkJs.file))})`)
     console.info(`- keyCss: ${toKBString(keyCss.gzipBytes)} / ${toKBString(BUDGETS.keyCssGzipBytes)} (${rel(path.relative(process.cwd(), keyCss.file))})`)
     if (prIncrementJsGzipBytes !== null) {
         console.info(`- prIncrementJs: ${toKBString(prIncrementJsGzipBytes)} / ${toKBString(BUDGETS.prIncrementJsGzipBytes)}`)

@@ -76,6 +76,8 @@
     "test:perf:budget": "node scripts/perf/check-bundle-budget.mjs --mode=warn --output=.lighthouseci/bundle-budget-report.json --baseline=.github/perf/bundle-baseline.json",
     "test:perf:budget:strict": "node scripts/perf/check-bundle-budget.mjs --mode=error --output=.lighthouseci/bundle-budget-report.json --baseline=.github/perf/bundle-baseline.json",
     "test:perf:cwv": "node scripts/perf/cwv-baseline.mjs --output=.lighthouseci/cwv-baseline.json",
+    "test:perf:cwv:gate": "node scripts/perf/cwv-baseline.mjs --mode=prod --assert --output=.lighthouseci/cwv-desktop.json --baseline=.github/perf/cwv-baseline.json",
+    "test:perf:cwv:mobile": "node scripts/perf/cwv-baseline.mjs --mode=prod --form-factor=mobile --assert --output=.lighthouseci/cwv-mobile.json --baseline=.github/perf/cwv-baseline.mobile.json",
     "security:audit-deps": "node scripts/security/check-dependency-risk.mjs --policy=release --allowlist=.github/security/dependency-risk-allowlist.json --registry=https://registry.npmjs.org/",
     "security:audit-deps:daily": "node scripts/security/run-daily-dependency-audit.mjs --policy=daily --allowlist=.github/security/dependency-risk-allowlist.json --registry=https://registry.npmjs.org/",
     "security:validate-overrides": "node scripts/security/validate-override-patched-versions.mjs --allowlist=.github/security/dependency-risk-allowlist.json --registry=https://registry.npmjs.org/",
