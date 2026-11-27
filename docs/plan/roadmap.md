@@ -66,7 +66,8 @@
     - **范围**: 三个模块及其测试文件（`tests/server/utils/storage/s3.test.ts`、`tests/database/post-version-repair.test.ts`、`tests/server/services/public-settings.get.test.ts` 与既有 `public-settings.test.ts`）。
     - **验收标准**:
         - 88.1.1：三个模块 statements 均 ≥85%（实测 100% / 100% / 93.61%），断言覆盖失败与边界分支而非只跑 happy path。
-        - 88.1.2：干净全量 `test:coverage` EXIT 0，同源 statements ≥**88.8%**（+0.2pp），文件数与用例数与上一次收口对齐说明；不放宽阈值。**Kill-switch**: 若全量受既有并发 flake 阻断，按「孤立复跑 + CI 裁决」登记，不以单文件结果替代同源口径。
+        - 88.1.2：干净全量 `test:coverage` EXIT 0，同源 statements ≥**88.8%**（+0.2pp），文件数与用例数与上一次收口对齐说明；不放宽阈值。**Kill-switch**: 若全量受既有并发 flake 阻断，按「孤立复跑 + CI 裁决」登记，不以单文件结果替代同源口径。**实测**：全量 EXIT 0（664 文件通过 + 1 跳过、6,291 例通过 + 1 跳过），raw statements 88.24%（35,388 / 40,100），同文件集口径约 88.67%——未达 88.8%，缺口来自第八十七阶段新增的 `scripts/perf/cwv-baseline.mjs`（17.23% 覆盖，约 197 条未覆盖）计入分母；缺口由 88.1.3 回补。
+        - 88.1.3（验收回补）：补测 `scripts/perf/cwv-baseline.mjs` 纯函数与 `check-bundle-budget.mjs` 的 shared chunk 归类；验收为 `cwv-baseline.mjs` statements ≥60% 且同源 statements ≥88.8%。
     - **不做什么**: 不为数字补无判别力断言（如 `not.toThrow()`）；不改被测实现去迁就测试。
     - **依赖**: 第八十六阶段同源基线；本机 vitest coverage 干净跑口径（清缓存 + `--maxWorkers=4`）。
     - **交付物**: 测试用例、定向覆盖率证据、全量 coverage 记录。
