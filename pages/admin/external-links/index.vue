@@ -450,7 +450,6 @@ onMounted(() => {
 }
 
 .short-code {
-    background: var(--surface-ground);
     padding: 0.25rem 0.5rem;
     border-radius: var(--border-radius);
     font-family: monospace;
@@ -478,7 +477,6 @@ onMounted(() => {
             font-weight: 500;
 
             code {
-                background: var(--surface-ground);
                 padding: 0.25rem 0.5rem;
                 border-radius: var(--border-radius);
             }

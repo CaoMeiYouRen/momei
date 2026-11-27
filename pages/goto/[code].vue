@@ -183,7 +183,6 @@ onUnmounted(() => {
         justify-content: center;
         gap: 0.5rem;
         padding: 1rem;
-        background: var(--surface-ground);
         border-radius: var(--border-radius);
         margin: 1.5rem 0;
 
