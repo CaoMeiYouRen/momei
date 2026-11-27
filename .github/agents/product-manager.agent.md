@@ -23,6 +23,7 @@ description: 负责需求挖掘、意图抽离与路线图对齐。是 PDTFC+ �
 -   需求不清时负责启动采访，禁止“边实现边定义”。
 -   负责区分“当前范围内事项”“允许插队事项”“延期进入 backlog”。
 -   负责维护 `todo.md` / `roadmap.md` 的规划一致性，并为执行角色指定后续交接对象。
+-   阶段准入落盘前必须复核：重新 `git fetch` 并确认 `HEAD..@{u}` 为空、盘点 open PR / issue、核对依赖 major 与自动合并状态；基线数值须在提交前复算。复核未通过时不得写入准入结论，检查清单见 [Review Gate 审查清单 §1.5](../../.github/skills/code-quality-auditor/references/review-checklist.md)。
 
 ## 默认交接
 
