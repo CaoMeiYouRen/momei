@@ -117,11 +117,23 @@ describe('regression-window 当前窗口顺序', () => {
         }
 
         expect(open).toBe(false)
-        const newestIndex = markers.findIndex((marker) => marker.includes('2026-11-27'))
-        const oldestIndex = markers.findIndex((marker) => marker.includes('2026-11-22'))
-        expect(newestIndex).toBeGreaterThanOrEqual(0)
-        expect(oldestIndex).toBeGreaterThanOrEqual(0)
-        expect(newestIndex).toBeLessThan(oldestIndex)
+
+        // 归档会移除最旧记录，因此这里不绑定具体日期，只锁定「最新窗口在列 + 日期不递增」两条不变量。
+        const startDates = markers
+            .filter((marker) => marker.startsWith('start:'))
+            .map((marker) => marker.match(/(\d{4}-\d{2}-\d{2})$/u)?.[1] ?? null)
+        expect(startDates.length).toBeGreaterThan(1)
+        expect(startDates[0]).not.toBeNull()
+        expect(markers.some((marker) => marker.includes('2026-11-27'))).toBe(true)
+
+        for (let index = 1; index < startDates.length; index += 1) {
+            const previous = startDates[index - 1]
+            const current = startDates[index]
+            if (previous === null || current === null) {
+                continue
+            }
+            expect(current <= previous).toBe(true)
+        }
     })
 })
 
