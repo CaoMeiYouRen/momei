@@ -1,0 +1,744 @@
+{
+  "timestamp": "2026-11-27T16:16:20.686Z",
+  "mode": "prod",
+  "formFactor": "mobile",
+  "environment": {
+    "host": "127.0.0.1",
+    "port": 3211,
+    "runsPerUrl": 3,
+    "cwvThresholds": {
+      "lcp": {
+        "good": 2500,
+        "poor": 4000
+      },
+      "cls": {
+        "good": 0.1,
+        "poor": 0.25
+      },
+      "tbt": {
+        "good": 200,
+        "poor": 600
+      }
+    },
+    "node": "v26.13.1",
+    "platform": "linux",
+    "arch": "x64",
+    "chromePath": null,
+    "testMode": false,
+    "commit": null
+  },
+  "pages": {
+    "home": {
+      "url": "http://127.0.0.1:3211/",
+      "performanceScore": 39,
+      "accessibilityScore": 96,
+      "bestPracticesScore": 96,
+      "seoScore": 100,
+      "lcpValue": 13933.139620617294,
+      "clsValue": 0.24091222463421805,
+      "tbtValue": 407.0000000000018,
+      "runs": [
+        {
+          "url": "http://127.0.0.1:3211/",
+          "performanceScore": 39,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 14077.815917145721,
+              "displayValue": "14.1 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.24091222463421805,
+              "displayValue": "0.241",
+              "rating": "needs-improvement"
+            },
+            "tbt": {
+              "value": 463,
+              "displayValue": "460 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5043.3097329674,
+              "displayValue": "5.0 s"
+            },
+            "si": {
+              "value": 5043.3097329674,
+              "displayValue": "5.0 s"
+            },
+            "tti": {
+              "value": 14077.815917145721,
+              "displayValue": "14.1 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2146469,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/",
+          "performanceScore": 41,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 13933.139620617294,
+              "displayValue": "13.9 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.24091222463421805,
+              "displayValue": "0.241",
+              "rating": "needs-improvement"
+            },
+            "tbt": {
+              "value": 392,
+              "displayValue": "390 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 4866.569810308645,
+              "displayValue": "4.9 s"
+            },
+            "si": {
+              "value": 4866.569810308645,
+              "displayValue": "4.9 s"
+            },
+            "tti": {
+              "value": 13933.139620617294,
+              "displayValue": "13.9 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2146236,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/",
+          "performanceScore": 39,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 13882.63850797216,
+              "displayValue": "13.9 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.24091222463421805,
+              "displayValue": "0.241",
+              "rating": "needs-improvement"
+            },
+            "tbt": {
+              "value": 407.0000000000018,
+              "displayValue": "410 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5757.975531510934,
+              "displayValue": "5.8 s"
+            },
+            "si": {
+              "value": 5757.975531510934,
+              "displayValue": "5.8 s"
+            },
+            "tti": {
+              "value": 13882.638507972162,
+              "displayValue": "13.9 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2146236,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        }
+      ]
+    },
+    "article-detail": {
+      "url": "http://127.0.0.1:3211/posts/welcome-to-momei-demo",
+      "performanceScore": 53,
+      "accessibilityScore": 100,
+      "bestPracticesScore": 96,
+      "seoScore": 100,
+      "lcpValue": 7253.618911965005,
+      "clsValue": 0,
+      "tbtValue": 308,
+      "runs": [
+        {
+          "url": "http://127.0.0.1:3211/posts/welcome-to-momei-demo",
+          "performanceScore": 50,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 7117.340358912535,
+              "displayValue": "7.1 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 380.5,
+              "displayValue": "380 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 7117.340358912535,
+              "displayValue": "7.1 s"
+            },
+            "si": {
+              "value": 7117.340358912535,
+              "displayValue": "7.1 s"
+            },
+            "tti": {
+              "value": 12963.087411209235,
+              "displayValue": "13.0 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2820650,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/posts/welcome-to-momei-demo",
+          "performanceScore": 53,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 7253.618911965005,
+              "displayValue": "7.3 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 308,
+              "displayValue": "310 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 7253.618911965005,
+              "displayValue": "7.3 s"
+            },
+            "si": {
+              "value": 7253.618911965005,
+              "displayValue": "7.3 s"
+            },
+            "tti": {
+              "value": 12869.020706213663,
+              "displayValue": "12.9 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2820650,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/posts/welcome-to-momei-demo",
+          "performanceScore": 53,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 7258.129426151665,
+              "displayValue": "7.3 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 300.0000000000009,
+              "displayValue": "300 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 7258.129426151665,
+              "displayValue": "7.3 s"
+            },
+            "si": {
+              "value": 7258.129426151665,
+              "displayValue": "7.3 s"
+            },
+            "tti": {
+              "value": 12891.039194257617,
+              "displayValue": "12.9 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2820650,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        }
+      ]
+    },
+    "categories": {
+      "url": "http://127.0.0.1:3211/categories",
+      "performanceScore": 55,
+      "accessibilityScore": 96,
+      "bestPracticesScore": 96,
+      "seoScore": 100,
+      "lcpValue": 6501.127420639812,
+      "clsValue": 0,
+      "tbtValue": 298.99999999999,
+      "runs": [
+        {
+          "url": "http://127.0.0.1:3211/categories",
+          "performanceScore": 57,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 6209.34157344973,
+              "displayValue": "6.2 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 275.99999999999636,
+              "displayValue": "280 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 6209.34157344973,
+              "displayValue": "6.2 s"
+            },
+            "si": {
+              "value": 6209.34157344973,
+              "displayValue": "6.2 s"
+            },
+            "tti": {
+              "value": 11057.841573449718,
+              "displayValue": "11.1 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2020344,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/categories",
+          "performanceScore": 55,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 6501.127420639812,
+              "displayValue": "6.5 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 298.99999999999,
+              "displayValue": "300 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 6501.127420639812,
+              "displayValue": "6.5 s"
+            },
+            "si": {
+              "value": 6501.127420639812,
+              "displayValue": "6.5 s"
+            },
+            "tti": {
+              "value": 11030.127420639805,
+              "displayValue": "11.0 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2020344,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/categories",
+          "performanceScore": 53,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 7247.447845069072,
+              "displayValue": "7.2 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 302.9999999999927,
+              "displayValue": "300 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 7247.447845069072,
+              "displayValue": "7.2 s"
+            },
+            "si": {
+              "value": 7247.447845069072,
+              "displayValue": "7.2 s"
+            },
+            "tti": {
+              "value": 11029.44784506907,
+              "displayValue": "11.0 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2020344,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        }
+      ]
+    },
+    "tags": {
+      "url": "http://127.0.0.1:3211/tags",
+      "performanceScore": 57,
+      "accessibilityScore": 96,
+      "bestPracticesScore": 96,
+      "seoScore": 100,
+      "lcpValue": 5897.957900845137,
+      "clsValue": 0,
+      "tbtValue": 358.9999999999991,
+      "runs": [
+        {
+          "url": "http://127.0.0.1:3211/tags",
+          "performanceScore": 58,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 5897.957900845137,
+              "displayValue": "5.9 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 285.0000000000018,
+              "displayValue": "290 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5897.957900845137,
+              "displayValue": "5.9 s"
+            },
+            "si": {
+              "value": 5897.957900845137,
+              "displayValue": "5.9 s"
+            },
+            "tti": {
+              "value": 11012.957900845136,
+              "displayValue": "11.0 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2019419,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/tags",
+          "performanceScore": 51,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 6365.445174281821,
+              "displayValue": "6.4 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 443.9999999999991,
+              "displayValue": "440 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 6365.445174281821,
+              "displayValue": "6.4 s"
+            },
+            "si": {
+              "value": 6365.445174281821,
+              "displayValue": "6.4 s"
+            },
+            "tti": {
+              "value": 11234.945174281813,
+              "displayValue": "11.2 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2019419,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/tags",
+          "performanceScore": 57,
+          "accessibilityScore": 96,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 5610.639782703305,
+              "displayValue": "5.6 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0,
+              "displayValue": "0",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 358.9999999999991,
+              "displayValue": "360 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5610.639782703305,
+              "displayValue": "5.6 s"
+            },
+            "si": {
+              "value": 5610.639782703305,
+              "displayValue": "5.6 s"
+            },
+            "tti": {
+              "value": 11165.139782703307,
+              "displayValue": "11.2 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2019419,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        }
+      ]
+    },
+    "archives": {
+      "url": "http://127.0.0.1:3211/archives",
+      "performanceScore": 58,
+      "accessibilityScore": 100,
+      "bestPracticesScore": 96,
+      "seoScore": 100,
+      "lcpValue": 5745.911768474557,
+      "clsValue": 0.007542145443329122,
+      "tbtValue": 308.49999999999545,
+      "runs": [
+        {
+          "url": "http://127.0.0.1:3211/archives",
+          "performanceScore": 63,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 5297.483614996499,
+              "displayValue": "5.3 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.007542145443329122,
+              "displayValue": "0.008",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 222.4999999999991,
+              "displayValue": "220 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5297.483614996499,
+              "displayValue": "5.3 s"
+            },
+            "si": {
+              "value": 5297.483614996499,
+              "displayValue": "5.3 s"
+            },
+            "tti": {
+              "value": 10947.483614996509,
+              "displayValue": "10.9 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2287174,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/archives",
+          "performanceScore": 58,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 5745.911768474557,
+              "displayValue": "5.7 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.007542145443329122,
+              "displayValue": "0.008",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 308.49999999999545,
+              "displayValue": "310 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 5745.911768474557,
+              "displayValue": "5.7 s"
+            },
+            "si": {
+              "value": 5745.911768474557,
+              "displayValue": "5.7 s"
+            },
+            "tti": {
+              "value": 11039.911768474556,
+              "displayValue": "11.0 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2287174,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        },
+        {
+          "url": "http://127.0.0.1:3211/archives",
+          "performanceScore": 49,
+          "accessibilityScore": 100,
+          "bestPracticesScore": 96,
+          "seoScore": 100,
+          "metrics": {
+            "lcp": {
+              "value": 6815.316955333139,
+              "displayValue": "6.8 s",
+              "rating": "poor"
+            },
+            "cls": {
+              "value": 0.007542145443329122,
+              "displayValue": "0.008",
+              "rating": "good"
+            },
+            "tbt": {
+              "value": 443.4999999999991,
+              "displayValue": "440 ms",
+              "rating": "needs-improvement"
+            },
+            "fcp": {
+              "value": 6815.316955333139,
+              "displayValue": "6.8 s"
+            },
+            "si": {
+              "value": 6815.316955333139,
+              "displayValue": "6.8 s"
+            },
+            "tti": {
+              "value": 11237.816955333137,
+              "displayValue": "11.2 s"
+            }
+          },
+          "diagnostics": {
+            "totalByteWeight": 2287174,
+            "domSize": null,
+            "renderBlockingResources": null
+          }
+        }
+      ]
+    }
+  },
+  "summary": {
+    "home": {
+      "performance": 39,
+      "lcp": 13933.139620617294,
+      "cls": 0.24091222463421805,
+      "tbt": 407.0000000000018,
+      "error": null
+    },
+    "article-detail": {
+      "performance": 53,
+      "lcp": 7253.618911965005,
+      "cls": 0,
+      "tbt": 308,
+      "error": null
+    },
+    "categories": {
+      "performance": 55,
+      "lcp": 6501.127420639812,
+      "cls": 0,
+      "tbt": 298.99999999999,
+      "error": null
+    },
+    "tags": {
+      "performance": 57,
+      "lcp": 5897.957900845137,
+      "cls": 0,
+      "tbt": 358.9999999999991,
+      "error": null
+    },
+    "archives": {
+      "performance": 58,
+      "lcp": 5745.911768474557,
+      "cls": 0.007542145443329122,
+      "tbt": 308.49999999999545,
+      "error": null
+    }
+  }
+}
