@@ -31,6 +31,7 @@
 - **[包体余量与 MDI CSS 子集化](./2026-11-27-bundle-budget-mdi-subset)**：keyCss 60.49KiB → 10.92KiB gzip，删除 418KB 未使用图标 CSS；含 top 贡献者与不瘦身实测依据。
 - **[非字阶字号评估与 token 化](./2026-11-27-font-size-tokenization)**: 3 个高频非字阶字号抽为等值 token（+50 条，覆盖率 59.57% → 70.43%），其余 102 条按分组理由保留。
 - **[CWV 断言门禁与移动形态基线](./2026-11-27-cwv-assert-gate-and-mobile-baseline)**：`--assert` 双闸（绝对上限随基线 ×1.5 放大 + 相对基线 25% 回归）、fail-closed 判定、桌面与移动基线文件与共享主机环境边界。
+- **[duplicate 候选逐条判定（不收敛依据）](./2026-11-28-duplicate-code-review)**：36 clones / 531 行（0.30%）的 Top 10 候选逐条判定、可合并候选与下一批推进顺序；本批不做重构。
 - **[包体预算重定标与 shared chunk 单列预算](./2026-11-27-bundle-budget-recalibration)**：三项配额按实测收紧（`coreEntryJs` 310KB / `maxAsync` 100KB / `keyCss` 16KB）并新增 shared chunk 192KB 上限；含 top 异步 chunk 归因与 markdown-it 共享包判定。
 - **[CWV 基线采集与周回归接入](./2026-11-26-cwv-baseline-and-weekly-regression)**：5 条公开路由的 LCP / CLS / TBT 双跑基线与 `regression-weekly` warning 接入；含 lhci 路径与 Chrome flags 修复、环境差异边界。
 - **[质量门阈值重定标](./2026-11-05-quality-gate-recalibration)**: 首屏包体、重复代码 clone 数与 E2E 环境性失败的重定标依据（用户确认选项 A）。
