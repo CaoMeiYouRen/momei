@@ -11,6 +11,50 @@ export interface GeminiConfig extends AIConfig {
     apiToken?: string
 }
 
+interface GeminiUsageMetadata {
+    promptTokenCount?: number
+    candidatesTokenCount?: number
+    totalTokenCount?: number
+}
+
+interface GeminiInlineData {
+    data?: string
+    mimeType?: string
+    mime_type?: string
+}
+
+interface GeminiPart {
+    text?: string
+    inlineData?: GeminiInlineData
+    inline_data?: GeminiInlineData
+    imageUri?: string
+    image_uri?: string
+}
+
+interface GeminiCandidate {
+    content?: { parts?: GeminiPart[] }
+    finishReason?: string
+}
+
+interface GeminiGeneratedImage {
+    bytesBase64Encoded?: string
+    imageUri?: string
+}
+
+interface GeminiApiResponse {
+    candidates?: GeminiCandidate[]
+    generatedImages?: GeminiGeneratedImage[]
+    modelVersion?: string
+    usageMetadata?: GeminiUsageMetadata
+}
+
+interface GeminiErrorLike {
+    statusCode?: number
+    response?: { status?: number }
+    data?: { error?: { message?: string } }
+    message?: string
+}
+
 /**
  * Gemini Provider 实现
  * 支持聊天 (generateContent) 和 图像生成 (generateImage)
@@ -57,7 +101,7 @@ export class GeminiProvider implements AIProvider {
                 }
                 : undefined
 
-            const response = await $fetch<any>(`${baseUrl}/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+            const response = await $fetch<GeminiApiResponse>(`${baseUrl}/v1beta/models/${model}:generateContent?key=${apiKey}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -83,16 +127,17 @@ export class GeminiProvider implements AIProvider {
                 model: response.modelVersion || model,
                 usage: response.usageMetadata
                     ? {
-                        promptTokens: response.usageMetadata.promptTokenCount,
-                        completionTokens: response.usageMetadata.candidatesTokenCount,
-                        totalTokens: response.usageMetadata.totalTokenCount,
+                        promptTokens: response.usageMetadata.promptTokenCount ?? 0,
+                        completionTokens: response.usageMetadata.candidatesTokenCount ?? 0,
+                        totalTokens: response.usageMetadata.totalTokenCount ?? 0,
                     }
                     : undefined,
                 raw: response,
             }
-        } catch (error: any) {
-            const status = error.statusCode || error.response?.status || 500
-            const message = error.data?.error?.message || error.message || 'Gemini API request failed'
+        } catch (error: unknown) {
+            const failure = (error ?? {}) as GeminiErrorLike
+            const status = failure.statusCode || failure.response?.status || 500
+            const message = failure.data?.error?.message || failure.message || 'Gemini API request failed'
 
             throw createError({
                 statusCode: status,
@@ -156,7 +201,7 @@ export class GeminiProvider implements AIProvider {
         options: AIImageOptions
     }): Promise<AIImageResponse> {
         try {
-            const response = await $fetch<any>(
+            const response = await $fetch<GeminiApiResponse>(
                 `${baseUrl}/v1beta/models/${model}:${useGenerateContentApi ? 'generateContent' : 'generateImage'}?key=${apiKey}`,
                 {
                     method: 'POST',
@@ -230,16 +275,17 @@ export class GeminiProvider implements AIProvider {
                 model,
                 usage: response.usageMetadata
                     ? {
-                        promptTokens: response.usageMetadata.promptTokenCount,
-                        completionTokens: response.usageMetadata.candidatesTokenCount,
-                        totalTokens: response.usageMetadata.totalTokenCount,
+                        promptTokens: response.usageMetadata.promptTokenCount ?? 0,
+                        completionTokens: response.usageMetadata.candidatesTokenCount ?? 0,
+                        totalTokens: response.usageMetadata.totalTokenCount ?? 0,
                     }
                     : undefined,
                 raw: response,
             }
-        } catch (error: any) {
-            const status = error.statusCode || error.response?.status || 500
-            const message = error.data?.error?.message || error.message || 'Gemini Image API request failed'
+        } catch (error: unknown) {
+            const failure = (error ?? {}) as GeminiErrorLike
+            const status = failure.statusCode || failure.response?.status || 500
+            const message = failure.data?.error?.message || failure.message || 'Gemini Image API request failed'
 
             throw createError({
                 statusCode: status,
@@ -289,15 +335,15 @@ export class GeminiProvider implements AIProvider {
         return m.includes('gemini') || !m.startsWith('imagen')
     }
 
-    private extractImageUrlsFromResponse(response: any): string[] {
+    private extractImageUrlsFromResponse(response: GeminiApiResponse): string[] {
         const urls: string[] = []
 
         // Extract from candidates (Gemini 3 support multiple candidates)
         if (Array.isArray(response?.candidates)) {
-            response.candidates.forEach((candidate: any) => {
+            response.candidates.forEach((candidate) => {
                 const parts = candidate?.content?.parts
                 if (Array.isArray(parts)) {
-                    parts.forEach((part: any) => {
+                    parts.forEach((part) => {
                         const inlineData = part?.inlineData || part?.inline_data
                         const base64Data = inlineData?.data
                         if (typeof base64Data === 'string' && base64Data.length > 0) {
@@ -316,7 +362,7 @@ export class GeminiProvider implements AIProvider {
 
         // Handle Imagen older style response which might have generatedImages field
         if (Array.isArray(response?.generatedImages) && response.generatedImages.length > 0) {
-            response.generatedImages.forEach((img: any) => {
+            response.generatedImages.forEach((img) => {
                 const base64Data = img?.bytesBase64Encoded
                 if (typeof base64Data === 'string' && base64Data.length > 0) {
                     urls.push(`data:image/png;base64,${base64Data}`)

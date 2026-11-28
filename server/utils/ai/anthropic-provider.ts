@@ -2,6 +2,29 @@ import { toProviderUserId } from './user-id'
 import { stripTrailingSlash } from '@/utils/shared/url'
 import type { AIConfig, AIChatOptions, AIChatResponse, AIProvider } from '@/types/ai'
 
+interface AnthropicContentBlock {
+    type?: string
+    text?: string
+}
+
+interface AnthropicUsage {
+    input_tokens?: number
+    output_tokens?: number
+}
+
+interface AnthropicMessageResponse {
+    content?: AnthropicContentBlock[]
+    model?: string
+    usage?: AnthropicUsage
+}
+
+interface AnthropicErrorLike {
+    statusCode?: number
+    response?: { status?: number }
+    data?: { error?: { message?: string } }
+    message?: string
+}
+
 export class AnthropicProvider implements AIProvider {
     name = 'anthropic'
     private config: AIConfig
@@ -19,7 +42,7 @@ export class AnthropicProvider implements AIProvider {
         const providerUserId = toProviderUserId(options.userId)
 
         try {
-            const response = await $fetch<any>(`${baseUrl}/messages`, {
+            const response = await $fetch<AnthropicMessageResponse>(`${baseUrl}/messages`, {
                 method: 'POST',
                 headers: {
                     'x-api-key': this.config.apiKey,
@@ -42,14 +65,14 @@ export class AnthropicProvider implements AIProvider {
 
             // Anthropic response format differs from OpenAI
             // content is an array of blocks
-            const content = response.content
-                .filter((block: any) => block.type === 'text')
-                .map((block: any) => block.text)
+            const content = (response.content ?? [])
+                .filter((block) => block.type === 'text')
+                .map((block) => block.text ?? '')
                 .join('\n')
 
             return {
                 content,
-                model: response.model,
+                model: response.model ?? (options.model || this.config.model),
                 usage: response.usage
                     ? {
                         promptTokens: Number(response.usage.input_tokens),
@@ -59,9 +82,10 @@ export class AnthropicProvider implements AIProvider {
                     : undefined,
                 raw: response,
             }
-        } catch (error: any) {
-            const status = error.statusCode || error.response?.status || 500
-            const message = error.data?.error?.message || error.message || 'Anthropic API request failed'
+        } catch (error: unknown) {
+            const failure = (error ?? {}) as AnthropicErrorLike
+            const status = failure.statusCode || failure.response?.status || 500
+            const message = failure.data?.error?.message || failure.message || 'Anthropic API request failed'
 
             throw createError({
                 statusCode: status,
