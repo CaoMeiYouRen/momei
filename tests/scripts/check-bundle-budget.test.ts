@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { collectEntryPayloadFilesFromManifest } from '@/scripts/perf/check-bundle-budget.mjs'
+import { collectEntryPayloadFilesFromManifest, parseArgs } from '@/scripts/perf/check-bundle-budget.mjs'
 
 describe('collectEntryPayloadFilesFromManifest', () => {
     it('收集入口文件与其 preload 中的 JS 依赖并去重', () => {
@@ -66,5 +66,36 @@ describe('collectEntryPayloadFilesFromManifest', () => {
             files: [],
             strategy: 'unavailable',
         })
+    })
+})
+
+describe('check-bundle-budget 边界与解析', () => {
+    it('解析非法参数时报出具体选项', () => {
+        expect(() => parseArgs(['--mode=bogus'])).toThrow(/Unsupported mode/)
+        expect(() => parseArgs(['--unknown'])).toThrow(/Unsupported argument/)
+    })
+
+    it('路由归属解析跳过不完整匹配', async () => {
+        const { extractRouteChunkUsage, extractPrecomputedRouteChunkUsage } = await import('@/scripts/perf/check-bundle-budget.mjs')
+
+        const runtime = extractRouteChunkUsage('path:"/a"[^]*?import("./a.js")')
+        expect(runtime.get('a.js')?.has('/a')).toBe(true)
+
+        const precomputed = extractPrecomputedRouteChunkUsage('file:"p.js",name:"x",src:"pages/index.vue",isDynamicEntry:true')
+        expect(precomputed.get('p.js')?.has('/public')).toBe(true)
+        expect(extractPrecomputedRouteChunkUsage('file:"q.js",name:"y",src:"pages/admin/a.vue",isDynamicEntry:true').get('q.js')?.has('/admin')).toBe(true)
+    })
+
+    it('入口判断与体积格式化覆盖边界', async () => {
+        const { isEntryLikeFile, isVendorChunk, isRuntimeShellChunk, toKBString, rel } = await import('@/scripts/perf/check-bundle-budget.mjs')
+
+        expect(isEntryLikeFile('/x/entry.abc.js')).toBe(true)
+        expect(isEntryLikeFile('/x/page.js')).toBe(false)
+        expect(isVendorChunk('/x/vendor-libs.abc.js')).toBe(true)
+        expect(isVendorChunk('/x/vendor-libs.js')).toBe(false)
+        expect(isRuntimeShellChunk('window.useNuxtApp||=1')).toBe(true)
+        expect(isRuntimeShellChunk('const a = 1')).toBe(false)
+        expect(toKBString(2048)).toBe('2.00KB')
+        expect(rel('a\\b')).toBe('a/b')
     })
 })

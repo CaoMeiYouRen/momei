@@ -439,3 +439,22 @@ describe('run-e2e', () => {
         expect(testMode).toBe('true')
     })
 })
+
+describe('run / runAndCapture 进程封装', () => {
+    it('run 在退出码 0 时 resolve，非 0 时 reject 并带 code', async () => {
+        const { run } = await import('@/scripts/testing/run-e2e.mjs')
+
+        await expect(run(process.execPath, ['-e', 'process.exit(0)'])).resolves.toBeUndefined()
+        await expect(run(process.execPath, ['-e', 'process.exit(3)'])).rejects.toThrow(/code: 3/)
+    })
+
+    it('runAndCapture 捕获 stdout 与 stderr', async () => {
+        const { runAndCapture } = await import('@/scripts/testing/run-e2e.mjs')
+
+        const ok = await runAndCapture(process.execPath, ['-e', 'console.log("hello-out")'])
+        expect(ok.stdout).toContain('hello-out')
+
+        await expect(runAndCapture(process.execPath, ['-e', 'console.error("bad-err"); process.exit(4)']))
+            .rejects.toThrow(/bad-err/)
+    })
+})

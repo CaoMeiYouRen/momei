@@ -8,10 +8,13 @@ import {
     assertSupportedAuditReport,
     evaluateAllowlistReviewDates,
     evaluateDependencyRiskGate,
+    loadAuditReport,
     main as dependencyRiskMain,
     normalizeAllowlistDefinition,
     parseArgs,
     parseAuditReport,
+    printAllowlistReviewDates,
+    readAllowlist,
 } from '@/scripts/security/check-dependency-risk.mjs'
 
 const execFileAsync = promisify(execFile)
@@ -646,5 +649,150 @@ describe('check-dependency-risk', () => {
             infoSpy.mockRestore()
             await rm(directory, { force: true, recursive: true })
         }
+    })
+})
+
+describe('check-dependency-risk 额外分支', () => {
+    it('非法 mode / policy 抛错并带提示', () => {
+        expect(() => parseArgs(['node', 'x.mjs', '--mode=panic'])).toThrow(/Unsupported mode/)
+        expect(() => parseArgs(['node', 'x.mjs', '--policy=unknown'])).toThrow(/Unsupported dependency risk policy/)
+    })
+
+    it('legacy 报告的 advisory 标识与修复建议按回退链解析', () => {
+        const risks = parseAuditReport({
+            advisories: {
+                '1': {
+                    id: 1,
+                    cves: ['CVE-2026-0001'],
+                    module_name: 'alpha',
+                    severity: 'high',
+                    findings: [{ paths: ['.>alpha'] }],
+                    fixAvailable: { name: 'alpha', version: '2.0.0' },
+                },
+                '2': {
+                    id: 2,
+                    source: 99,
+                    module_name: 'beta',
+                    severity: 'moderate',
+                    findings: [{ paths: ['.>beta'] }],
+                    recommendation: 'Upgrade beta to 3.x',
+                },
+                '3': {
+                    id: 3,
+                    module_name: 'gamma',
+                    severity: 'low',
+                    findings: [{ paths: [] }],
+                },
+            },
+            actions: [
+                {
+                    module: 'alpha',
+                    action: 'update',
+                    target: '2.0.0',
+                    resolves: [{ id: 1 }, { id: null }],
+                },
+                { module: 'beta', action: 'review', resolves: [] },
+            ],
+        })
+
+        const byName = new Map(risks.map((risk) => [risk.packageName, risk]))
+        expect(byName.get('alpha')?.advisoryId).toBe('CVE-2026-0001')
+        expect(byName.get('alpha')?.patchedVersions).toBe('2.0.0')
+        expect(byName.get('beta')?.advisoryId).toBe('99')
+        expect(byName.get('beta')?.recommendation).toContain('Upgrade beta to 3.x')
+        expect(byName.get('gamma')?.advisoryId).toBe('3')
+        expect(byName.get('gamma')?.recommendation).toContain('No direct upgrade recommendation')
+    })
+
+    it('现代报告的 via 数组与直接漏洞都会被归一并去重排序', () => {
+        const risks = parseAuditReport({
+            vulnerabilities: {
+                alpha: {
+                    name: 'alpha',
+                    severity: 'high',
+                    nodes: ['node_modules/alpha', 'node_modules/x/node_modules/alpha'],
+                    via: [
+                        {
+                            name: 'alpha',
+                            severity: 'high',
+                            title: 'alpha issue',
+                            url: 'https://github.com/advisories/GHSA-alpha',
+                        },
+                    ],
+                    fixAvailable: '1.2.3',
+                },
+                beta: {
+                    name: 'beta',
+                    severity: 'moderate',
+                    nodes: ['node_modules/beta'],
+                    via: [],
+                    title: 'beta issue',
+                    url: 'https://github.com/advisories/GHSA-beta',
+                },
+            },
+        })
+
+        const alpha = risks.filter((risk) => risk.packageName === 'alpha')
+        expect(alpha).toHaveLength(1)
+        expect(alpha[0].paths).toEqual(['node_modules/alpha', 'node_modules/x/node_modules/alpha'])
+        expect(alpha[0].patchedVersions).toBe('1.2.3')
+
+        const beta = risks.find((risk) => risk.packageName === 'beta')
+        expect(beta?.title).toBe('beta issue')
+        const sortedBySeverity = [...risks].map((risk) => risk.severity)
+        expect(sortedBySeverity[0]).toBe('high')
+    })
+
+    it('allowlist 复核为空时不打印任何内容', () => {
+        const logSpy = vi.spyOn(console, 'info').mockImplementation(() => undefined)
+        const review = evaluateAllowlistReviewDates({ allowlistEntries: [], now: new Date('2026-11-28T00:00:00Z') })
+
+        printAllowlistReviewDates(review)
+
+        expect(logSpy).not.toHaveBeenCalled()
+        logSpy.mockRestore()
+    })
+
+    it('assertSupportedAuditReport 拒绝错误载荷并给出原因', () => {
+        expect(() => assertSupportedAuditReport(null)).toThrow(/expected a JSON object/)
+        expect(() => assertSupportedAuditReport({ error: 'boom' })).toThrow(/pnpm audit reported an error: boom/)
+        expect(() => assertSupportedAuditReport({ error: { summary: 'network down' } })).toThrow(/network down/)
+    })
+
+    it('readAllowlist 读取并归一化，文件缺失时抛错', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'dependency-risk-allowlist-'))
+        const allowlistPath = join(directory, 'allowlist.json')
+
+        await writeFile(allowlistPath, JSON.stringify({
+            entries: [{
+                advisoryId: 'GHSA-demo',
+                packageName: 'demo',
+                approvedPaths: ['.>demo'],
+                severity: 'high',
+                reason: 'demo reason',
+                source: 'https://example.com',
+                temporaryException: 'temp',
+            }],
+        }), 'utf8')
+
+        const entries = await readAllowlist(allowlistPath)
+        expect(entries).toHaveLength(1)
+        expect(entries[0]).toMatchObject({ advisoryId: 'GHSA-demo', packageName: 'demo' })
+
+        await expect(readAllowlist(join(directory, 'missing.json'))).rejects.toThrow()
+        await rm(directory, { force: true, recursive: true })
+    })
+
+    it('loadAuditReport 从 --input 读取报告，非法 JSON 抛错', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'dependency-risk-input-'))
+        const validPath = join(directory, 'audit.json')
+        const brokenPath = join(directory, 'broken.json')
+
+        await writeFile(validPath, JSON.stringify({ advisories: {} }), 'utf8')
+        await writeFile(brokenPath, '{oops', 'utf8')
+
+        await expect(loadAuditReport({ input: validPath })).resolves.toEqual({ advisories: {} })
+        await expect(loadAuditReport({ input: brokenPath })).rejects.toThrow()
+        await rm(directory, { force: true, recursive: true })
     })
 })
