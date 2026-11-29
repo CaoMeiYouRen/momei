@@ -87,7 +87,7 @@ function seedSessionAtom(session: AuthSession) {
     }
 
     const atom = authClient.$store.atoms.session as {
-        get: () => AuthSession & { refetch?: unknown }
+        get: () => (AuthSession & { refetch?: unknown }) | null
         set: (value: unknown) => void
     } | null
 
@@ -96,6 +96,10 @@ function seedSessionAtom(session: AuthSession) {
     }
 
     const current = atom.get()
+
+    if (!current) {
+        return
+    }
 
     atom.set({
         ...current,

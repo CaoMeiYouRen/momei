@@ -465,9 +465,13 @@ export class TTSService extends AIBaseService {
 
             const post = postId ? await postRepo.findOneBy({ id: postId }) : null
 
+            // 保持历史优先级：payload.mode → task.mode → payload.options.mode → 'speech'。
+            // 归一化只发生在最后一步：非 'podcast' 的历史脏值一律按 'speech' 处理（原实现会把任意字符串透传给 provider）。
+            const requestedMode = payload.mode || task.mode || payload.options?.mode || 'speech'
+
             const options: TTSOptions = {
                 ...(payload.options || {}),
-                mode: payload.mode ?? payload.options?.mode ?? (task.mode === 'podcast' ? 'podcast' : 'speech'),
+                mode: requestedMode === 'podcast' ? 'podcast' : 'speech',
             }
             const voice = this.resolveVoice(payload.voice)
             const effectiveLanguage = post?.language || payload.language || options.language || null

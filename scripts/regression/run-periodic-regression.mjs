@@ -104,6 +104,8 @@ export const PERIODIC_REGRESSION_PROFILES = {
             createPnpmStep('governance:audit:eslint-debt', 'governance:audit:eslint-debt', { required: false, timeoutBudget: '5m' }),
             createPnpmStep('governance:audit:comment-drift', 'governance:audit:comment-drift', { required: false, timeoutBudget: '5m' }),
             createPnpmStep('governance:audit:simple-duplicates', 'governance:audit:simple-duplicates', { required: false, timeoutBudget: '5m' }),
+            // 规则在主 lint 配置中为 [0]，此步是「0 命中」的唯一机检断言（约 2-3 分钟）。
+            createPnpmStep('governance:check:unsafe-member-access', 'governance:check:unsafe-member-access', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:token-map', 'governance:check:token-map', { timeoutBudget: '5m' }),
             createPnpmStep('probe:build-geometry', 'probe:build-geometry', { required: false, timeoutBudget: '10m' }),
         ],

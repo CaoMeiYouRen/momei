@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { SettingKey } from '@/types/setting'
+import { getSettingDefaultValue } from '@/server/services/setting.constants'
 import { getPublicSettings } from '@/server/services/public-settings'
 
 const initializeDatabaseConnection = vi.fn()
@@ -76,13 +77,18 @@ describe('getPublicSettings', () => {
         })
     })
 
-    it('无记录时回落到默认值，且空值键为 null', async () => {
+    it('无记录时按配置默认值回落（无默认值则为 null）', async () => {
         const { dataSource } = createDataSource({ records: [] })
         initializeDatabaseConnection.mockResolvedValue(dataSource)
 
         const result = await getPublicSettings([SettingKey.SITE_TITLE])
 
+        const defaultRaw = getSettingDefaultValue(SettingKey.SITE_TITLE)
+        const expected = defaultRaw === null || defaultRaw === undefined
+            ? null
+            : { version: 1, type: 'localized-text', locales: {}, legacyValue: defaultRaw }
+
         expect(result).toHaveProperty(SettingKey.SITE_TITLE)
-        expect(result?.[SettingKey.SITE_TITLE]).not.toBeUndefined()
+        expect(result?.[SettingKey.SITE_TITLE]).toEqual(expected)
     })
 })

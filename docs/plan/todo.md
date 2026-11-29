@@ -48,14 +48,14 @@
         - 依赖: 88.1.2 的缺口清单；剩余缺口按三切片（waitForServer 注入 / dependency-risk 错误分支 / 其余 CLI 入口）继续补。
 - [x] **88.2 静态规则债第八批（P1）**
     - [x] **88.2.1 `no-unsafe-member-access` 目录切片第一批（P1）**
-        - 目标: 按 inventory 目录分桶完成单批 ≤120 命中清零，规则保持 warning。
-        - 验收: 已达成——根项目 typed 生产 TS 面（`server/` + `composables/` + `utils/` + `middleware/` + `plugins/`）单规则复算 **0 命中**；`pnpm lint` 0 error；规则维持 `[0]`（升档待全仓口径与 `.vue` 豁免边界另议）。
+        - 目标: 按 inventory 目录分桶完成单批 ≤120 命中清零；规则维持 `[0]`，以 `pnpm governance:check:unsafe-member-access` 作为断言载体。
+        - 验收: 已达成——根项目 typed 生产 TS 面（`server/` + `composables/` + `utils/` + `middleware/` + `plugins/`）单规则复算 **0 命中**（`pnpm governance:check:unsafe-member-access`，已接入 `regression:weekly` 必过步；首轮 3 处残留 `installation.ts:337/340/343` 已收敛）；`pnpm lint` 0 error；规则维持 `[0]`（升档待 `.vue` 豁免与 `packages/*` 口径另议）。
         - 交付物: 代码修正、inventory 证据、issue 回写。
         - 依赖: `eslint-debt-targets.mjs` slice。
 - [x] **88.3 结构复用第五批（P2）**
     - [x] **88.3.1 duplicate 收敛或给出不收敛依据（P2）**
         - 目标: 对 36 clones / 531 行做一次收敛尝试，或逐条给出不合并理由。
-        - 验收: duplicate ≤0.28% 且无新增 clone，或评估依据完整且 strict 通过（**走评估路径**：Top 10 逐条判定 + 其余 26 组分类 + 下一批候选；duplicate 保持 0.30%，strict Pass）。
+        - 验收: duplicate ≤0.28% 且无新增 clone，或评估依据完整且 strict 通过（**走评估路径**：Top 10 逐条判定 + 其余 26 组分类 + 下一批候选；duplicate 实测 **37 clones / 545 行 / 0.31%**，strict Pass —— 较立项时的 36 / 531 / 0.30% 新增 1 个 clone / 14 行）。
         - 交付物: `docs/design/governance/2026-11-28-duplicate-code-review.md`、前后数据。
         - 依赖: `duplicate-code:check:strict`。
 - [x] **88.4 回归入口与窗口治理（P2）**

@@ -141,7 +141,7 @@ describe('repairLegacyPostVersionRecords', () => {
         expect(save).not.toHaveBeenCalled()
     })
 
-    it('按文章分组归一化并保存，缺失文章时回退为空快照字段', async () => {
+    it('按文章分组归一化并保存，存在文章时使用文章字段兜底', async () => {
         const { dataSource, save, postRepo } = createDataSource({
             rows: [{ postId: 'post-1' }],
             posts: [{ id: 'post-1', coverImage: 'cover.png' }],
@@ -165,5 +165,29 @@ describe('repairLegacyPostVersionRecords', () => {
         const savedVersion = at(saved, 0)
         expect(savedVersion).toMatchObject({ id: 'v1', sequence: 1, parentVersionId: null })
         expect(savedVersion.snapshot?.coverImage).toBe('cover.png')
+    })
+
+    it('文章缺失时 snapshot 字段回退为 null，不沿用其它文章的字段', async () => {
+        const { dataSource, save } = createDataSource({
+            rows: [{ postId: 'post-1' }, { postId: 'post-2' }],
+            posts: [{ id: 'post-2', coverImage: 'other.png' }],
+            versions: [
+                buildVersion({
+                    id: 'v1',
+                    postId: 'post-1',
+                    title: '孤儿标题',
+                    content: '孤儿内容',
+                    createdAt: new Date('2026-11-01T00:00:00.000Z'),
+                }),
+            ],
+        })
+
+        await repairLegacyPostVersionRecords(dataSource)
+
+        const saved = at(save.mock.calls, 0)[0] as PostVersion[]
+        const savedVersion = at(saved, 0)
+        expect(savedVersion).toMatchObject({ id: 'v1', postId: 'post-1' })
+        expect(savedVersion.snapshot?.coverImage).toBeNull()
+        expect(savedVersion.snapshot?.categoryId).toBeNull()
     })
 })

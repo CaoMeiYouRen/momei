@@ -42,7 +42,7 @@
 
 **时间表**: 2026-11-28 ~ 待定（按里程碑滚动，不预设结束日）
 
-**目标**: 承接 backlog 长期主线 #1（覆盖率与测试有效性）、#10（依赖与静态规则债）、#2（结构复用）与 #9（脚本资产与回归入口治理），把质量债继续按可复算口径往下压：覆盖率第二十七批补测 3 个服务 / 工具 / 数据库模块并复算同源 statements；静态规则债第八批对 `no-unsafe-member-access` 做目录切片清零（不升 `error` 直到全清）；结构复用给出 duplicate 收敛或「不收敛」的实测依据；回归窗口把最旧记录滚动归档，恢复窗口余量。不新增业务功能、不放宽阈值、不改变运行期行为。
+**目标**: 承接 backlog 长期主线 #1（覆盖率与测试有效性）、#10（依赖与静态规则债）、#2（结构复用）与 #9（脚本资产与回归入口治理），把质量债继续按可复算口径往下压：覆盖率第二十七批补测 3 个服务 / 工具 / 数据库模块并复算同源 statements；静态规则债第八批对 `no-unsafe-member-access` 做目录切片清零（规则维持 `[0]`，由 `governance:check:unsafe-member-access` 断言 0 命中；升 `warning`/`error` 需另立决策）；结构复用给出 duplicate 收敛或「不收敛」的实测依据；回归窗口把最旧记录滚动归档，恢复窗口余量。不新增业务功能、不放宽阈值、不改变运行期行为。
 
 **准入结论**: 用户于 2026-11-28 指令「归档第八十七阶段后，从 backlog 按优先级规划并立项下一阶段」，未指定范围；按 backlog 既有优先级（#1 重要 5 / 紧急 3 排期，为质量线最高项；#10 次之）选定「质量滚动治理 VIII」并说明理由：短期候选池 7 条均为「延后」象限（会员 / 播客 / AI 视频 / 语种扩展），不满足上收条件；性能（#8）与文档（#6）刚由第八十七阶段收口，不重复上收。准入前置复核：第八十七阶段已归档（`todo.md` 占位行）、`git fetch` 后与 `@{u}` 同步、工作区干净；基线 coverage 同源 statements **88.59%**（35,306 / 39,853）、duplicate **0.30%**（36 / 531）、`coreEntryJs` 301,492 B / 310KB、CWV 门禁待 CI 复跑。
 
@@ -67,14 +67,14 @@
     - **验收标准**:
         - 88.1.1：三个模块 statements 均 ≥85%（实测 100% / 100% / 93.61%），断言覆盖失败与边界分支而非只跑 happy path。
         - 88.1.2：干净全量 `test:coverage` EXIT 0，同源 statements ≥**88.8%**（+0.2pp），文件数与用例数与上一次收口对齐说明；不放宽阈值。**Kill-switch**: 若全量受既有并发 flake 阻断，按「孤立复跑 + CI 裁决」登记，不以单文件结果替代同源口径。**实测**：全量 EXIT 0（664 文件通过 + 1 跳过、6,291 例通过 + 1 跳过），raw statements 88.24%（35,388 / 40,100），同文件集口径约 88.67%——未达 88.8%，缺口来自第八十七阶段新增的 `scripts/perf/cwv-baseline.mjs`（17.23% 覆盖，约 197 条未覆盖）计入分母；缺口由 88.1.3 回补。
-        - 88.1.3（验收回补）：补测 `scripts/perf/cwv-baseline.mjs` 纯函数与采集主流程；验收为 `cwv-baseline.mjs` statements ≥60% 且同源 statements ≥88.8%。**实测**：`cwv-baseline.mjs` **74.71%**（195/261）达标；全量 raw statements **88.62%**（35,559 / 40,123）仍差 70 条到 88.8%，剩余缺口集中在 `waitForServer` / 进程启动 / 其余 CLI 入口，按三切片继续补。
+        - 88.1.3（验收回补）：补测 `scripts/perf/cwv-baseline.mjs` 纯函数与采集主流程；验收为 `cwv-baseline.mjs` statements ≥60% 且同源 statements ≥88.8%。**实测（最终）**：`cwv-baseline.mjs` **81.64%**（218/267）；全量 raw statements **88.80%**（35,640 / 40,132）达成 88.8%，缺口由 `waitForServer` 注入、`check-dependency-risk` 错误分支、`check-bundle-budget` 产物 fixture、`audit-simple-duplicates` 报告、`run-e2e` 进程封装五个切片补齐。
     - **不做什么**: 不为数字补无判别力断言（如 `not.toThrow()`）；不改被测实现去迁就测试。
     - **依赖**: 第八十六阶段同源基线；本机 vitest coverage 干净跑口径（清缓存 + `--maxWorkers=4`）。
     - **交付物**: 测试用例、定向覆盖率证据、全量 coverage 记录。
     - **风险**: 全量 coverage 受并发 flake 影响；mock 过度会把真实分支挡在覆盖率外。
 
 2. **静态规则债第八批（P1）**
-    - **目标**: 承接 backlog #10 下一候选 `no-unsafe-member-access`（288 命中），按目录分桶完成第一批清零，规则保持 warning 直到全清。
+    - **目标**: 承接 backlog #10 下一候选 `no-unsafe-member-access`（288 命中），按目录分桶完成第一批清零；规则在主配置维持 `[0]`，以 `pnpm governance:check:unsafe-member-access` 作为「0 命中」的唯一机检断言（已接入 `regression:weekly` 必过步）。
     - **优先级**: P1。
     - **范围**: `governance:inventory:eslint-rules` 输出的目录切片（单批 ≤120 命中，优先 `server/**` 与 `composables/**`）。
     - **验收标准**: 单批命中清零并留 inventory 复算证据；无 `ts-ignore` / `any` 逃逸；`pnpm lint` 0 error；issue #262 回写本批范围；未清零部分登记剩余分桶。**Kill-switch**: 若单批需改 >15 文件或触及对外契约，缩到单目录并登记余量。

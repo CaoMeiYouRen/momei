@@ -31,6 +31,27 @@ import { isMaskedSettingPlaceholder, maskSettingValue, resolveSettingLevel, reso
 /**
  * 环境变量配置项接口
  */
+/**
+ * 从原始查询结果中取首行并收窄类型。
+ *
+ * 不能直接对 `dataSource.query()` 的返回值写 `as T`：其返回类型是 `any`，
+ * `@typescript-eslint/no-unnecessary-type-assertion` 会把该断言判为多余并在 `--fix` 时删除，
+ * 结果是类型收窄被静默回退。这里先把结果标成 `unknown`，再在守卫内断言，修复后不会被 lint 撤销。
+ */
+function readFirstQueryRow(rows: unknown): Record<string, unknown> | undefined {
+    if (!Array.isArray(rows) || rows.length === 0) {
+        return undefined
+    }
+
+    return rows[0] as Record<string, unknown>
+}
+
+function readStringColumn(row: Record<string, unknown> | undefined, column: string): string {
+    const value = row?.[column]
+
+    return typeof value === 'string' && value ? value : 'Unknown'
+}
+
 export type EnvSetting = InstallationEnvSetting
 
 /**
@@ -333,14 +354,14 @@ export async function getInstallationStatus(): Promise<InstallationStatus> {
     if (databaseConnected) {
         try {
             if (databaseType === 'mysql' || databaseType === 'mariadb') {
-                const result = await dataSource.query('SELECT VERSION() as version')
-                databaseVersion = result[0]?.version || 'Unknown'
+                const rows: unknown = await dataSource.query('SELECT VERSION() as version')
+                databaseVersion = readStringColumn(readFirstQueryRow(rows), 'version')
             } else if (databaseType === 'postgres') {
-                const result = await dataSource.query('SHOW server_version')
-                databaseVersion = result[0]?.server_version || 'Unknown'
+                const rows: unknown = await dataSource.query('SHOW server_version')
+                databaseVersion = readStringColumn(readFirstQueryRow(rows), 'server_version')
             } else if (databaseType === 'sqlite') {
-                const result = await dataSource.query('SELECT sqlite_version() as version')
-                databaseVersion = result[0]?.version || 'Unknown'
+                const rows: unknown = await dataSource.query('SELECT sqlite_version() as version')
+                databaseVersion = readStringColumn(readFirstQueryRow(rows), 'version')
             }
         } catch (error) {
             logger.warn('Failed to fetch database version:', error)

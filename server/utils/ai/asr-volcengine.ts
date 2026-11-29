@@ -43,7 +43,8 @@ interface VolcengineResponseResult {
 export interface VolcengineResponseData {
     result?: VolcengineResponseResult | VolcengineTranscriptItem[]
     text?: string
-    audio_info?: { duration?: number }
+    // 协议负载中的 duration 可能是数字或数字字符串（上游 JSON 序列化差异），保留 Number() 归一
+    audio_info?: { duration?: number | string }
 }
 
 interface VolcengineResponsePacket extends VolcenginePacketBase {
@@ -362,10 +363,10 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
                         resolve({
                             text: finalText,
                             language: options.language || 'auto',
-                            duration: packet.data?.audio_info?.duration ?? 0,
+                            duration: Number(packet.data?.audio_info?.duration ?? 0),
                             confidence: 1,
                             usage: {
-                                audioSeconds: (packet.data?.audio_info?.duration ?? 0) / 1000,
+                                audioSeconds: Number(packet.data?.audio_info?.duration ?? 0) / 1000,
                             },
                         })
                     })
