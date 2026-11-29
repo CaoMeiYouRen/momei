@@ -310,7 +310,7 @@ export async function getInstallationStatus(): Promise<InstallationStatus> {
     try {
         const pkgPath = path.resolve(process.cwd(), 'package.json')
         if (fs.existsSync(pkgPath)) {
-            const pkg = fs.readJsonSync(pkgPath)
+            const pkg = fs.readJsonSync(pkgPath) as { engines?: { node?: string } }
             const enginesNode = pkg.engines?.node
             if (enginesNode && typeof enginesNode === 'string') {
                 // 简单的正则匹配，提取数字，例如从 ">=20" 提取 20

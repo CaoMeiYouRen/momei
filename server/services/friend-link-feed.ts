@@ -98,12 +98,12 @@ function extractAtomLink(link: AtomLink | AtomLink[] | undefined): string | null
 
 function parseRssFeed(xml: string): FeedItem[] {
     const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' })
-    const doc = parser.parse(xml) as Record<string, any>
+    const doc = parser.parse(xml) as { rss?: { channel?: Record<string, unknown> }, feed?: AtomFeed['feed'] }
 
     // RSS 2.0 format
-    const rss = doc?.rss
+    const rss = doc.rss
     if (rss) {
-        const channel: RssChannel = rss.channel || {}
+        const channel = (rss.channel || {}) as RssChannel
         const siteName = channel.title || ''
         const siteUrl = channel.link || ''
         let items: any[] = []
@@ -122,7 +122,7 @@ function parseRssFeed(xml: string): FeedItem[] {
     }
 
     // Atom format
-    const feed: AtomFeed = doc?.feed ? { feed: doc.feed } : {}
+    const feed: AtomFeed = doc.feed ? { feed: doc.feed } : {}
     const atom = feed.feed
     if (atom) {
         const siteName = atom.title || ''

@@ -383,7 +383,7 @@ export const commentService = {
             }) as Comment & { translationCache?: unknown }
 
             // 处理作者隐私及哈希 (SHA256)
-            item = await processAuthorPrivacy(item, isAdmin, 'authorEmail', 'authorEmailHash') as Comment & { translationCache?: unknown }
+            item = await processAuthorPrivacy(item, isAdmin, 'authorEmail', 'authorEmailHash')
             delete item.translationCache
 
             // 隐私保护：非管理员隐藏 IP 和 UserAgent

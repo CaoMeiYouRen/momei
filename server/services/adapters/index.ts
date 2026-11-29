@@ -70,8 +70,10 @@ export const AdAdapterFactory = {
         }
 
         // 创建新实例（避免共享状态）
-        const instance = Object.create(Object.getPrototypeOf(adapter) as object)
-        Object.assign(instance, adapter)
+        const instance = Object.assign(
+            Object.create(Object.getPrototypeOf(adapter) as object) as { initialize: (value: unknown) => Promise<void> | void },
+            adapter,
+        )
 
         await instance.initialize(config)
 

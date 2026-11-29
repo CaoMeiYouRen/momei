@@ -1,5 +1,6 @@
 import { TEST_MODE } from '@/utils/shared/env'
 import { getRuntimeCache, setRuntimeCache } from '@/server/utils/runtime-cache'
+import { toErrorLike } from '@/server/utils/error'
 
 const INSTALLATION_STATUS_CACHE_KEY = 'installation:status'
 // Keep the installed-state probe above common managed Postgres autosuspend windows
@@ -178,9 +179,10 @@ export default defineEventHandler(async (event) => {
 
         // 页面请求重定向到安装页面
         await sendRedirect(event, '/installation', 302)
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         // 抛出已知的控制流错误
-        if (error.statusCode === 403 || error.statusCode === 503) {
+        if (failure.statusCode === 403 || failure.statusCode === 503) {
             throw error
         }
 
