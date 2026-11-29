@@ -3,6 +3,7 @@ import { buildPostUploadPrefix, buildUploadStoredFilename, uploadFromBuffer, Upl
 import { getSettings } from '../setting'
 import { AIBaseService } from './base'
 import { estimateAICostBreakdown, estimateAIDisplayCost } from './cost-display'
+import { resolveTtsTaskMode, type TTSTaskPayload } from './tts-payload'
 import { getAIProvider } from '@/server/utils/ai'
 import { dataSource } from '@/server/database'
 import { Post } from '@/server/entities/post'
@@ -18,19 +19,6 @@ import { SettingKey } from '@/types/setting'
 import { AI_HEAVY_TASK_TIMEOUT_MS, TTS_DEFAULT_VOICE } from '@/utils/shared/env'
 import { NotificationType, buildAITaskDetailPath } from '@/utils/shared/notification'
 import type { TTSOptions, TTSAudioVoice, TTSVoiceQuery, AIProviderType, AIProvider } from '@/types/ai'
-
-/** TTS 任务 payload 的持久化形态（可能来自历史任务，字段全部可选）。 */
-interface TTSTaskPayload {
-    [key: string]: unknown
-    postId?: string
-    options?: TTSOptions
-    mode?: 'speech' | 'podcast'
-    voice?: string
-    language?: string
-    translationId?: string | null
-    text?: string
-    script?: string
-}
 
 /** Provider 多态访问的最小接口 — 用于替代 `(provider as any).model` */
 interface TTSProviderShape {
@@ -465,13 +453,9 @@ export class TTSService extends AIBaseService {
 
             const post = postId ? await postRepo.findOneBy({ id: postId }) : null
 
-            // 保持历史优先级：payload.mode → task.mode → payload.options.mode → 'speech'。
-            // 归一化只发生在最后一步：非 'podcast' 的历史脏值一律按 'speech' 处理（原实现会把任意字符串透传给 provider）。
-            const requestedMode = payload.mode || task.mode || payload.options?.mode || 'speech'
-
             const options: TTSOptions = {
                 ...(payload.options || {}),
-                mode: requestedMode === 'podcast' ? 'podcast' : 'speech',
+                mode: resolveTtsTaskMode(payload, task.mode),
             }
             const voice = this.resolveVoice(payload.voice)
             const effectiveLanguage = post?.language || payload.language || options.language || null

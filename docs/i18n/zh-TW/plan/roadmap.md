@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-28
+last_sync: 2026-11-29
 ---
 
 # 墨梅專案路線圖
@@ -117,4 +117,4 @@ last_sync: 2026-11-28
 - **第八十五階段已完成稽核並歸檔（2026-11-26）**：公開頁（不含 admin）行動存取體驗——24 張 reader 快照的 390×844 行動基線接入 CI（逐路由預算）、閱讀頁改善（Markdown 表格橫向捲動、觸控可見的程式碼複製、行動目錄抽屜）、殼層與觸控目標（抽屜 aria／焦點／捲動鎖定、安全區、`vh`+`dvh`、≥44px 與 hover 替代）、表單（16px 輸入、inputmode/autocomplete/enterkeyhint、送出可達、首個錯誤聚焦）、360px 列表密度與 12 篇臨時文章驗證分頁。骨架屏視覺基線因 TEST_MODE 無法穩定重現，轉 backlog 待上收候選 #6。行動視覺 26/26、桌面 32/32、parity 82/83（既有頭像差異）、行動 E2E 42 passed（三瀏覽器）。
 - **第八十六階段已審計歸檔（2026-11-27）**：品質、依賴、行動與效能收口。覆蓋率第二十六批把三組模組提升至 100% / 98.98% / 97.38%，同源 statements 達 **88.59%**；靜態規則第七批清零 `no-unnecessary-type-conversion` 42 處 / 27 檔案並升 `error`；三個高頻非字階字號改為等值 token（+50，覆蓋率 59.57% → **70.43%**）；新增 Dependabot major 門禁（檢查 + `semver-major` 標籤 + 分組 `update-types: [minor, patch]`），並複核依賴台帳與兩道安全門禁；行動端新增 28 個基線（骨架屏專用掛載）、公開表單 16px / 屬性 / 44px、7 路由觸控審計與 2 條 hover-only 替代；CWV 完成 5 路由雙跑（LCP 波動 ≤0.14%）並接入 weekly warning；MDI CSS 子集化至 10 個圖示，`keyCss` 60.49 → **10.92KiB** gzip，預算未放寬。12 條中 10 條完成；認證頁共用骨架因桌面 parity 超預算而取消（duplicate 維持 0.30%），merge queue 驗證改為 Dependabot 觀察，均依使用者決定。
 - **第八十七階段已審計歸檔（2026-11-28，範圍 C）**：僅自 backlog 長期主線 #8 與 #6 取用，處理效能 CWV 與包體預算、以及文件治理。內容包含：依實測收緊三項包體配額（`coreEntryJs` 335→310KB、`maxAsyncChunkJs` 130→100KB、`keyCss` 62→16KB，三處聯動）、新增 shared chunk 專屬預算與非同步面歸因輸出、把 `test:perf:cwv` 升級為 `--assert` 門檻（絕對上限＋相對登錄基線 25% 回歸）並補行動形態基線、把准入前的 `git fetch`／open PR／major 複核接入評審與准入清單、清除 3 處恆為 `unset` 的 `--surface-ground` 死宣告、評估 i18n 鏡像同步視窗可否收緊。不新增功能，不放寬任何閾值或預算。
-- **第八十八階段已准入（2026-11-28）**：品質滾動治理 VIII。覆蓋率第二十七批把 `server/utils/storage/s3.ts`、`server/database/post-version-repair.ts`、`server/services/public-settings.ts` 提升到 statements ≥85%，並重算同源口徑；靜態規則第八批清零 `no-unsafe-member-access` 的一個目錄切片（單批 ≤120 命中，規則維持 warning）；結構複用批次把 duplicate 收斂到 ≤0.28% 或留下「不收斂」的實測依據；回歸視窗把最舊記錄滾動歸檔以恢復餘量。不新增功能，不放寬門檻。
+- **第八十八階段已准入（2026-11-28）**：品質滾動治理 VIII。覆蓋率第二十七批把 `server/utils/storage/s3.ts`、`server/database/post-version-repair.ts`、`server/services/public-settings.ts` 提升到 statements ≥85%，並重算同源口徑；靜態規則第八批清零 `no-unsafe-member-access` 的一個目錄切片（規則在主設定維持 `[0]`，以 `pnpm governance:check:unsafe-member-access` 作為「0 命中」的唯一機檢斷言，接入週級必過步）；結構複用批次把 duplicate 收斂到 ≤0.28% 或留下「不收斂」的實測依據；回歸視窗把最舊記錄滾動歸檔以恢復餘量。不新增功能，不放寬門檻。

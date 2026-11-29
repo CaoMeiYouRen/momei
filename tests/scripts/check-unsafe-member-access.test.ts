@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseArgs, RULE_ID, summarizeHits } from '@/scripts/governance/check-unsafe-member-access.mjs'
+import { parseArgs, resolveExitCode, RULE_ID, summarizeHits } from '@/scripts/governance/check-unsafe-member-access.mjs'
 
 function result(filePath: string, messages: { ruleId: string, line?: number, column?: number }[]) {
     return {
@@ -25,6 +25,12 @@ describe('check-unsafe-member-access', () => {
         ], 'C:\\repo')
 
         expect(hits).toEqual([{ column: 2, line: 9, path: 'server/api/x.ts' }])
+    })
+
+    it('退出码只由 mode 与命中数决定', () => {
+        expect(resolveExitCode('error', 0)).toBe(0)
+        expect(resolveExitCode('error', 3)).toBe(1)
+        expect(resolveExitCode('warn', 3)).toBe(0)
     })
 
     it('默认 error 模式，支持 warn', () => {

@@ -2,14 +2,15 @@
 /**
  * `@typescript-eslint/no-unsafe-member-access` 生产面断言。
  *
- * 背景：该规则在主配置中保持 `[0]`（第八十八阶段 88.2.1 的显式决定），
+ * 背景：该规则在主配置中保持 `[0]`（静态规则债批次推进中的显式决定），
  * 因此 `pnpm lint` 不会暴露新命中；若只靠文档写「0 命中」，结论无法被复算。
  * 本脚本以 ESLint Node API 临时把规则提到 `error`，只对根项目的 typed 生产 TS 面
  * （server / composables / utils / middleware / plugins，排除测试与脚本）求值，
  * 任一命中即非零退出，把「0 命中」变成可机检断言。
  *
- * 边界：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project），`packages/*`
- * 由子项目自身 lint 覆盖，均不在本断言范围。
+ * 边界：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project）；`packages/*` 子包为非
+ * type-aware 配置，本规则在子包内不生效；`lib/` 与 `types/` 不在本脚本目标目录内（仍有个位数命中），
+ * 均属未覆盖面而非已覆盖。
  */
 
 import process from 'node:process'
@@ -19,6 +20,11 @@ import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 export const RULE_ID = '@typescript-eslint/no-unsafe-member-access'
 export const DEFAULT_TARGETS = ['server', 'composables', 'utils', 'middleware', 'plugins']
 const TEST_FILE_PATTERN = /\.(test|spec)\.[cm]?[jt]sx?$/
+
+/** 退出码决策：命中且 mode=error 才失败；warn 模式始终 0。 */
+export function resolveExitCode(mode, hitCount) {
+    return mode === 'error' && hitCount > 0 ? 1 : 0
+}
 
 export function parseArgs(argv = process.argv) {
     return parseCliOptions(argv, {
@@ -93,7 +99,7 @@ export async function main(argv = process.argv) {
         console.warn(`- ${hit.path}:${hit.line}:${hit.column}`)
     }
 
-    if (args.mode === 'error') {
+    if (resolveExitCode(args.mode, hits.length) !== 0) {
         process.exitCode = 1
     }
 

@@ -29,9 +29,6 @@ import { isMaskedSettingPlaceholder, maskSettingValue, resolveSettingLevel, reso
  */
 
 /**
- * 环境变量配置项接口
- */
-/**
  * 从原始查询结果中取首行并收窄类型。
  *
  * 不能直接对 `dataSource.query()` 的返回值写 `as T`：其返回类型是 `any`，
@@ -46,6 +43,10 @@ function readFirstQueryRow(rows: unknown): Record<string, unknown> | undefined {
     return rows[0] as Record<string, unknown>
 }
 
+/**
+ * 只接受字符串列值：驱动把版本号返回为 number 时按 `Unknown` 处理（与原 `value || 'Unknown'` 的数字分支不同，
+ * 但数据库版本号统一按字符串消费，这里显式收窄以避免类型逃逸）。
+ */
 function readStringColumn(row: Record<string, unknown> | undefined, column: string): string {
     const value = row?.[column]
 

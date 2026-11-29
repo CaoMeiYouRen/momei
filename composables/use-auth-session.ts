@@ -5,6 +5,18 @@ const SESSION_VISIBILITY_REFRESH_WINDOW_MS = 60_000
 const ROUTE_SESSION_FETCH_KEY = 'auth-route-session'
 
 type AuthSession = typeof authClient.$Infer.Session | null
+
+/**
+ * better-auth session atom 的运行时形状：`data` 承载会话，其余为状态位。
+ * 之前直接断言成 `AuthSession & { refetch?: unknown }`，与运行时字段不符（读其它字段会编过但为 undefined）。
+ */
+interface SessionAtomValue {
+    data: AuthSession
+    error: unknown
+    isPending: boolean
+    isRefetching: boolean
+    refetch?: () => unknown
+}
 type RouteSessionState = ReturnType<typeof createRouteSessionState>
 type AuthSessionValidationState = ReturnType<typeof createAuthSessionValidationState>
 
@@ -87,8 +99,8 @@ function seedSessionAtom(session: AuthSession) {
     }
 
     const atom = authClient.$store.atoms.session as {
-        get: () => (AuthSession & { refetch?: unknown }) | null
-        set: (value: unknown) => void
+        get: () => SessionAtomValue | null
+        set: (value: SessionAtomValue) => void
     } | null
 
     if (!atom) {

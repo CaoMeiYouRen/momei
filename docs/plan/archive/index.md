@@ -15,7 +15,7 @@
 - `todo-archive.md`: `459` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十至第八十七阶段共 18 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 14 个 todo 分片；第六十五至第六十八阶段迁入 `todo-archive-phases-65-68.md`、第六十九阶段迁入 `todo-archive-phases-69.md`）。
 - `backlog.md`: `236` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 11 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十二至第八十四阶段上收条目已回填，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 88.59%（`35,306 / 39,853`）、#2 0.30%（36 clones / 531 行）、#11 等值待替换 0）。
 - `todo.md`: `76` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），第八十八阶段进行中，进度表 4 行 / 小条目 8 个。
-- `docs/reports/regression/current.md`: `98` 行（`docs:check:line-count` 口径），`assessRegressionLogWindow` 口径 **8 条记录 / 98 行**（含说明节），未超 `maxEntries=8` 窗口，含第八十二至第八十六阶段收口记录；更早窗口依次迁入 `archive/2026-11-18-to-2026-11-21.md`、`archive/2026-11-16-to-2026-11-17-phase77-78.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
+- `docs/reports/regression/current.md`: `100` 行（`docs:check:line-count` 口径），`assessRegressionLogWindow` 口径 **7 条记录 / 100 行**（含说明节），未超 `maxEntries=8` 窗口，含第八十二至第八十六阶段收口记录与 2026-11-27 八十七阶段收口窗口；更早窗口依次迁入 `archive/2026-11-18-to-2026-11-21.md`、`archive/2026-11-16-to-2026-11-17-phase77-78.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
 

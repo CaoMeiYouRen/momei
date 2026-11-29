@@ -126,7 +126,7 @@ pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .gi
 
 无基线时只用固定上限。固定上限取 "poor" 线的 1.3–1.5 倍，避免环境抖动误判。
 
-**登记基线的高水位路由（必读）**：`.github/perf/cwv-baseline.json` 的 `home` 基线登记于外链不可达环境（`https://hm.baidu.com` 请求挂起，LCP 13,931ms），按 `×1.5` 放大后该路由的绝对上限为约 20.9s、回归线约 17.4s——即首页在 6–17s 区间内的 LCP 变化不会被拦截。这不是设计目标，而是环境水位被写进基线的结果；处置顺序为：① 在 CI（有外网）重采基线，使 `home` 回落到正常水位；② 重采前，首页的绝对保护只依赖 `performance` 分数（Lighthouse 分类分数），不得据此宣称「首页 CWV 已受门禁保护」。重采动作与结果需在回归记录中留痕。
+**登记基线的高水位路由（必读）**：`.github/perf/cwv-baseline.json` 的 `home` 基线登记于外链不可达环境（`https://hm.baidu.com` 请求挂起，LCP 13,931ms），按 `×1.5` 放大后该路由的绝对上限为约 20.9s、回归线约 17.4s——即首页在 6–17s 区间内的 LCP 变化不会被拦截。这不是设计目标，而是环境水位被写进基线的结果；处置顺序为：① 在 CI（有外网）重采基线，使 `home` 回落到正常水位；② 重采前，首页**只有采集面**（`regression:weekly` 的 CWV 步为 `continue-on-error` 且不带 `--assert`），`performance` 分类分数也**未**纳入 `evaluateCwvGate`（门禁只校验 `lcp` / `cls` / `tbt`），因此不得宣称「首页 CWV 已受门禁保护」。重采动作与结果需在回归记录中留痕；把 `performance` 分数纳入门禁或对 `home` 显式登记环境豁免，属需阈值校准与确认的独立条目。
 
 采集失败、指标缺失与空报告一律判失败（fail-closed），避免门禁在产物结构或 Chrome 不可用时静默通过。**不得**把 web.dev 的 "good" 线直接当门禁：本地 TEST_MODE 基线长期高于该线（LCP 3.9–4.5s、首页 CLS ≈ 0.14），按 good 判定会把既有环境基线误判为回归。
 
