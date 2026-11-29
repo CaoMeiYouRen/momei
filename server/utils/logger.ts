@@ -322,6 +322,19 @@ interface ExtendedLogger {
 // 创建带标签的 logger 实例 - 去除 emoji
 const securityLogger = baseLogger.withTag('Security')
 const apiLogger = baseLogger.withTag('API')
+interface PhoneSentLogMeta {
+    type?: unknown
+    success?: unknown
+    sid?: unknown
+    channel?: unknown
+    status?: unknown
+    direction?: unknown
+    numSegments?: unknown
+    cost?: unknown
+    errorCode?: unknown
+    errorMessage?: unknown
+}
+
 const databaseLogger = baseLogger.withTag('Database')
 const systemLogger = baseLogger.withTag('System')
 const businessLogger = baseLogger.withTag('Business')
@@ -564,7 +577,7 @@ const extendedLogger: ExtendedLogger = {
             const message = `SMS ${data.type} sent successfully${channelInfo} to ${maskPhone(data.phone)}${statusInfo}${segmentsInfo}`
 
             // 构建元数据，只记录有意义的字段
-            const meta: any = {
+            const meta: PhoneSentLogMeta = {
                 type: data.type,
                 success: data.success,
                 sid: data.sid,

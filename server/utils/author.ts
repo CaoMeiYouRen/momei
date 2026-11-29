@@ -11,24 +11,28 @@ function omitDynamicKey<T extends Record<string, unknown>>(source: T, key: strin
  * @param emailField 邮箱字段名，默认为 'email'
  * @param hashField 哈希存储字段名，默认为 'emailHash'
  */
-export async function processAuthorPrivacy(author: any, isAdmin: boolean, emailField = 'email', hashField = 'emailHash') {
+export async function processAuthorPrivacy<T>(author: T, isAdmin: boolean, emailField = 'email', hashField = 'emailHash'): Promise<T> {
     if (!author) {
         return author
     }
 
-    if (author[emailField]) {
+    const record = author as Record<string, unknown>
+
+    if (record[emailField]) {
         // 计算 SHA256 哈希用于 Gravatar
         const nextAuthor = {
-            ...author,
-            [hashField]: await sha256(String(author[emailField])),
+            ...record,
+            [hashField]: await sha256(typeof record[emailField] === 'string'
+                ? record[emailField]
+                : JSON.stringify(record[emailField]) ?? ''),
         }
 
         // 非管理员隐藏 Email 原文
         if (!isAdmin) {
-            return omitDynamicKey(nextAuthor, emailField)
+            return omitDynamicKey(nextAuthor, emailField) as T
         }
 
-        return nextAuthor
+        return nextAuthor as T
     }
 
     return author
@@ -42,21 +46,22 @@ export async function processAuthorPrivacy(author: any, isAdmin: boolean, emailF
  * @param emailField 邮箱字段名，默认为 'email'
  * @param hashField 哈希存储字段名，默认为 'emailHash'
  */
-export async function processAuthorsPrivacy(
-    items: any[],
+export async function processAuthorsPrivacy<T>(
+    items: T[],
     isAdmin: boolean,
     authorKey = 'author',
     emailField = 'email',
     hashField = 'emailHash',
-) {
+): Promise<T[]> {
     if (!items || items.length === 0) {
         return items
     }
 
     for (const item of items) {
-        const author = item[authorKey]
+        const record = item as Record<string, unknown>
+        const author = record[authorKey]
         if (author) {
-            item[authorKey] = await processAuthorPrivacy(author, isAdmin, emailField, hashField)
+            record[authorKey] = await processAuthorPrivacy(author, isAdmin, emailField, hashField)
         }
     }
 

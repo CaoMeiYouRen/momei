@@ -118,8 +118,17 @@ export interface EmailShellMessages {
     securityTipTitle: string
 }
 
-function getNestedValue(obj: Record<string, any>, path: string): unknown {
-    return path.split('.').reduce<any>((current, key) => current?.[key], obj) ?? null
+function getNestedValue(obj: unknown, path: string): unknown {
+    let current: unknown = obj
+
+    for (const key of path.split('.')) {
+        if (current === null || current === undefined || typeof current !== 'object') {
+            return null
+        }
+        current = (current as Record<string, unknown>)[key]
+    }
+
+    return current ?? null
 }
 
 export async function loadEmailShellMessages(locale?: string | null): Promise<EmailShellMessages> {

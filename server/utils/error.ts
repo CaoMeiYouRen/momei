@@ -63,20 +63,23 @@ export const Errors = {
  * 助手工具：将普通 Error 或 APIError 转化为 LocalizedResponse (H3Event 拦截器中更常用)
  * 此处作为通用组件抽取
  */
-export async function createLocalizedResponse(error: any) {
+export async function createLocalizedResponse(error: unknown) {
     const locale = getLocale()
-    let statusCode = error.statusCode || 500
+    const failure = toErrorLike(error) as ErrorLike & {
+        data?: { key?: string, params?: Record<string, unknown> }
+    }
+    let statusCode = failure.statusCode || 500
     let messageKey = 'error.internal'
-    let params: Record<string, any> = {}
+    let params: Record<string, unknown> = {}
 
     if (error instanceof APIError) {
         statusCode = error.statusCode
         messageKey = error.key
         params = error.params || {}
-    } else if (error.data?.key) {
+    } else if (failure.data?.key) {
         // 如果是已被处理过的带 key 的 error
-        messageKey = error.data.key
-        params = error.data.params || {}
+        messageKey = failure.data.key
+        params = failure.data.params || {}
     }
 
     const message = await t(messageKey, params)

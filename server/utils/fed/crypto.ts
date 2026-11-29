@@ -1,4 +1,5 @@
 import crypto from 'node:crypto'
+import { toErrorLike } from '@/server/utils/error'
 import { dataSource } from '@/server/database'
 import { FedKey } from '@/server/entities/fed-key'
 import type { RSAKeyPair, HTTPSignatureParams, HTTPSignatureVerification } from '@/types/federation'
@@ -247,10 +248,11 @@ export function verifyHTTPSignature(
             valid: isValid,
             keyId: parsed.keyId,
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         return {
             valid: false,
-            error: error.message,
+            error: failure.message,
         }
     }
 }

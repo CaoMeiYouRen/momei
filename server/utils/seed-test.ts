@@ -4,6 +4,7 @@ import { User } from '../entities/user'
 import { Post } from '../entities/post'
 import logger from '../utils/logger'
 import { snowflake } from '../utils/snowflake'
+import { toErrorLike } from '@/server/utils/error'
 import { auth } from '@/lib/auth'
 import { PostStatus, PostVisibility } from '@/types/post'
 
@@ -87,8 +88,9 @@ export async function seedTestData(ds: DataSource) {
                     })
                     logger.info('[Test Seed] Test admin created and promoted to admin')
                 }
-            } catch (e: any) {
-                logger.error('[Test Seed] Failed to create user via Better-Auth:', e.message)
+            } catch (e: unknown) {
+                const failure = toErrorLike(e)
+                logger.error('[Test Seed] Failed to create user via Better-Auth:', failure.message)
                 // 备选方案：如果 auth.api 还没准备好，我们暂时跳过，
                 // 但通常在 Nitro Plugin 中是可用的
             }

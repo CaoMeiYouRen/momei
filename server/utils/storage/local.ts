@@ -3,6 +3,7 @@ import path from 'node:path'
 import { isServerlessEnvironment } from '../env'
 import type { Storage } from './type'
 import { joinBaseUrlAndPath } from '@/utils/shared/url'
+import { toErrorLike } from '@/server/utils/error'
 
 export interface LocalEnv {
     // 本地存储目录
@@ -66,10 +67,11 @@ export class LocalStorage implements Storage {
                     statusMessage: '服务器磁盘空间不足，无法保存新文件。',
                 })
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const failure = toErrorLike(error)
             // 如果是因为不支持 statfs 或权限问题则记录警告，不阻塞上传（除非明确已满）
-            if (error?.statusCode !== 507) {
-                console.warn('[Storage] 磁盘空间检查失败，跳过检测:', error?.message)
+            if (failure.statusCode !== 507) {
+                console.warn('[Storage] 磁盘空间检查失败，跳过检测:', failure.message)
             } else {
                 throw error
             }

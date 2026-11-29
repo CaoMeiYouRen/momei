@@ -83,11 +83,21 @@ export async function loadLocaleMessages(locale: string): Promise<Record<string,
 /**
  * 获取嵌套对象的值
  */
-function getNestedValue(obj: any, path: string): string | null {
+function getNestedValue(obj: unknown, path: string): string | null {
     if (!obj || !path) {
         return null
     }
-    return path.split('.').reduce((current, key) => current?.[key], obj)
+
+    let current: unknown = obj
+
+    for (const key of path.split('.')) {
+        if (current === null || current === undefined || typeof current !== 'object') {
+            return null
+        }
+        current = (current as Record<string, unknown>)[key]
+    }
+
+    return typeof current === 'string' ? current : null
 }
 
 /**

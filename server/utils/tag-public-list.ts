@@ -75,7 +75,8 @@ export async function queryTagPublicList(query: TagPublicListQuery): Promise<Tag
         postCountAlias: 'tag_post_count',
     })
 
-    const { entities, raw } = await applyPagination(queryBuilder, query).getRawAndEntities()
+    const { entities, raw } = await applyPagination(queryBuilder, query)
+        .getRawAndEntities<{ tag_post_count?: string | number | null }>()
     const items = entities.map((item, index) => Object.assign(item, {
         postCount: Number(raw[index]?.tag_post_count || 0),
     }))

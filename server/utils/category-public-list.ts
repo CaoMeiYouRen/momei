@@ -82,7 +82,8 @@ export async function queryCategoryPublicList(query: CategoryPublicListQuery): P
         postCountAlias: 'category_post_count',
     })
 
-    const { entities, raw } = await applyPagination(queryBuilder, query).getRawAndEntities()
+    const { entities, raw } = await applyPagination(queryBuilder, query)
+        .getRawAndEntities<{ category_post_count?: string | number | null }>()
     const items = entities.map((item, index) => Object.assign(item, {
         postCount: Number(raw[index]?.category_post_count || 0),
     }))
