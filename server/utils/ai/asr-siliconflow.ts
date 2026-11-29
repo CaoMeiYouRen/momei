@@ -9,7 +9,7 @@ interface SiliconFlowAsrResponse {
 interface SiliconFlowErrorLike {
     statusCode?: number
     response?: { status?: number }
-    data?: unknown
+    data?: { error?: { message?: string } }
     message?: string
 }
 
@@ -70,7 +70,7 @@ export class SiliconFlowASRProvider implements Partial<AIProvider> {
         } catch (error: unknown) {
             const failure = (error ?? {}) as SiliconFlowErrorLike
             const status = failure.statusCode || failure.response?.status || 500
-            const message = failure.message || 'SiliconFlow ASR request failed'
+            const message = failure.data?.error?.message || failure.message || 'SiliconFlow ASR request failed'
             const detail = failure.data ? JSON.stringify(failure.data) : ''
 
             console.error('[ASR-SiliconFlow] Error Response:', detail)
