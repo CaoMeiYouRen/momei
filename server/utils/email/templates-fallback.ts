@@ -387,7 +387,37 @@ export function getFallbackMjmlTemplate(templateName: string): string {
     return fallbackTemplates[templateName] || fallbackTemplates.default || ''
 }
 
-export function generateFallbackHtml(title: string, safeData: any): string {
+export type FallbackTemplateValue = string | number | boolean | null | undefined
+
+export interface FallbackTemplateData {
+    [key: string]: FallbackTemplateValue
+    appName?: FallbackTemplateValue
+    baseUrl?: FallbackTemplateValue
+    contactEmail?: FallbackTemplateValue
+    message?: FallbackTemplateValue
+    verificationCode?: FallbackTemplateValue
+    actionUrl?: FallbackTemplateValue
+    buttonText?: FallbackTemplateValue
+    securityTip?: FallbackTemplateValue
+    currentYear?: FallbackTemplateValue
+    footerNote?: FallbackTemplateValue
+    headerSubtitle?: FallbackTemplateValue
+    greeting?: FallbackTemplateValue
+    helpText?: FallbackTemplateValue
+    contactLinkLabel?: FallbackTemplateValue
+    privacyPolicyLabel?: FallbackTemplateValue
+    termsLabel?: FallbackTemplateValue
+    allRightsReserved?: FallbackTemplateValue
+    verificationCodeTitle?: FallbackTemplateValue
+    verificationCodeExpiryText?: FallbackTemplateValue
+    cannotClickButtonTitle?: FallbackTemplateValue
+    cannotClickButtonHint?: FallbackTemplateValue
+    importantReminderTitle?: FallbackTemplateValue
+    securityTipTitle?: FallbackTemplateValue
+    expiresIn?: FallbackTemplateValue
+}
+
+export function generateFallbackHtml(title: string, safeData: FallbackTemplateData): string {
     const primaryColor = '#1e293b'
     const resolvedTitle = title || '墨梅博客'
     const verificationCodeExpiryText = String(safeData.verificationCodeExpiryText || '请在 {{expiresIn}} 分钟内使用此验证码')

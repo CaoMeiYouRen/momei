@@ -5,6 +5,64 @@ import { getAICostDisplayConfig } from '@/server/services/ai/cost-display'
 import { evaluateAIUsageAlerts } from '@/server/services/ai/usage-alerts'
 import { toNumber } from '@/utils/shared/coerce'
 
+interface AIStatsOverviewRow {
+    totalTasks?: string | number | null
+    estimatedCost?: string | number | null
+    actualCost?: string | number | null
+    estimatedQuotaUnits?: string | number | null
+    quotaUnits?: string | number | null
+    avgDurationMs?: string | number | null
+}
+
+interface AIStatsStatusRow {
+    status?: string | null
+    count?: string | number | null
+}
+
+interface AIStatsTypeRow {
+    type?: string | null
+    count?: string | number | null
+}
+
+interface AIStatsCategoryRow {
+    category?: string | null
+    count?: string | number | null
+    actualCost?: string | number | null
+    quotaUnits?: string | number | null
+}
+
+interface AIStatsCountRow {
+    count?: string | number | null
+}
+
+interface AIStatsChargeStatusRow extends AIStatsCountRow {
+    chargeStatus?: string | null
+}
+
+interface AIStatsFailureStageRow extends AIStatsCountRow {
+    failureStage?: string | null
+}
+
+interface AIStatsModelRow extends AIStatsCountRow {
+    provider?: string | null
+    model?: string | null
+}
+
+interface AIStatsTopUserRow {
+    userId?: string | null
+    name?: string | null
+    actualCost?: string | number | null
+    quotaUnits?: string | number | null
+    taskCount?: string | number | null
+}
+
+interface AIStatsDailyTrendRow {
+    date?: string | null
+    count?: string | number | null
+    actualCost?: string | number | null
+    quotaUnits?: string | number | null
+}
+
 export default defineEventHandler(async (event) => {
     await requireAdmin(event)
 
@@ -17,14 +75,14 @@ export default defineEventHandler(async (event) => {
         .addSelect('COALESCE(SUM(task.estimatedQuotaUnits), 0)', 'estimatedQuotaUnits')
         .addSelect('COALESCE(SUM(task.quotaUnits), 0)', 'quotaUnits')
         .addSelect('COALESCE(AVG(task.durationMs), 0)', 'avgDurationMs')
-        .getRawOne()
+        .getRawOne<AIStatsOverviewRow>()
 
     // 1. 按状态统计
     const statusStats = await repo.createQueryBuilder('task')
         .select('task.status', 'status')
         .addSelect('COUNT(*)', 'count')
         .groupBy('task.status')
-        .getRawMany()
+        .getRawMany<AIStatsStatusRow>()
 
     const normalizedStatusStats = statusStats.map((item) => ({
         status: item.status,
@@ -36,7 +94,7 @@ export default defineEventHandler(async (event) => {
         .select('task.type', 'type')
         .addSelect('COUNT(*)', 'count')
         .groupBy('task.type')
-        .getRawMany()
+        .getRawMany<AIStatsTypeRow>()
 
     const categoryStats = await repo.createQueryBuilder('task')
         .select('task.category', 'category')
@@ -45,21 +103,21 @@ export default defineEventHandler(async (event) => {
         .addSelect('COALESCE(SUM(task.quotaUnits), 0)', 'quotaUnits')
         .where('task.category IS NOT NULL')
         .groupBy('task.category')
-        .getRawMany()
+        .getRawMany<AIStatsCategoryRow>()
 
     const chargeStatusStats = await repo.createQueryBuilder('task')
         .select('task.chargeStatus', 'chargeStatus')
         .addSelect('COUNT(*)', 'count')
         .where('task.chargeStatus IS NOT NULL')
         .groupBy('task.chargeStatus')
-        .getRawMany()
+        .getRawMany<AIStatsChargeStatusRow>()
 
     const failureStageStats = await repo.createQueryBuilder('task')
         .select('task.failureStage', 'failureStage')
         .addSelect('COUNT(*)', 'count')
         .where('task.failureStage IS NOT NULL')
         .groupBy('task.failureStage')
-        .getRawMany()
+        .getRawMany<AIStatsFailureStageRow>()
 
     // 3. 模型与提供商分布
     const modelStats = await repo.createQueryBuilder('task')
@@ -68,7 +126,7 @@ export default defineEventHandler(async (event) => {
         .addSelect('COUNT(*)', 'count')
         .groupBy('task.provider')
         .addGroupBy('task.model')
-        .getRawMany()
+        .getRawMany<AIStatsModelRow>()
 
     const topUsers = await repo.createQueryBuilder('task')
         .leftJoin(User, 'user', 'task.userId = user.id')
@@ -81,7 +139,7 @@ export default defineEventHandler(async (event) => {
         .addGroupBy('user.name')
         .orderBy('COALESCE(SUM(task.quotaUnits), 0)', 'DESC')
         .limit(5)
-        .getRawMany()
+        .getRawMany<AIStatsTopUserRow>()
 
     // 4. 最近 14 天的每日趋势
     const fourteenDaysAgo = new Date()
@@ -108,7 +166,7 @@ export default defineEventHandler(async (event) => {
     const dailyTrend = await trendQuery
         .groupBy('date')
         .orderBy('date', 'ASC')
-        .getRawMany()
+        .getRawMany<AIStatsDailyTrendRow>()
 
     const totalTasks = toNumber(overviewRaw?.totalTasks)
     const completedTasks = normalizedStatusStats.find((item) => item.status === 'completed')?.count || 0
