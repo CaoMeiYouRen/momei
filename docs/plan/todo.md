@@ -22,7 +22,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 88.1 覆盖率第二十七批 | 3/3 | 已闭环 | `15ba5089`、`a73898c5`、`f738b528`、`f12e4840` | Pass | 3 → 3 commits |
-| 88.2 静态规则债第八批 | 0/1 | 进行中 | `ed949b63`、`09f56e8d`、`991e34eb`、`56f55825` | R1 Pass（切片 4/5） | 1 → 4 commits |
+| 88.2 静态规则债第八批 | 1/1 | 已闭环 | `ed949b63`、`09f56e8d`、`991e34eb`、`56f55825`、`8ae75fad`~`ceca8e0f`（4 提交） | Pass（5 切片，234 命中清零） | 1 → 8 commits |
 | 88.3 结构复用第五批 | 1/1 | 已闭环 | `c96665fe` | Pass（评估路径） | 1 → 1 commit |
 | 88.4 回归入口与窗口治理 | 1/1 | 已闭环 | `511acc20` | Pass | 1 → 1 commit |
 
@@ -46,10 +46,10 @@
         - 验收: `cwv-baseline.mjs` statements ≥60%（**81.64%**）；同源 statements ≥88.8%（**88.80% 达成**，35,640 / 40,132；本轮 +81 条覆盖：waitForServer 注入、dependency-risk 错误分支、bundle-budget 产物 fixture、simple-duplicates 报告、run-e2e 进程封装）；全量 EXIT 0。
         - 交付物: 测试用例、定向覆盖率证据（`artifacts/review-gate/2026-11-28-phase88-item1.3-perf-coverage.md`）。
         - 依赖: 88.1.2 的缺口清单；剩余缺口按三切片（waitForServer 注入 / dependency-risk 错误分支 / 其余 CLI 入口）继续补。
-- [ ] **88.2 静态规则债第八批（P1）**
-    - [ ] **88.2.1 `no-unsafe-member-access` 目录切片第一批（P1）**
+- [x] **88.2 静态规则债第八批（P1）**
+    - [x] **88.2.1 `no-unsafe-member-access` 目录切片第一批（P1）**
         - 目标: 按 inventory 目录分桶完成单批 ≤120 命中清零，规则保持 warning。
-        - 验收: 单批命中 0 + inventory 复算证据；`pnpm lint` 0 error；issue #262 回写；未清部分登记分桶。
+        - 验收: 已达成——根项目 typed 生产 TS 面（`server/` + `composables/` + `utils/` + `middleware/` + `plugins/`）单规则复算 **0 命中**；`pnpm lint` 0 error；规则维持 `[0]`（升档待全仓口径与 `.vue` 豁免边界另议）。
         - 交付物: 代码修正、inventory 证据、issue 回写。
         - 依赖: `eslint-debt-targets.mjs` slice。
 - [x] **88.3 结构复用第五批（P2）**
