@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { toErrorLike } from '~/server/utils/error'
 import { ImageService } from '@/server/services/ai'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
 import { aiGenerateImageSchema } from '@/utils/schemas/ai'
@@ -29,14 +30,15 @@ export default defineEventHandler(async (event) => {
                 status: task.status,
             },
         }
-    } catch (error: any) {
-        if (error?.statusCode) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
+        if (failure.statusCode) {
             throw error
         }
 
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

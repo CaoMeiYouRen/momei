@@ -1,4 +1,5 @@
 import { getQuery } from 'h3'
+import { toErrorLike } from '~/server/utils/error'
 import { TextService } from '@/server/services/ai'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
 import { isAdmin } from '@/utils/shared/roles'
@@ -26,10 +27,11 @@ export default defineEventHandler(async (event) => {
             code: 200,
             data: task,
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         throw createError({
-            statusCode: error.statusCode || 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusCode: failure.statusCode || 500,
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

@@ -19,6 +19,19 @@ import { AI_HEAVY_TASK_TIMEOUT_MS, TTS_DEFAULT_VOICE } from '@/utils/shared/env'
 import { NotificationType, buildAITaskDetailPath } from '@/utils/shared/notification'
 import type { TTSOptions, TTSAudioVoice, TTSVoiceQuery, AIProviderType, AIProvider } from '@/types/ai'
 
+/** TTS 任务 payload 的持久化形态（可能来自历史任务，字段全部可选）。 */
+interface TTSTaskPayload {
+    [key: string]: unknown
+    postId?: string
+    options?: TTSOptions
+    mode?: 'speech' | 'podcast'
+    voice?: string
+    language?: string
+    translationId?: string | null
+    text?: string
+    script?: string
+}
+
 /** Provider 多态访问的最小接口 — 用于替代 `(provider as any).model` */
 interface TTSProviderShape {
     model?: string
@@ -445,16 +458,18 @@ export class TTSService extends AIBaseService {
             task.startedAt = task.startedAt || new Date()
             await taskRepo.save(task)
 
-            const payload = typeof task.payload === 'string' ? JSON.parse(task.payload) : (task.payload || {})
+            const payload: TTSTaskPayload = typeof task.payload === 'string'
+                ? JSON.parse(task.payload) as TTSTaskPayload
+                : (task.payload) ?? {}
             const postId = payload.postId
 
             const post = postId ? await postRepo.findOneBy({ id: postId }) : null
 
             const options: TTSOptions = {
                 ...(payload.options || {}),
-                mode: payload.mode || task.mode || payload.options?.mode || 'speech',
+                mode: payload.mode ?? payload.options?.mode ?? (task.mode === 'podcast' ? 'podcast' : 'speech'),
             }
-            const voice = this.resolveVoice(payload.voice as string | undefined)
+            const voice = this.resolveVoice(payload.voice)
             const effectiveLanguage = post?.language || payload.language || options.language || null
             const effectiveTranslationId = post?.translationId ?? payload.translationId ?? null
             const checkpoint = task.type === 'podcast' ? parsePodcastTaskCheckpoint(task.result) : null
@@ -463,7 +478,7 @@ export class TTSService extends AIBaseService {
                 options.language = effectiveLanguage
             }
 
-            const contentToUse = (payload.text || payload.script || (post ? post.content : '')) as string
+            const contentToUse = (payload.text || payload.script || (post ? post.content : ''))
 
             if (!contentToUse) {
                 throw new Error('No content to generate speech from')

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { toErrorLike } from '~/server/utils/error'
 import { TextService } from '@/server/services/ai'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
 
@@ -28,14 +29,15 @@ export default defineEventHandler(async (event) => {
             code: 200,
             data: slug,
         }
-    } catch (error: any) {
-        if (error?.statusCode) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
+        if (failure.statusCode) {
             throw error
         }
 
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

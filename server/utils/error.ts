@@ -40,6 +40,17 @@ export async function throwLocalizedError(key: string, statusCode = 400, params?
 }
 
 // 常用语义化错误定义（由于 t 是异步的，只能通过包装成返回 APIError 的工厂函数）
+/** 统一的 unknown 错误视图，避免各处 `catch (error: any)` 逃逸类型检查。 */
+export interface ErrorLike {
+    statusCode?: number
+    status?: number
+    message?: string
+}
+
+export function toErrorLike(error: unknown): ErrorLike {
+    return (error ?? {})
+}
+
 export const Errors = {
     UNAUTHORIZED: (params?: Record<string, any>) => new APIError('error.unauthorized', 401, params),
     FORBIDDEN: (params?: Record<string, any>) => new APIError('error.forbidden', 403, params),

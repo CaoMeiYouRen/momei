@@ -1,4 +1,5 @@
 import { parseTranslateBody, TextService } from './_translate-shared'
+import { toErrorLike } from '~/server/utils/error'
 import { AI_TEXT_DIRECT_RETURN_MAX_CHARS } from '@/utils/shared/env'
 
 export default defineEventHandler(async (event) => {
@@ -50,14 +51,15 @@ export default defineEventHandler(async (event) => {
                 directReturnMaxChars: AI_TEXT_DIRECT_RETURN_MAX_CHARS,
             },
         }
-    } catch (error: any) {
-        if (error?.statusCode) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
+        if (failure.statusCode) {
             throw error
         }
 
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

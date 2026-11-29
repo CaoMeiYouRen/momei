@@ -13,8 +13,21 @@ import {
     extractVolcengineTranscript,
     parseVolcengineServerPacket,
     resolveVolcengineAudioConfig,
+    type VolcengineFullClientRequestPayload,
 } from '~/server/utils/ai/asr-volcengine'
 import { createVolcengineAuthHeaders } from '~/server/utils/ai/volcengine-protocol'
+
+interface ClientAsrMessage {
+    type?: string
+    language?: unknown
+    mimeType?: unknown
+    sampleRate?: unknown
+    payload?: unknown
+}
+
+interface StreamErrorLike {
+    message?: string
+}
 
 interface PeerWithVolcState {
     id: string
@@ -72,7 +85,7 @@ export default defineWebSocketHandler({
         }
 
         try {
-            const data = JSON.parse(rawText)
+            const data = JSON.parse(rawText) as ClientAsrMessage
 
             if (data.type === 'start') {
                 if (currentPeer.initialized) {
@@ -84,7 +97,7 @@ export default defineWebSocketHandler({
                     return
                 }
 
-                logger.info(`[ASR-WS] Received start from peer=${currentPeer.id}, lang=${String(data.language || 'zh-CN')}, mime=${String(data.mimeType || 'unknown')}`)
+                logger.info(`[ASR-WS] Received start from peer=${currentPeer.id}, lang=${typeof data.language === 'string' ? data.language : 'zh-CN'}, mime=${typeof data.mimeType === 'string' ? data.mimeType : 'unknown'}`)
 
                 currentPeer.initializing = true
                 await startVolcengineSession(currentPeer, {
@@ -132,11 +145,11 @@ export default defineWebSocketHandler({
                     }
                 }, 1500)
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             logger.warn('[ASR-WS] Message processing error', error)
             currentPeer.send(JSON.stringify({
                 type: 'error',
-                message: error?.message || 'Invalid message',
+                message: (error as StreamErrorLike | null)?.message || 'Invalid message',
             }))
         }
     },
@@ -192,7 +205,7 @@ async function startVolcengineSession(peer: PeerWithVolcState, options: { langua
 
     logger.info(`[ASR-WS] Starting Volcengine session peer=${peer.id}, endpoint=${endpoint}, resourceId=${resourceId}, format=${format}, codec=${codec}, rate=${rate}`)
 
-    const fullRequestPayload: Record<string, any> = {
+    const fullRequestPayload: VolcengineFullClientRequestPayload = {
         user: {
             uid: peer.userId || randomUUID(),
         },
@@ -313,12 +326,12 @@ async function startVolcengineSession(peer: PeerWithVolcState, options: { langua
             peer.initializing = false
             logger.info('[ASR-WS] Volcengine connection closed')
         })
-    } catch (error: any) {
+    } catch (error: unknown) {
         logger.error('[ASR-WS] Failed to start Volcengine session', error)
         peer.initializing = false
         peer.send(JSON.stringify({
             type: 'error',
-            message: error.message || 'Failed to start Volcengine ASR stream',
+            message: (error as StreamErrorLike | null)?.message || 'Failed to start Volcengine ASR stream',
         }))
     }
 }

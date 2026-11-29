@@ -1,4 +1,5 @@
 import { parseTranslateBody, TextService } from './_translate-shared'
+import { toErrorLike } from '~/server/utils/error'
 import { isServerlessEnvironment } from '@/server/utils/env'
 import { AI_TEXT_DIRECT_RETURN_MAX_CHARS } from '@/utils/shared/env'
 
@@ -59,10 +60,11 @@ export default defineEventHandler(async (event) => {
         }
 
         response.write('event: end\ndata: {}\n\n')
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         const errorData = {
-            statusCode: error.statusCode || 500,
-            message: error.message || 'Internal Server Error',
+            statusCode: failure.statusCode || 500,
+            message: failure.message || 'Internal Server Error',
         }
         response.write(`event: error\ndata: ${JSON.stringify(errorData)}\n\n`)
     } finally {
