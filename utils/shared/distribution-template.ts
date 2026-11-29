@@ -230,7 +230,7 @@ function sanitizeWechatSyncMarkdownForWeibo(markdown: string) {
 function sanitizeWechatSyncMarkdownForXiaohongshu(markdown: string) {
     return markdown
         .replace(/^:::\s*code-group\s*$/gmu, '')
-        .replace(/^:::\s*(tip|warning|danger|info)(?:\s+(.+))?\s*$/gmu, (_match, type, title) => title || type.toUpperCase())
+        .replace(/^:::\s*(tip|warning|danger|info)(?:\s+(.+))?\s*$/gmu, (_match: string, type: string, title?: string) => title || type.toUpperCase())
         .replace(/^:::\s*$/gmu, '')
         .replace(/^\s*>\s*\[!([A-Z]+)\]\s*$/gmu, (_match, title) => `> ${title}`)
         .replace(/<a\b[^>]*class=(['"])[^'"]*header-anchor[^'"]*\1[^>]*>[\s\S]*?<\/a>/giu, '')

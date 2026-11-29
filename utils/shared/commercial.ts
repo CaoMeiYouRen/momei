@@ -81,7 +81,7 @@ export function filterCommercialLinksByLocale<T extends { locales?: string[] }>(
         return []
     }
 
-    return links.filter((link) => !link.locales || link.locales.length === 0 || link.locales.includes(locale))
+    return links.filter((link: T) => !link.locales || link.locales.length === 0 || link.locales.includes(locale))
 }
 
 export interface SocialLink {

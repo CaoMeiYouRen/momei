@@ -86,7 +86,10 @@ function seedSessionAtom(session: AuthSession) {
         return
     }
 
-    const atom = authClient.$store.atoms.session
+    const atom = authClient.$store.atoms.session as {
+        get: () => AuthSession & { refetch?: unknown }
+        set: (value: unknown) => void
+    } | null
 
     if (!atom) {
         return
