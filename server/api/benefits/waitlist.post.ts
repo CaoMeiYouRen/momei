@@ -1,4 +1,5 @@
 import { benefitWaitlistService } from '@/server/services/benefit-waitlist'
+import { toErrorLike } from '@/server/utils/error'
 import { benefitWaitlistSchema } from '@/utils/schemas/benefit-waitlist'
 import { rateLimit } from '@/server/utils/rate-limit'
 
@@ -31,10 +32,11 @@ export default defineEventHandler(async (event) => {
             message: 'Successfully joined the waitlist',
             data: { id: entry.id },
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

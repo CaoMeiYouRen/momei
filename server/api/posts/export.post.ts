@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     const postRepo = dataSource.getRepository(Post)
 
     // 查询条件：如果是管理员则查询所有选中的，否则仅查询属于自己的
-    const where: any = { id: In(body.ids) }
+    const where: { id: ReturnType<typeof In>, authorId?: string } = { id: In(body.ids) }
     if (!isUserAdmin) {
         where.authorId = session.user.id
     }

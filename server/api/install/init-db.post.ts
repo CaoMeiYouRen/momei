@@ -1,4 +1,5 @@
 import { isSystemInstalled, syncSettingsFromEnv } from '~/server/services/installation'
+import { toErrorLike } from '@/server/utils/error'
 import { dataSource } from '~/server/database'
 import logger from '~/server/utils/logger'
 
@@ -35,11 +36,12 @@ export default defineEventHandler(async () => {
                 success: true,
             },
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         logger.error('Database initialization failed:', error)
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Database initialization failed',
+            statusMessage: failure.message || 'Database initialization failed',
         })
     }
 })

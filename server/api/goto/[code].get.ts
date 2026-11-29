@@ -1,4 +1,5 @@
 import { defineEventHandler, getRouterParam } from 'h3'
+import { toErrorLike } from '@/server/utils/error'
 import { getLinkByShortCode, recordClick } from '@/server/services/link'
 import { LinkStatus } from '@/types/ad'
 
@@ -56,10 +57,11 @@ export default defineEventHandler(async (event) => {
             },
             message: 'Success',
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         return {
             code: 500,
-            message: error.message || 'Internal server error',
+            message: failure.message || 'Internal server error',
         }
     }
 })

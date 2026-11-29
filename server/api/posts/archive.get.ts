@@ -165,7 +165,7 @@ export default defineEventHandler(async (event) => {
                     .orderBy('year', 'DESC')
                     .addOrderBy('month', 'DESC')
 
-                const raw = await rawQb.getRawMany()
+                const raw = await rawQb.getRawMany<{ year?: string | number, month?: string | number, count?: string | number }>()
                 // Normalize raw rows to numbers and group by year
                 const yearsMap = new Map<number, { month: number, count: number }[]>()
 

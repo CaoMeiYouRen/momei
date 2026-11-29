@@ -1,4 +1,5 @@
 import { submissionService } from '@/server/services/submission'
+import { toErrorLike } from '@/server/utils/error'
 import { submissionSchema } from '@/utils/schemas/submission'
 import { rateLimit } from '@/server/utils/rate-limit'
 import { verifyCaptcha } from '@/server/utils/captcha'
@@ -50,10 +51,11 @@ export default defineEventHandler(async (event) => {
             message: 'Submission successful',
             data: { id: submission.id },
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Internal Server Error',
+            statusMessage: failure.message || 'Internal Server Error',
         })
     }
 })

@@ -5,13 +5,13 @@ import type { CommercialConfig } from '~/utils/shared/commercial'
 export default defineEventHandler(async () => {
     const rawValue = await getSetting(SettingKey.COMMERCIAL_SPONSORSHIP)
 
-    let donationLinks = []
-    let socialLinks = []
+    let donationLinks: CommercialConfig['donationLinks'] = []
+    let socialLinks: CommercialConfig['socialLinks'] = []
     let enabled = true
 
     if (rawValue) {
         try {
-            const config = typeof rawValue === 'string' ? JSON.parse(rawValue) : rawValue
+            const config = (typeof rawValue === 'string' ? JSON.parse(rawValue) : rawValue) as Partial<CommercialConfig>
             donationLinks = config.donationLinks || []
             socialLinks = config.socialLinks || []
             enabled = config.enabled !== false

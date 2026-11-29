@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { toErrorLike } from '@/server/utils/error'
 import {
     validateWebhookRequest,
     buildSignaturePayload,
@@ -163,11 +164,12 @@ async function executeTasks(source: string) {
                 aiMediaCompensation: result.aiMediaCompensation,
             },
         }
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const failure = toErrorLike(err)
         logger.error('[TasksWebhook] Task execution failed:', err)
         throw createError({
             statusCode: 500,
-            statusMessage: err.message || 'Internal Task Error',
+            statusMessage: failure.message || 'Internal Task Error',
         })
     }
 }

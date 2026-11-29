@@ -1,4 +1,5 @@
 import { runRoutineMaintenanceTasks } from '@/server/services/task'
+import { toErrorLike } from '@/server/utils/error'
 import logger from '@/server/utils/logger'
 
 /**
@@ -33,11 +34,12 @@ export default defineEventHandler(async (event) => {
             friendLinksChecked: result.friendLinksChecked,
             aiMediaCompensation: result.aiMediaCompensation,
         }
-    } catch (err: any) {
+    } catch (err: unknown) {
+        const failure = toErrorLike(err)
         logger.error('[CloudflareScheduled] Execution failed:', err)
         throw createError({
             statusCode: 500,
-            statusMessage: err.message || 'Internal Task Error',
+            statusMessage: failure.message || 'Internal Task Error',
         })
     }
 })

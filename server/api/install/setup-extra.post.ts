@@ -1,4 +1,5 @@
 import { isSystemInstalled, saveExtraConfig } from '~/server/services/installation'
+import { toErrorLike } from '@/server/utils/error'
 import { extraConfigSchema } from '~/utils/schemas/install'
 
 /**
@@ -38,11 +39,12 @@ export default defineEventHandler(async (event) => {
                 success: true,
             },
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         logger.error('Failed to save extra configuration:', error)
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Failed to save extra configuration',
+            statusMessage: failure.message || 'Failed to save extra configuration',
         })
     }
 })

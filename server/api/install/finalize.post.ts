@@ -1,4 +1,5 @@
 import { isSystemInstalled, markSystemInstalled } from '~/server/services/installation'
+import { toErrorLike } from '@/server/utils/error'
 
 /**
  * 完成安装
@@ -28,11 +29,12 @@ export default defineEventHandler(async () => {
                 message: 'Please set MOMEI_INSTALLED=true in your environment variables to prevent reinstallation',
             },
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         logger.error('Failed to finalize installation:', error)
         throw createError({
             statusCode: 500,
-            statusMessage: error.message || 'Failed to finalize installation',
+            statusMessage: failure.message || 'Failed to finalize installation',
         })
     }
 })

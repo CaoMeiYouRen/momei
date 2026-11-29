@@ -1,4 +1,5 @@
 import { requireAdmin } from '@/server/utils/permission'
+import { toErrorLike } from '@/server/utils/error'
 import { probeRemoteAudio } from '@/server/utils/audio'
 import { audioProbeQuerySchema } from '@/utils/schemas/audio'
 
@@ -16,10 +17,11 @@ export default defineEventHandler(async (event) => {
             code: 200,
             data: metadata,
         }
-    } catch (error: any) {
+    } catch (error: unknown) {
+        const failure = toErrorLike(error)
         throw createError({
             statusCode: 400,
-            statusMessage: error.message || 'Failed to probe audio metadata',
+            statusMessage: failure.message || 'Failed to probe audio metadata',
         })
     }
 })
