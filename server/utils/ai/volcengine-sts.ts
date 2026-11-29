@@ -37,7 +37,7 @@ export async function requestVolcengineJWTToken(
         throw createError({
             statusCode: 502,
             message: payload && typeof payload === 'object' && 'message' in payload
-                ? String(payload.message)
+                ? String((payload as { message?: unknown }).message)
                 : `Failed to request Volcengine temporary JWT token${context ? ` for ${context}` : ''}`,
         })
     }

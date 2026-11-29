@@ -308,10 +308,10 @@ export class VolcengineTTSProvider implements Partial<AIProvider> {
                     }
 
                     if (packet.event === 363 && packet.payload && typeof packet.payload === 'object') {
-                        const payloadObj = packet.payload as Record<string, any>
-                        const audioUrl = payloadObj?.meta_info?.audio_url
+                        const payloadObj = packet.payload as { meta_info?: { audio_url?: string } }
+                        const audioUrl = payloadObj.meta_info?.audio_url
                         if (audioUrl) {
-                            logger.info(`[VolcengineTTS] Podcast generated audio_url: ${String(audioUrl)}`)
+                            logger.info(`[VolcengineTTS] Podcast generated audio_url: ${audioUrl}`)
                         }
                         return
                     }

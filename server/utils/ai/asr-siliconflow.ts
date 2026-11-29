@@ -1,6 +1,18 @@
 import { stripTrailingSlash } from '@/utils/shared/url'
 import type { AIProvider, TranscribeOptions, TranscribeResponse } from '@/types/ai'
 
+interface SiliconFlowAsrResponse {
+    text?: string
+    duration?: number
+}
+
+interface SiliconFlowErrorLike {
+    statusCode?: number
+    response?: { status?: number }
+    data?: unknown
+    message?: string
+}
+
 export class SiliconFlowASRProvider implements Partial<AIProvider> {
     name = 'siliconflow'
     private apiKey: string
@@ -38,7 +50,7 @@ export class SiliconFlowASRProvider implements Partial<AIProvider> {
         }
 
         try {
-            const response = await $fetch<any>(`${this.endpoint}/audio/transcriptions`, {
+            const response = await $fetch<SiliconFlowAsrResponse>(`${this.endpoint}/audio/transcriptions`, {
                 method: 'POST',
                 headers: {
                     Authorization: `Bearer ${this.apiKey}`,
@@ -47,18 +59,19 @@ export class SiliconFlowASRProvider implements Partial<AIProvider> {
             })
 
             return {
-                text: response.text,
+                text: response.text ?? '',
                 language: normalizedLang || 'auto',
-                duration: response.duration || 0,
+                duration: response.duration ?? 0,
                 confidence: 1.0,
                 usage: {
-                    audioSeconds: response.duration || 0,
+                    audioSeconds: response.duration ?? 0,
                 },
             }
-        } catch (error: any) {
-            const status = error.statusCode || error.response?.status || 500
-            const message = error.data?.error?.message || error.message || 'SiliconFlow ASR request failed'
-            const detail = error.data ? JSON.stringify(error.data) : ''
+        } catch (error: unknown) {
+            const failure = (error ?? {}) as SiliconFlowErrorLike
+            const status = failure.statusCode || failure.response?.status || 500
+            const message = failure.message || 'SiliconFlow ASR request failed'
+            const detail = failure.data ? JSON.stringify(failure.data) : ''
 
             console.error('[ASR-SiliconFlow] Error Response:', detail)
 

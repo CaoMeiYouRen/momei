@@ -30,10 +30,26 @@ interface VolcenginePacketBase {
     messageTypeFlags: number
 }
 
+interface VolcengineTranscriptItem {
+    text?: string
+    definite?: boolean
+}
+
+interface VolcengineResponseResult {
+    text?: string
+    utterances?: VolcengineTranscriptItem[]
+}
+
+export interface VolcengineResponseData {
+    result?: VolcengineResponseResult | VolcengineTranscriptItem[]
+    text?: string
+    audio_info?: { duration?: number }
+}
+
 interface VolcengineResponsePacket extends VolcenginePacketBase {
     type: 'response'
     sequence: number
-    data: any
+    data: VolcengineResponseData
     isFinal: boolean
 }
 
@@ -48,6 +64,25 @@ interface VolcengineUnknownPacket extends VolcenginePacketBase {
 }
 
 export type VolcengineServerPacket = VolcengineResponsePacket | VolcengineErrorPacket | VolcengineUnknownPacket
+
+export interface VolcengineFullClientRequestPayload {
+    user: { uid: string }
+    audio: {
+        format: string
+        codec: string
+        rate: number
+        bits: number
+        channel: number
+        language?: string
+    }
+    request: {
+        model_name: string
+        enable_itn: boolean
+        enable_punc: boolean
+        show_utterances: boolean
+        result_type: string
+    }
+}
 
 export function resolveVolcengineAudioConfig(mimeType = '') {
     const normalized = mimeType.toLowerCase()
@@ -133,7 +168,10 @@ export function parseVolcengineServerPacket(data: Buffer): VolcengineServerPacke
             type: 'response',
             sequence,
             messageTypeFlags,
-            data: decoded,
+            // 服务端负载是 JSON 解码结果；非对象（字符串 / Buffer / null）按空对象处理，避免下游类型逃逸。
+            data: (typeof decoded === 'object' && decoded !== null && !Buffer.isBuffer(decoded)
+                ? decoded
+                : {}),
             isFinal: messageTypeFlags === 0b0010 || messageTypeFlags === 0b0011,
         }
     }
@@ -166,17 +204,21 @@ export function parseVolcengineServerPacket(data: Buffer): VolcengineServerPacke
     }
 }
 
-export function extractVolcengineTranscript(payload: any) {
+export function extractVolcengineTranscript(payload: VolcengineResponseData | null | undefined) {
     if (!payload) {
         return ''
     }
 
-    if (typeof payload.result?.text === 'string') {
-        return payload.result.text
+    const { result } = payload
+
+    if (result && !Array.isArray(result) && typeof result.text === 'string') {
+        return result.text
     }
 
-    if (Array.isArray(payload.result)) {
-        const texts = payload.result.map((item: any) => item?.text).filter((text: any) => typeof text === 'string')
+    if (Array.isArray(result)) {
+        const texts = result
+            .map((item) => item?.text)
+            .filter((text): text is string => typeof text === 'string')
         return texts.join('')
     }
 
@@ -217,7 +259,7 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
         const resourceId = options.model || this.config.resourceId || this.model
         const { format, codec } = resolveVolcengineAudioConfig(options.mimeType)
 
-        const requestPayload: Record<string, any> = {
+        const requestPayload: VolcengineFullClientRequestPayload = {
             user: {
                 uid: randomUUID(),
             },
@@ -310,8 +352,9 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
                     finalText = text
                 }
 
-                const hasDefiniteUtterance = Array.isArray(packet.data?.result?.utterances)
-                    && packet.data.result.utterances.some((item: any) => item?.definite === true)
+                const hasDefiniteUtterance = Array.isArray(packet.data?.result)
+                    ? packet.data.result.some((item) => item?.definite === true)
+                    : Boolean(packet.data?.result?.utterances?.some((item) => item?.definite === true))
 
                 if (packet.isFinal || hasDefiniteUtterance) {
                     settle(() => {
@@ -319,10 +362,10 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
                         resolve({
                             text: finalText,
                             language: options.language || 'auto',
-                            duration: Number(packet.data?.audio_info?.duration || 0),
+                            duration: packet.data?.audio_info?.duration ?? 0,
                             confidence: 1,
                             usage: {
-                                audioSeconds: Number(packet.data?.audio_info?.duration || 0) / 1000,
+                                audioSeconds: (packet.data?.audio_info?.duration ?? 0) / 1000,
                             },
                         })
                     })

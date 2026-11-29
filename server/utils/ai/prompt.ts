@@ -147,9 +147,9 @@ export const AI_PROMPTS = {
 
 export function formatPrompt(
     template: string,
-    variables: Record<string, any>,
+    variables: Record<string, unknown>,
 ): string {
-    return template.replace(/\{\{(\w+)\}\}/g, (match, key) =>
+    return template.replace(/\{\{(\w+)\}\}/g, (match: string, key: string) =>
         Object.prototype.hasOwnProperty.call(variables, key)
             ? String(variables[key])
             : match,

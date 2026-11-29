@@ -6,6 +6,18 @@ import type { AIConfig, AIProvider, AIImageOptions, AIImageResponse } from '@/ty
  * Stable Diffusion WebUI API Provider 实现
  * 重点支持图像生成 (txt2img)
  */
+interface StableDiffusionResponse {
+    images?: string[]
+    info?: unknown
+}
+
+interface StableDiffusionErrorLike {
+    statusCode?: number
+    response?: { status?: number }
+    data?: { error?: string }
+    message?: string
+}
+
 export class StableDiffusionProvider implements AIProvider {
     name = 'stable-diffusion'
     private config: AIConfig
@@ -38,7 +50,7 @@ export class StableDiffusionProvider implements AIProvider {
         }
 
         try {
-            const response = await $fetch<any>(`${baseUrl}/sdapi/v1/txt2img`, {
+            const response = await $fetch<StableDiffusionResponse>(`${baseUrl}/sdapi/v1/txt2img`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -64,15 +76,16 @@ export class StableDiffusionProvider implements AIProvider {
             }
 
             return {
-                images: response.images.map((base64: string) => ({
+                images: response.images.map((base64) => ({
                     url: `data:image/png;base64,${base64}`,
                 })),
                 model: options.model || 'stable-diffusion',
-                raw: response.info ? JSON.parse(String(response.info)) : response,
+                raw: typeof response.info === 'string' && response.info.trim() ? JSON.parse(response.info) : response,
             }
-        } catch (error: any) {
-            const status = error.statusCode || error.response?.status || 500
-            const message = error.data?.error || error.message || 'Stable Diffusion API request failed'
+        } catch (error: unknown) {
+            const failure = (error ?? {}) as StableDiffusionErrorLike
+            const status = failure.statusCode || failure.response?.status || 500
+            const message = failure.data?.error || failure.message || 'Stable Diffusion API request failed'
 
             throw createError({
                 statusCode: status,
