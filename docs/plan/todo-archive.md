@@ -36,6 +36,18 @@
 
 ---
 
+## 第八十八阶段：质量滚动治理 VIII（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第八十八阶段 · 2026-11-28 ~ 2026-11-29
+-   **大条目清单与状态**: 1. 覆盖率第二十七批（3/3，[x]）；2. 静态规则债第八批（1/1，[x]，五切片 234 命中清零 + 机检断言）；3. 结构复用第五批（1/1，[x]，评估路径）；4. 回归入口与窗口治理（1/1，[x]）
+-   **提交清单**: `6aa0d690`（立项）；`15ba5089`（88.1.1）；`511acc20`（88.4.1）；`a73898c5` / `f738b528` / `f12e4840`（88.1.3 回补）；`c96665fe`（88.3.1 评估）；`ed949b63` / `09f56e8d` / `991e34eb` / `56f55825` / `8ae75fad` / `627a2220` / `6a008802` / `ceca8e0f`（88.2.1 五切片）；`9ecfe80f` / `75f44705`（复审返工与镜像同步）；`待提交`（归档提交）
+-   **质量门结果**: `pnpm lint` 0 error（10 root + 3 cli 既有 warning）、`lint:css` / `lint:md` / `typecheck` 通过；全量 `pnpm test` **669 文件通过 + 1 跳过 / 6,341 例通过 + 1 跳过**；`pnpm build` Exit 0；`test:perf:budget:strict` Pass；`governance:check:unsafe-member-access` **0 命中**（新增，weekly 必过步）；`docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` 与 `governance:check:{index,scripts}` 全绿
+-   **Review Gate 结论与轮次**: 独立审查三轮——R1 Reject（RG-B01 + W01~W10 + S01~S09）→ R2 Reject（RG-B02 四语镜像 + W01/W06/W07）→ **R3 Pass**；证据 `artifacts/review-gate/2026-11-29-phase88-independent-review{,-round2,-round3}.md` 与 `2026-11-29-phase88-fix-round1.md`
+-   **未覆盖边界**: ① `.vue` 不适用 typed 规则、`packages/*` 非 type-aware、`lib/`+`types/` 仍 4 处命中，规则仍 `[0]`；② `docs:check:source-of-truth` 未接入 PR CI / release required，复发通道仍开；③ `archive/index.md` 自述数字无门禁校验；④ CWV 首页基线为外链不可达水位，门禁对该路由近乎失效；⑤ 复审 suggest（RG-S01/S02/S03/S08/S09）与 performance 分数入门禁未处理；⑥ `TTSTaskPayload` 索引签名为历史负载折衷，未引入 Zod 校验
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-88.md)
+
 ## 第八十七阶段：性能 CWV、包体与文档治理（已审计归档）
 
 > **归档块模型**: v1

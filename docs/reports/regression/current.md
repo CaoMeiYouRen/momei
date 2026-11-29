@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-11-29 -->
+## 2026-11-29 第八十八阶段收口（人工回填）
+
+- 执行入口: `pnpm lint`（0 error）/ `lint:css` / `lint:md` / `typecheck` / 全量 `pnpm test` / `pnpm build` / `test:perf:budget:strict` / `governance:check:unsafe-member-access`（新增）/ `docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` / `governance:check:{index,scripts}`
+- 证据 artifact: `../../../artifacts/review-gate/2026-11-29-phase88-independent-review{,-round2,-round3}.md`、`../../../artifacts/review-gate/2026-11-29-phase88-fix-round1.md`、`../../../artifacts/review-gate/2026-11-28-phase88-item1.3-close.md`
+- 结果摘要: **Pass**。全量测试 **669 文件通过 + 1 跳过 / 6,341 例通过 + 1 跳过**；同源 statements **88.80%**（35,640 / 40,132，较八十六阶段 +334 条）；`no-unsafe-member-access` 累计 **234 命中清零**，`governance:check:unsafe-member-access` 断言 0 命中；`test:perf:budget:strict` Pass；`pnpm build` Exit 0；docs 六项与 governance 两项全绿
+- 性能/包体: `coreEntryJs` 294.43 / 310KB、`maxAsync` 93.18 / 100KB、`maxShared` 183.80 / 192KB、`keyCss` 10.91 / 16KB（沿用八十七阶段重定标，本阶段无新增预算变更）；duplicate 实测 37 clones / 545 行 / 0.31%
+- 回归窗口: **8 条记录 / 100 行**（`assessRegressionLogWindow` 计入说明节 `entryCount=8`，已达 `maxEntries=8` 上限）；下一阶段收口前须先归档最旧记录
+- Review Gate: 独立审查三轮——R1 Reject（RG-B01 + W01~W10 + S01~S09）→ R2 Reject（RG-B02 四语镜像）→ **R3 Pass**（blocker 0）
+- 未覆盖边界: `.vue` / `packages/*` / `lib/` / `types/` 不在 typed 规则断言面；`docs:check:source-of-truth` 未接 PR CI；CWV 首页基线为外链不可达水位（门禁对该路由近乎失效，需 CI 重采）；复审 suggest 与 performance 分数入门禁未处理
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-11-29 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-11-27 -->
 ## 2026-11-27 第八十七阶段收口（人工回填）
 
