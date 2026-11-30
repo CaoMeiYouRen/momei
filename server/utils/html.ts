@@ -27,6 +27,21 @@ interface HtmlToPlainTextOptions {
 
 export { plainTextToHtml, sanitizeHtmlToText }
 
+const HTML_ESCAPE_MAP: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    '\'': '&#39;',
+}
+
+/**
+ * 转义 HTML 文本，用于把用户输入拼进邮件 HTML 模板。
+ */
+export function escapeHtml(value: string) {
+    return value.replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char] || char)
+}
+
 /**
  * 将 HTML 转换为纯文本（用于邮件摘要等场景）。
  */
