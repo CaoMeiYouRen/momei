@@ -228,10 +228,7 @@ describe('UploadService', () => {
             // normalizePrefix('//uploads//') -> 'uploads/'
             // normalizePrefix('/root/') -> 'root/'
             // 结果拼接: 'root/' + 'uploads/' + timestamp + ...
-            // 注意: 这里的拼接会导致中间有两个斜杠 (root/uploads//...)，
-            // 除非 buildUploadObjectKey 内部对拼接结果做了进一步处理，
-            // 但根据代码 `${bucketPrefix}${prefix}${timestamp}...`，确实会有双斜杠。
-            expect(result).toMatch(/^root\/uploads\/\/\d{17}-[a-z0-9]{7}\.txt$/)
+            expect(result).toMatch(/^root\/uploads\/\d{17}-[a-z0-9]{7}\.txt$/)
         })
 
         it('should preserve file extension', () => {
@@ -250,6 +247,36 @@ describe('UploadService', () => {
             })
 
             expect(result).toMatch(/^bin\/\d{17}-[a-z0-9]{7}$/)
+        })
+
+        it('should reject directory traversal in prefix', () => {
+            expect(() => buildUploadObjectKey({
+                prefix: '../',
+                originalFilename: 'cover.png',
+            })).toThrow('非法的上传路径前缀')
+
+            expect(() => buildUploadObjectKey({
+                prefix: 'images/../../server/',
+                originalFilename: 'cover.png',
+            })).toThrow('非法的上传路径前缀')
+        })
+
+        it('should reject dangerous extensions even when file types are unrestricted', () => {
+            expect(() => validateUploadPayload({
+                type: UploadType.FILE,
+                size: 1024,
+                contentType: 'text/html',
+                filename: 'evil.html',
+                settings: {},
+            })).toThrow('文件类型不被允许')
+
+            expect(() => validateUploadPayload({
+                type: UploadType.FILE,
+                size: 1024,
+                contentType: 'application/javascript',
+                filename: 'evil.js',
+                settings: { allowed_file_types: '*' },
+            })).toThrow('文件类型不被允许')
         })
 
         it('should prevent directory traversal in original filename', () => {

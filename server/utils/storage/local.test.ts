@@ -86,6 +86,19 @@ describe('LocalStorage', () => {
         expect(fs.mkdir).toHaveBeenCalledWith(expect.stringContaining(path.join('public/uploads', 'sub/dir')), { recursive: true })
     })
 
+    it('should reject filename escaping the storage base directory', async () => {
+        const storage = new LocalStorage(mockEnv)
+
+        vi.mocked(fs.statfs).mockResolvedValue({
+            bavail: 1000,
+            bsize: 1024 * 1024,
+        } as any)
+
+        await expect(storage.upload(Buffer.from(''), '../evil.jpg', 'image/jpeg'))
+            .rejects.toThrow('非法的上传文件路径')
+        expect(fs.writeFile).not.toHaveBeenCalled()
+    })
+
     it('should support absolute URL for static/dynamic separation', async () => {
         const absoluteEnv = {
             ...mockEnv,

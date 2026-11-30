@@ -6,7 +6,7 @@ import { splitAndNormalizeStringList } from '@/utils/shared/string-list'
 import { normalizeDurationSeconds } from '@/utils/shared/duration'
 import { joinBaseUrlAndPath } from '@/utils/shared/url'
 import { resolveUploadSizeSetting } from '@/utils/shared/upload-size'
-import { fetchWithoutBrotli } from '@/server/utils/fetch'
+import { safeFetchOutbound } from '@/server/utils/ssrf'
 import { limiterStorage } from '@/server/database/storage'
 import { getSettings } from '~/server/services/setting'
 import { SettingKey } from '~/types/setting'
@@ -19,6 +19,109 @@ const UPLOAD_TYPE_DIRECTORIES: Record<UploadType, string> = {
     [UploadType.IMAGE]: 'image',
     [UploadType.AUDIO]: 'audio',
     [UploadType.FILE]: 'file',
+}
+
+/**
+ * 无论如何配置都必须拒绝的扩展名。
+ *
+ * 这些扩展名在 Web 根目录下可能被浏览器当作文档执行（HTML/SVG/JS），
+ * 或在服务器端被解释器执行（PHP/JSP/ASP/Shell 等）。当前上传目录默认
+ * 位于 public 下，必须从源头阻断“上传即可执行”的链路。
+ */
+const DANGEROUS_UPLOAD_EXTENSIONS = new Set([
+    '.html',
+    '.htm',
+    '.xhtml',
+    '.shtml',
+    '.svg',
+    '.svgz',
+    '.js',
+    '.mjs',
+    '.cjs',
+    '.jsx',
+    '.ts',
+    '.tsx',
+    '.php',
+    '.phtml',
+    '.php3',
+    '.php4',
+    '.php5',
+    '.pht',
+    '.jsp',
+    '.jspx',
+    '.asp',
+    '.aspx',
+    '.ashx',
+    '.asmx',
+    '.sh',
+    '.bash',
+    '.zsh',
+    '.ps1',
+    '.bat',
+    '.cmd',
+    '.exe',
+    '.dll',
+    '.so',
+    '.dylib',
+    '.jar',
+    '.war',
+    '.class',
+    '.htaccess',
+    '.htpasswd',
+    '.env',
+    '.ini',
+    '.conf',
+    '.wasm',
+])
+
+const IMAGE_UPLOAD_EXTENSIONS = new Set([
+    '.jpg',
+    '.jpeg',
+    '.png',
+    '.gif',
+    '.webp',
+    '.avif',
+    '.bmp',
+    '.tif',
+    '.tiff',
+    '.ico',
+    '.heic',
+    '.heif',
+    '.jfif',
+    '.apng',
+])
+
+const AUDIO_UPLOAD_EXTENSIONS = new Set([
+    '.mp3',
+    '.m4a',
+    '.aac',
+    '.wav',
+    '.ogg',
+    '.oga',
+    '.opus',
+    '.flac',
+    '.webm',
+    '.weba',
+])
+
+function assertSafeUploadExtension(filename: string | undefined, type: UploadType) {
+    const extension = path.extname(filename || '').toLowerCase()
+
+    if (!extension) {
+        return
+    }
+
+    if (DANGEROUS_UPLOAD_EXTENSIONS.has(extension)) {
+        throw createError({ statusCode: 400, statusMessage: '文件类型不被允许' })
+    }
+
+    if (type === UploadType.IMAGE && !IMAGE_UPLOAD_EXTENSIONS.has(extension)) {
+        throw createError({ statusCode: 400, statusMessage: '仅支持图片上传' })
+    }
+
+    if (type === UploadType.AUDIO && !AUDIO_UPLOAD_EXTENSIONS.has(extension)) {
+        throw createError({ statusCode: 400, statusMessage: '仅支持音频上传' })
+    }
 }
 
 export interface UploadOptions {
@@ -95,18 +198,41 @@ const COMMON_UPLOAD_SETTING_KEYS = [
 /**
  * 统一化路径前缀：去除反斜杠、首部斜杠，确保以 '/' 结尾。
  * 输入为空时返回空字符串，便于上层拼接时不产生多余斜杠。
+ *
+ * 安全约束：拒绝 `.` / `..` 路径段与非白名单字符，防止对象 key / 本地路径穿越。
  */
 function normalizePrefix(prefix?: string) {
     if (!prefix) {
         return ''
     }
 
-    const normalized = prefix.replace(/\\/g, '/').trim().replace(/^\/+/, '')
+    const normalized = prefix.replace(/\\/g, '/').trim()
     if (!normalized) {
         return ''
     }
 
-    return normalized.endsWith('/') ? normalized : `${normalized}/`
+    if (!/^[\p{L}\p{N}._\-/]+$/u.test(normalized)) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: '非法的上传路径前缀',
+        })
+    }
+
+    const segments = normalized.split('/').filter(Boolean)
+
+    if (segments.some((segment) => segment === '.' || segment === '..')) {
+        throw createError({
+            statusCode: 400,
+            statusMessage: '非法的上传路径前缀',
+        })
+    }
+
+    const safePrefix = segments.join('/')
+    if (!safePrefix) {
+        return ''
+    }
+
+    return `${safePrefix}/`
 }
 
 /**
@@ -420,6 +546,8 @@ export function validateUploadPayload(input: {
         throw createError({ statusCode: 400, statusMessage: '仅支持音频上传' })
     }
 
+    assertSafeUploadExtension(filename, type)
+
     const allowedFileTypes = parseAllowedFileTypes(settings)
     if (!isAllowedUploadFileType({
         allowedFileTypes,
@@ -536,7 +664,7 @@ export async function uploadFromUrl(url: string, prefix: string, userId: string,
     const storage = getFileStorage(normalizedStorageType, env)
     // 使用原生 fetch 以避免 ofetch 在读取 body 前无法拦截 br 响应；
     // 这里不保留 ofetch 的 GET 自动重试，失败会由 AI 任务状态记录。
-    const response = await fetchWithoutBrotli(url)
+    const response = await safeFetchOutbound(url)
     if (!response.ok) {
         throw createError({ statusCode: 502, statusMessage: `下载远程文件失败: HTTP ${response.status}` })
     }

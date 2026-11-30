@@ -79,7 +79,17 @@ export class LocalStorage implements Storage {
 
         // 4. 持久化文件
         // 这里的 filename 可能包含子路径 (如 'file/20240101-abc.jpg')
-        const fullPath = path.join(absoluteBaseDir, filename)
+        const fullPath = path.resolve(absoluteBaseDir, filename)
+        const baseDirWithSeparator = `${path.resolve(absoluteBaseDir)}${path.sep}`
+
+        // 纵深防御：即使上游 prefix 清洗出现回归，也不允许写出存储根目录。
+        if (!fullPath.startsWith(baseDirWithSeparator)) {
+            throw createError({
+                statusCode: 400,
+                statusMessage: '非法的上传文件路径',
+            })
+        }
+
         const dir = path.dirname(fullPath)
 
         // 确保子目录存在
