@@ -33,6 +33,9 @@ const NON_RECORD_HEADINGS = new Set([
     '当前窗口与索引',
     '维护规则',
     '归档规则',
+    // `docs/reports/regression/current.md` 的固定说明节不是一条活动记录；此前未登记会把
+    // 8 条真实记录判成 9 条超限，使「窗口是否已满」的结论依赖说明节是否存在。
+    '说明',
 ])
 
 function createPnpmStep(label, script, options = {}) {

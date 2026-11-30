@@ -77,6 +77,7 @@ describe('run-periodic-regression', () => {
     it('marks regression-log as archive-required once the activity window exceeds limits', () => {
         const content = [
             '# 回归日志',
+            '## 说明',
             '## 当前窗口与索引',
             '## 维护规则',
             '## 归档规则',
@@ -92,6 +93,21 @@ describe('run-periodic-regression', () => {
             expect.stringContaining(`超过 ${LOG_WINDOW_LIMITS.maxEntries} 条窗口`),
             expect.stringContaining(`超过 ${LOG_WINDOW_LIMITS.maxLines} 行窗口`),
         ]))
+    })
+
+    it('does not count the fixed 说明 section as an activity record', () => {
+        const content = [
+            '# 回归日志',
+            '## 说明',
+            ...Array.from({ length: LOG_WINDOW_LIMITS.maxEntries }, (_, index) => `## 记录 ${index + 1}`),
+        ].join('\n')
+
+        const logHealth = assessRegressionLogWindow(content)
+
+        // 说明节只是窗口的固定说明，不是一条活动记录；计入会把满窗口误判为超限。
+        expect(logHealth.entryCount).toBe(LOG_WINDOW_LIMITS.maxEntries)
+        expect(logHealth.shouldArchive).toBe(false)
+        expect(logHealth.recordHeadings).not.toContain('说明')
     })
 
     it('treats archive overflow as a phase-close blocker but only warning for weekly cadence', () => {

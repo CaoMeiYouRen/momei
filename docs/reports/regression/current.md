@@ -17,7 +17,7 @@
 - 证据 artifact: `../../../artifacts/review-gate/2026-11-29-phase88-independent-review{,-round2,-round3}.md`、`../../../artifacts/review-gate/2026-11-29-phase88-fix-round1.md`、`../../../artifacts/review-gate/2026-11-28-phase88-item1.3-close.md`
 - 结果摘要: **Pass**。全量测试 **669 文件通过 + 1 跳过 / 6,341 例通过 + 1 跳过**；同源 statements **88.80%**（35,640 / 40,132，较八十六阶段 +334 条）；`no-unsafe-member-access` 累计 **234 命中清零**，`governance:check:unsafe-member-access` 断言 0 命中；`test:perf:budget:strict` Pass；`pnpm build` Exit 0；docs 六项与 governance 两项全绿
 - 性能/包体: `coreEntryJs` 294.43 / 310KB、`maxAsync` 93.18 / 100KB、`maxShared` 183.80 / 192KB、`keyCss` 10.91 / 16KB（沿用八十七阶段重定标，本阶段无新增预算变更）；duplicate 实测 37 clones / 545 行 / 0.31%
-- 回归窗口: **8 条记录 / 100 行**（`assessRegressionLogWindow` 计入说明节 `entryCount=8`，已达 `maxEntries=8` 上限）；下一阶段收口前须先归档最旧记录
+- 回归窗口: **8 条记录 / 100 行**（`assessRegressionLogWindow` 计入说明节 `entryCount=8`，已达 `maxEntries=8` 上限）；下一阶段收口前须先归档最旧记录（2026-12-01 口径修复后说明节不再计入，本条按新口径复算为 `entryCount=7`）
 - Review Gate: 独立审查三轮——R1 Reject（RG-B01 + W01~W10 + S01~S09）→ R2 Reject（RG-B02 四语镜像）→ **R3 Pass**（blocker 0）
 - 未覆盖边界: `.vue` / `packages/*` / `lib/` / `types/` 不在 typed 规则断言面；`docs:check:source-of-truth` 未接 PR CI；CWV 首页基线为外链不可达水位（门禁对该路由近乎失效，需 CI 重采）；复审 suggest 与 performance 分数入门禁未处理
 
@@ -96,17 +96,4 @@
 - 未覆盖边界: 本机 `user-settings-dark` parity 头像数据态差异 3,199px / 0.247% 沿用既有处置；`user-workflow` 的 `commercial link thumbnails` 用例在负载下 flaky（重试通过），登记待 CI 观察。
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-24 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-23 -->
-## 2026-11-23 阶段收口前周期性回归（自动回填 + 收口复验）
-
-- 执行入口: `pnpm regression:phase-close`（首跑）→ 按 required 命令逐项复验
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-23-phase-close-regression.md` / `.json`；收口逐项映射 `../../../artifacts/review-gate/2026-11-23-phase82-close.md`
-- 结果摘要: 首跑在 `test:coverage` 被既有并发 flake `pages/submit.test.ts` 阻断（该文件孤立复跑 6/6 通过）；按 required 命令逐项复验后 **Pass**（blocker=0）。
-- 已执行验证: test:coverage=EXIT 0（645 文件 / 6,125 例通过 + 1 跳过，statements 87.27%）；release:check:full=12/13（仅 `docs:check:source-of-truth` 待四语 roadmap 镜像同步，本归档提交修复；其余 lint / lint:i18n / lint:css / lint:md / test / typecheck / security / build / E2E 全绿）；docs:check:i18n / line-count / planning-docs=PASS；test:perf:budget:strict=PASS（coreEntryJs 291.64KB / 335KB、keyCss 60.21KB / 62KB）；duplicate-code:check:strict=PASS（0.32%）；review-gate:generate:check=PASS
-- 回归窗口: 本窗口并入 2026-11-23 近线记录，归档判定=窗口健康。
-- Review Gate: `Pass`（首跑 flake 已孤立证伪，coverage 以干净全量跑为裁决）
-- 未覆盖边界: 本机 parity 82/83（`user-settings-dark` 头像数据态，CI 裁决）；本机 3001 端口被外部占用，E2E / 视觉以 `E2E_PORT=3015` / `E2E_INSTALLATION_PORT=3016` 运行
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-23 -->
 
