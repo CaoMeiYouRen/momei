@@ -50,6 +50,7 @@
 -   **权限**: `admin` (All), `author` (Own).
 -   **列表列**: 标题, 作者, 状态 (Published/Draft/Pending), 分类, 时间, 浏览量.
 -   **操作**: 新建, 编辑, 删除, 预览.
+-   **状态流转约束**: 普通作者的 `published` / `scheduled` 请求统一转为 `pending` 审核；仅 `admin` 可直接发布或设置定时发布。作者不能通过定时任务绕过审核。
 
 ### 3.3 分类/标签管理 (`/admin/categories`, `/admin/tags`)
 

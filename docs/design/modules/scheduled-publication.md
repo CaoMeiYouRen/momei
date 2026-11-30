@@ -44,7 +44,17 @@
 - 可通过 `FRIEND_LINKS_CHECK_CRON` 覆盖
 - 仍会受到友链服务内部的最小巡检间隔和失败退避窗口约束
 
-### 2.3 Serverless 触发
+### 2.3 发布与审核约束
+
+定时发布不绕开文章审核流程：
+
+-   普通作者提交 `published` 或 `scheduled` 时，服务层统一落为 `pending`，不会写入未来的 `publishedAt`；
+-   `scheduled` 只能由管理员设置，或由管理员在审核后通过状态管理入口进入；
+-   任务引擎只扫描已经处于 `scheduled` 且到达 `publishedAt` 的文章，不重新判断作者角色。
+
+因此，作者无法通过“先设置未来发布时间”绕过管理员审核直接上线。
+
+### 2.4 Serverless 触发
 
 当前项目已正式支持一类 Serverless 触发方式，并保留一条 Cloudflare 实验入口：
 

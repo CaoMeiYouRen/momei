@@ -42,7 +42,7 @@
         "tags": ["Tag1", "Tag2"], // (可选) 自动创建不存在的标签
         "categoryId": "cid_...", // (可选)
         "language": "zh-CN", // (可选) 默认 zh-CN
-        "status": "published", // (可选) 默认为 pending, 除非 api key 用户是 admin/author 且策略允许
+        "status": "published", // (可选) 默认为 pending；普通作者的 published/scheduled 会转为 pending，仅 admin 可直接发布或定时发布
         "coverImage": "https://..." // (可选)
     }
     ```
