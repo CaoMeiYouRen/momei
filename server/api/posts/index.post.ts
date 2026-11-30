@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { createPostSchema } from '@/utils/schemas/post'
 import { createPostService } from '@/server/services/post'
 import { isAdmin } from '@/utils/shared/roles'
@@ -11,7 +12,7 @@ export default defineEventHandler(async (event) => {
     const post = await createPostService(body, user.id, {
         isAdmin: isAdmin(user.role),
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })

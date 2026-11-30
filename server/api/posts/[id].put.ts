@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { updatePostSchema } from '@/utils/schemas/post'
 import { updatePostService } from '@/server/services/post'
 import { success } from '@/server/utils/response'
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
         isAdmin: isAdmin(session.user.role),
         currentUserId: session.user.id,
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })

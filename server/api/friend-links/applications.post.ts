@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { friendLinkService } from '@/server/services/friend-link'
 import { rateLimit } from '@/server/utils/rate-limit'
 import { success } from '@/server/utils/response'
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const ip = getRequestIP(event, { xForwardedFor: true })
+    const ip = resolveRequestIp(event)
     const userAgent = getRequestHeader(event, 'user-agent')
     const applicantId = event.context.user?.id || null
     const { captchaToken, ...data } = result.data

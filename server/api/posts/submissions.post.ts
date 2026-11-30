@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { submissionService } from '@/server/services/submission'
 import { toErrorLike } from '@/server/utils/error'
 import { submissionSchema } from '@/utils/schemas/submission'
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
     const { captchaToken, ...data } = result.data
 
     // 2. 获取 IP 和 User Agent
-    const ip = getRequestIP(event, { xForwardedFor: true })
+    const ip = resolveRequestIp(event)
     const userAgent = getRequestHeader(event, 'user-agent')
 
     // 3. 验证验证码

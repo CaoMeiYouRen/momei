@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { benefitWaitlistService } from '@/server/services/benefit-waitlist'
 import { toErrorLike } from '@/server/utils/error'
 import { benefitWaitlistSchema } from '@/utils/schemas/benefit-waitlist'
@@ -16,7 +17,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const ip = getRequestIP(event, { xForwardedFor: true })
+    const ip = resolveRequestIp(event)
     const userAgent = getRequestHeader(event, 'user-agent')
 
     try {

@@ -15,6 +15,11 @@ vi.mock('@/server/utils/rate-limit', () => ({
 const readValidatedBodyMock = vi.fn()
 const getRequestIPMock = vi.fn()
 const getRequestHeaderMock = vi.fn()
+const resolveRequestIpMock = vi.hoisted(() => vi.fn())
+
+vi.mock('@/server/utils/request-ip', () => ({
+    resolveRequestIp: resolveRequestIpMock,
+}))
 
 vi.stubGlobal('readValidatedBody', readValidatedBodyMock)
 vi.stubGlobal('getRequestIP', getRequestIPMock)
@@ -32,6 +37,7 @@ describe('POST /api/benefits/waitlist', () => {
             },
         })
         getRequestIPMock.mockReturnValue('127.0.0.1')
+        resolveRequestIpMock.mockReturnValue('127.0.0.1')
         getRequestHeaderMock.mockReturnValue('vitest')
         vi.mocked(benefitWaitlistService.addToWaitlist).mockResolvedValue({
             id: 'test-id-1',
