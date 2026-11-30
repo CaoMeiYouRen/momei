@@ -32,6 +32,19 @@
 -   **权限最小化**: 严格区分角色权限。由于用户可能拥有多个角色（以逗号分隔），严禁使用 `role === 'admin'` 等判等逻辑。必须使用 `hasRole(role, 'admin')` 或 `isAdmin(role)` 等工具函数进行包含性校验。
 -   **密码安全**: 严禁在数据库中存储明文密码。使用 Better-Auth 默认的安全哈希机制。
 
+### 1.1 实现约束 (Implementation Guardrails)
+
+以下约束由代码实现兜底，评审与新增接口时必须保持：
+
+-   **安装接口**：`/api/install/*`（`status` 除外）必须经过安装守卫；支持 `MOMEI_INSTALL_TOKEN`，未配置时默认仅允许回环/私网来源，公网安装必须显式开启 `MOMEI_ALLOW_PUBLIC_INSTALL`。禁止恢复“首个注册用户自动成为管理员”的隐式提权。
+-   **来源 IP 与限流**：限流 key 必须只包含 pathname，不得包含 query string；只有 `TRUST_PROXY=true` 时才读取 `X-Forwarded-For`，且部署方必须保证反向代理覆盖该请求头。
+-   **上传**：上传路径前缀必须拒绝 `.` / `..`；危险扩展名（HTML/SVG/JS/PHP/Shell 等）始终拒绝；本地存储写入前必须校验最终路径位于存储根目录内。
+-   **出站请求**：友链巡检、外部 Feed、AI 图片回源、音频探测与 Web Push 必须使用带 SSRF 校验的出站请求工具，拒绝私网/回环/链路本地/云元数据地址，并对重定向逐跳复检。
+-   **定时任务**：生产环境的 `/_scheduled` 与 `/api/tasks/run-scheduled` 必须配置 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN`，不得仅凭可伪造请求头触发。
+-   **评论**：评论读写前必须复用文章可见性校验；游客评论在配置验证码时必须校验验证码。
+-   **邮件**：把用户输入拼入邮件 HTML 前必须转义，禁止直接拼接昵称、正文或邮箱。
+-   **Demo / Test 模式**：生产环境默认禁用，需 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` 显式开启；生产 Demo 密码不得使用默认弱口令。
+
 ## 2. 数据安全 (Data Security)
 
 -   **输入校验**: 所有 API 输入必须使用 `zod` 或类似工具进行模式校验，严禁直接信任 `getQuery` 或 `readBody` 的结果。

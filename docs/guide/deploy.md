@@ -25,6 +25,8 @@
   - SQLite：`sqlite://database/momei.sqlite`
   - MySQL：`mysql://user:pass@host:3306/db`
   - PostgreSQL：`postgres://user:pass@host:5432/db`
+- **`MOMEI_INSTALL_TOKEN`**（推荐）: 安装接口令牌。公网域名安装时配置，安装请求需携带 `X-Install-Token`；未配置时默认只允许回环/私网来源安装。仅临时联调时才使用 `MOMEI_ALLOW_PUBLIC_INSTALL=true`。
+- **`TRUST_PROXY`**: 反向代理部署时设置为 `true`，并确保代理覆盖写入 `X-Forwarded-For`；否则限流与审计会按代理 IP 计算。
 
 ## 2. 生产推荐 (Level 2: Recommended)
 
@@ -100,6 +102,14 @@ psql "<DATABASE_URL>" -f database/postgres/init.sql
 说明：`WEBHOOK_TIMESTAMP_TOLERANCE` 仍保留在示例文件中，但现版本实现尚未读取它，Webhook 校验默认固定为 5 分钟容差。Vercel / Cloudflare / 手动 Webhook 入口统一执行文章 / 营销调度、AI 媒体超时补偿和友链巡检；自部署环境由主 Cron 负责文章 / 营销调度与 AI 媒体补偿，友链巡检由独立 Cron 执行，避免跟随 5 分钟主任务频率高频触发。
 
 非生产环境默认不注册这两组内置 Cron，避免本地开发直连远端数据库时周期性唤醒 compute；确需本地联调时再显式设置 `ENABLE_CRON_JOB=true`。统一定时入口只扫描超过超时阈值且长期无更新的图片生成 / 播客任务，并根据已持久化 checkpoint 决定补写结果、续跑处理或最终失败落点，不会在每次调度中盲目重生成；即使统一定时入口触发更频繁，友链服务也只探测已达到最小间隔且不处于失败冷却期的记录。
+
+### 2.6 反向代理与出站安全
+
+- **反向代理 / CDN**：设置 `TRUST_PROXY=true`，并确保代理覆盖写入 `X-Forwarded-For`（不要仅追加客户端传入值）。未开启时，限流和审计使用 socket 地址，多用户共享代理 IP 会互相挤占限流额度。
+- **安装入口**：公网域名安装时配置 `MOMEI_INSTALL_TOKEN`，安装请求携带 `X-Install-Token`；默认仅回环/私网可调用安装 API。安装完成后 `/api/install/*` 会自动拒绝（`status` 除外）。
+- **定时任务入口**：`/_scheduled` 与 `/api/tasks/run-scheduled` 在生产环境必须配置 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN`，不得仅依赖可伪造请求头。
+- **出站请求**：友链巡检、外部 Feed、AI 图片回源、音频探测与 Web Push 默认拒绝私网/回环/云元数据地址；确有内网抓取需求时才设置 `MOMEI_ALLOW_PRIVATE_OUTBOUND=true`。
+- **上传目录**：`/uploads/**` 已附加 `nosniff` 与 sandbox CSP；如使用反向代理直接托管上传目录，也应同步配置等价响应头。
 
 ## 3. 体验增强 (Level 3: Optional)
 

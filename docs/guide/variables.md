@@ -143,6 +143,21 @@
 | `NUXT_PUBLIC_AUTH_CAPTCHA_PROVIDER` | `captcha_provider` | 2 | none | 验证码提供商 |
 | `NUXT_PUBLIC_AUTH_CAPTCHA_SITE_KEY` | `captcha_site_key` | 2 | none | 验证码站点公钥 |
 | `AUTH_CAPTCHA_SECRET_KEY` | `captcha_secret_key` | 3 | password | 验证码密钥 (系统锁定) |
+| `MOMEI_INSTALL_TOKEN` | - | 3 | password | 安装接口令牌；配置后安装 API 必须携带 `X-Install-Token` 或 `?token=` |
+| `MOMEI_ALLOW_PUBLIC_INSTALL` | - | 3 | none | 是否允许公网来源执行安装，默认 `false`（仅回环/私网可安装） |
+| `TRUST_PROXY` | - | 3 | none | 是否信任反向代理传入的 `X-Forwarded-For` / `X-Real-IP`；默认 `false` |
+| `MOMEI_ALLOW_PRIVATE_OUTBOUND` | - | 3 | none | 是否允许服务端访问私网/回环地址；默认 `false`，用于阻断 SSRF |
+| `MOMEI_ALLOW_DEMO_IN_PRODUCTION` | - | 3 | none | 是否允许生产环境启用 Demo/Test 模式；默认 `false` |
+
+#### 2.4.1 部署与出站安全约束 (Deployment & Outbound Security)
+
+- **安装接口**：`/api/install/*`（`status` 除外）在安装完成前受访问守卫保护。配置 `MOMEI_INSTALL_TOKEN` 时必须携带 `X-Install-Token`；未配置时默认只允许回环/私网来源。只有显式设置 `MOMEI_ALLOW_PUBLIC_INSTALL=true` 才允许公网安装。
+- **反向代理**：仅在请求确实经过受信代理且代理会覆盖 `X-Forwarded-For` 时设置 `TRUST_PROXY=true`；否则客户端可伪造来源 IP 绕过限流。未开启时，限流与审计使用 socket 地址。
+- **限流**：限流桶按 pathname 计数，query string 不参与 key；`TRUST_PROXY` 决定来源 IP 的取值口径。
+- **上传**：上传路径前缀拒绝 `.` / `..` 与非白名单字符；HTML / SVG / JS / PHP / Shell 等危险扩展名始终拒绝；图片与音频另有扩展名白名单。
+- **出站请求**：友链巡检、外部 Feed、AI 图片回源、音频探测与 Web Push 统一经过 SSRF 校验，拒绝回环、私网、链路本地、CGNAT、组播与云元数据地址；确需访问内网时才开启 `MOMEI_ALLOW_PRIVATE_OUTBOUND`。
+- **定时任务**：生产环境访问 `/_scheduled` 或 `/api/tasks/run-scheduled` 必须配置 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` 之一。
+- **Demo / Test 模式**：生产环境默认禁用；必须显式设置 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` 才生效，且 Demo 密码不再提供默认值。
 
 ### 2.5 运维与视觉服务 (Operations)
 
