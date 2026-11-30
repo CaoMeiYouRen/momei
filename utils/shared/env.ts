@@ -65,31 +65,58 @@ export const ADMIN_USER_IDS = splitAndNormalizeStringList(process.env.ADMIN_USER
 })
 
 /**
+ * 安全运行模式配置
+ */
+const IS_PRODUCTION_RUNTIME = process.env.NODE_ENV === 'production'
+const ALLOW_UNSAFE_DEMO_IN_PRODUCTION = process.env.MOMEI_ALLOW_DEMO_IN_PRODUCTION === 'true'
+
+// 是否信任反向代理传入的 X-Forwarded-For / X-Real-IP。
+// 默认关闭，避免客户端伪造来源 IP 绕过限流与审计。
+export const TRUST_PROXY =
+    process.env.TRUST_PROXY === 'true'
+    || process.env.MOMEI_TRUST_PROXY === 'true'
+
+// 安装接口令牌；配置后安装 API 必须携带 X-Install-Token（或 ?token=）
+export const MOMEI_INSTALL_TOKEN = process.env.MOMEI_INSTALL_TOKEN || ''
+
+// 是否允许公网来源执行安装（不推荐；仅在无法配置安装令牌时临时使用）
+export const MOMEI_ALLOW_PUBLIC_INSTALL = process.env.MOMEI_ALLOW_PUBLIC_INSTALL === 'true'
+
+// 是否允许服务端向私网/回环地址发起出站请求（默认关闭，防止 SSRF）
+export const MOMEI_ALLOW_PRIVATE_OUTBOUND = process.env.MOMEI_ALLOW_PRIVATE_OUTBOUND === 'true'
+
+/**
  * Demo 模式配置
  */
-// 是否启用Demo模式
+// 是否启用Demo模式（生产环境必须显式 opt-in）
 export const DEMO_MODE =
-    process.env.NUXT_PUBLIC_DEMO_MODE === 'true'
-    || process.env.DEMO_MODE === 'true'
-    || import.meta.env.NUXT_PUBLIC_DEMO_MODE === 'true'
+    (
+        process.env.NUXT_PUBLIC_DEMO_MODE === 'true'
+        || process.env.DEMO_MODE === 'true'
+        || import.meta.env.NUXT_PUBLIC_DEMO_MODE === 'true'
+    )
+    && (!IS_PRODUCTION_RUNTIME || ALLOW_UNSAFE_DEMO_IN_PRODUCTION)
 
-// 是否启用测试模式
+// 是否启用测试模式（生产环境必须显式 opt-in）
 export const TEST_MODE =
-    process.env.NUXT_PUBLIC_TEST_MODE === 'true'
-    || process.env.TEST_MODE === 'true'
-    || process.env.NODE_ENV === 'test'
-    || !!process.env.VITEST
+    (
+        process.env.NUXT_PUBLIC_TEST_MODE === 'true'
+        || process.env.TEST_MODE === 'true'
+        || process.env.NODE_ENV === 'test'
+        || !!process.env.VITEST
+    )
+    && (!IS_PRODUCTION_RUNTIME || ALLOW_UNSAFE_DEMO_IN_PRODUCTION)
 
 // Demo账号邮箱
 export const DEMO_USER_EMAIL =
     process.env.NUXT_PUBLIC_DEMO_USER_EMAIL
     || process.env.DEMO_USER_EMAIL
     || 'admin@example.com'
-// Demo账号密码
+// Demo账号密码（生产环境不提供默认弱口令）
 export const DEMO_PASSWORD =
     process.env.NUXT_PUBLIC_DEMO_PASSWORD
     || process.env.DEMO_PASSWORD
-    || 'momei123456'
+    || (IS_PRODUCTION_RUNTIME ? '' : 'momei123456')
 
 /**
  * 数据库配置
