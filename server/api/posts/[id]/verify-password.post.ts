@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { dataSource } from '@/server/database'
 import { Post } from '@/server/entities/post'
 import { PostVisibility } from '@/types/post'
-import { verifyPassword } from '@/server/utils/password'
+import { verifyPasswordAsync } from '@/server/utils/password'
 import { rateLimit } from '@/server/utils/rate-limit'
 import { isSnowflakeId } from '@/utils/shared/validate'
 import { rememberUnlockedPost } from '@/server/utils/post-unlock'
@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
     }
 
     // 2. Hash Verification & 3. Constant-time comparison (inside verifyPassword)
-    if (!post.password || !verifyPassword(password, post.password)) {
+    if (!post.password || !(await verifyPasswordAsync(password, post.password))) {
         throw createError({ statusCode: 403, statusMessage: 'Incorrect password' })
     }
 

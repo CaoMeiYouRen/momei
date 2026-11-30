@@ -16,25 +16,37 @@ vi.mock('@/utils/shared/env', () => ({
     TEST_MODE: false,
 }))
 
-vi.stubGlobal('getRequestIP', vi.fn())
+vi.mock('@/server/utils/request-ip', () => ({
+    resolveRequestIp: vi.fn(),
+}))
 
 import { rateLimit } from './rate-limit'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 
 describe('rateLimit', () => {
     beforeEach(() => {
         vi.clearAllMocks()
     })
 
-    it('uses request ip and path to increment rate limit key', async () => {
-        vi.mocked(getRequestIP).mockReturnValue('127.0.0.1')
+    it('uses request ip and pathname to increment rate limit key', async () => {
+        vi.mocked(resolveRequestIp).mockReturnValue('127.0.0.1')
         incrementMock.mockResolvedValue(2)
 
         await expect(rateLimit({ path: '/api/demo' } as never, { window: 60, max: 3 })).resolves.toBeUndefined()
         expect(incrementMock).toHaveBeenCalledWith('ratelimit:127.0.0.1:/api/demo', 60)
     })
 
+    it('ignores query string when building the rate limit key', async () => {
+        vi.mocked(resolveRequestIp).mockReturnValue('127.0.0.1')
+        incrementMock.mockResolvedValue(1)
+
+        await rateLimit({ path: '/api/demo?x=random' } as never, { window: 60, max: 3 })
+
+        expect(incrementMock).toHaveBeenCalledWith('ratelimit:127.0.0.1:/api/demo', 60)
+    })
+
     it('falls back to unknown ip', async () => {
-        vi.mocked(getRequestIP).mockReturnValue(undefined)
+        vi.mocked(resolveRequestIp).mockReturnValue('unknown')
         incrementMock.mockResolvedValue(1)
 
         await rateLimit({ path: '/api/demo' } as never, { window: 60, max: 2 })
@@ -43,7 +55,7 @@ describe('rateLimit', () => {
     })
 
     it('throws 429 when count exceeds max', async () => {
-        vi.mocked(getRequestIP).mockReturnValue('127.0.0.1')
+        vi.mocked(resolveRequestIp).mockReturnValue('127.0.0.1')
         incrementMock.mockResolvedValue(5)
 
         await expect(rateLimit({ path: '/api/demo' } as never, { window: 60, max: 3 })).rejects.toMatchObject({

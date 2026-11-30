@@ -1,4 +1,5 @@
 import { detectRequestAuthLocale } from '@/server/utils/locale'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 
 let requestLoggerPromise: Promise<typeof import('@/server/utils/logger').default> | null = null
 
@@ -15,8 +16,9 @@ export default defineEventHandler(async (event) => {
 
     const startTime = Date.now()
     const method = event.method
-    const path = event.path
-    const ip = getRequestIP(event, { xForwardedFor: true }) || 'unknown'
+    // 只记录 pathname，避免把 query 中的 token / 敏感参数写入日志。
+    const path = (event.path || '/').split('?')[0] || '/'
+    const ip = resolveRequestIp(event)
     const userAgent = getHeader(event, 'user-agent') || ''
     const locale = detectRequestAuthLocale(event)
 

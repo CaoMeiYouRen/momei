@@ -1,5 +1,6 @@
 import { H3Event } from 'h3'
 import { TEST_MODE } from '@/utils/shared/env'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 
 interface RateLimitOptions {
     // 窗口时间，秒
@@ -14,8 +15,11 @@ export async function rateLimit(event: H3Event, options: RateLimitOptions) {
         return
     }
 
-    const ip = getRequestIP(event, { xForwardedFor: true }) || 'unknown'
-    const key = `ratelimit:${ip}:${event.path}`
+    const ip = resolveRequestIp(event)
+    // 限流桶必须按 pathname 计数，不能把 query string 计入 key，
+    // 否则攻击者可通过追加任意 query 参数无限绕过限流。
+    const pathname = (event.path || '/').split('?')[0] || '/'
+    const key = `ratelimit:${ip}:${pathname}`
     const { limiterStorage } = await import('@/server/database/storage')
     const $store = limiterStorage
     const count = await $store.increment(key, options.window)

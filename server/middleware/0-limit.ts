@@ -8,16 +8,17 @@ export default defineEventHandler(async (event) => {
     }
 
     const { path, method } = event
+    const pathname = path.split('?')[0] || path
 
     // 仅处理 API 路由
-    if (!path.startsWith('/api')) {
+    if (!pathname.startsWith('/api')) {
         return
     }
 
-    // 按优先级匹配规则并执行限流
+    // 按优先级匹配规则并执行限流（规则匹配同样只看 pathname）
     const rules = getRateLimitRules()
     for (const rule of rules) {
-        if (!matchRateLimitRule(path, method, rule)) {
+        if (!matchRateLimitRule(pathname, method, rule)) {
             continue
         }
 
