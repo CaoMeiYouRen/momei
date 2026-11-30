@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-15
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -61,6 +61,26 @@ Momei は **環境変数優先** の戦略を採用しています：
 | レート制限 | `NUXT_RATE_LIMIT_*` | API レート制限の調整 |
 | 運用 | `ADMIN_USER_IDS`, `CRON_SECRET` | 管理者権限・タスクスケジューラ |
 | ログ集約 (Axiom) | `LOG_LEVEL`, `LOGFILES`, `LOG_DIR`, `AXIOM_DATASET_NAME`, `AXIOM_API_TOKEN` | Winston と `@axiomhq/winston` 経由で Axiom に送信。`LOGFILES` は Serverless 環境で自動無効化 |
+
+### 2.1 デプロイと外向き通信のセキュリティ制約
+
+デプロイ経路とサーバーからの外向き通信に関わる設定は、いずれも Level 3（サーバーのみ参照）です。
+
+| 環境変数 | 設定キー (SettingKey) | レベル | マスキング | 説明 |
+| :--- | :--- | :--- | :--- | :--- |
+| `MOMEI_INSTALL_TOKEN` | - | 3 | password | インストール API トークン。設定時は `X-Install-Token` または `?token=` が必要 |
+| `MOMEI_ALLOW_PUBLIC_INSTALL` | - | 3 | none | 公開ネットワークからのインストールを許可するか。既定 `false`（ループバック／プライベートのみ） |
+| `TRUST_PROXY` | - | 3 | none | リバースプロキシの `X-Forwarded-For` / `X-Real-IP` を信頼するか。既定 `false` |
+| `MOMEI_ALLOW_PRIVATE_OUTBOUND` | - | 3 | none | サーバーからプライベート／ループバック宛の通信を許可するか。SSRF 対策のため既定 `false` |
+| `MOMEI_ALLOW_DEMO_IN_PRODUCTION` | - | 3 | none | 本番環境で Demo / Test モードを許可するか。既定 `false` |
+
+- **インストール API**: `/api/install/*`（`status` を除く）はインストール完了までガードされます。`MOMEI_INSTALL_TOKEN` 設定時は `X-Install-Token` が必須、未設定時はループバック／プライベートのみ許可です。公開インストールには `MOMEI_ALLOW_PUBLIC_INSTALL=true` の明示が必要です。
+- **リバースプロキシ**: 信頼できるプロキシが `X-Forwarded-For` を上書きする場合のみ `TRUST_PROXY=true` を設定してください。そうでなければクライアントが送信元 IP を偽装してレート制限を回避できます。無効時は socket アドレスを使います。
+- **レート制限**: バケットは pathname 単位で数え、query string はキーに含みません。`TRUST_PROXY` が送信元 IP の解決方法を決めます。
+- **アップロード**: パス接頭辞で `.` / `..` と許可外文字を拒否します。HTML / SVG / JS / PHP / Shell などの危険な拡張子は常に拒否し、画像・音声は別の拡張子許可リストを使います。
+- **外向きリクエスト**: リンク検査、外部 Feed、AI 画像取得、音声プローブ、Web Push は SSRF 検証を経由し、ループバック・プライベート・リンクローカル・CGNAT・マルチキャスト・クラウドメタデータを拒否します。社内アクセスが必要な場合のみ `MOMEI_ALLOW_PRIVATE_OUTBOUND` を有効化してください。
+- **スケジュールタスク**: 本番環境で `/_scheduled` または `/api/tasks/run-scheduled` にアクセスするには `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` のいずれかが必須です。
+- **Demo / Test モード**: 本番では既定で無効です。`MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` が必須で、Demo パスワードの既定値は提供されません。
 
 ## 3. 管理画面から設定可能な項目
 

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-24
+last_sync: 2026-11-30
 ---
 
 # デプロイガイド
@@ -38,6 +38,8 @@ Momei のデプロイ構成は環境変数を中心に設計されており、�
 - `NUXT_PUBLIC_SITE_URL`: 公開サイト URL
 - `NUXT_PUBLIC_AUTH_BASE_URL`: Better Auth コールバック基底 URL
 - `DATABASE_URL`: データベース接続文字列
+- `MOMEI_INSTALL_TOKEN`（推奨）: インストール API 用トークン。公開ドメインでインストールする場合に設定し、リクエストには `X-Install-Token` を付けます。未設定時はループバック／プライベートネットワークからのみインストールできます。一時的な結合デバッグ時のみ `MOMEI_ALLOW_PUBLIC_INSTALL=true` を使用してください。
+- `TRUST_PROXY`: リバースプロキシ配下でデプロイする場合は `true` に設定し、プロキシが `X-Forwarded-For` を上書きすることを確認してください。設定しない場合、レート制限と監査はプロキシの IP で計算されます。
 
 ## 2. 推奨デプロイ先
 
@@ -57,6 +59,14 @@ Momei のデプロイ構成は環境変数を中心に設計されており、�
 - メールと通知: `EMAIL_*`、必要に応じて Web Push / listmonk 関連
 - 定時タスク: `CRON_SECRET`、`TASKS_TOKEN`、`WEBHOOK_SECRET`
 - ログ集約 (Axiom): `LOG_LEVEL`、`LOGFILES`、`LOG_DIR`、`AXIOM_DATASET_NAME`、`AXIOM_API_TOKEN`。`AXIOM_DATASET_NAME` と `AXIOM_API_TOKEN` を同時に設定すると Winston transport・exceptionHandlers・rejectionHandlers が Axiom に送信され、APL クエリやモニターでアラート通知を設定可能。Docker / 自前ホストでは `LOGFILES=true`、Vercel / Serverless では `false` を維持。
+
+### リバースプロキシと外向き通信のセキュリティ
+
+- リバースプロキシ / CDN: `TRUST_PROXY=true` を設定し、プロキシ側で `X-Forwarded-For` を上書きしてください（クライアント値の追記だけにしない）。無効時はレート制限と監査が socket アドレスを使うため、共有プロキシ IP の利用者が同じ制限枠を奪い合います。
+- インストール入口: 公開ドメインでは `MOMEI_INSTALL_TOKEN` を設定し、`X-Install-Token` を付けます。既定ではループバック／プライベートからのみインストール API を呼べます。インストール完了後は `/api/install/*` が自動的に拒否します（`status` を除く）。
+- スケジュールタスク入口: 本番環境では `/_scheduled` と `/api/tasks/run-scheduled` に `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` の設定が必須で、偽装可能なヘッダーだけに依存してはいけません。
+- 外向きリクエスト: リンク検査、外部 Feed、AI 画像取得、音声プローブ、Web Push は既定でプライベート／ループバック／クラウドメタデータアドレスを拒否します。社内ネットワーク取得が本当に必要な場合のみ `MOMEI_ALLOW_PRIVATE_OUTBOUND=true` を設定してください。
+- アップロードディレクトリ: `/uploads/**` には `nosniff` と sandbox CSP が付与済みです。リバースプロキシで直接配信する場合も同等のレスポンスヘッダーを設定してください。
 
 ## 4. Cloudflare の扱い
 

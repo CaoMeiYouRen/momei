@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-24
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -41,6 +41,9 @@ translation_tier: summary-sync
 - `DATABASE_URL`
 
 데이터베이스는 SQLite, MySQL, PostgreSQL 등을 사용할 수 있습니다.
+
+- **`MOMEI_INSTALL_TOKEN`** (권장): 설치 API 토큰입니다. 공인 도메인에서 설치할 때 설정하며, 요청에 `X-Install-Token`을 포함해야 합니다. 설정하지 않으면 기본적으로 루프백/사설망에서만 설치할 수 있습니다. 임시 연동 디버깅 시에만 `MOMEI_ALLOW_PUBLIC_INSTALL=true`를 사용하세요.
+- **`TRUST_PROXY`**: 리버스 프록시 배포 시 `true`로 설정하고, 프록시가 `X-Forwarded-For`를 덮어쓰는지 확인하세요. 설정하지 않으면 속도 제한과 감사가 프록시 IP 기준으로 계산됩니다.
 
 ## 2. 운영 권장 설정
 
@@ -86,6 +89,14 @@ translation_tier: summary-sync
 - 자가 호스팅에서는 메인 cron이 게시글 / 마케팅 스케줄링과 AI 미디어 보상을 담당하고, 친구 링크 점검은 별도 cron으로 유지되어 기본 5분 메인 주기를 그대로 따르지 않습니다.
 
 친구 링크 점검은 최소 간격을 넘기고 실패 냉각 구간에 있지 않은 기록만 probe 합니다. AI 미디어 보상은 timeout 이후 오래 stale 상태인 이미지 생성 / 팟캐스트 작업만 스캔하고, 저장된 checkpoint를 바탕으로 이어 실행하거나 마무리합니다.
+
+### 2.5 리버스 프록시와 아웃바운드 보안
+
+- **리버스 프록시 / CDN**: `TRUST_PROXY=true`를 설정하고 프록시에서 `X-Forwarded-For`를 덮어쓰도록 하세요(클라이언트 값 추가만 하지 마세요). 비활성화 시 속도 제한과 감사는 socket 주소를 사용하므로, 프록시 IP를 공유하는 사용자들이 같은 한도를 나눠 쓰게 됩니다.
+- **설치 엔드포인트**: 공인 도메인에서는 `MOMEI_INSTALL_TOKEN`을 설정하고 `X-Install-Token`을 보내세요. 기본적으로 루프백/사설망에서만 설치 API를 호출할 수 있습니다. 설치가 끝나면 `/api/install/*`는 자동으로 거부합니다(`status` 제외).
+- **스케줄 작업 엔드포인트**: 운영 환경의 `/_scheduled`와 `/api/tasks/run-scheduled`에는 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` 설정이 필수이며, 위조 가능한 헤더에만 의존해서는 안 됩니다.
+- **아웃바운드 요청**: 링크 검사, 외부 Feed, AI 이미지 가져오기, 오디오 프로브, Web Push는 기본적으로 사설/루프백/클라우드 메타데이터 주소를 거부합니다. 사내망 접근이 꼭 필요할 때만 `MOMEI_ALLOW_PRIVATE_OUTBOUND=true`를 설정하세요.
+- **업로드 디렉터리**: `/uploads/**`에는 `nosniff`와 sandbox CSP가 이미 적용되어 있습니다. 리버스 프록시로 업로드 디렉터리를 직접 제공한다면 동등한 응답 헤더를 함께 설정하세요.
 
 ## 3. 플랫폼별 추천
 

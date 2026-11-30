@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-15
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -158,6 +158,21 @@ Browser direct upload currently prefers presigned `PUT` mode when `STORAGE_TYPE=
 | `NUXT_PUBLIC_AUTH_CAPTCHA_PROVIDER` | `captcha_provider` | 2 | none | Captcha provider |
 | `NUXT_PUBLIC_AUTH_CAPTCHA_SITE_KEY` | `captcha_site_key` | 2 | none | Captcha site key |
 | `AUTH_CAPTCHA_SECRET_KEY` | - | 3 | password | Captcha secret key, ENV-locked |
+| `MOMEI_INSTALL_TOKEN` | - | 3 | password | Install API token; once set, install APIs must send `X-Install-Token` or `?token=` |
+| `MOMEI_ALLOW_PUBLIC_INSTALL` | - | 3 | none | Whether public sources may run installation; defaults to `false` (loopback/private only) |
+| `TRUST_PROXY` | - | 3 | none | Whether to trust `X-Forwarded-For` / `X-Real-IP` from a reverse proxy; defaults to `false` |
+| `MOMEI_ALLOW_PRIVATE_OUTBOUND` | - | 3 | none | Whether server-side requests may reach private / loopback addresses; defaults to `false` to block SSRF |
+| `MOMEI_ALLOW_DEMO_IN_PRODUCTION` | - | 3 | none | Whether Demo / Test mode may be enabled in production; defaults to `false` |
+
+#### 2.4.1 Deployment And Outbound Security Constraints
+
+- **Install APIs**: `/api/install/*` (except `status`) is guarded until installation completes. When `MOMEI_INSTALL_TOKEN` is set, requests must carry `X-Install-Token`; when it is unset, only loopback/private sources are allowed. Public installation requires explicitly setting `MOMEI_ALLOW_PUBLIC_INSTALL=true`.
+- **Reverse proxy**: set `TRUST_PROXY=true` only when requests really pass through a trusted proxy that overwrites `X-Forwarded-For`; otherwise clients can spoof their source IP and bypass rate limiting. When off, rate limiting and auditing use the socket address.
+- **Rate limiting**: buckets count by pathname, query strings are not part of the key; `TRUST_PROXY` decides how the source IP is resolved.
+- **Uploads**: upload path prefixes reject `.` / `..` and any character outside the allowlist; dangerous extensions such as HTML / SVG / JS / PHP / Shell are always rejected; images and audio use separate extension allowlists.
+- **Outbound requests**: friend-links inspection, external feeds, AI image fetching, audio probing, and Web Push all pass through SSRF validation that rejects loopback, private, link-local, CGNAT, multicast, and cloud metadata addresses; enable `MOMEI_ALLOW_PRIVATE_OUTBOUND` only when intranet access is required.
+- **Scheduled tasks**: in production, `/_scheduled` and `/api/tasks/run-scheduled` require one of `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN`.
+- **Demo / Test mode**: disabled in production by default; requires `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true`, and production Demo passwords no longer have a default value.
 
 ### 2.5 Operations And Visual Services
 

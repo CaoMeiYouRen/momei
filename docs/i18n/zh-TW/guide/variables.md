@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-15
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -102,6 +102,21 @@ translation_tier: summary-sync
 | `GITHUB_CLIENT_SECRET` | - | 3 | GitHub OAuth Secret |
 | `NUXT_PUBLIC_AUTH_CAPTCHA_PROVIDER` | `captcha_provider` | 2 | 驗證碼提供商 |
 | `AUTH_CAPTCHA_SECRET_KEY` | - | 3 | 驗證碼服務密鑰 |
+| `MOMEI_INSTALL_TOKEN` | - | 3 | 安裝介面權杖；設定後安裝 API 必須攜帶 `X-Install-Token` 或 `?token=` |
+| `MOMEI_ALLOW_PUBLIC_INSTALL` | - | 3 | 是否允許公網來源執行安裝，預設 `false`（僅回環／私網可安裝） |
+| `TRUST_PROXY` | - | 3 | 是否信任反向代理傳入的 `X-Forwarded-For` / `X-Real-IP`；預設 `false` |
+| `MOMEI_ALLOW_PRIVATE_OUTBOUND` | - | 3 | 是否允許伺服器端存取私網／回環位址；預設 `false`，用於阻斷 SSRF |
+| `MOMEI_ALLOW_DEMO_IN_PRODUCTION` | - | 3 | 是否允許生產環境啟用 Demo／Test 模式；預設 `false` |
+
+#### 2.4.1 部署與對外出站安全約束
+
+- **安裝介面**：`/api/install/*`（`status` 除外）在安裝完成前受存取守衛保護。設定 `MOMEI_INSTALL_TOKEN` 時必須攜帶 `X-Install-Token`；未設定時預設只允許回環／私網來源。只有顯式設定 `MOMEI_ALLOW_PUBLIC_INSTALL=true` 才允許公網安裝。
+- **反向代理**：僅在請求確實經過受信代理且代理會覆寫 `X-Forwarded-For` 時設定 `TRUST_PROXY=true`；否則用戶端可偽造來源 IP 繞過限流。未開啟時，限流與稽核使用 socket 位址。
+- **限流**：限流桶依 pathname 計數，query string 不參與 key；`TRUST_PROXY` 決定來源 IP 的取值口徑。
+- **上傳**：上傳路徑前綴拒絕 `.` / `..` 與非白名單字元；HTML / SVG / JS / PHP / Shell 等危險副檔名始終拒絕；圖片與音訊另有副檔名白名單。
+- **對外出站請求**：友鏈巡檢、外部 Feed、AI 圖片回源、音訊探測與 Web Push 統一經過 SSRF 校驗，拒絕回環、私網、鏈路本地、CGNAT、多播與雲端中繼資料位址；確需存取內網時才開啟 `MOMEI_ALLOW_PRIVATE_OUTBOUND`。
+- **定時任務**：生產環境存取 `/_scheduled` 或 `/api/tasks/run-scheduled` 必須設定 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` 之一。
+- **Demo / Test 模式**：生產環境預設停用；必須顯式設定 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` 才生效，且 Demo 密碼不再提供預設值。
 
 ### 2.5 任務、通知與第三方服務
 

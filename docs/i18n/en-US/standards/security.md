@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-23
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -21,6 +21,20 @@ This document has been translated from Chinese. In case of any discrepancy, the 
 -   **Strict Authentication**: All APIs involving user data must validate the `session` through `auth.global.ts` or specific route middleware.
 -   **Principle of Least Privilege**: Strictly differentiate between role permissions. Since a user may have multiple roles (comma-separated), direct equality checks like `role === 'admin'` are forbidden. Use inclusion utility functions like `hasRole(role, 'admin')` or `isAdmin(role)`.
 -   **Password Security**: Never store plaintext passwords in the database. Use the secure hashing mechanisms provided by Better-Auth.
+
+### 1.1 Implementation Guardrails
+
+The following constraints are enforced by the implementation; reviews and new endpoints must preserve them:
+
+-   **Install APIs**: `/api/install/*` (except `status`) must pass the install guard; supports `MOMEI_INSTALL_TOKEN`, and when unset only loopback/private sources may install — public installation must explicitly enable `MOMEI_ALLOW_PUBLIC_INSTALL`. Never restore the implicit privilege escalation where "the first registered user becomes admin".
+-   **Source IP and rate limiting**: the rate-limit key must only contain the pathname, never the query string; read `X-Forwarded-For` only when `TRUST_PROXY=true`, and the deployer must guarantee the reverse proxy overwrites that header.
+-   **Uploads**: upload path prefixes must reject `.` / `..`; dangerous extensions (HTML/SVG/JS/PHP/Shell, etc.) are always rejected; local storage writes must verify the final path stays inside the storage root before writing.
+-   **Outbound requests**: friend-links inspection, external feeds, AI image fetching, audio probing, and Web Push must use the outbound request helper with SSRF validation, rejecting private / loopback / link-local / cloud metadata addresses, and re-check every redirect hop.
+-   **Scheduled tasks**: in production, `/_scheduled` and `/api/tasks/run-scheduled` must have `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` configured and must not be triggerable with spoofable headers alone.
+-   **Publish review**: normal authors' `published` / `scheduled` requests must be converted to `pending`; only `admin` may publish directly or set scheduled publishing, and authors must not bypass review through scheduled tasks.
+-   **Comments**: comment reads and writes must reuse the post visibility check; guest comments must validate the captcha when one is configured.
+-   **Email**: user input must be escaped before being interpolated into email HTML — never concatenate nicknames, bodies, or email addresses directly.
+-   **Demo / Test mode**: disabled in production by default, requires `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true`, and production Demo passwords must not use default weak passwords.
 
 ## 2. Data Security
 

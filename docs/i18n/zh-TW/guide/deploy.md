@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-24
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -37,6 +37,8 @@ translation_tier: summary-sync
 	- SQLite：`sqlite://database/momei.sqlite`
 	- MySQL：`mysql://user:pass@host:3306/db`
 	- PostgreSQL：`postgres://user:pass@host:5432/db`
+- **`MOMEI_INSTALL_TOKEN`**（建議）：安裝介面權杖。公網網域安裝時設定，安裝請求需攜帶 `X-Install-Token`；未設定時預設只允許回環／私網來源安裝。僅臨時聯合除錯時才使用 `MOMEI_ALLOW_PUBLIC_INSTALL=true`。
+- **`TRUST_PROXY`**：反向代理部署時設定為 `true`，並確保代理覆寫寫入 `X-Forwarded-For`；否則限流與稽核會依代理 IP 計算。
 
 ## 2. 生產建議配置
 
@@ -93,6 +95,14 @@ translation_tier: summary-sync
 說明：`WEBHOOK_TIMESTAMP_TOLERANCE` 目前仍保留在示例檔中，但現版本實作尚未讀取；Webhook 校驗固定使用 5 分鐘容差。Vercel / Cloudflare / 手動 Webhook 入口會統一執行文章排程、行銷排程、AI 媒體超時補償與友鏈巡檢；自託管環境下，主 Cron 負責文章 / 行銷排程與 AI 媒體補償，友鏈巡檢維持獨立 Cron，避免跟隨預設 5 分鐘主任務頻率高頻觸發。
 
 非生產環境預設不註冊這兩組內建 Cron，避免本機開發直連遠端資料庫時週期性喚醒 compute；需要本機聯調時再明確設定 `ENABLE_CRON_JOB=true`。即使統一定時入口觸發更頻繁，友鏈巡檢也只會探測已達最小間隔且不在失敗冷卻期內的記錄；AI 媒體補償只會掃描超時且長期無更新的圖片生成 / 播客任務，並依既有 checkpoint 決定續跑、補寫或最終失敗落點。
+
+### 2.6 反向代理與對外出站安全
+
+- **反向代理／CDN**：設定 `TRUST_PROXY=true`，並確保代理覆寫寫入 `X-Forwarded-For`（不要只附加用戶端傳入的值）。未開啟時，限流和稽核使用 socket 位址，多用戶共用代理 IP 會互相排擠限流額度。
+- **安裝入口**：公網網域安裝時設定 `MOMEI_INSTALL_TOKEN`，安裝請求攜帶 `X-Install-Token`；預設僅回環／私網可呼叫安裝 API。安裝完成後 `/api/install/*` 會自動拒絕（`status` 除外）。
+- **定時任務入口**：`/_scheduled` 與 `/api/tasks/run-scheduled` 在生產環境必須設定 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN`，不得只依賴可偽造的請求標頭。
+- **對外出站請求**：友鏈巡檢、外部 Feed、AI 圖片回源、音訊探測與 Web Push 預設拒絕私網／回環／雲端中繼資料位址；確有內網抓取需求時才設定 `MOMEI_ALLOW_PRIVATE_OUTBOUND=true`。
+- **上傳目錄**：`/uploads/**` 已附加 `nosniff` 與 sandbox CSP；若使用反向代理直接託管上傳目錄，也應同步設定等價的回應標頭。
 
 ## 3. 體驗增強配置
 

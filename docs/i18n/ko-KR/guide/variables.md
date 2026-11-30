@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-15
+last_sync: 2026-11-30
 translation_tier: summary-sync
 ---
 
@@ -63,6 +63,11 @@ translation_tier: summary-sync
 
 - `ALLOW_REGISTRATION`, `ENABLE_CAPTCHA`
 - `CRON_SECRET`, `TASKS_TOKEN`, `WEBHOOK_SECRET`
+- `MOMEI_INSTALL_TOKEN` (레벨 3, password) — 설치 API 토큰. 설정 시 설치 요청에 `X-Install-Token` 또는 `?token=` 이 필요합니다.
+- `MOMEI_ALLOW_PUBLIC_INSTALL` (레벨 3) — 공인 네트워크에서 설치를 허용할지 여부. 기본 `false`(루프백/사설망에서만 설치 가능)입니다.
+- `TRUST_PROXY` (레벨 3) — 리버스 프록시가 전달한 `X-Forwarded-For` / `X-Real-IP` 를 신뢰할지 여부. 기본 `false` 입니다.
+- `MOMEI_ALLOW_PRIVATE_OUTBOUND` (레벨 3) — 서버가 사설/루프백 주소로 접근하는 것을 허용할지 여부. SSRF 차단을 위해 기본 `false` 입니다.
+- `MOMEI_ALLOW_DEMO_IN_PRODUCTION` (레벨 3) — 운영 환경에서 Demo / Test 모드를 허용할지 여부. 기본 `false` 입니다.
 - `MEMOS_ENABLED`, `MEMOS_INSTANCE_URL`, `MEMOS_ACCESS_TOKEN`
 - `HEXO_SYNC_ENABLED`, `HEXO_SYNC_PROVIDER`, `HEXO_SYNC_OWNER`, `HEXO_SYNC_REPO`
 - `HEXO_SYNC_BRANCH`, `HEXO_SYNC_POSTS_DIR`, `HEXO_SYNC_ACCESS_TOKEN`
@@ -72,6 +77,16 @@ translation_tier: summary-sync
 참고: `HEXO_SYNC_*` 는 이제 관리자 화면의 시스템 설정 > 통합 섹션에서 관리할 수 있습니다. `HEXO_SYNC_ACCESS_TOKEN` 은 UI 에서 마스킹되며, 동일한 환경 변수가 배포 계층에 있으면 계속 ENV 잠금 상태로 읽기 전용을 유지합니다.
 
 로그와 Axiom: Docker / 자가 호스팅에서는 `LOGFILES=true`, Vercel / Serverless 에서는 반드시 `false` 로 유지하고, 운영 환경에서는 `LOG_LEVEL` 을 `info` 또는 `warn` 으로 고정해 섭취량 폭주를 방지하는 것을 권장합니다. 상세 필드 설명과 조회 예시는 [중국어 원문 §2.5.1](../../../guide/variables.md#251-日志与-axiom-集成-logging-and-axiom-integration) 을 참조하세요.
+
+#### 2.4.1 배포 및 아웃바운드 보안 제약
+
+- **설치 API**: `/api/install/*`(`status` 제외)는 설치 완료 전까지 가드로 보호됩니다. `MOMEI_INSTALL_TOKEN` 설정 시 `X-Install-Token` 이 필수이며, 미설정 시 루프백/사설망만 허용됩니다. 공인 설치에는 `MOMEI_ALLOW_PUBLIC_INSTALL=true` 를 명시해야 합니다.
+- **리버스 프록시**: 신뢰할 수 있는 프록시가 `X-Forwarded-For` 를 덮어쓸 때만 `TRUST_PROXY=true` 를 설정하세요. 그렇지 않으면 클라이언트가 출발지 IP를 위조해 속도 제한을 우회할 수 있습니다. 비활성화 시 socket 주소를 사용합니다.
+- **속도 제한**: 버킷은 pathname 단위로 집계하며 query string 은 키에 포함하지 않습니다. `TRUST_PROXY` 가 출발지 IP 산정 방식을 결정합니다.
+- **업로드**: 경로 접두사에서 `.` / `..` 와 허용되지 않은 문자를 거부합니다. HTML / SVG / JS / PHP / Shell 등 위험한 확장자는 항상 거부하며, 이미지와 오디오는 별도 확장자 허용 목록을 사용합니다.
+- **아웃바운드 요청**: 링크 검사, 외부 Feed, AI 이미지 가져오기, 오디오 프로브, Web Push 는 SSRF 검증을 거치며 루프백·사설·링크 로컬·CGNAT·멀티캐스트·클라우드 메타데이터 주소를 거부합니다. 사내 접근이 필요할 때만 `MOMEI_ALLOW_PRIVATE_OUTBOUND` 를 켜세요.
+- **스케줄 작업**: 운영 환경에서 `/_scheduled` 또는 `/api/tasks/run-scheduled` 에 접근하려면 `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` 중 하나가 필수입니다.
+- **Demo / Test 모드**: 운영 환경에서는 기본 비활성화이며, `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` 가 필요하고 Demo 비밀번호의 기본값은 제공되지 않습니다.
 
 ### 2.5 API 속도 제한
 

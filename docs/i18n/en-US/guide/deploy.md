@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-24
+last_sync: 2026-11-30
 translation_tier: must-sync
 ---
 
@@ -35,6 +35,8 @@ If the installation wizard already shows blockers on step 1, clear those blocker
 	- SQLite: `sqlite://database/momei.sqlite`
 	- MySQL: `mysql://user:pass@host:3306/db`
 	- PostgreSQL: `postgres://user:pass@host:5432/db`
+- **`MOMEI_INSTALL_TOKEN`** (recommended): Install API token. Configure it when installing on a public domain; installation requests must carry `X-Install-Token`. When it is unset, only loopback/private sources may run installation by default. Use `MOMEI_ALLOW_PUBLIC_INSTALL=true` only for temporary joint debugging.
+- **`TRUST_PROXY`**: Set to `true` for reverse-proxy deployments, and make sure the proxy overwrites `X-Forwarded-For`; otherwise rate limiting and auditing are calculated from the proxy IP.
 
 ## 2. Recommended For Production
 
@@ -114,6 +116,14 @@ Note: browser direct upload currently uses presigned `PUT` requests when `STORAG
 - Non-production environments do not register either built-in cron by default, so local development against a remote database does not periodically wake compute; set `ENABLE_CRON_JOB=true` explicitly for local joint debugging.
 - The unified entry only scans image-generation and podcast tasks that exceeded the timeout threshold and stayed stale long enough, resuming or closing them from persisted checkpoints instead of regenerating on every run.
 - Friend-links inspection only probes records that passed the minimum interval and are not inside their failure cooldown window, even when the unified entry triggers more frequently.
+
+### 2.6 Reverse Proxy And Outbound Security
+
+- **Reverse proxy / CDN**: set `TRUST_PROXY=true`, and make sure the proxy overwrites `X-Forwarded-For` (do not merely append the client-supplied value). When it is off, rate limiting and auditing use the socket address, so users behind a shared proxy IP compete for the same limit budget.
+- **Installation entry**: configure `MOMEI_INSTALL_TOKEN` when installing on a public domain, and send `X-Install-Token` with installation requests; by default only loopback/private sources may call the install API. After installation completes, `/api/install/*` rejects requests automatically (except `status`).
+- **Scheduled task entry**: in production, `/_scheduled` and `/api/tasks/run-scheduled` must have `CRON_SECRET` / `WEBHOOK_SECRET` / `TASKS_TOKEN` configured, and must never rely on spoofable request headers alone.
+- **Outbound requests**: friend-links inspection, external feeds, AI image fetching, audio probing, and Web Push reject private / loopback / cloud metadata addresses by default; enable `MOMEI_ALLOW_PRIVATE_OUTBOUND=true` only when intranet fetching is genuinely required.
+- **Upload directory**: `/uploads/**` already carries `nosniff` and a sandbox CSP; if a reverse proxy serves the upload directory directly, configure equivalent response headers there as well.
 
 ## 3. Optional Enhancements
 
