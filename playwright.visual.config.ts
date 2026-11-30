@@ -26,6 +26,7 @@ const visualAuthSecret = defaultAuthSecret
 // 上游若调整该 server env，须同步此处（见回归记录归档 [2026-09-20-to-2026-09-25-phase67-migration.md](docs/reports/regression/archive/2026-09-20-to-2026-09-25-phase67-migration.md) 的 M2 节（该窗口记录了视觉层与 e2e 的 webServer 镜像关系））。
 const visualServerEnv = [
     'TEST_MODE=true',
+    'MOMEI_ALLOW_DEMO_IN_PRODUCTION=true',
     'NUXT_PUBLIC_TEST_MODE=true',
     'MOMEI_INSTALLED=true',
     'DISABLE_CRON_JOB=true',

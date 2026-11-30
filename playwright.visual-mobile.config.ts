@@ -29,6 +29,7 @@ const visualBaseURL = `http://${visualHost}:${visualPort}`
 // 与 playwright.visual.config.ts 的 webServer 镜像（同一构建产物 + TEST_MODE 种子）。
 const visualServerEnv = [
     'TEST_MODE=true',
+    'MOMEI_ALLOW_DEMO_IN_PRODUCTION=true',
     'NUXT_PUBLIC_TEST_MODE=true',
     'MOMEI_INSTALLED=true',
     'DISABLE_CRON_JOB=true',

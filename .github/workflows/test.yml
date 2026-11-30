@@ -230,6 +230,16 @@ jobs:
           node-version-file: .nvmrc
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
+      - name: Download api-client dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-api-client
+          path: packages/api-client/dist/
+      - name: Download mcp-server dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-mcp-server
+          path: packages/mcp-server/dist/
       - name: Download Nuxt build output
         id: download-nuxt
         continue-on-error: true
@@ -325,6 +335,16 @@ jobs:
           node-version-file: .nvmrc
           cache: "pnpm"
       - run: pnpm i --frozen-lockfile
+      - name: Download api-client dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-api-client
+          path: packages/api-client/dist/
+      - name: Download mcp-server dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-mcp-server
+          path: packages/mcp-server/dist/
       - name: Download Nuxt build output
         id: download-nuxt-visual
         continue-on-error: true

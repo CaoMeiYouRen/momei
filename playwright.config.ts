@@ -32,6 +32,7 @@ if (Number.isFinite(configuredCiWorkers) && configuredCiWorkers > 0) {
 
 const e2eServerEnv = [
     'TEST_MODE=true',
+    'MOMEI_ALLOW_DEMO_IN_PRODUCTION=true',
     'NUXT_PUBLIC_TEST_MODE=true',
     'MOMEI_INSTALLED=true',
     'DISABLE_CRON_JOB=true',
