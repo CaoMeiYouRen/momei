@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-29
+last_sync: 2026-12-01
 ---
 
 # Momei 프로젝트 로드맵
@@ -104,3 +104,4 @@ last_sync: 2026-11-29
 - **제86단계는 감사 완료 후 아카이브되었습니다(2026-11-27)**: 품질·의존성·모바일·성능 마무리. 커버리지 26차에서 세 대상 그룹을 100% / 98.98% / 97.38%, 동일 소스 statements를 **88.59%**로 끌어올렸고, 정적 규칙 7차에서 `no-unnecessary-type-conversion` 42건 / 27개 파일을 정리해 `error`로 승격했습니다. 고빈도 비계단 폰트 크기 3종을 동일값 토큰으로 전환(+50, 커버리지 59.57% → **70.43%**), Dependabot major 가드(검사 + `semver-major` 라벨 + 그룹 `update-types: [minor, patch]`)를 추가했고, 의존성 대장과 두 보안 게이트를 재확인했습니다. 모바일은 28개 기준(골격 화면 전용 마운트), 공개 폼 16px/속성/44px, 7개 라우트 터치 감사와 hover-only 대체 2건을 추가했으며, CWV는 5개 라우트를 2회 수집(LCP 변동 ≤0.14%)해 주간 warning에 연결했고, MDI CSS를 10개 아이콘으로 줄여 `keyCss`를 60.49 → **10.92KiB** gzip으로 낮췄습니다(예산 미완화). 12개 중 10개 완료, 인증 페이지 공통 골격은 데스크톱 parity 초과로 취소(duplicate 0.30% 유지), merge queue 검증은 Dependabot 관찰로 연기(모두 사용자 결정).
 - **제87단계는 감사 완료 후 아카이브되었습니다(2026-11-28, 범위 C)**: backlog 장기 주선 #8과 #6만 가져와 성능 CWV·번들 예산과 문서 거버넌스를 다룹니다. 실측 기반 세 예산 재설정(`coreEntryJs` 335→310KB, `maxAsyncChunkJs` 130→100KB, `keyCss` 62→16KB, 세 곳 동시 갱신), shared chunk 전용 예산과 비동기 면 귀속 출력, `test:perf:cwv`를 `--assert` 게이트로 전환(절대 상한 + 등록 기준 대비 25% 회귀)하고 모바일 형태 기준선 추가, 승인 전 `git fetch`/open PR/major 확인을 리뷰·승인 체크리스트에 연결, 항상 `unset`인 `--surface-ground` 죽은 선언 3건 제거, i18n 미러 동기화 윈도 단축 가능성 평가. 신규 기능 없음, 임계값·예산 완화 없음.
 - **제88단계는 감사 완료 후 아카이브되었습니다(2026-11-29)**: 품질 롤링 거버넌스 VIII. 커버리지 27차에서 세 모듈을 100% / 100% / 93.62%, 동일 소스 statements를 **88.80%**(35,640 / 40,132, +334)로 올렸습니다. 정적 규칙 8차는 `no-unsafe-member-access`를 다섯 조각에서 **234건** 정리하고, 규칙은 `[0]`을 유지한 채 `governance:check:unsafe-member-access`를 주간 필수 검증으로 추가했습니다. 구조 재사용은 평가 경로(duplicate **37 clones / 545줄 / 0.31%**)로 후보별 판정과 다음 배치 후보를 남겼고, 회귀 윈도는 가장 오래된 기록을 아카이브하고 순서 불변 테스트를 추가했습니다. 독립 심사는 R1 Reject → R2 Reject → **R3 Pass**(blocker 0).
+- **제89단계가 진행 중입니다(2026-12-01 착수, 3개 파동으로 추진)**: 품질·게이트·성능. 1파동은 커버리지 28차(동일 소스 statements **89.5% 이상**, 88.80%에서 출발)와 `no-unsafe-assignment` 1차 배치(typed 프로덕션 영역 74건 제로화, `governance:check:unsafe-assignment` 단언 신설), 그리고 게이트 재발 경로 마감(`docs:check:source-of-truth`를 PR / release 필수 검사에 연결하고 부정 검증을 기록, `archive/index`의 자기 보고 수치를 기계 검증). 2파동은 홈페이지 CWV를 게이트로 실효 구속(CI에서 기준 재수집 또는 Lighthouse `performance` 점수 게이트)하고 `coreEntryJs` 310→300KB, `keyCss` 16→14KB 조정 가능성을 평가. 3파동은 duplicate를 0.32%에서 **0.28% 이하**로 수렴시키고 남은 리뷰 지적 5건(RG-S01/S02/S03/S08/S09)을 정리. 착수 전 조치로 회귀 윈도의 고정 `説明` 절을 활동 기록으로 세지 않도록 수정(현재 7건), 사실 원본 미러 9건 재동기화.

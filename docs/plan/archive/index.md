@@ -9,13 +9,13 @@
 - `docs/plan/backlog.md`: 只保留长期主线、待上收候选与待跟踪项；已上收 / 已闭合 / 已完成的短期候选整条迁入 `docs/plan/archive/backlog-resolved-candidates.md`，主文档不留历史摘要。
 - `docs/reports/regression/current.md`: 继续沿用独立活动窗口治理，不并回规划文档。
 
-## 2. 当前基线（2026-11-29）
+## 2. 当前基线（2026-12-01）
 
-- `roadmap.md`: `483` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十八阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-88.md`；当前无进行中阶段）。
+- `roadmap.md`: `537` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十八阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-88.md`；第八十九阶段为当前进行中阶段）。
 - `todo-archive.md`: `471` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十至第八十八阶段共 19 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 14 个 todo 分片；第六十五至第六十八阶段迁入 `todo-archive-phases-65-68.md`、第六十九阶段迁入 `todo-archive-phases-69.md`）。
-- `backlog.md`: `236` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 11 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十二至第八十四阶段上收条目已回填，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 88.80%（`35,640 / 40,132`）、#2 0.31%（37 clones / 545 行）、#10 no-unsafe-member-access 生产面 0 命中（234 清零，断言入口 `governance:check:unsafe-member-access`）、#11 等值待替换 0）。
-- `todo.md`: `36` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前无进行中阶段，进度表为占位行（第八十八阶段已归档）。
-- `docs/reports/regression/current.md`: `113` 行（`docs:check:line-count` 口径），**8 条阶段记录 + 说明节**（`assessRegressionLogWindow` 计入说明节后 `entryCount = 9`，**已超 `maxEntries=8`**，下一阶段开工前须归档最旧记录），含第八十三至第八十八阶段收口窗口与 2026-11-26 workflow pre-check、2026-11-23 收口前回归；更早窗口依次迁入 `archive/2026-11-18-to-2026-11-21.md`、`archive/2026-11-16-to-2026-11-17-phase77-78.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
+- `backlog.md`: `236` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 11 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十九阶段上收条目已回填到主线 #1 / #2 / #6 / #8 / #10，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 88.80%（`35,640 / 40,132`）、#2 0.32%（38 clones / 560 行）、#10 `no-unsafe-member-access` 生产面 0 命中、`no-unsafe-assignment` typed 五目录 74 命中、#11 等值待替换 0）。
+- `todo.md`: `86` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前阶段为第八十九阶段（4 大条目 / 8 小条目，三期推进）。
+- `docs/reports/regression/current.md`: `100` 行（`docs:check:line-count` 口径），**7 条阶段记录 + 固定说明节**（2026-12-01 口径修复后 `说明` 节不计入 `entryCount`，当前 `entryCount = 7`，余 1 条窗口）——第八十三至第八十八阶段收口 6 条 + 2026-11-26 workflow pre-check 1 条；更早窗口依次迁入 `archive/2026-11-23-phase82-pre-close.md`、`archive/2026-11-22-caomei-ui-1-4-0.md`、`archive/2026-11-18-to-2026-11-21.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
 
