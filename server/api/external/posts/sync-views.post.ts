@@ -17,6 +17,7 @@
  */
 import { z } from 'zod'
 import { getHeader, type H3Event } from 'h3'
+import { isAdmin } from '@/utils/shared/roles'
 import { dataSource } from '@/server/database'
 import { Post } from '@/server/entities/post'
 import { validateApiKeyRequest } from '@/server/utils/validate-api-key'
@@ -67,7 +68,7 @@ export default defineEventHandler(async (event) => {
     const { user } = await validateApiKeyRequest(event)
 
     // 仅管理员可同步阅读量
-    if (user.role !== 'admin') {
+    if (!isAdmin(user.role)) {
         throw createError({ statusCode: 403, statusMessage: 'Admin role required' })
     }
 

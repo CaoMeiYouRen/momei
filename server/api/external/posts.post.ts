@@ -1,3 +1,5 @@
+import { isAdmin } from '@/utils/shared/roles'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { externalPostImportSchema } from '@/utils/schemas/external-post-import'
 import { validateImportPathAliases } from '@/server/services/import-path-alias'
 import { createPostService } from '@/server/services/post'
@@ -58,9 +60,9 @@ export default defineEventHandler(async (event) => {
         ...createInput,
         slug: canonicalSlug,
     }, user.id, {
-        isAdmin: user.role === 'admin',
+        isAdmin: isAdmin(user.role),
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })

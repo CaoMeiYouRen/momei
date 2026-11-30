@@ -1,3 +1,5 @@
+import { isAdmin } from '@/utils/shared/roles'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { validateApiKeyRequest } from '@/server/utils/validate-api-key'
 import { updatePostService } from '@/server/services/post'
 import { PostStatus } from '@/types/post'
@@ -13,10 +15,10 @@ export default defineEventHandler(async (event) => {
     const post = await updatePostService(id, {
         status: PostStatus.PUBLISHED,
     }, {
-        isAdmin: user.role === 'admin',
+        isAdmin: isAdmin(user.role),
         currentUserId: user.id,
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })
