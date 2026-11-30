@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { success } from '@/server/utils/response'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
 import { isAdmin } from '@/utils/shared/roles'
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
         currentUserId: session.user.id,
         isAdmin: isAdmin(session.user.role),
     }, {
-        ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+        ipAddress: resolveRequestIp(event) || null,
         userAgent: getRequestHeader(event, 'user-agent') || null,
     })
 

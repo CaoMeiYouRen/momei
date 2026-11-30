@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { dataSource } from '@/server/database'
 import { Snippet } from '@/server/entities/snippet'
 import { SnippetStatus } from '@/types/snippet'
@@ -40,7 +41,7 @@ export default defineEventHandler(async (event) => {
     const post = await createPostService(postInput, user.id, {
         isAdmin: isAdmin(user.role),
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })

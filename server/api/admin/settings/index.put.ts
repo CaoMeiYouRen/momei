@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { requireAdmin } from '@/server/utils/permission'
 import { aiAlertThresholdsSchema, aiCostFactorsSchema, aiQuotaPoliciesSchema } from '@/utils/schemas/ai'
 import { externalFeedSourcesSchema } from '@/utils/schemas/external-feed'
@@ -118,7 +119,7 @@ export default defineEventHandler(async (event) => {
 
     await setSettings(settingsPayload, {
         operatorId: session.user.id,
-        ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+        ipAddress: resolveRequestIp(event) || null,
         userAgent: getRequestHeader(event, 'user-agent') || null,
         reason: body.reason || 'system_settings_update',
         source: body.source || 'admin_ui',

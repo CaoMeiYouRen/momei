@@ -149,6 +149,12 @@ async function seedVersionedPost() {
     }
 }
 
+const resolveRequestIpMock = vi.hoisted(() => vi.fn())
+
+vi.mock('@/server/utils/request-ip', () => ({
+    resolveRequestIp: resolveRequestIpMock,
+}))
+
 describe('admin post versions API', () => {
     beforeAll(async () => {
         await initializeDB()
@@ -159,6 +165,7 @@ describe('admin post versions API', () => {
         vi.stubGlobal('getRouterParam', vi.fn((event: { context?: { params?: Record<string, string> } }, key: string) => event.context?.params?.[key]))
         vi.stubGlobal('getQuery', vi.fn((event: { query?: Record<string, unknown> }) => event.query || {}))
         vi.stubGlobal('getRequestIP', vi.fn((event: { ipAddress?: string }) => event.ipAddress || null))
+        resolveRequestIpMock.mockReturnValue('127.0.0.1')
         vi.stubGlobal('getRequestHeader', vi.fn((event: { node?: { req?: { headers?: Record<string, string> } } }, key: string) => event.node?.req?.headers?.[key] || null))
 
         await dataSource.getRepository(PostVersion).clear()

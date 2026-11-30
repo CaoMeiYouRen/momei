@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { dataSource } from '@/server/database'
 import { Post } from '@/server/entities/post'
 import { validateApiKeyRequest } from '@/server/utils/validate-api-key'
@@ -28,7 +29,7 @@ export default defineEventHandler(async (event) => {
     const result = await recordPostVersionCommit(post, user.id, {
         source: PostVersionSource.EDIT,
         auditContext: {
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
         },
     })

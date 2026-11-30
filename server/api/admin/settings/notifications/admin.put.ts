@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { dataSource } from '@/server/database'
 import { AdminNotificationSettings } from '@/server/entities/admin-notification-settings'
 import { requireAdmin } from '@/server/utils/permission'
@@ -29,7 +30,7 @@ export default defineEventHandler(async (event) => {
             [SettingKey.WEB_PUSH_VAPID_PUBLIC_KEY]: payload.webPush.publicKey,
         }, {
             operatorId: session.user.id,
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
             reason: 'admin_notification_web_push_update',
             source: 'admin_ui',

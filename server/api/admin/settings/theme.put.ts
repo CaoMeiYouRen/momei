@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { setSettings } from '@/server/services/setting'
 import { requireAdmin } from '@/server/utils/permission'
 import { SettingKey } from '@/types/setting'
@@ -43,7 +44,7 @@ export default defineEventHandler(async (event) => {
 
     await setSettings(settingsToSave, {
         operatorId: session.user.id,
-        ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+        ipAddress: resolveRequestIp(event) || null,
         userAgent: getRequestHeader(event, 'user-agent') || null,
         reason: 'theme_settings_update',
         source: 'theme_settings',

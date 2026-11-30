@@ -1,3 +1,4 @@
+import { resolveRequestIp } from '@/server/utils/request-ip'
 import { setSetting } from '@/server/services/setting'
 import { requireAdmin } from '@/server/utils/permission'
 import { SettingKey } from '@/types/setting'
@@ -17,7 +18,7 @@ export default defineEventHandler(async (event) => {
         },
         {
             operatorId: session.user.id,
-            ipAddress: getRequestIP(event, { xForwardedFor: true }) || null,
+            ipAddress: resolveRequestIp(event) || null,
             userAgent: getRequestHeader(event, 'user-agent') || null,
             reason: 'commercial_settings_update',
             source: 'commercial_settings',
