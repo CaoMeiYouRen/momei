@@ -5,7 +5,7 @@ import { FriendLinkCategory } from '@/server/entities/friend-link-category'
 import { FriendLink } from '@/server/entities/friend-link'
 import { getLocalizedSetting, getSetting } from '@/server/services/setting'
 import { getUploadStorageContext } from '@/server/services/upload'
-import { fetchWithoutBrotli } from '@/server/utils/fetch'
+import { safeFetchOutbound } from '@/server/utils/ssrf'
 import logger from '@/server/utils/logger'
 import { assignDefined } from '@/server/utils/object'
 import { ensureFound, paginate } from '@/server/utils/response'
@@ -276,17 +276,15 @@ async function probeFriendLink(url: string): Promise<FriendLinkHealthCheckResult
     }, getHealthCheckTimeoutMs())
 
     try {
-        let response = await fetch(url, {
+        let response = await safeFetchOutbound(url, {
             method: 'HEAD',
-            redirect: 'follow',
             signal: controller.signal,
         })
 
         if (response.status === 403 || response.status === 405) {
-            // GET 回退会返回响应体；用 guard 避免不可信 br 响应进入 Node 解压器
-            response = await fetchWithoutBrotli(url, {
+            // GET 回退会返回响应体；safeFetchOutbound 同时负责 Brotli 与 SSRF 校验
+            response = await safeFetchOutbound(url, {
                 method: 'GET',
-                redirect: 'follow',
                 signal: controller.signal,
             })
         }

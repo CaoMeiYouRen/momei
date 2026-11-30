@@ -4,6 +4,7 @@ import { dataSource } from '@/server/database'
 import { WebPushSubscription, type WebPushSubscriptionPayload } from '@/server/entities/web-push-subscription'
 import { User } from '@/server/entities/user'
 import { getSettings } from '@/server/services/setting'
+import { assertSafeOutboundUrl } from '@/server/utils/ssrf'
 import logger from '@/server/utils/logger'
 import { SettingKey } from '@/types/setting'
 
@@ -87,6 +88,9 @@ export async function upsertWebPushSubscription(options: {
     if (!dataSource.isInitialized) {
         return null
     }
+
+    // 推送 endpoint 由用户提交，必须先做 SSRF 校验；阻止把服务端当作内网探针。
+    await assertSafeOutboundUrl(options.subscription.endpoint)
 
     const userRepo = dataSource.getRepository(User)
     const userExists = await userRepo.exists({ where: { id: options.userId } })
@@ -173,6 +177,7 @@ export async function sendWebPushToUser(userId: string, message: WebPushMessage)
 
     for (const item of subscriptions) {
         try {
+            await assertSafeOutboundUrl(item.subscription.endpoint)
             await sendNotification(item.subscription, payload, {
                 TTL: 60 * 60,
                 urgency: 'high',

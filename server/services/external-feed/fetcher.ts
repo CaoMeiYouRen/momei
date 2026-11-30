@@ -1,5 +1,5 @@
 import logger from '@/server/utils/logger'
-import { fetchWithoutBrotli } from '@/server/utils/fetch'
+import { safeFetchOutbound } from '@/server/utils/ssrf'
 import type { ExternalFeedSourceConfig } from '@/types/external-feed'
 
 export type ExternalFeedFailureCategory = 'network_error' | 'upstream_4xx' | 'upstream_error'
@@ -23,9 +23,8 @@ export async function fetchExternalFeedSource(source: ExternalFeedSourceConfig) 
     }, source.timeoutMs ?? 5000)
 
     try {
-        const response = await fetchWithoutBrotli(source.sourceUrl, {
+        const response = await safeFetchOutbound(source.sourceUrl, {
             method: 'GET',
-            redirect: 'follow',
             signal: controller.signal,
             headers: {
                 Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',

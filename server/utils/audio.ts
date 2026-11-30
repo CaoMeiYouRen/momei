@@ -3,6 +3,7 @@ import { makeTokenizer } from '@tokenizer/http'
 import { toErrorMessage } from './ai/error'
 import logger from './logger'
 import { toErrorLike } from '@/server/utils/error'
+import { assertSafeOutboundUrl, safeFetchOutbound } from '@/server/utils/ssrf'
 
 // 常见的音频容器名到标准 MIME 类型映射
 const MIME_MAP: Record<string, string> = {
@@ -19,8 +20,11 @@ const MIME_MAP: Record<string, string> = {
 export async function probeRemoteAudio(url: string) {
     logger.info(`[AudioProbe] 开始探测音频元数据: ${url}`)
     try {
+        // 0. SSRF 前置校验：拒绝内网 / 回环 / 元数据地址
+        await assertSafeOutboundUrl(url)
+
         // 1. 获取基础 HTTP 信息（通常比流式解析更快）
-        const headResponse = await fetch(url, { method: 'HEAD' }).catch((e: unknown) => {
+        const headResponse = await safeFetchOutbound(url, { method: 'HEAD' }).catch((e: unknown) => {
             logger.warn(`[AudioProbe] HEAD 请求失败，将仅依赖流式解析: ${toErrorMessage(e)}`)
             return null
         })
@@ -51,7 +55,7 @@ export async function probeRemoteAudio(url: string) {
         logger.warn(`[AudioProbe] 流式解析失败，尝试回退模式: ${failure.message}`)
         // 如果流式解析失败，退回到基础的 HEAD 请求获取基本信息
         try {
-            const response = await fetch(url, { method: 'HEAD' })
+            const response = await safeFetchOutbound(url, { method: 'HEAD' })
             if (!response.ok) {
                 logger.error(`[AudioProbe] 回退请求也已失败: ${response.statusText}`)
                 return { mimeType: null, size: null, duration: null }
