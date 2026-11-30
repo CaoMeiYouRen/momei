@@ -1,15 +1,17 @@
 import { isSystemInstalled, validateAdminPassword } from '~/server/services/installation'
-import { toErrorLike } from '@/server/utils/error'
 import { auth } from '@/lib/auth'
 import { dataSource } from '~/server/database'
 import { User } from '~/server/entities/user'
 import { adminCreationSchema } from '~/utils/schemas/install'
+import { assertInstallAccess } from '~/server/utils/install-security'
 
 /**
  * 创建管理员账号
  * POST /api/install/create-admin
  */
 export default defineEventHandler(async (event) => {
+    assertInstallAccess(event)
+
     // 检查是否已安装
     const installed = await isSystemInstalled()
     if (installed) {
@@ -89,11 +91,10 @@ export default defineEventHandler(async (event) => {
             },
         }
     } catch (error: unknown) {
-        const failure = toErrorLike(error)
         logger.error('Failed to create admin user:', error)
         throw createError({
             statusCode: 500,
-            statusMessage: failure.message || 'Failed to create admin user',
+            statusMessage: 'Failed to create admin user',
         })
     }
 })

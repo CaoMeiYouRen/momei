@@ -1,12 +1,15 @@
 import { isSystemInstalled, saveExtraConfig } from '~/server/services/installation'
 import { toErrorLike } from '@/server/utils/error'
 import { extraConfigSchema } from '~/utils/schemas/install'
+import { assertInstallAccess } from '~/server/utils/install-security'
 
 /**
  * 设置可选功能配置
  * POST /api/install/setup-extra
  */
 export default defineEventHandler(async (event) => {
+    assertInstallAccess(event)
+
     // 检查是否已安装
     const installed = await isSystemInstalled()
     if (installed) {

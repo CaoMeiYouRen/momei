@@ -1,11 +1,14 @@
 import { isSystemInstalled, saveSiteConfig } from '~/server/services/installation'
 import { siteConfigSchema } from '~/utils/schemas/install'
+import { assertInstallAccess } from '~/server/utils/install-security'
 
 /**
  * 设置站点配置
  * POST /api/install/setup-site
  */
 export default defineEventHandler(async (event) => {
+    assertInstallAccess(event)
+
     // 检查是否已安装
     const installed = await isSystemInstalled()
     if (installed) {

@@ -1,11 +1,14 @@
 import { isSystemInstalled, markSystemInstalled } from '~/server/services/installation'
 import { toErrorLike } from '@/server/utils/error'
+import { assertInstallAccess } from '@/server/utils/install-security'
 
 /**
  * 完成安装
  * POST /api/install/finalize
  */
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+    assertInstallAccess(event)
+
     // 检查是否已安装
     const installed = await isSystemInstalled()
     if (installed) {

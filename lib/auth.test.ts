@@ -785,10 +785,8 @@ describe('lib/auth configuration', () => {
 
             const beforeResult = await config.databaseHooks.user.create.before(createdUser)
 
-            expect(beforeResult.data.role).toBe('admin')
-            expect(loggerInfoMock).toHaveBeenCalledWith(
-                expect.stringContaining('assigned role \'admin\''),
-            )
+            // 安全约束：首个注册用户不再被隐式提升为管理员。
+            expect(beforeResult.data.role).toBeUndefined()
 
             await config.databaseHooks.user.create.after(createdUser)
             await config.databaseHooks.user.update.after({
@@ -806,7 +804,6 @@ describe('lib/auth configuration', () => {
             )
             expect(markAgreementConsentForLocaleMock).toHaveBeenCalledWith('ko-KR')
 
-            repositoryMocks.user.count.mockRejectedValueOnce(new Error('count-failed'))
             repositoryMocks.subscriber.findOne.mockRejectedValueOnce(new Error('link-failed'))
             repositoryMocks.subscriber.findOne.mockRejectedValueOnce(new Error('sync-failed'))
 
@@ -826,10 +823,6 @@ describe('lib/auth configuration', () => {
                 language: 'zh-CN',
             })).resolves.toBeUndefined()
 
-            expect(loggerErrorMock).toHaveBeenCalledWith(
-                'Failed to check user count during registration:',
-                expect.any(Error),
-            )
             expect(consoleErrorSpy).toHaveBeenCalledWith(
                 'Failed to link subscriber after user creation:',
                 expect.any(Error),

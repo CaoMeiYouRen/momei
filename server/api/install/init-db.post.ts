@@ -2,12 +2,15 @@ import { isSystemInstalled, syncSettingsFromEnv } from '~/server/services/instal
 import { toErrorLike } from '@/server/utils/error'
 import { dataSource } from '~/server/database'
 import logger from '~/server/utils/logger'
+import { assertInstallAccess } from '~/server/utils/install-security'
 
 /**
  * 初始化数据库
  * POST /api/install/init-db
  */
-export default defineEventHandler(async () => {
+export default defineEventHandler(async (event) => {
+    assertInstallAccess(event)
+
     // 检查是否已安装
     const installed = await isSystemInstalled()
     if (installed) {

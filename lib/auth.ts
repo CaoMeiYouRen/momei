@@ -88,22 +88,14 @@ export const auth = betterAuth({
         user: {
             create: {
                 before: async (user) => {
-                    // 如果数据库中没有用户，则将第一个注册的用户设为管理员
-                    try {
-                        const userRepo = dataSource.getRepository(User)
-                        const count = await userRepo.count()
-                        if (count === 0) {
-                            user.role = 'admin'
-                            logger.info(
-                                `First user registration: ${user.email} assigned role 'admin'`,
-                            )
-                        }
-                    } catch (error) {
-                        logger.error(
-                            'Failed to check user count during registration:',
-                            error,
-                        )
+                    // 安全约束：不再把“首个注册用户”隐式提升为管理员。
+                    // 管理员必须通过安装流程（受安装令牌保护）或后台显式授权创建，
+                    // 避免新实例在安装完成前被外部访问者抢占。
+                    if (user.role) {
+                        logger.warn('Registration attempted to set a custom role; reset to user.')
+                        user.role = 'user'
                     }
+                    await Promise.resolve()
                     return {
                         data: user,
                     }
