@@ -150,7 +150,7 @@ const handleSubmit = async () => {
         toast.show({
             tone: 'warning',
             title: t('common.error'),
-            description: t('public.pages.submit.form.captcha_required'),
+            description: t('pages.submit.form.captcha_required'),
             duration: 3000,
         })
         return
