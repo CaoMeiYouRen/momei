@@ -56,6 +56,10 @@
                 </div>
             </div>
 
+            <div v-if="!user && isCaptchaEnabled" class="comment-form__captcha">
+                <AppCaptcha ref="captchaRef" v-model="form.captchaToken" />
+            </div>
+
             <div class="comment-form__content">
                 <CaomeiTextarea
                     v-model="form.content"
@@ -93,8 +97,13 @@ import { authClient } from '@/lib/auth-client'
 
 const { t } = useI18n()
 const toast = useToast()
+const runtimeConfig = useRuntimeConfig()
 const session = authClient.useSession()
 const user = computed(() => session.value?.data?.user)
+const isCaptchaEnabled = computed(() => Boolean(
+    runtimeConfig.public.authCaptcha?.provider && runtimeConfig.public.authCaptcha?.siteKey,
+))
+const captchaRef = ref<{ reset?: () => void } | null>(null)
 
 const props = defineProps<{
     postId: string
@@ -114,6 +123,7 @@ const form = ref({
     authorEmail: '',
     authorUrl: '',
     content: '',
+    captchaToken: '',
 })
 
 // 初始化用户信息
@@ -136,6 +146,16 @@ watchEffect(() => {
 })
 
 const handleSubmit = async () => {
+    if (!user.value && isCaptchaEnabled.value && !form.value.captchaToken) {
+        toast.show({
+            tone: 'warning',
+            title: t('common.error'),
+            description: t('public.pages.submit.form.captcha_required'),
+            duration: 3000,
+        })
+        return
+    }
+
     submitting.value = true
     try {
         const payload = {
@@ -159,6 +179,8 @@ const handleSubmit = async () => {
         }
 
         form.value.content = ''
+        form.value.captchaToken = ''
+        captchaRef.value?.reset?.()
         toast.show({
             tone: 'success',
             title: t('common.success'),

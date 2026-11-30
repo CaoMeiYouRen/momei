@@ -61,6 +61,7 @@ export const commentBodySchema = z.object({
         }).optional(),
     ),
     content: z.string().trim().min(1).max(5000),
+    captchaToken: z.string().trim().max(4096).optional(),
     authorName: z.preprocess(
         (value) => {
             if (typeof value !== 'string') {

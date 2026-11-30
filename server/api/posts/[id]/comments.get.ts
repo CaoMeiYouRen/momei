@@ -1,14 +1,47 @@
+import { dataSource } from '@/server/database'
+import { Post } from '@/server/entities/post'
 import { commentService } from '@/server/services/comment'
+import { checkPostAccess, rethrowPostAccessError } from '@/server/utils/post-access'
+import { getUnlockedPostIds } from '@/server/utils/post-unlock'
 import { verifyCookieValue } from '@/server/utils/security'
+import { isSnowflakeId } from '@/utils/shared/validate'
 import { isAdmin } from '@/utils/shared/roles'
 
 export default defineEventHandler(async (event) => {
     const postId = getRouterParam(event, 'id')
-    if (!postId) {
+    if (!postId || !isSnowflakeId(postId)) {
         throw createError({ statusCode: 400, statusMessage: 'Post ID required' })
     }
 
     const session = event.context?.auth
+
+    const post = await dataSource.getRepository(Post).findOne({
+        where: { id: postId },
+        select: { id: true, authorId: true, status: true, visibility: true },
+    })
+
+    if (!post) {
+        throw createError({ statusCode: 404, statusMessage: 'Post not found' })
+    }
+
+    let access
+    try {
+        access = await checkPostAccess(post, session, getUnlockedPostIds(event))
+    } catch (error) {
+        rethrowPostAccessError(error)
+    }
+
+    if (!access.allowed) {
+        if (access.shouldNotFound) {
+            throw createError({ statusCode: 404, statusMessage: 'Post not found' })
+        }
+
+        // 受限文章不回传任何评论内容，避免通过评论侧信道泄露私密正文。
+        return {
+            code: 200,
+            data: [],
+        }
+    }
 
     const isUserAdmin = session?.user && isAdmin(session.user.role)
 

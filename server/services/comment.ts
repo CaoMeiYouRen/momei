@@ -7,6 +7,7 @@ import { Post } from '@/server/entities/post'
 import { resolveAppLocaleCode, type AppLocaleCode } from '@/i18n/config/locale-registry'
 import { CommentStatus, type Comment, type CommentPreferredTranslation } from '@/types/comment'
 import { processAuthorPrivacy } from '@/server/utils/author'
+import { escapeHtml } from '@/server/utils/html'
 import { getSettings } from '@/server/services/setting'
 import { SettingKey } from '@/types/setting'
 import { assignDefined, toPlainObject } from '@/server/utils/object'
@@ -317,7 +318,7 @@ export const commentService = {
         // 发送通知
         notifyAdmins(AdminNotificationEvent.NEW_COMMENT, {
             title: `新评论: ${post.title}`,
-            content: `<p>来自 <strong>${comment.authorName}</strong> 的评论:</p><p>${comment.content}</p>`,
+            content: `<p>来自 <strong>${escapeHtml(comment.authorName)}</strong> 的评论:</p><p>${escapeHtml(comment.content)}</p>`,
         }).catch((err: unknown) => {
             console.error('Failed to notify admins of new comment:', err)
         })
