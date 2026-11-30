@@ -284,12 +284,15 @@ export async function persistPost(options: SavePostOptions, publish: boolean, pa
         return
     }
 
-    await $fetch(`/api/posts/${options.route.params.id}`, {
+    const response = await $fetch<{ code: number, data?: { status?: PostStatus } }>(`/api/posts/${options.route.params.id}`, {
         method: 'PUT',
         body: payload,
     })
 
-    if (publish) {
+    // 以服务端返回状态为准：普通作者的 published / scheduled 会被转为 pending。
+    if (response.data?.status) {
+        options.post.value.status = response.data.status
+    } else if (publish) {
         options.post.value.status = isFuture ? PostStatus.SCHEDULED : PostStatus.PUBLISHED
     }
 

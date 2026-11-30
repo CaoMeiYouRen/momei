@@ -253,6 +253,60 @@ function registerCreatePostServiceSuite() {
             expect(result.status).toBe(PostStatus.PENDING)
         })
 
+        it('应该将非管理员的定时发布请求改为待审核且不写入未来发布时间', async () => {
+            const mockPostRepo = {
+                findOne: vi.fn().mockResolvedValue(null),
+                save: vi.fn().mockImplementation((post) => Promise.resolve(post)),
+            }
+
+            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+                if (entity.name === 'Post') {
+                    return mockPostRepo as any
+                }
+                if (entity.name === 'Category') {
+                    return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+                }
+                return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+            })
+
+            const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000)
+            const result = await createPostService(
+                createTestPostData({ status: PostStatus.SCHEDULED, publishedAt: futureDate }),
+                'author1',
+                { isAdmin: false },
+            )
+
+            expect(result.status).toBe(PostStatus.PENDING)
+            expect(result.publishedAt).toBeUndefined()
+        })
+
+        it('应该允许管理员创建定时发布并写入发布时间', async () => {
+            const mockPostRepo = {
+                findOne: vi.fn().mockResolvedValue(null),
+                save: vi.fn().mockImplementation((post) => Promise.resolve(post)),
+            }
+
+            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+                if (entity.name === 'Post') {
+                    return mockPostRepo as any
+                }
+                if (entity.name === 'Category') {
+                    return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+                }
+                return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+            })
+
+            const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000)
+            const result = await createPostService(
+                createTestPostData({ status: PostStatus.SCHEDULED, publishedAt: futureDate }),
+                'author1',
+                { isAdmin: true },
+            )
+
+            expect(result.status).toBe(PostStatus.SCHEDULED)
+            expect(result.publishedAt).toBe(futureDate)
+        })
+
         it('应该允许管理员直接发布', async () => {
             const mockPostRepo = {
                 findOne: vi.fn().mockResolvedValue(null),
@@ -733,6 +787,43 @@ function registerUpdatePostServiceSuite() {
             )
 
             expect(result.views).toBe(500)
+        })
+
+        it('应该将非管理员的更新为定时发布请求改为待审核', async () => {
+            const existingPost = {
+                id: 'post1',
+                slug: 'test-post',
+                authorId: 'author1',
+                status: PostStatus.DRAFT,
+                language: 'zh-CN',
+                publishedAt: null,
+                tags: [],
+            }
+
+            const mockPostRepo = {
+                findOne: vi.fn().mockResolvedValue(existingPost),
+                save: vi.fn().mockImplementation((post) => Promise.resolve(post)),
+            }
+
+            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+                if (entity.name === 'Post') {
+                    return mockPostRepo as any
+                }
+                if (entity.name === 'Category') {
+                    return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+                }
+                return { findOne: vi.fn().mockResolvedValue(null), save: vi.fn().mockImplementation((v) => Promise.resolve(v)), count: vi.fn().mockResolvedValue(0), find: vi.fn().mockResolvedValue([]), remove: vi.fn().mockResolvedValue(null) } as any
+            })
+
+            const futureDate = new Date(Date.now() + 24 * 60 * 60 * 1000)
+            const result = await updatePostService(
+                'post1',
+                { status: PostStatus.SCHEDULED, publishedAt: futureDate },
+                { isAdmin: false, currentUserId: 'author1' },
+            )
+
+            expect(result.status).toBe(PostStatus.PENDING)
+            expect(result.publishedAt).toBeNull()
         })
 
         it('应该更新发布时间当从非发布状态转为发布状态', async () => {

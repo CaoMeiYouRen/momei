@@ -126,6 +126,22 @@ describe('use-post-editor-page.helpers - persistPost', () => {
         expect(navigateToMock).not.toHaveBeenCalled()
     })
 
+    it('更新文章时以服务端返回状态为准（作者定时发布转待审核）', async () => {
+        const post = ref(createEditorData({ id: 'post-1' }))
+        fetchMock.mockResolvedValueOnce({ code: 200, data: { status: PostStatus.PENDING } })
+
+        await persistPost({
+            clearLocalDraft: vi.fn(),
+            isNew: false,
+            localePath: (path) => path,
+            post,
+            route: createRoute(),
+            showSuccessToast: vi.fn(),
+        }, true, {}, true)
+
+        expect(post.value.status).toBe(PostStatus.PENDING)
+    })
+
     it('更新文章且立即发布时状态为已发布', async () => {
         const post = ref(createEditorData({ id: 'post-1' }))
         fetchMock.mockResolvedValueOnce({ code: 200, data: {} })

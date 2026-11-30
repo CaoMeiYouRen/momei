@@ -15,6 +15,7 @@ import { PostVersionSource } from '@/types/post-version'
 import { hashPassword } from '@/server/utils/password'
 import { assignDefined } from '@/server/utils/object'
 import { applyPostMetadataPatch } from '@/server/utils/post-metadata'
+import { resolveAuthorPostStatus } from '@/server/utils/post-status'
 import {
     deletePostVersionService as deletePostVersionServiceImpl,
     getPostVersionDetailService as getPostVersionDetailServiceImpl,
@@ -139,17 +140,29 @@ async function applyPostChanges(
         }
     }
 
-    // 无论是否为管理员，只要是进入或处于定时发布状态，都允许设置/更新发布时间
+    // 6. 状态转换与发布时间逻辑
+    const requestedStatus = body.status
+    const resolvedRequestedStatus = requestedStatus
+        ? resolveAuthorPostStatus(requestedStatus, options.isAdmin)
+        : undefined
+    const requiresReview = requestedStatus !== undefined
+        && resolvedRequestedStatus === PostStatus.PENDING
+        && requestedStatus !== PostStatus.PENDING
+
+    // 无论是否为管理员，只要是进入或处于定时发布状态，都允许设置/更新发布时间。
+    // 但普通作者请求 scheduled 会被转为 pending，此时不落库未来发布时间，
+    // 避免管理员后续直接发布时继承一个未来的 publishedAt。
     if (body.publishedAt !== undefined) {
-        if (options.isAdmin || body.status === PostStatus.SCHEDULED || post.status === PostStatus.SCHEDULED) {
+        const isScheduledMutation = requestedStatus === PostStatus.SCHEDULED || post.status === PostStatus.SCHEDULED
+        if (options.isAdmin || (isScheduledMutation && !requiresReview)) {
             post.publishedAt = body.publishedAt
         }
     }
 
-    // 6. 状态转换与发布时间逻辑
-    if (body.status) {
+    if (requestedStatus) {
         const currentStatus = post.status
-        const targetStatus = body.status
+        const targetStatus = requestedStatus
+        const resolvedStatus = resolvedRequestedStatus ?? targetStatus
 
         // 状态转换校验（非管理员）
         if (!isNew && currentStatus !== targetStatus && !options.isAdmin) {
@@ -162,16 +175,10 @@ async function applyPostChanges(
             }
         }
 
-        // 状态应用（普通作者强制进入 pending）
-        if (!options.isAdmin && targetStatus === PostStatus.PUBLISHED) {
-            post.status = PostStatus.PENDING
-        } else {
-            post.status = targetStatus
-        }
-
-        // 定时发布逻辑校验
-        if (post.status === PostStatus.SCHEDULED) {
-            const publishDate = post.publishedAt
+        // 定时发布参数校验：即使普通作者请求会被转为 pending，也要在入口处
+        // 拒绝缺失/过期的时间，避免前端以为自己成功设置了定时发布。
+        if (targetStatus === PostStatus.SCHEDULED) {
+            const publishDate = body.publishedAt ?? post.publishedAt
             if (!publishDate) {
                 throw createError({
                     statusCode: 400,
@@ -185,6 +192,9 @@ async function applyPostChanges(
                 })
             }
         }
+
+        // 状态应用：普通作者的 published / scheduled 统一进入 pending 审核
+        post.status = resolvedStatus
 
         // 发布时间逻辑：
         // 如果是非发布 -> 已发布，更新时间为当前（重新发布）

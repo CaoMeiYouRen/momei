@@ -4,6 +4,7 @@ import { updatePostStatusSchema } from '@/utils/schemas/post'
 import { isAdmin as checkIsAdmin } from '@/utils/shared/roles'
 import { POST_STATUS_TRANSITIONS, PostStatus } from '@/types/post'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
+import { resolveAuthorPostStatus } from '@/server/utils/post-status'
 
 export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id')
@@ -42,17 +43,13 @@ export default defineEventHandler(async (event) => {
 
     // Role-based restrictions
     if (!isAdmin) {
-        // Non-admins can only move to pending or draft
-        if (targetStatus === PostStatus.PUBLISHED || targetStatus === PostStatus.REJECTED) {
-            // If they try to publish, move to pending for review
-            if (targetStatus === PostStatus.PUBLISHED) {
-                post.status = PostStatus.PENDING
-            } else {
-                throw createError({ statusCode: 403, statusMessage: 'Only admins can reject posts' })
-            }
-        } else {
-            post.status = targetStatus
+        if (targetStatus === PostStatus.REJECTED) {
+            throw createError({ statusCode: 403, statusMessage: 'Only admins can reject posts' })
         }
+
+        // 普通作者的 published / scheduled 统一进入 pending 审核；
+        // scheduled 只能由管理员设置，避免作者通过定时任务绕过审核直接发布。
+        post.status = resolveAuthorPostStatus(targetStatus, false)
     } else {
         // Admin can do anything allowed by the state machine
         post.status = targetStatus

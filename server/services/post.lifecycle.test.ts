@@ -136,7 +136,7 @@ describe('createPostService 分类与定时发布分支', () => {
         expect(result.categoryId).toBe('cat-created')
     })
 
-    it('定时发布允许非管理员设置未来发布时间', async () => {
+    it('非管理员定时发布请求应转为待审核且不写入未来发布时间', async () => {
         createRepositories()
         const publishedAt = new Date(Date.now() + 60 * 60 * 1000)
 
@@ -146,8 +146,8 @@ describe('createPostService 分类与定时发布分支', () => {
             { isAdmin: false },
         )
 
-        expect(result.status).toBe(PostStatus.SCHEDULED)
-        expect(result.publishedAt).toEqual(publishedAt)
+        expect(result.status).toBe(PostStatus.PENDING)
+        expect(result.publishedAt).toBeUndefined()
     })
 
     it('定时发布缺少发布时间时拒绝', async () => {
