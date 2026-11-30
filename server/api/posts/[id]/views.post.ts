@@ -1,6 +1,10 @@
+import { getHeader } from 'h3'
 import { dataSource } from '@/server/database'
+import { limiterStorage } from '@/server/database/storage'
 import { Post } from '@/server/entities/post'
 import { pvCache } from '@/server/utils/pv-cache'
+import { resolveRequestIp } from '@/server/utils/request-ip'
+import { sha256 } from '@/utils/shared/hash'
 
 export default defineEventHandler(async (event) => {
     const id = getRouterParam(event, 'id')
@@ -31,8 +35,16 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    // 使用内存/Redis 缓存增加阅读量，而不是直接操作数据库
-    await pvCache.record(id)
+    // 同一 IP + UA 在 10 分钟内只计一次，抑制刷新/脚本刷量。
+    const visitorIp = resolveRequestIp(event)
+    const visitorAgent = getHeader(event, 'user-agent') || ''
+    const visitorHash = (await sha256(`${visitorIp}:${visitorAgent}`)).slice(0, 16)
+    const dedupeCount = await limiterStorage.increment(`post_view:${id}:${visitorHash}`, 600)
+
+    if (dedupeCount <= 1) {
+        // 使用内存/Redis 缓存增加阅读量，而不是直接操作数据库
+        await pvCache.record(id)
+    }
 
     // 返回增加后的值 (数据库中的值 + 待入库的值)
     // 注意：这里的 post.views 是数据库当前的值，pvCache.getPending(id) 包含刚才记录的那次。

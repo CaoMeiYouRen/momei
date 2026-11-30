@@ -1,3 +1,4 @@
+import sanitizeHtml from 'sanitize-html'
 import { getPublicSettings, resolvePublicLocalizedSettingsFromValues } from '~/server/services/public-settings'
 import { resolveAppLocaleCode } from '~/i18n/config/locale-registry'
 import { resolveGoogleAdSenseAccount } from '~/server/utils/ad-network-config'
@@ -5,6 +6,25 @@ import { detectRequestAuthLocale, mapAuthLocaleToAppLocale } from '~/server/util
 import { getLocalizedFallbackChain, serializeLocalizedStringList } from '~/utils/shared/localized-settings'
 import { PUBLIC_SETTING_KEYS, SettingKey, type ResolvedLocalizedSetting, type SettingValue } from '~/types/setting'
 import { buildRuntimeApiCacheKey, withRuntimeApiCache } from '@/server/utils/api-runtime-cache'
+
+const FOOTER_CODE_SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+    allowedTags: ['a', 'span', 'div', 'p', 'br', 'strong', 'em', 'small', 'ul', 'ol', 'li', 'img'],
+    allowedAttributes: {
+        a: ['href', 'title', 'target', 'rel'],
+        img: ['src', 'alt', 'width', 'height', 'loading'],
+        span: ['class'],
+        div: ['class'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+}
+
+function sanitizeFooterCode(value: unknown) {
+    if (typeof value !== 'string' || !value) {
+        return value ?? null
+    }
+
+    return sanitizeHtml(value, FOOTER_CODE_SANITIZE_OPTIONS)
+}
 
 const PUBLIC_SETTINGS_CACHE_TTL_SECONDS = 60
 const PUBLIC_SETTINGS_CACHE_NAMESPACE = 'settings:public'
@@ -126,7 +146,7 @@ export default defineEventHandler(async (event) => {
                         showComplianceInfo: isEnabledSetting(asStringSetting(settings[SettingKey.SHOW_COMPLIANCE_INFO])),
                         icpLicenseNumber: settings[SettingKey.ICP_LICENSE_NUMBER],
                         publicSecurityNumber: settings[SettingKey.PUBLIC_SECURITY_NUMBER],
-                        footerCode: settings[SettingKey.FOOTER_CODE],
+                        footerCode: sanitizeFooterCode(settings[SettingKey.FOOTER_CODE]),
                         travellingsEnabled: isEnabledSetting(asStringSetting(settings[SettingKey.TRAVELLINGS_ENABLED]), true),
                         travellingsHeaderEnabled: isEnabledSetting(asStringSetting(settings[SettingKey.TRAVELLINGS_HEADER_ENABLED]), true),
                         travellingsFooterEnabled: isEnabledSetting(asStringSetting(settings[SettingKey.TRAVELLINGS_FOOTER_ENABLED]), true),
