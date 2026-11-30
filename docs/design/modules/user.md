@@ -14,7 +14,7 @@
 #### 2.1.1 个人资料 (Profile)
 
 -   **头像上传**: 圆形头像区域，点击上传。
--   **基本信息**: 昵称 (Name), 个人简介 (Bio), 语言偏好.
+-   **基本信息**: 昵称 (Name)、语言偏好 (Language)、时区 (Timezone)。
 
 #### 2.1.2 安全设置 (Security)
 
@@ -31,10 +31,12 @@
 
 ### 3.1 用户设置
 
-| Method | Endpoint            | Description         | Auth |
-| :----- | :------------------ | :------------------ | :--- |
-| PUT    | `/api/user/profile` | 更新个人资料/语言等 | User |
-| POST   | `/api/user/avatar`  | 上传并更新头像       | User |
+| Method | Endpoint               | Description                                    | Auth |
+| :----- | :--------------------- | :--------------------------------------------- | :--- |
+| POST   | `/api/auth/update-user` | 更新当前登录用户的昵称、头像、语言与时区（better-auth） | User |
+| POST   | `/api/user/avatar`     | 上传并更新头像                                 | User |
+
+> 个人资料写入由 better-auth 的 `/api/auth/update-user` 承担：目标用户固定取自当前会话，不接受 `userId` / `id`；可写字段限于昵称、头像、语言、时区，以及 `socialLinks` / `donationLinks` 两个扩展字段；`role`、`banned`、`emailVerified` 等字段为 `input: false`，不会被该接口写入。
 
 ### 3.2 API 密钥管理
 
