@@ -1,6 +1,15 @@
 import { APP_DEFAULT_LOCALE, NUXT_I18N_LOCALES } from './i18n/config/locale-registry'
 import { repairRolldownClientInitImports } from './scripts/build/repair-rolldown-client-init-imports.mjs'
 
+const IS_PRODUCTION_RUNTIME = process.env.NODE_ENV === 'production'
+const ALLOW_UNSAFE_MODE_IN_PRODUCTION = process.env.MOMEI_ALLOW_DEMO_IN_PRODUCTION === 'true'
+const PUBLIC_DEMO_MODE =
+    (process.env.NUXT_PUBLIC_DEMO_MODE === 'true' || process.env.DEMO_MODE === 'true')
+    && (!IS_PRODUCTION_RUNTIME || ALLOW_UNSAFE_MODE_IN_PRODUCTION)
+const PUBLIC_TEST_MODE =
+    (process.env.NUXT_PUBLIC_TEST_MODE === 'true' || process.env.TEST_MODE === 'true')
+    && (!IS_PRODUCTION_RUNTIME || ALLOW_UNSAFE_MODE_IN_PRODUCTION)
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-12-01',
@@ -115,12 +124,8 @@ export default defineNuxtConfig({
                 process.env.NUXT_PUBLIC_ICP_LICENSE_NUMBER || '',
             publicSecurityNumber:
                 process.env.NUXT_PUBLIC_PUBLIC_SECURITY_NUMBER || '',
-            demoMode:
-                process.env.NUXT_PUBLIC_DEMO_MODE === 'true'
-                || process.env.DEMO_MODE === 'true',
-            testMode:
-                process.env.NUXT_PUBLIC_TEST_MODE === 'true'
-                || process.env.TEST_MODE === 'true',
+            demoMode: PUBLIC_DEMO_MODE,
+            testMode: PUBLIC_TEST_MODE,
             // 公共设置
             windowsLocalDevMode:
                 process.env.NUXT_PUBLIC_WINDOWS_LOCAL_DEV_MODE === 'true'
@@ -132,7 +137,7 @@ export default defineNuxtConfig({
             demoPassword:
                 process.env.NUXT_PUBLIC_DEMO_PASSWORD
                 || process.env.DEMO_PASSWORD
-                || 'momei123456',
+                || (IS_PRODUCTION_RUNTIME ? '' : 'momei123456'),
             sentry: {
                 dsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
                 environment:
@@ -302,6 +307,13 @@ export default defineNuxtConfig({
             '/categories/:slug': { swr: 1800 },
             // 静态资源：长期缓存
             '/_nuxt/**': { headers: { 'Cache-Control': 'public, max-age=31536000, immutable' } },
+            // 上传目录：禁止 MIME 嗅探，并以 sandbox CSP 阻止上传内容以同源文档执行脚本
+            '/uploads/**': {
+                headers: {
+                    'X-Content-Type-Options': 'nosniff',
+                    'Content-Security-Policy': 'sandbox; default-src \'none\'',
+                },
+            },
             // robots + sitemap：长期缓存
             '/robots.txt': { swr: 86400 },
             '/sitemap_index.xml': { swr: 3600 },

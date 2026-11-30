@@ -12,6 +12,11 @@ export async function seedDemoData(ds: DataSource) {
     const demoEmail = config.public.demoUserEmail
     const demoPassword = config.public.demoPassword
 
+    if (!demoPassword) {
+        logger.error('[Demo Seed] Demo password is not configured; skip seeding demo admin.')
+        return
+    }
+
     logger.info(`[Demo Seed] Starting to seed demo data for ${demoEmail}...`)
 
     try {

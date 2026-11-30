@@ -1,8 +1,38 @@
 import crypto from 'node:crypto'
+import { createError } from 'h3'
 import { isValidCustomUrl } from '~/utils/shared/validate'
 import { AUTH_SECRET } from '~/utils/shared/env'
 
 export { isValidCustomUrl }
+
+const IS_PRODUCTION = process.env.NODE_ENV === 'production'
+
+function resolveSigningSecret() {
+    if (AUTH_SECRET) {
+        return AUTH_SECRET
+    }
+
+    // 生产环境缺少密钥时必须 fail-closed，禁止把未签名 Cookie 当作可信值。
+    if (IS_PRODUCTION) {
+        throw createError({
+            statusCode: 500,
+            statusMessage: 'AUTH_SECRET is not configured',
+        })
+    }
+
+    return null
+}
+
+function safeEqual(left: string, right: string) {
+    const leftBuffer = Buffer.from(left)
+    const rightBuffer = Buffer.from(right)
+
+    if (leftBuffer.length !== rightBuffer.length) {
+        return false
+    }
+
+    return crypto.timingSafeEqual(leftBuffer, rightBuffer)
+}
 
 /**
  * 为值生成签名
@@ -10,11 +40,12 @@ export { isValidCustomUrl }
  * @returns 签名后的值 (format: value.signature)
  */
 export const signCookieValue = (value: string): string => {
-    if (!AUTH_SECRET) {
+    const secret = resolveSigningSecret()
+    if (!secret) {
         return value
     }
     const signature = crypto
-        .createHmac('sha256', AUTH_SECRET)
+        .createHmac('sha256', secret)
         .update(value)
         .digest('base64url')
     return `${value}.${signature}`
@@ -30,7 +61,8 @@ export const verifyCookieValue = (signedValue: string | undefined): string | nul
         return null
     }
 
-    if (!AUTH_SECRET) {
+    const secret = resolveSigningSecret()
+    if (!secret) {
         return signedValue
     }
 
@@ -46,11 +78,11 @@ export const verifyCookieValue = (signedValue: string | undefined): string | nul
     }
 
     const expectedSignature = crypto
-        .createHmac('sha256', AUTH_SECRET)
+        .createHmac('sha256', secret)
         .update(value)
         .digest('base64url')
 
-    if (signature === expectedSignature) {
+    if (safeEqual(signature, expectedSignature)) {
         return value
     }
 
