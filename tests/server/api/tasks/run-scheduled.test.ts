@@ -308,7 +308,7 @@ describe('scheduled task webhook', () => {
         await expect(
             postHandler(createEvent({ Authorization: 'Bearer vercel-cron-secret' })),
         ).rejects.toMatchObject({
-            message: 'maintenance boom',
+            message: 'Internal Task Error',
             statusCode: 500,
         })
         expect(mocks.logger.error).toHaveBeenCalledWith(

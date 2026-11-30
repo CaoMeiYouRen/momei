@@ -85,6 +85,23 @@ describe('external link governance api', () => {
         expect(result.data.reportId).toBe('report-2')
     })
 
+    it('should reject non-admin api keys for apply and dry-run', async () => {
+        validateApiKeyRequest.mockResolvedValue({
+            user: {
+                id: 'user-2',
+                role: 'user',
+            },
+        })
+
+        const dryRunHandler = (await import('@/server/api/external/migrations/link-governance/dry-run.post')).default
+        const applyHandler = (await import('@/server/api/external/migrations/link-governance/apply.post')).default
+
+        await expect(dryRunHandler({ body: { scopes: ['post-link'] } } as any)).rejects.toMatchObject({ statusCode: 403 })
+        await expect(applyHandler({ body: { scopes: ['post-link'] } } as any)).rejects.toMatchObject({ statusCode: 403 })
+        expect(runLinkGovernanceDryRun).not.toHaveBeenCalled()
+        expect(runLinkGovernanceApply).not.toHaveBeenCalled()
+    })
+
     it('should return report by id', async () => {
         getLinkGovernanceReportById.mockResolvedValue({ reportId: 'report-3', items: [] })
         const handler = (await import('@/server/api/external/migrations/link-governance/reports/[reportId].get')).default
