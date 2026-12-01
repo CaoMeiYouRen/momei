@@ -22,8 +22,8 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 89.1 覆盖率冲刺与 `no-unsafe-assignment` 首批 | 2/2 | 已闭环 | 待提交 | Pass | 2 → 0 小条目 |
-| 89.2 门禁复发通道收口 | 2/2 | 进行中 | 待提交 | 待审计 | 2 → 0 小条目 |
-| 89.3 CWV 首页门禁与包体二次收紧 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
+| 89.2 门禁复发通道收口 | 2/2 | 已闭环 | 待提交 | Pass | 2 → 0 小条目 |
+| 89.3 CWV 首页门禁与包体二次收紧 | 2/2 | 进行中 | 待提交 | 待审计 | 2 → 0 小条目 |
 | 89.4 结构复用收敛与脚本治理 | 1/2 | 进行中 | 待提交 | 待审计 | 2 → 1 小条目 |
 
 ### 第八十九阶段：质量、门禁与性能三线推进（进行中，2026-12-01 立项）
@@ -41,7 +41,7 @@
         - 验收: 单规则复算 0 命中；断言脚本命中即 exit 1 且有失败路径单测；规则在主配置维持 `[0]`；issue #262 回写。
         - 交付物: 代码修正、断言脚本、单测、inventory / debt 证据。
         - 依赖: `scripts/governance/check-unsafe-member-access.mjs` 的 ESLint API 临时提级模式。
-- [ ] **89.2 门禁复发通道收口（P1）**
+- [x] **89.2 门禁复发通道收口（P1）**
     - [x] **89.2.1 `source-of-truth` 接必需门禁与负向验证（P1）**
         - 目标: 把 `docs:check:source-of-truth`（连同 `line-count` / `planning-docs`）接入 `test.yml` PR 面或 `release:check` required，并做负向验证留痕；CI 需 `fetch-depth: 0`。
         - 验收: 负向验证记录（改一行 roadmap → 红 → 还原 → 绿）；PR CI 或 release required 明确生效；weekly / PR 分工写入文档。
@@ -53,12 +53,12 @@
         - 交付物: 检查脚本 + 单测 + 索引条目。
         - 依赖: `scripts/docs/check-planning-docs.mjs` 的解析能力。
 - [ ] **89.3 CWV 首页门禁与包体二次收紧（P2）**
-    - [ ] **89.3.1 首页 CWV 真实约束（P2）**
+    - [x] **89.3.1 首页 CWV 真实约束（P2）**
         - 目标: 在 CI（有外网）重采桌面 / 移动 CWV 基线使 `home` 回到正常水位；若不可行则登记 `home` 环境豁免并把 Lighthouse `performance` 分类分数纳入 `evaluateCwvGate`，二选一。
         - 验收: 首页 CWV 在门禁下有真实约束（含单测）；`test:perf:cwv:gate` / `:mobile` 在 CI 水位下 Pass。
         - 交付物: 基线文件或闸门代码、单测、治理文档。
         - 依赖: CI 运行窗口与外网；第八十七阶段 `--assert` 双闸门禁。
-    - [ ] **89.3.2 包体二次收紧评估（P2）**
+    - [x] **89.3.2 包体二次收紧评估（P2）**
         - 目标: 评估 `coreEntryJs` 310 → **300KB**、`keyCss` 16 → **14KB**（当前 294.43KB / 10.91KB）。
         - 验收: 收紧有实测依据且 `test:perf:budget:strict` 通过；`BUDGETS` / `bundle-baseline.json` / `performance.md §4.1` 三处联动同步。
         - 交付物: 预算改动或「不收紧」评估结论。

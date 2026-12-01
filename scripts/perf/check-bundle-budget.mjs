@@ -66,13 +66,14 @@ export function collectEntryPayloadFilesFromManifest(manifest) {
  * §4.1」三处，并留证于 `docs/design/governance/2026-11-27-bundle-budget-recalibration.md`。
  */
 const BUDGETS = {
-    // 实测（2026-11-27，第八十七阶段条目 1）：coreEntryJs 301,492 B（294.43KiB）、
-    // maxAsync 95,415 B（93.18KiB）、最大 shared chunk 188,207 B（183.80KiB）、keyCss 11,170 B（10.91KiB）。
-    // 配额按实测收紧并各留 4–7% 余量；数值来源与前后对比见
-    // `docs/design/governance/2026-11-27-bundle-budget-recalibration.md`。
+    // 实测（2026-12-01 复测）：coreEntryJs 301,586 B（294.52KiB）、maxAsync 95,415 B（93.18KiB）、
+    // 最大 shared chunk 188,207 B（183.80KiB）、keyCss 11,170 B（10.91KiB）。
+    // coreEntryJs 维持 310KB：301,586 / 307,200 仅余 1.86%，低于配额「按实测留 4–7% 余量」的政策线，
+    // 且与单 PR 20KB 增量预算冲突；keyCss 收紧到 14KB（余 22%）。评估记录见
+    // `docs/design/governance/2026-12-01-bundle-budget-evaluation.md`。
     coreEntryJsGzipBytes: 310 * KB,
     maxAsyncChunkJsGzipBytes: 100 * KB,
-    keyCssGzipBytes: 16 * KB,
+    keyCssGzipBytes: 14 * KB,
     maxSharedChunkJsGzipBytes: 192 * KB,
     prIncrementJsGzipBytes: 20 * KB,
 }

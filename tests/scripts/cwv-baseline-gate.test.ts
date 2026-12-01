@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CWV_GATE_LIMITS, evaluateCwvGate } from '@/scripts/perf/cwv-baseline.mjs'
+import { CWV_ENVIRONMENT_EXEMPTIONS, CWV_GATE_LIMITS, evaluateCwvGate } from '@/scripts/perf/cwv-baseline.mjs'
 
 function buildReport(pages: Record<string, { lcp?: number | null, cls?: number | null, tbt?: number | null, error?: string }>) {
     const summary: Record<string, unknown> = {}
@@ -101,4 +101,61 @@ describe('evaluateCwvGate', () => {
         expect(result.passed).toBe(false)
         expect(result.failures[0]).toEqual(expect.objectContaining({ page: '(report)', reason: 'no-pages' }))
     })
+
+    it('首页环境豁免：LCP/CLS/TBT 不参与判定，但 performance 分数仍有下限', () => {
+        const report = {
+            pages: {},
+            summary: {
+                home: { performance: 43, lcp: 13931, cls: 0.24, tbt: 4, error: null },
+            },
+        }
+
+        const exempt = evaluateCwvGate(report, null, CWV_GATE_LIMITS, CWV_ENVIRONMENT_EXEMPTIONS)
+        expect(exempt.passed).toBe(true)
+
+        const tooLow = evaluateCwvGate({
+            pages: {},
+            summary: { home: { performance: 20, lcp: 13931, cls: 0.24, tbt: 4, error: null } },
+        }, null, CWV_GATE_LIMITS, CWV_ENVIRONMENT_EXEMPTIONS)
+        expect(tooLow.failures).toEqual([
+            expect.objectContaining({ page: 'home', metric: 'performance', reason: 'absolute-floor' }),
+        ])
+    })
+
+    it('performance 相对基线大幅下滑时判失败', () => {
+        const result = evaluateCwvGate(
+            { pages: {}, summary: { 'article-detail': { performance: 42, lcp: 1000, cls: 0, tbt: 0 } } },
+            { summary: { 'article-detail': { performance: 60, lcp: 1000, cls: 0, tbt: 0 } } },
+        )
+
+        expect(result.passed).toBe(false)
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'article-detail', metric: 'performance', reason: 'regression', baseline: 60 }),
+        ])
+    })
+
+    it('非豁免页面缺少 performance 分数时按缺失处理', () => {
+        const result = evaluateCwvGate(
+            { pages: {}, summary: { 'article-detail': { lcp: 1000, cls: 0, tbt: 0 } } },
+            null,
+        )
+
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'article-detail', metric: 'performance', reason: 'metric-missing' }),
+        ])
+    })
+
+    it('豁免只作用于登记的页面', () => {
+        const result = evaluateCwvGate(
+            { pages: {}, summary: { categories: { performance: 55, lcp: CWV_GATE_LIMITS.absolute.lcp + 1, cls: 0, tbt: 0 } } },
+            null,
+            CWV_GATE_LIMITS,
+            CWV_ENVIRONMENT_EXEMPTIONS,
+        )
+
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'categories', metric: 'lcp', reason: 'absolute-ceiling' }),
+        ])
+    })
+
 })

@@ -307,7 +307,8 @@ describe('runCwvBaseline', () => {
     it('gate 失败时置退出码 1', async () => {
         const deps = createDeps({
             collectPageResults: vi.fn().mockResolvedValue({
-                home: { performanceScore: 40, lcpValue: 9000, clsValue: 0.05, tbtValue: 100, runs: [] },
+                // 首页 LCP 已按环境豁免登记，故用 performance 分数低于豁免下限（35）触发失败
+                home: { performanceScore: 20, lcpValue: 9000, clsValue: 0.05, tbtValue: 100, runs: [] },
             }),
             readFile: vi.fn().mockResolvedValue(JSON.stringify({ summary: { home: { lcp: 2000, cls: 0.05, tbt: 100 } } })),
         })
