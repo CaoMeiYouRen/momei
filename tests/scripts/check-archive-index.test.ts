@@ -1,8 +1,12 @@
-import { describe, expect, it } from 'vitest'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
 import {
     collectActualState,
     evaluateBaseline,
     findStaleInlineStatements,
+    inspectArchiveIndex,
     parseArgs,
     parseBaselineDeclarations,
     resolveExitCode,
@@ -88,12 +92,14 @@ describe('check-archive-index', () => {
     it('§6 的「当前保留 … N 行」会被判定为重复事实源', () => {
         const sectionSix = [
             '- `roadmap.md` 当前保留第一至第五十三阶段的索引摘要（`docs:check:line-count` 口径 `483` 行，低于 800 行 warn 线）。',
+            '- `roadmap.md` 当前保留索引摘要（行数 483）。',
+            '- `todo-archive.md` 现为健康窗口，行数：471 行。',
             '- 本轮（2026-11-29）完成第八十八阶段归档收口：`roadmap.md` 迁出正文（`483` 行）。',
             '- `todo-archive.md` 当前保留近线阶段的归档块，块数与行数见 §2「当前基线」。',
         ].join('\n')
 
         const issues = findStaleInlineStatements(sectionSix)
-        expect(issues).toHaveLength(1)
+        expect(issues).toHaveLength(3)
         expect(issues[0]?.message).toContain('§6 不应复述行数')
     })
 
@@ -101,11 +107,12 @@ describe('check-archive-index', () => {
         expect(findStaleInlineStatements(null)).toEqual([])
     })
 
-    it('按标题序号切片，不把下一节吞进来', () => {
-        const content = '## 2. 基线\nA\n## 3. 阈值\nB\n## 6. 结论\nC\n'
-        expect(sliceSection(content, 2, 2)).toBe('A')
-        expect(sliceSection(content, 2, 6)).toBe('C')
-        expect(sliceSection(content, 2, 9)).toBeNull()
+    it('按标题序号切片，不把下一节或子标题吞进来', () => {
+        const content = '## 2. 基线\nA\n## 2.1 细则\nX\n## 6. 结论\nC\n'
+        expect(sliceSection(content, 2)).toBe('A')
+        expect(sliceSection(content, 6)).toBe('C')
+        expect(sliceSection(content, 9)).toBeNull()
+        expect(sliceSection('## 10. 末尾\nD\n', 2)).toBeNull()
     })
 
     it('退出码只由 mode 与问题数决定', () => {
@@ -125,4 +132,101 @@ describe('check-archive-index', () => {
         expect(actualState.files['roadmap.md']).toBeGreaterThan(0)
         expect(actualState.shardCount).toBeGreaterThan(0)
     })
+
+    describe('inspectArchiveIndex（临时根目录）', () => {
+        const roots: string[] = []
+
+        afterAll(() => {
+            for (const root of roots) {
+                rmSync(root, { force: true, recursive: true })
+            }
+        })
+
+        function writeFileAt(root: string, relativePath: string, content: string) {
+            const absolutePath = join(root, relativePath)
+            mkdirSync(join(absolutePath, '..'), { recursive: true })
+            writeFileSync(absolutePath, content)
+        }
+
+        function createFixtureRoot(roadmapLines = 4) {
+            const root = mkdtempSync(join(tmpdir(), 'momei-archive-index-'))
+            roots.push(root)
+
+            writeFileAt(root, 'docs/plan/roadmap.md', 'line\n'.repeat(roadmapLines))
+            writeFileAt(root, 'docs/plan/todo-archive.md', ['## 第七十阶段', 'body', '## 第七十一阶段', 'body', ''].join('\n'))
+            writeFileAt(root, 'docs/plan/backlog.md', 'line\n'.repeat(3))
+            writeFileAt(root, 'docs/plan/todo.md', 'line\n'.repeat(2))
+            writeFileAt(root, 'docs/plan/archive/todo-archive-phases-1.md', 'body\n')
+            writeFileAt(root, 'docs/reports/regression/current.md', ['## 说明', 'rules', '## 2026-12-01 收口', 'body', ''].join('\n'))
+            writeFileAt(root, 'docs/plan/archive/index.md', [
+                '## 2. 当前基线（2026-12-01）',
+                '',
+                `- \`roadmap.md\`: \`${roadmapLines + 1}\` 行（\`docs:check:line-count\` 口径）`,
+                '- `todo-archive.md`: `5` 行，主窗口保留 2 个近线归档块，覆盖 1 个 todo 分片',
+                '- `backlog.md`: `4` 行',
+                '- `todo.md`: `2` 行（`wc -l` 口径）',
+                '- `docs/reports/regression/current.md`: `5` 行，当前 `entryCount = 1`',
+                '',
+                '## 3. 阈值定义',
+                '',
+                '## 6. 本轮结论与下一步',
+                '',
+                '- `todo-archive.md` 当前保留近线归档块，行数与块数见 §2「当前基线」。',
+                '',
+            ].join('\n'))
+
+            return root
+        }
+
+        it('声明与实况一致时没有问题', () => {
+            const root = createFixtureRoot()
+            expect(inspectArchiveIndex(root).issues).toEqual([])
+        })
+
+        it('§2 数字改错时编排函数能报出漂移', () => {
+            const root = createFixtureRoot()
+            writeFileSync(join(root, 'docs/plan/archive/index.md'), [
+                '## 2. 当前基线（2026-12-01）',
+                '',
+                '- `roadmap.md`: `999` 行',
+                '- `todo-archive.md`: `5` 行，主窗口保留 2 个近线归档块，覆盖 1 个 todo 分片',
+                '- `backlog.md`: `4` 行',
+                '- `todo.md`: `2` 行（`wc -l` 口径）',
+                '- `docs/reports/regression/current.md`: `5` 行，当前 `entryCount = 1`',
+                '',
+                '## 6. 本轮结论与下一步',
+                '',
+                '- 引用 §2。',
+                '',
+            ].join('\n'))
+
+            const issues = inspectArchiveIndex(root).issues
+            expect(issues).toHaveLength(1)
+            expect(issues[0]?.message).toContain('roadmap.md')
+        })
+
+        it('§6 注入当前态行数复述时编排函数能报出', () => {
+            const root = createFixtureRoot()
+            const indexPath = join(root, 'docs/plan/archive/index.md')
+            writeFileSync(indexPath, [
+                '## 2. 当前基线（2026-12-01）',
+                '',
+                '- `roadmap.md`: `5` 行',
+                '- `todo-archive.md`: `5` 行，主窗口保留 2 个近线归档块，覆盖 1 个 todo 分片',
+                '- `backlog.md`: `4` 行',
+                '- `todo.md`: `2` 行（`wc -l` 口径）',
+                '- `docs/reports/regression/current.md`: `5` 行，当前 `entryCount = 1`',
+                '',
+                '## 6. 本轮结论与下一步',
+                '',
+                '- `roadmap.md` 当前保留索引摘要（`999` 行）。',
+                '',
+            ].join('\n'))
+
+            const issues = inspectArchiveIndex(root).issues
+            expect(issues).toHaveLength(1)
+            expect(issues[0]?.message).toContain('§6 不应复述行数')
+        })
+    })
+
 })

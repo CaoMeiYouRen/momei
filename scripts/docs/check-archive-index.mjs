@@ -4,7 +4,10 @@
  *
  * 背景：该文件 §2「当前基线」用行数 / 条数 / 分片数描述规划文档现状，但此前只靠人工维护，
  * `docs:check:line-count` 只校验阈值、`docs:check:planning-docs` 只校验结构，自述数字漂移无人发现
- * （例：§6 仍留着 `roadmap.md` 483 行 / `todo-archive.md` 411 行的旧值）。
+ * （§6 曾经保留着旧行数复述，现已改为引用 §2）。
+ *
+ * 边界：阶段状态词（「未开始 / 进行中 / 已闭环 / 已阻塞」）与「健康窗口」描述不在本脚本判定范围，
+ * 由 `docs:check:planning-docs` 与人工复核承接。
  *
  * 本脚本把下列声明与实际值对比，任一不一致即非零退出：
  * - §2 的 `roadmap.md` / `todo-archive.md` / `backlog.md` / `todo.md` / `docs/reports/regression/current.md` 行数；
@@ -15,13 +18,14 @@
  * 文档声明的是 `wc -l` 口径）；条数口径复用周级回归的 `assessRegressionLogWindow`，避免第二份定义。
  */
 
-import { readFileSync, readdirSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 import { assessRegressionLogWindow } from '../regression/run-periodic-regression.mjs'
 import { countLines } from './check-line-count.mjs'
+import { findSection, listTodoShards, markFencedLines, splitLines } from './check-planning-docs.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT = path.resolve(__dirname, '../..')
@@ -41,8 +45,11 @@ export const BASELINE_FILES = [
 export const REGRESSION_PATH = 'docs/reports/regression/current.md'
 export const TODO_ARCHIVE_PATH = 'docs/plan/todo-archive.md'
 
-/** 命中「当前保留 … `N` 行」的残留复述；§6 只允许引用 §2。 */
-const STALE_INLINE_RE = /当前保留[^\n]*?`?\d+`?\s*行/u
+/**
+ * 命中「当前保留 / 当前为 … N 行」的残留复述；§6 只允许引用 §2。
+ * 同时覆盖 `（行数 483）`、`行数：483` 等同义写法。
+ */
+const STALE_INLINE_RE = /(?:当前|现)(?:保留|为)[^\n]*?(?:\d+`?\s*行|行数\s*[:：]?\s*`?\d+)/u
 
 export function parseArgs(argv = process.argv) {
     return parseCliOptions(argv, {
@@ -59,19 +66,10 @@ export function parseArgs(argv = process.argv) {
     })
 }
 
-/** 取指定级别标题（`## 2.` / `## 6.`）到下一个同级标题之间的正文。 */
-export function sliceSection(content, level, ordinal) {
-    const lines = content.split(/\r?\n/u)
-    const headingRe = new RegExp(`^##\\s+${ordinal}\\.`, 'u')
-    const start = lines.findIndex((line) => headingRe.test(line))
-    if (start < 0) {
-        return null
-    }
-
-    const nextRe = new RegExp(`^##\\s+(?!${ordinal}\\.)`, 'u')
-    const rest = lines.slice(start + 1)
-    const endOffset = rest.findIndex((line) => nextRe.test(line))
-    return (endOffset < 0 ? rest : rest.slice(0, endOffset)).join('\n').trimEnd()
+/** 取 `## <ordinal>.` 小节正文（复用 `check-planning-docs` 的 Markdown 感知切片）。 */
+export function sliceSection(content, ordinal) {
+    const section = findSection(splitLines(content), new RegExp(`^##\\s+${ordinal}\\.`, 'u'))
+    return section ? section.lines.join('\n').trimEnd() : null
 }
 
 /** 解析 §2 中声明的行数、`entryCount`、近线归档块数与 todo 分片数。 */
@@ -99,24 +97,24 @@ export function parseBaselineDeclarations(section) {
 export function collectActualState(root = ROOT) {
     const read = (relativePath) => readFileSync(path.join(root, relativePath), 'utf8')
     const files = {}
+    let regressionContent = ''
 
     for (const { key, file, counter } of BASELINE_FILES) {
-        const content = read(file)
+        const content = key === 'docs/reports/regression/current.md' ? (regressionContent ||= read(file)) : read(file)
         files[key] = counter === 'wc'
             ? content.split('\n').length - 1
             : countLines(content)
     }
 
-    const regressionContent = read(REGRESSION_PATH)
-    const todoArchiveHeadings = read(TODO_ARCHIVE_PATH)
-        .split(/\r?\n/u)
-        .filter((line) => line.startsWith('## 第'))
+    const todoArchiveLines = splitLines(read(TODO_ARCHIVE_PATH))
+    const fenced = markFencedLines(todoArchiveLines)
+    const archiveBlocks = todoArchiveLines.filter((line, index) => !fenced[index] && line.startsWith('## 第')).length
 
     return {
-        archiveBlocks: todoArchiveHeadings.length,
+        archiveBlocks,
         entryCount: assessRegressionLogWindow(regressionContent).entryCount,
         files,
-        shardCount: readdirSync(path.join(root, SHARD_DIR)).filter((name) => name.startsWith(SHARD_PREFIX)).length,
+        shardCount: listTodoShards(path.join(root, SHARD_DIR)).length,
     }
 }
 
@@ -203,8 +201,8 @@ export function resolveExitCode(mode, issueCount) {
 
 export function inspectArchiveIndex(root = ROOT) {
     const content = readFileSync(path.join(root, INDEX_PATH), 'utf8')
-    const baselineSection = sliceSection(content, 2, 2)
-    const sectionSix = sliceSection(content, 2, 6)
+    const baselineSection = sliceSection(content, 2)
+    const sectionSix = sliceSection(content, 6)
 
     if (!baselineSection) {
         return { issues: [{ actual: null, declared: null, message: '未找到 §2「当前基线」小节', target: 'section-2' }] }
