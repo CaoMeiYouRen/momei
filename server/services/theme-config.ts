@@ -93,9 +93,9 @@ export const applyThemeConfigService = async (id: string) => {
         throw createError({ statusCode: 404, statusMessage: 'Theme config not found' })
     }
 
-    let config: Record<string, any> = {}
+    let config: Record<string, unknown> = {}
     try {
-        config = JSON.parse(themeConfig.configData)
+        config = JSON.parse(themeConfig.configData) as Record<string, unknown>
     } catch {
         throw createError({ statusCode: 400, statusMessage: 'Invalid config data' })
     }

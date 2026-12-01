@@ -4,6 +4,7 @@ import { dataSource } from '@/server/database'
 import { Post } from '@/server/entities/post'
 import { PostVersion } from '@/server/entities/post-version'
 import { Tag } from '@/server/entities/tag'
+import type { PostMetadata } from '@/types/post'
 import logger from '@/server/utils/logger'
 import {
     buildCommitSummary,
@@ -227,7 +228,7 @@ function mapRestoredPost(post: Post) {
         visibility: post.visibility,
         copyright: post.copyright ?? null,
         metaVersion: post.metaVersion || 1,
-        metadata: post.metadata ? JSON.parse(JSON.stringify(post.metadata)) : null,
+        metadata: post.metadata ? JSON.parse(JSON.stringify(post.metadata)) as PostMetadata : null,
         tags: (post.tags || []).map((tag) => tag.name),
     }
 }
@@ -371,7 +372,7 @@ export async function restorePostVersionService(
     post.visibility = targetVersion.snapshot.visibility
     post.copyright = targetVersion.snapshot.copyright
     post.metaVersion = targetVersion.snapshot.metaVersion
-    post.metadata = targetVersion.snapshot.metadata ? JSON.parse(JSON.stringify(targetVersion.snapshot.metadata)) : null
+    post.metadata = targetVersion.snapshot.metadata ? JSON.parse(JSON.stringify(targetVersion.snapshot.metadata)) as PostMetadata : null
     post.tags = targetVersion.snapshot.tagIds
         .map((tagId) => restoredTagMap.get(tagId))
         .filter((tag): tag is Tag => Boolean(tag))

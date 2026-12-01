@@ -17,7 +17,7 @@ export const ADMIN_SETTINGS_TABS = [
 export type AdminSettingsTab = typeof ADMIN_SETTINGS_TABS[number]
 
 export function resolveAdminSettingsTab(tab: unknown): AdminSettingsTab {
-    const value = Array.isArray(tab) ? tab[0] : tab
+    const value: unknown = Array.isArray(tab) ? tab[0] : tab
     return ADMIN_SETTINGS_TABS.includes(value as AdminSettingsTab) ? value as AdminSettingsTab : 'general'
 }
 

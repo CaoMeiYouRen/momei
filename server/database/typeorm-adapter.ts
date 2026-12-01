@@ -411,16 +411,17 @@ export const typeormAdapter =
 
                 try {
                     const findOptions = transformHelpers.convertWhereToFindOptions(model, where)
+                    // 仓储来自 manager.getRepository(name)（any 面），显式收窄为对象映射
                     const target = await repository.findOne({
                         where: findOptions,
-                    })
+                    }) as Record<string, unknown> | null
 
                     if (!target) {
                         return null
                     }
 
                     const targetId = target.id
-                    if (targetId === undefined || targetId === null) {
+                    if (typeof targetId !== 'string' && typeof targetId !== 'number') {
                         return null
                     }
 

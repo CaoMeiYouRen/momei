@@ -83,7 +83,7 @@ export class ContentAuditService extends AIBaseService {
                 .replace(/```json\s*/gi, '')
                 .replace(/```\s*/g, '')
                 .trim()
-            parsed = JSON.parse(cleaned)
+            parsed = JSON.parse(cleaned) as typeof parsed
         } catch (e) {
             logger.warn('[ContentAudit] Failed to parse AI response, using fallback', e instanceof Error ? e.message : String(e))
             parsed = {

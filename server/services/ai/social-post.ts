@@ -74,7 +74,7 @@ export class SocialPostService extends AIBaseService {
                 .replace(/```json\s*/gi, '')
                 .replace(/```\s*/g, '')
                 .trim()
-            parsed = JSON.parse(cleaned)
+            parsed = JSON.parse(cleaned) as typeof parsed
         } catch (e) {
             logger.warn('[SocialPost] Failed to parse AI response', e instanceof Error ? e.message : String(e))
             return { platform, content: `[Failed to generate] ${response.content.slice(0, 200)}` }

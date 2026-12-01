@@ -54,7 +54,7 @@ export function usePostEditorAutoSave(
             summary: post.value.summary,
             coverImage: post.value.coverImage,
             categoryId: post.value.categoryId,
-            tags: JSON.parse(JSON.stringify(post.value.tags || [])), // 深拷贝确保响应性隔离
+            tags: JSON.parse(JSON.stringify(post.value.tags || [])) as PostEditorData['tags'], // 深拷贝确保响应性隔离
             lastSavedAt: Date.now(),
         }
     }, 2000) // 2秒防抖
@@ -120,7 +120,7 @@ export function usePostEditorAutoSave(
             post.value.categoryId = draft.categoryId
         }
         if (draft.tags !== undefined) {
-            post.value.tags = JSON.parse(JSON.stringify(draft.tags))
+            post.value.tags = JSON.parse(JSON.stringify(draft.tags)) as PostEditorData['tags']
         }
     }
 

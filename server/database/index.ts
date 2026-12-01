@@ -138,6 +138,11 @@ function getDataSourceContext() {
         throw new Error(`Unsupported database type: ${actualDbType}. Please use one of: ${SUPPORTED_DATABASE_TYPES.join(', ')}`)
     }
 
+    // better-sqlite3 / pg 未随包提供类型声明，导入值在 TS 中为 error-typed；
+    // 先收窄为 unknown，再交给 TypeORM 的 `driver?: any` 槽位，避免 any 逃逸。
+    const sqliteDriver: unknown = betterSqlite3
+    const postgresDriver: unknown = pg
+
     // 数据库配置
     let options: DataSourceOptions
 
@@ -153,7 +158,7 @@ function getDataSourceContext() {
                 type: 'better-sqlite3',
                 database: DATABASE_PATH,
                 // 显式传入驱动，绕过 TypeORM v1.1.0 PlatformTools.load() 动态 require
-                driver: betterSqlite3,
+                driver: sqliteDriver,
             }
             break
         }
@@ -179,7 +184,7 @@ function getDataSourceContext() {
                 parseInt8: true,
                 // 显式传入驱动，绕过 TypeORM v1.1.0 PlatformTools.load() 动态 require
                 // pg 通过顶层 ESM import 导入，Nitro Rolldown 可静态分析并链接到内联模块
-                driver: pg,
+                driver: postgresDriver,
                 ssl: DATABASE_SSL ? { rejectUnauthorized: false } : false,
                 extra: {
                     max: 20,
