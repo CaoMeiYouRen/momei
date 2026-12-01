@@ -112,5 +112,44 @@ describe('mergeDistributionSourcePost', () => {
         ])
         expect(preview.tagLine).toBe('#TypeScript #CDN #OpenAPI')
     })
-})
 
+    it('returns the fetched post when no live editor state exists', () => {
+        const fetchedPost = createFetchedPost({ title: 'Persisted title' })
+
+        expect(mergeDistributionSourcePost(null, fetchedPost)).toBe(fetchedPost)
+        expect(mergeDistributionSourcePost(null, null)).toBeNull()
+    })
+
+    it('normalizes live-only posts and drops empty string tags', () => {
+        const livePost = createLivePost({
+            tags: ['  Nuxt  ', '   ', { id: ' tag-2 ', name: ' Vue ', slug: '' }] as never,
+            summary: undefined,
+        })
+
+        const mergedPost = mergeDistributionSourcePost(livePost, null)
+
+        expect(mergedPost?.tags).toEqual([
+            { id: 'Nuxt', name: 'Nuxt', slug: 'Nuxt' },
+            { id: 'tag-2', name: 'Vue', slug: 'Vue' },
+        ])
+        expect(mergedPost?.summary).toBeUndefined()
+    })
+
+    it('drops structured tags without a usable name and falls back to fetched ids', () => {
+        const livePost = createLivePost({
+            tags: [
+                { id: 'tag-blank', name: '   ', slug: 'blank' },
+                { name: 'Anon' },
+            ] as never,
+        })
+        const fetchedPost = createFetchedPost({ categoryId: 'category-1' })
+
+        const mergedPost = mergeDistributionSourcePost(livePost, fetchedPost)
+
+        expect(mergedPost?.tags).toEqual([
+            { id: 'Anon', name: 'Anon', slug: 'Anon' },
+        ])
+        expect(mergedPost?.categoryId).toBe('category-1')
+        expect(mergedPost?.category).toBeNull()
+    })
+})

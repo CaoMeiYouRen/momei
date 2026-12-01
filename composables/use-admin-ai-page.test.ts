@@ -268,4 +268,159 @@ describe('useAdminAiPage', () => {
             query: expect.objectContaining({ page: 4, pageSize: 20 }),
         }))
     })
+
+    it('reports an inline error when the detail payload is empty', async () => {
+        fetchMock.mockImplementation((url: string) => {
+            if (url === '/api/admin/ai/stats') {
+                return Promise.resolve(createStatsResponse())
+            }
+            if (url === '/api/admin/ai/tasks') {
+                return Promise.resolve(createTasksResponse())
+            }
+            if (url === '/api/ai/tasks/task-1') {
+                return Promise.resolve({ code: 200, data: { item: null } })
+            }
+            throw new Error(`Unexpected URL: ${url}`)
+        })
+
+        const composable = await mountComposable()
+        await composable.showDetails(listItem)
+
+        expect(composable.selectedTask.value).toBeNull()
+        expect(composable.taskDetailsError.value).toBe('resolved-load-error')
+        expect(showErrorToast).toHaveBeenCalledWith(expect.any(Error), {
+            fallbackKey: 'pages.admin.ai.feedback.load_tasks_failed',
+        })
+    })
+
+    it('ignores a stale detail response that resolves after a newer request', async () => {
+        let resolveFirst: ((value: unknown) => void) | undefined
+        fetchMock.mockImplementation((url: string) => {
+            if (url === '/api/admin/ai/stats') {
+                return Promise.resolve(createStatsResponse())
+            }
+            if (url === '/api/admin/ai/tasks') {
+                return Promise.resolve(createTasksResponse())
+            }
+            if (url === '/api/ai/tasks/task-1') {
+                return new Promise((resolve) => {
+                    resolveFirst = resolve
+                })
+            }
+            if (url === '/api/ai/tasks/task-2') {
+                return Promise.resolve({ code: 200, data: { item: { ...detailItem, id: 'task-2' } } })
+            }
+            throw new Error(`Unexpected URL: ${url}`)
+        })
+
+        const composable = await mountComposable()
+        const firstRequest = composable.showDetails(listItem)
+        await composable.showDetails({ ...listItem, id: 'task-2' })
+
+        resolveFirst?.({ code: 200, data: { item: detailItem } })
+        await firstRequest
+
+        expect(composable.selectedTask.value).toEqual(expect.objectContaining({ id: 'task-2' }))
+        expect(composable.loadingTaskDetails.value).toBe(false)
+    })
+
+    it('resets detail state when the dialog closes', async () => {
+        fetchMock.mockImplementation((url: string) => {
+            if (url === '/api/admin/ai/stats') {
+                return Promise.resolve(createStatsResponse())
+            }
+            if (url === '/api/admin/ai/tasks') {
+                return Promise.resolve(createTasksResponse())
+            }
+            if (url === '/api/ai/tasks/task-1') {
+                return Promise.resolve({ code: 200, data: { item: detailItem, costDisplay } })
+            }
+            throw new Error(`Unexpected URL: ${url}`)
+        })
+
+        const composable = await mountComposable()
+        await composable.showDetails(listItem)
+        expect(composable.selectedTask.value).toEqual(detailItem)
+
+        composable.detailsVisible.value = false
+        await flushPromises()
+
+        expect(composable.selectedTask.value).toBeNull()
+        expect(composable.taskDetailsError.value).toBeNull()
+        expect(composable.loadingTaskDetails.value).toBe(false)
+    })
+
+    it('deletes a single task only after confirmation', async () => {
+        fetchMock.mockResolvedValue({ items: [], total: 0, costDisplay: null })
+        const composable = await mountComposable()
+        await flushPromises()
+        fetchMock.mockClear()
+
+        composable.confirmDelete(listItem)
+        const prompt = confirmRequire.mock.calls.at(-1)?.[0] as { accept: () => void }
+
+        expect(fetchMock).not.toHaveBeenCalledWith('/api/admin/ai/tasks', expect.objectContaining({ method: 'DELETE' }))
+
+        prompt.accept()
+        await flushPromises()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/ai/tasks', {
+            method: 'DELETE',
+            query: { ids: 'task-1' },
+        })
+        expect(showSuccessToast).toHaveBeenCalledWith('pages.admin.ai.feedback.delete_task_success')
+    })
+
+    it('keeps the task when deletion is cancelled', async () => {
+        fetchMock.mockResolvedValue({ items: [], total: 0, costDisplay: null })
+        const composable = await mountComposable()
+        await flushPromises()
+        fetchMock.mockClear()
+
+        composable.confirmDelete(listItem)
+        const prompt = confirmRequire.mock.calls.at(-1)?.[0] as { reject: () => void }
+        prompt.reject()
+        await flushPromises()
+
+        expect(fetchMock).not.toHaveBeenCalledWith('/api/admin/ai/tasks', expect.objectContaining({ method: 'DELETE' }))
+    })
+
+    it('reports bulk deletion failures without clearing the selection', async () => {
+        fetchMock.mockResolvedValue({ items: [], total: 0, costDisplay: null })
+        const composable = await mountComposable()
+        await flushPromises()
+        fetchMock.mockClear()
+        fetchMock.mockRejectedValueOnce(new Error('bulk delete failed'))
+
+        composable.selectedTasks.value = [listItem, { ...listItem, id: 'task-2' }]
+        composable.confirmBulkDelete()
+        const prompt = confirmRequire.mock.calls.at(-1)?.[0] as { accept: () => void }
+        prompt.accept()
+        await flushPromises()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/ai/tasks', {
+            method: 'DELETE',
+            query: { ids: 'task-1,task-2' },
+        })
+        expect(showErrorToast).toHaveBeenCalledWith(expect.any(Error), {
+            fallbackKey: 'pages.admin.ai.feedback.delete_tasks_failed',
+        })
+        expect(composable.selectedTasks.value).toHaveLength(2)
+    })
+
+    it('clears the selection after a successful bulk delete', async () => {
+        fetchMock.mockResolvedValue({ items: [], total: 0, costDisplay: null })
+        const composable = await mountComposable()
+        await flushPromises()
+
+        composable.selectedTasks.value = [listItem, { ...listItem, id: 'task-2' }]
+        composable.confirmBulkDelete()
+        const prompt = confirmRequire.mock.calls.at(-1)?.[0] as { accept: () => void }
+        prompt.accept()
+        await flushPromises()
+
+        expect(showSuccessToast).toHaveBeenCalledWith('pages.admin.ai.feedback.delete_tasks_success')
+        expect(composable.selectedTasks.value).toEqual([])
+    })
 })
+
