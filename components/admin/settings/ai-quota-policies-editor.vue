@@ -525,19 +525,7 @@ onMounted(() => {
         justify-content: space-between;
     }
 
-    &__section-title,
-    &__policy-card-title {
-        margin: 0;
-        font-size: var(--m-font-size-md);
-        font-weight: 600;
-    }
-
-    &__section-description,
-    &__policy-card-description {
-        margin: 0.35rem 0 0;
-        color: var(--caomei-color-text-muted);
-        line-height: 1.6;
-    }
+    @include ai-policy-editor-typography;
 
     &__section-description--spaced {
         margin-bottom: 1rem;

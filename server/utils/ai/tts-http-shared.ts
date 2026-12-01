@@ -47,3 +47,36 @@ export async function requestTTSAudioStream(options: RequestTTSAudioStreamOption
         })
     }
 }
+
+/**
+ * OpenAI 兼容 `/audio/speech` 的公共请求构造：两个 provider 只差额外负载与错误文案，
+ * 避免逐行复制 endpoint / payload / 错误处理参数。
+ */
+export function requestCompatibleTTSAudioStream(options: {
+    endpoint: string
+    apiKey: string
+    model: string
+    text: string
+    voice: string
+    ttsOptions: { outputFormat?: string, speed?: number }
+    extraPayload?: Record<string, unknown>
+    resolveErrorMessage: (errorData: Record<string, unknown>, fallback: string) => string
+    noResponseBodyMessage: string
+    requestFailedMessage: string
+}): Promise<ReadableStream<Uint8Array>> {
+    return requestTTSAudioStream({
+        endpoint: `${options.endpoint}/audio/speech`,
+        apiKey: options.apiKey,
+        payload: {
+            model: options.model,
+            input: options.text,
+            voice: options.voice,
+            response_format: options.ttsOptions.outputFormat || 'mp3',
+            speed: options.ttsOptions.speed || 1.0,
+            ...options.extraPayload,
+        },
+        resolveErrorMessage: options.resolveErrorMessage,
+        noResponseBodyMessage: options.noResponseBodyMessage,
+        requestFailedMessage: options.requestFailedMessage,
+    })
+}

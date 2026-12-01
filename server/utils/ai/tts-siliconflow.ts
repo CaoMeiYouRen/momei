@@ -1,4 +1,4 @@
-import { requestTTSAudioStream } from './tts-http-shared'
+import { requestCompatibleTTSAudioStream } from './tts-http-shared'
 import { stripTrailingSlash } from '@/utils/shared/url'
 import type { TTSAudioVoice, TTSOptions, AIProvider, TTSVoiceQuery } from '@/types/ai'
 
@@ -95,17 +95,14 @@ export class SiliconFlowTTSProvider implements Partial<AIProvider> {
         voice: string,
         options: TTSOptions,
     ): Promise<ReadableStream<Uint8Array>> {
-        return requestTTSAudioStream({
-            endpoint: `${this.endpoint}/audio/speech`,
+        return requestCompatibleTTSAudioStream({
+            endpoint: this.endpoint,
             apiKey: this.apiKey,
-            payload: {
-                model: this.model,
-                input: text,
-                voice,
-                response_format: options.outputFormat || 'mp3',
-                speed: options.speed || 1.0,
-                stream: false,
-            },
+            model: this.model,
+            text,
+            voice,
+            ttsOptions: options,
+            extraPayload: { stream: false },
             resolveErrorMessage: resolveSiliconFlowTTSErrorMessage,
             noResponseBodyMessage: 'SiliconFlow TTS Error: No response body',
             requestFailedMessage: 'SiliconFlow TTS request failed',

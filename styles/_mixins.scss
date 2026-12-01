@@ -133,3 +133,21 @@
         color: var(--caomei-color-primary);
     }
 }
+
+/// AI 策略编辑器（告警阈值 / 配额策略）共享的标题与说明排版。
+/// 两个编辑器各持一份同名修饰类，抽到这里避免 scoped 块逐行复制。
+@mixin ai-policy-editor-typography {
+    &__section-title,
+    &__policy-card-title {
+        margin: 0;
+        font-size: var(--m-font-size-md);
+        font-weight: 600;
+    }
+
+    &__section-description,
+    &__policy-card-description {
+        margin: 0.35rem 0 0;
+        color: var(--caomei-color-text-muted);
+        line-height: 1.6;
+    }
+}
