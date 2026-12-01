@@ -149,7 +149,7 @@ Suggested default frequencies: ESLint / type debt / `max-lines` weekly; `init.sq
 
 | Cadence | Entry | Minimal fixed bundle | Blocker rule |
 | :--- | :--- | :--- | :--- |
-| PR / push | `test.yml` `test` job | `docs:check:planning-docs` + `docs:check:line-count` + `docs:check:source-of-truth` (checkout must use `fetch-depth: 0`) | Any failing check turns the job red; merge blocking depends on branch protection requiring `Test` |
+| PR / push | `test.yml` `test` job | `docs:check:planning-docs` + `docs:check:archive-index` + `docs:check:line-count` + `docs:check:source-of-truth` (checkout must use `fetch-depth: 0`) | Any failing check turns the job red; merge blocking depends on branch protection requiring `Test` |
 | Weekly | `pnpm regression:weekly` | `test:coverage` + `security:audit-deps` + `docs:check:source-of-truth` + `docs:check:i18n` + `docs:check:line-count` + `docs:check:planning-docs` + `i18n:audit:missing` + `duplicate-code:check` + `governance:check:scripts` + `governance:check:index` + `governance:audit:unused-components` | Any required command failure is a blocker; active log window overrun first recorded as warning |
 | Pre-release | `pnpm regression:pre-release` | `release:check:full` (incl. `i18n:audit:missing`) + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check` | Any required command failure is a blocker |
 | Phase close | `pnpm regression:phase-close` | `test:coverage` + `release:check:full` + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check:strict` + `review-gate:generate:check` | Any required command failure is a blocker; `current.md` over 700 lines or 8 records without rotation is also a blocker |

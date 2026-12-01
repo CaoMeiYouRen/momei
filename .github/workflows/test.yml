@@ -144,6 +144,7 @@ jobs:
       - run: pnpm run docs:check:markers
       # 规划文档结构与事实源一致性与 release required / weekly 共用同一脚本。
       - run: pnpm run docs:check:planning-docs
+      - run: pnpm run docs:check:archive-index
       - run: pnpm run docs:check:line-count
       - run: pnpm run docs:check:source-of-truth
       - run: pnpm run typecheck

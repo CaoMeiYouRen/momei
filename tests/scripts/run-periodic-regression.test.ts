@@ -37,6 +37,7 @@ describe('run-periodic-regression', () => {
             'docs:check:i18n',
             'docs:check:line-count',
             'docs:check:planning-docs',
+            'docs:check:archive-index',
             'i18n:audit:missing',
             'i18n:audit:field-copy',
             'duplicate-code:check',
