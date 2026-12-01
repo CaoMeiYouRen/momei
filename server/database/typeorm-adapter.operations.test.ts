@@ -393,6 +393,28 @@ describe('typeormAdapter 边界与扩展操作', () => {
         })
     })
 
+
+    it('consumeOne 只接受 string 与 number 主键，其余类型静默跳过', async () => {
+        const { dataSource, userRepository } = createDataSource()
+        userRepository.findOne
+            .mockResolvedValueOnce({ id: 42, email: 'numeric@example.com' })
+            .mockResolvedValueOnce({ id: { nested: true }, email: 'object-id@example.com' })
+        userRepository.delete.mockResolvedValue({ affected: 1 })
+
+        const adapter = createAdapter(dataSource)
+
+        await expect(adapter.consumeOne({
+            model: 'user',
+            where: [{ field: 'email', value: 'numeric@example.com' }],
+        })).resolves.toEqual({ id: 42, email: 'numeric@example.com' })
+
+        await expect(adapter.consumeOne({
+            model: 'user',
+            where: [{ field: 'email', value: 'object-id@example.com' }],
+        })).resolves.toBeNull()
+        expect(userRepository.delete).toHaveBeenCalledTimes(1)
+    })
+
     it('incrementOne 原子递增并回读更新后的记录', async () => {
         const { dataSource, userRepository } = createDataSource()
         userRepository.findOne

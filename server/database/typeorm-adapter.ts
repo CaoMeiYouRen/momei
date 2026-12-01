@@ -62,6 +62,14 @@ function toFindOptionsSelect(select?: string[]): FindOptionsSelect<any> | undefi
     return result
 }
 
+function asRecordOrNull(value: unknown): Record<string, unknown> | null {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) {
+        return null
+    }
+
+    return value as Record<string, unknown>
+}
+
 function createTransformHelpers({
     dataSource,
     options,
@@ -411,10 +419,10 @@ export const typeormAdapter =
 
                 try {
                     const findOptions = transformHelpers.convertWhereToFindOptions(model, where)
-                    // 仓储来自 manager.getRepository(name)（any 面），显式收窄为对象映射
-                    const target = await repository.findOne({
+                    // 仓储来自 manager.getRepository(name)（any 面），经 unknown 收窄为对象映射
+                    const target = asRecordOrNull(await repository.findOne({
                         where: findOptions,
-                    }) as Record<string, unknown> | null
+                    }))
 
                     if (!target) {
                         return null
