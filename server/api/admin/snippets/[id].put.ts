@@ -7,7 +7,7 @@ import { snippetUpdateSchema } from '@/utils/schemas/snippet'
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
     const id = getRouterParam(event, 'id') || ''
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const data = snippetUpdateSchema.parse(body)
 
     const repo = dataSource.getRepository(Snippet)

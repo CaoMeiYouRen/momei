@@ -12,7 +12,7 @@ const scaffoldToPostSchema = z.object({
 
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const { scaffold, title, language } = scaffoldToPostSchema.parse(body)
 
     // 默认标题提取内容的前 50 个字符

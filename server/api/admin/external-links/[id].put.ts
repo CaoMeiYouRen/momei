@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
             }
         }
 
-        const rawBody = await readBody(event)
+        const rawBody: unknown = await readBody(event)
         const body = updateExternalLinkSchema.parse(rawBody)
 
         // 如果是状态更新，使用专用方法

@@ -14,7 +14,7 @@ const bodySchema = z.object({
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
     const id = getRequiredRouterParam(event, 'id')
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const { force, locale } = bodySchema.parse(body || {})
     const resolvedLocale = resolveAppLocaleCode(locale)
 

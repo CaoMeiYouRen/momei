@@ -18,7 +18,7 @@ const createExternalLinkSchema = z.object({
 export default defineEventHandler(async (event) => {
     try {
         const session = await requireAdmin(event)
-        const rawBody = await readBody(event)
+        const rawBody: unknown = await readBody(event)
         const body = createExternalLinkSchema.parse(rawBody)
 
         const link = await createLink({

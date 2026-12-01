@@ -5,7 +5,7 @@ import { themeConfigSchema } from '@/utils/schemas/theme-config'
 
 export default defineEventHandler(async (event) => {
     await requireAdmin(event)
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
 
     // 校验参数
     const validated = themeConfigSchema.parse(body)

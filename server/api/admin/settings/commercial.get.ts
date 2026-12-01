@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
     }
 
     const raw = await getSetting(SettingKey.COMMERCIAL_SPONSORSHIP)
-    const config = raw ? JSON.parse(raw) : { enabled: false, donationLinks: [], socialLinks: [] }
+    const config = (raw ? JSON.parse(raw) : { enabled: false, donationLinks: [], socialLinks: [] }) as Record<string, unknown>
 
     return success({
         ...config,

@@ -3,11 +3,12 @@ import { requireAdmin } from '@/server/utils/permission'
 import { success } from '@/server/utils/response'
 import { assertDemoSettingsWriteAllowed } from '@/server/api/admin/settings/index.put'
 import { getSupportedEmailTemplateIds, isSupportedEmailTemplateId, previewEmailTemplate } from '@/server/services/email-template'
+import type { EmailTemplateSettingsFormValue } from '@/utils/shared/email-template-config'
 
 const previewSchema = z.object({
     templateId: z.enum(getSupportedEmailTemplateIds() as [string, ...string[]]),
     locale: z.string().trim().optional(),
-    config: z.any().optional(),
+    config: z.custom<EmailTemplateSettingsFormValue>().optional(),
 })
 
 export default defineEventHandler(async (event) => {
