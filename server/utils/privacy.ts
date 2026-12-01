@@ -120,6 +120,21 @@ function isSafeLogValue(value: unknown): value is SafeLogValue {
  * 返回值按入参键收窄；非敏感字段保留原标量，对象 / 函数等非标量统一字符串化，
  * 避免把未脱敏的结构体直接写进日志。
  */
+/** 把任意值转成日志可用的字符串：标量直转，对象走 JSON，避免出现 `[object Object]`。 */
+function stringifyLogValue(value: unknown): string {
+    if (typeof value === 'string') {
+        return value
+    }
+    if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
+        return String(value)
+    }
+    try {
+        return JSON.stringify(value) ?? ''
+    } catch {
+        return ''
+    }
+}
+
 export function createSafeLogData<T extends Record<string, unknown>>(data: T): Record<keyof T, SafeLogValue> {
     const safeData: Record<string, SafeLogValue> = {}
 
@@ -133,22 +148,22 @@ export function createSafeLogData<T extends Record<string, unknown>>(data: T): R
 
         // 邮箱字段
         if (lowerKey.includes('email') || lowerKey === 'mail') {
-            safeData[key] = maskEmail(String(value))
+            safeData[key] = maskEmail(stringifyLogValue(value))
         } else if (lowerKey.includes('phone') || lowerKey.includes('mobile') || lowerKey.includes('tel')) {
             // 手机号字段
-            safeData[key] = maskPhone(String(value))
+            safeData[key] = maskPhone(stringifyLogValue(value))
         } else if (lowerKey.includes('userid') || lowerKey === 'uid' || lowerKey === 'id') {
             // 用户ID字段
-            safeData[key] = maskUserId(String(value))
+            safeData[key] = maskUserId(stringifyLogValue(value))
         } else if (lowerKey.includes('ip') || lowerKey.includes('addr')) {
             // IP地址字段
-            safeData[key] = maskIP(String(value))
+            safeData[key] = maskIP(stringifyLogValue(value))
         } else if (lowerKey.includes('password') || lowerKey.includes('token') || lowerKey.includes('secret') || lowerKey.includes('key')) {
             // 密码、token等敏感字段完全隐藏
             safeData[key] = '[REDACTED]'
         } else {
             // 其他字段保留原值；非标量降级为字符串
-            safeData[key] = isSafeLogValue(value) ? value : String(value)
+            safeData[key] = isSafeLogValue(value) ? value : stringifyLogValue(value)
         }
     }
 
