@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import handler from './creator-stats.get'
+import handler from '@/server/api/admin/creator-stats.get'
 import { dataSource } from '@/server/database'
 import { requireAdminOrAuthor } from '@/server/utils/permission'
 import {
@@ -308,4 +308,141 @@ describe('GET /api/admin/creator-stats', () => {
         expect(result.distribution.wechatsync).toBeNull()
         expect(result.distribution.hexoRepositorySync).toBeNull()
     })
+
+    it('buckets distribution events by ISO week and skips posts without integration metadata', async () => {
+        mockSession('author')
+
+        const recentSuccess = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)
+        const recentFailure = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000)
+        const staleEvent = new Date(Date.now() - 400 * 24 * 60 * 60 * 1000)
+
+        const publishedCountQb = createRawQueryBuilder([{ count: '2' }])
+        const draftCountQb = createRawQueryBuilder([{ count: '0' }])
+        const trendQb = createRawQueryBuilder([])
+        const distQb = createRawQueryBuilder([
+            {
+                id: 'post-1',
+                metadata: {
+                    integration: {
+                        distribution: {
+                            channels: {
+                                wechatsync: {
+                                    lastSuccessAt: recentSuccess.toISOString(),
+                                    lastFailureAt: recentFailure.toISOString(),
+                                },
+                            },
+                        },
+                        hexoRepositorySync: {
+                            lastSyncedAt: recentSuccess.toISOString(),
+                            lastFailureAt: staleEvent.toISOString(),
+                        },
+                    },
+                },
+            },
+            { id: 'post-2', metadata: null },
+            { id: 'post-3', metadata: { integration: {} } },
+        ])
+        mockRepo(publishedCountQb, draftCountQb, trendQb, distQb)
+
+        await handler({ query: {} } as any as Parameters<typeof handler>[0])
+
+        const options = vi.mocked(buildCreatorStats).mock.calls[0]![0] as {
+            distributionRawRows: {
+                weekStart: Date
+                wechatsyncSuccess: number
+                wechatsyncFail: number
+                hexoSuccess: number
+                hexoFail: number
+            }[]
+        }
+        const rows = options.distributionRawRows
+
+        expect(rows).toHaveLength(2)
+        expect(rows[0]!.weekStart.getTime()).toBeLessThanOrEqual(rows[1]!.weekStart.getTime())
+
+        const successBucket = rows.find((row) => row.weekStart.getTime() === getMondayStart(recentSuccess).getTime())
+        expect(successBucket).toEqual({
+            weekStart: getMondayStart(recentSuccess),
+            wechatsyncSuccess: 1,
+            wechatsyncFail: 0,
+            hexoSuccess: 1,
+            hexoFail: 0,
+        })
+
+        const failureBucket = rows.find((row) => row.weekStart.getTime() === getMondayStart(recentFailure).getTime())
+        expect(failureBucket).toEqual({
+            weekStart: getMondayStart(recentFailure),
+            wechatsyncSuccess: 0,
+            wechatsyncFail: 1,
+            hexoSuccess: 0,
+            hexoFail: 0,
+        })
+
+        // 超出分发窗口的旧事件不得进桶
+        expect(rows.some((row) => row.hexoFail > 0)).toBe(false)
+    })
+
+    it('accumulates multiple events inside the same week bucket', async () => {
+        mockSession('admin')
+
+        // 固定到上周本地周一 10:00 / 11:00，避免 now-3d 在周日窗口跨周导致的抖动
+        const first = localMondayHoursAgo(7, 10)
+        const second = localMondayHoursAgo(7, 11)
+
+        const publishedCountQb = createRawQueryBuilder([{ count: '2' }])
+        const draftCountQb = createRawQueryBuilder([{ count: '0' }])
+        const trendQb = createRawQueryBuilder([])
+        const distQb = createRawQueryBuilder([
+            { id: 'post-a', metadata: { integration: { distribution: { channels: { wechatsync: { lastSuccessAt: first.toISOString() } } } } } },
+            { id: 'post-b', metadata: { integration: { distribution: { channels: { wechatsync: { lastSuccessAt: second.toISOString() } } } } } },
+        ])
+        mockRepo(publishedCountQb, draftCountQb, trendQb, distQb)
+
+        await handler({ query: {} } as any as Parameters<typeof handler>[0])
+
+        const options = vi.mocked(buildCreatorStats).mock.calls[0]![0] as {
+            distributionRawRows: { wechatsyncSuccess: number }[]
+        }
+
+        expect(options.distributionRawRows).toHaveLength(1)
+        expect(options.distributionRawRows[0]!.wechatsyncSuccess).toBe(2)
+    })
+
+    it('fails loudly when the database type is not configured', async () => {
+        mockSession('author')
+        ;(dataSource as unknown as { options?: { type?: string } }).options = undefined
+
+        const publishedCountQb = createRawQueryBuilder([{ count: '0' }])
+        const draftCountQb = createRawQueryBuilder([{ count: '0' }])
+        mockRepo(publishedCountQb, draftCountQb)
+
+        await expect(handler({ query: {} } as any as Parameters<typeof handler>[0]))
+            .rejects.toMatchObject({ statusCode: 500, statusMessage: 'Database type is not configured' })
+    })
+
+    it('rejects unsupported range values before querying', async () => {
+        mockSession('author')
+
+        await expect(handler({ query: { range: '14' } } as any as Parameters<typeof handler>[0]))
+            .rejects.toThrow()
+        expect(dataSource.getRepository).not.toHaveBeenCalled()
+    })
 })
+
+function localMondayHoursAgo(daysAgo: number, hour: number): Date {
+    const base = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000)
+    const day = base.getDay()
+    base.setDate(base.getDate() - (day === 0 ? 6 : day - 1))
+    base.setHours(hour, 0, 0, 0)
+    return base
+}
+
+function getMondayStart(value: Date): Date {
+    const day = value.getDay()
+    const offset = day === 0 ? 6 : day - 1
+    const monday = new Date(value)
+    monday.setHours(0, 0, 0, 0)
+    monday.setDate(monday.getDate() - offset)
+    // 生产实现先 format('YYYY-MM-DD') 再构造 Date，UTC 零点解析
+    return new Date(`${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, '0')}-${String(monday.getDate()).padStart(2, '0')}T00:00:00.000Z`)
+}
