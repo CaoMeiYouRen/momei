@@ -22,7 +22,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 89.1 覆盖率冲刺与 `no-unsafe-assignment` 首批 | 2/2 | 已闭环 | 待提交 | Pass | 2 → 0 小条目 |
-| 89.2 门禁复发通道收口 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
+| 89.2 门禁复发通道收口 | 1/2 | 进行中 | 待提交 | 待审计 | 2 → 1 小条目 |
 | 89.3 CWV 首页门禁与包体二次收紧 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
 | 89.4 结构复用收敛与脚本治理 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
 
@@ -42,7 +42,7 @@
         - 交付物: 代码修正、断言脚本、单测、inventory / debt 证据。
         - 依赖: `scripts/governance/check-unsafe-member-access.mjs` 的 ESLint API 临时提级模式。
 - [ ] **89.2 门禁复发通道收口（P1）**
-    - [ ] **89.2.1 `source-of-truth` 接必需门禁与负向验证（P1）**
+    - [x] **89.2.1 `source-of-truth` 接必需门禁与负向验证（P1）**
         - 目标: 把 `docs:check:source-of-truth`（连同 `line-count` / `planning-docs`）接入 `test.yml` PR 面或 `release:check` required，并做负向验证留痕；CI 需 `fetch-depth: 0`。
         - 验收: 负向验证记录（改一行 roadmap → 红 → 还原 → 绿）；PR CI 或 release required 明确生效；weekly / PR 分工写入文档。
         - 交付物: workflow 改动、负向验证 evidence、文档说明。

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-26
+last_sync: 2026-12-01
 translation_tier: summary-sync
 ---
 
@@ -34,6 +34,7 @@ This document outlines the testing process for the Momei blog to ensure code qua
 -   **HEAD comparisons must exclude cache pollution**: when using `git stash` / `git checkout HEAD -- <file>` to prove a regression, `node_modules/.vitest-cache` may still serve transformed modules and make HEAD appear to fail identically; move the cache aside or use a separate worktree before drawing the conclusion.
 -   **`Array.prototype.entries` shadows object fields**: `allowlist.entries ?? allowlist` resolves to the array's `entries` function (always truthy) for arrays, silently disabling an explicit array allowlist; branch with `Array.isArray` instead of guessing with `??`.
 -   **Test-environment isolation with CI tokens**: clearing only `SECURITY_ALERTS_TOKEN` is not enough when CI injects `GITHUB_TOKEN` / `GH_TOKEN`; the security-alert fallback tests must clear all three or they never reach the `pnpm audit` degradation branch.
+-   **Server handlers cannot have `useRuntimeConfig` rewritten in unit tests**: nitro's `useRuntimeConfig()` returns a module-level deep-frozen config when called without an event, and the auto-import is bound during test setup, so `vi.stubGlobal` / `vi.mock('#imports')` / mocking the nitro config module all have no effect. Cover runtime-config-dependent guards (`demoMode` and friends) by asserting the helper with an explicit config object, by asserting the same route+method at the middleware layer (e.g. `0-demo-guard`), or by letting the function take the config as a parameter — not by faking the global config in a test.
 -   **Probe before you assert external parser behaviour**: When writing tests that depend on third-party parser behaviour (e.g. fast-xml-parser), start with a probe script to confirm the actual behaviour. Known facts: with `parseTagValue: false`, numeric character references (`&#x41;`) are left intact, while named entities (`&amp;`) are decoded; nodes listed in `stopNodes` keep their full text (including the CDATA markers); malformed XML (unclosed tags) is parsed leniently without throwing.
 
 ### 2.3 Coverage Batch Pacing

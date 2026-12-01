@@ -110,6 +110,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        # docs:check:source-of-truth 用 git log 判定「源是否在 last_sync 之后改过」，
+        # 浅克隆下该判定会退化为 warning，PR 门禁等同失效。
+        with:
+          fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
       - name: Setup Node.js from .nvmrc
@@ -138,6 +142,10 @@ jobs:
       - run: pnpm run i18n:audit:raw-duplicates
       - run: pnpm run docs:check:links
       - run: pnpm run docs:check:markers
+      # 规划文档结构与事实源一致性与 release required / weekly 共用同一脚本。
+      - run: pnpm run docs:check:planning-docs
+      - run: pnpm run docs:check:line-count
+      - run: pnpm run docs:check:source-of-truth
       - run: pnpm run typecheck
 
   # ===============================================================

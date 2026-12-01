@@ -47,6 +47,7 @@ describe('run-periodic-regression', () => {
             'governance:audit:comment-drift',
             'governance:audit:simple-duplicates',
             'governance:check:unsafe-member-access',
+            'governance:check:unsafe-assignment',
             'governance:check:token-map',
             'probe:build-geometry',
         ])
@@ -60,10 +61,11 @@ describe('run-periodic-regression', () => {
         const governanceSteps = resolveRegressionProfile('weekly').steps
             .filter((step) => step.label.startsWith('governance:'))
 
-        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map 与 unsafe-member-access 断言。
-        // 后者是 `no-unsafe-member-access` 在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」。
+        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map 与两条 unsafe 断言。
+        // 后两者是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」。
         expect(governanceSteps.filter((step) => step.required !== false).map((step) => step.label)).toEqual([
             'governance:check:unsafe-member-access',
+            'governance:check:unsafe-assignment',
             'governance:check:token-map',
         ])
         expect(governanceSteps.map((step) => step.label)).toEqual(expect.arrayContaining([

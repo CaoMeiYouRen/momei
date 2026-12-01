@@ -239,6 +239,8 @@
 
 **`source-only` 页面强约束**：必须在 frontmatter 显式声明 `translation_tier: source-only` 与 `source_origin`；不检查时效。
 
+**门禁分工**：`test.yml` 的 `test` job 在 PR / push 面执行 `docs:check:planning-docs`、`docs:check:line-count` 与 `docs:check:source-of-truth`（checkout 需 `fetch-depth: 0`，否则 `source-of-truth` 会因浅克隆退化为 warning）；`release:check` 把同一组三项列为 required；`regression:weekly` 保留全量回归作为第二道。三处共用同一脚本与阈值，不各写一份。
+
 **运行入口**：`pnpm docs:check:source-of-truth`（默认 `default` profile + `error` mode，CI 周级回归用，仅对源有真实改动时阻断）为唯一阻断入口；`--mode=warn` 只把 error 降级为 warning 呈现、不改 exit code；`docs:check:source-of-truth:candidate`（`candidate` profile + `warn` mode）保留 21/30 天旧阈值作收紧评估 baseline，仅展示。
 
 智能体在引用文档时，应检查文件头部的 `last_sync` 时间戳，结合 git blame 看对应源文件是否在 `last_sync` 之后被改过。定期运行 `pnpm i18n:audit` 检查未同步的翻译键。
