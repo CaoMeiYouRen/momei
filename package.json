@@ -26,6 +26,7 @@
     "ai:check": "node scripts/ai/check-governance.mjs",
     "ai:session:hook": "node scripts/ai-hooks/session-governance.mjs",
     "governance:check:unsafe-member-access": "node scripts/governance/check-unsafe-member-access.mjs",
+    "governance:check:unsafe-assignment": "node scripts/governance/check-unsafe-assignment.mjs",
     "governance:check:scripts": "node scripts/governance/check-script-governance.mjs --mode=warn --output=artifacts/governance/script-governance-latest.json",
     "governance:audit:simple-duplicates": "node scripts/governance/audit-simple-duplicates.mjs --output=artifacts/governance/simple-duplicates-latest.json",
     "governance:audit:eslint-debt": "node scripts/governance/audit-eslint-debt.mjs --output=artifacts/governance/eslint-debt-latest.json",

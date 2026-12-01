@@ -195,3 +195,15 @@
 ---
 
 *报告自动生成于全仓扫描。如需更新，将目标规则临时改为 `[1]` 后执行 `eslint --format json .` 即可。*
+
+## 治理进度（typed 生产面）
+
+> 本节记录基线之后的清零进度与机检入口；规则在主配置仍为 `[0]`，即以脚本断言而非 lint 阈值兜底。
+
+| 规则 | typed 五目录现状 | 机检入口 | weekly 必过步 |
+| :--- | :--- | :--- | :--- |
+| `no-unsafe-member-access` | 0 命中（第八十八阶段五切片清零 234） | `pnpm governance:check:unsafe-member-access` | 是 |
+| `no-unsafe-assignment` | 0 命中（第八十九阶段清零 74） | `pnpm governance:check:unsafe-assignment` | 是 |
+
+- 断言面固定为 `server` / `composables` / `utils` / `middleware` / `plugins`，排除测试文件；`.vue` 不适用 typed 规则、`packages/*` 为非 type-aware 配置、`lib/` 与 `types/` 不在断言目标内，均属未覆盖面而非已覆盖。
+- 两个脚本都以 ESLint Node API 临时提级规则求值，任一命中即退出码 1；规则在主配置保持 `[0]` 时，「0 命中」仍可复算。

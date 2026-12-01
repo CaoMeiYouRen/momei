@@ -21,7 +21,7 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 89.1 覆盖率冲刺与 `no-unsafe-assignment` 首批 | 1/2 | 进行中 | 6829a879 | Pass | 2 → 1 小条目 |
+| 89.1 覆盖率冲刺与 `no-unsafe-assignment` 首批 | 2/2 | 已闭环 | 待提交 | 待审计 | 2 → 0 小条目 |
 | 89.2 门禁复发通道收口 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
 | 89.3 CWV 首页门禁与包体二次收紧 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
 | 89.4 结构复用收敛与脚本治理 | 0/2 | 未开始 | 待提交 | — | 2 → 0 小条目 |
@@ -36,7 +36,7 @@
         - 验收: 同源 statements ≥ 89.5% 且全量 `pnpm test:coverage` EXIT 0；断言优先覆盖失败 / 边界；不为达标写恒真断言。
         - 交付物: 测试文件、coverage 记录与同源复算说明。
         - 依赖: 第八十八阶段收口基线；干净全量跑口径（清缓存 + `--fsModuleCache=false`）。
-    - [ ] **89.1.2 `no-unsafe-assignment` 首批清零与断言脚本（P1）**
+    - [x] **89.1.2 `no-unsafe-assignment` 首批清零与断言脚本（P1）**
         - 目标: typed 生产面（`server` / `composables` / `utils` / `middleware` / `plugins`）**74 命中**分桶清零；新增 `governance:check:unsafe-assignment` 并接入 `regression:weekly` 必过步。
         - 验收: 单规则复算 0 命中；断言脚本命中即 exit 1 且有失败路径单测；规则在主配置维持 `[0]`；issue #262 回写。
         - 交付物: 代码修正、断言脚本、单测、inventory / debt 证据。
