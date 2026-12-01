@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { PostStatus } from '@/types/post'
-import { SettingKey } from '@/types/setting'
+import { SettingKey, type LocalizedSettingValueV1 } from '@/types/setting'
 import { isSnowflakeId } from '@/utils/shared/validate'
 
 const aiQuotaScopeSchema = z.string().trim().refine((value) => value === 'all'
@@ -159,7 +159,7 @@ export const aiLocalizedSettingDraftSchema = z.object({
     key: z.enum(SettingKey),
     targetLocale: z.string().min(2).max(10),
     sourceLocale: z.string().min(2).max(10).nullable().optional(),
-    value: z.any().optional(),
+    value: z.custom<LocalizedSettingValueV1 | string | null>().optional(),
 })
 
 export const aiAgreementDraftSchema = z.object({

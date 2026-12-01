@@ -54,7 +54,7 @@ export class SiliconFlowTTSProvider implements Partial<AIProvider> {
             })
 
             if (response.ok) {
-                const data = await response.json()
+                const data: unknown = await response.json()
                 // 根据文档，data 应该包含音色列表
                 if (Array.isArray(data)) {
                     data.forEach((item: { uri?: string, customName?: string }) => {

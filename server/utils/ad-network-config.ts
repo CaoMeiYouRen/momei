@@ -17,7 +17,7 @@ export function parseCommercialConfig(raw: string | null | undefined): Record<st
     }
 
     try {
-        const parsed = JSON.parse(raw)
+        const parsed: unknown = JSON.parse(raw)
         return isRecord(parsed) ? parsed : {}
 
     } catch {

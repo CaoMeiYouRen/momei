@@ -291,12 +291,14 @@ export class VolcengineTTSProvider implements Partial<AIProvider> {
                     }
 
                     if (packet.event === 362 && packet.payload && typeof packet.payload === 'object') {
-                        const payloadObj = packet.payload as Record<string, any>
+                        const payloadObj = packet.payload as Record<string, unknown>
                         if (payloadObj.is_error === true) {
                             settled = true
                             controller.error(createError({
                                 statusCode: 502,
-                                message: payloadObj.error_msg || 'Volcengine Podcast round error',
+                                message: typeof payloadObj.error_msg === 'string' && payloadObj.error_msg
+                                    ? payloadObj.error_msg
+                                    : 'Volcengine Podcast round error',
                             }))
                             try {
                                 ws.close()
@@ -317,7 +319,7 @@ export class VolcengineTTSProvider implements Partial<AIProvider> {
                     }
 
                     if (packet.event === 154 && packet.payload && typeof packet.payload === 'object') {
-                        const payloadObj = packet.payload as Record<string, any>
+                        const payloadObj = packet.payload as Record<string, unknown>
                         logger.info(`[VolcengineTTS] Podcast usage: ${JSON.stringify(payloadObj.usage || payloadObj)}`)
                         return
                     }

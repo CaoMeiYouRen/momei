@@ -103,11 +103,25 @@ export function maskString(str: string, showStart = 2, showEnd = 2): string {
     return baseMaskString(str, showStart, showEnd)
 }
 
+/** 日志安全对象的取值面：脱敏后只保留可安全序列化的标量。 */
+export type SafeLogValue = string | number | boolean | null | undefined
+
+function isSafeLogValue(value: unknown): value is SafeLogValue {
+    return value === null
+        || value === undefined
+        || typeof value === 'string'
+        || typeof value === 'number'
+        || typeof value === 'boolean'
+}
+
 /**
- * 创建安全的日志对象，自动脱敏敏感字段
+ * 创建安全的日志对象，自动脱敏敏感字段。
+ *
+ * 返回值按入参键收窄；非敏感字段保留原标量，对象 / 函数等非标量统一字符串化，
+ * 避免把未脱敏的结构体直接写进日志。
  */
-export function createSafeLogData(data: Record<string, any>): Record<string, any> {
-    const safeData: Record<string, any> = {}
+export function createSafeLogData<T extends Record<string, unknown>>(data: T): Record<keyof T, SafeLogValue> {
+    const safeData: Record<string, SafeLogValue> = {}
 
     for (const [key, value] of Object.entries(data)) {
         if (value === null || value === undefined) {
@@ -133,10 +147,10 @@ export function createSafeLogData(data: Record<string, any>): Record<string, any
             // 密码、token等敏感字段完全隐藏
             safeData[key] = '[REDACTED]'
         } else {
-            // 其他字段直接赋值
-            safeData[key] = value
+            // 其他字段保留原值；非标量降级为字符串
+            safeData[key] = isSafeLogValue(value) ? value : String(value)
         }
     }
 
-    return safeData
+    return safeData as Record<keyof T, SafeLogValue>
 }

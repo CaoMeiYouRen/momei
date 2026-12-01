@@ -31,7 +31,7 @@ export async function requestVolcengineJWTToken(
         }),
     })
 
-    const payload = await response.json().catch(() => null)
+    const payload: unknown = await response.json().catch(() => null)
 
     if (!response.ok) {
         throw createError({

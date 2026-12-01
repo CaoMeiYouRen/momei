@@ -15,12 +15,12 @@ export function deepMergeMessages(
     target: Record<string, any>,
     source: Record<string, any>,
 ): Record<string, any> {
-    Object.entries(source).forEach(([key, value]) => {
+    for (const [key, value] of Object.entries(source) as [string, unknown][]) {
         if (key === '__proto__' || key === 'constructor') {
-            return
+            continue
         }
 
-        const current = target[key]
+        const current: unknown = target[key]
         if (
             value
             && typeof value === 'object'
@@ -30,11 +30,11 @@ export function deepMergeMessages(
             && !Array.isArray(current)
         ) {
             target[key] = deepMergeMessages(current as Record<string, any>, value as Record<string, any>)
-            return
+            continue
         }
 
         target[key] = value
-    })
+    }
 
     return target
 }

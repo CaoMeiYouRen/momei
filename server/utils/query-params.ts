@@ -1,5 +1,5 @@
 export function toQueryString(value: unknown): string | undefined {
-    const raw = Array.isArray(value) ? value[0] : value
+    const raw: unknown = Array.isArray(value) ? value[0] : value
     return typeof raw === 'string' ? raw : undefined
 }
 

@@ -21,7 +21,7 @@ export async function requestTTSAudioStream(options: RequestTTSAudioStreamOption
         })
 
         if (!response.ok) {
-            const errorPayload = await response.json().catch(() => ({}))
+            const errorPayload: unknown = await response.json().catch(() => ({}))
             const errorData = typeof errorPayload === 'object' && errorPayload !== null
                 ? errorPayload as Record<string, unknown>
                 : {}

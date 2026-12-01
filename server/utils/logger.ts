@@ -285,7 +285,7 @@ interface ExtendedLogger {
         ssoProviderCreated: (data: { providerId: string, name: string, createdBy: string }) => void
         ssoProviderUpdated: (data: { providerId: string, updatedBy: string }) => void
         ssoProviderDeleted: (data: { providerId: string, deletedBy: string }) => void
-        sessionLogQueryFailed: (data: { adminId: string, error: string, queryParams?: any }) => void
+        sessionLogQueryFailed: (data: { adminId: string, error: string, queryParams?: Record<string, unknown> }) => void
     }
 
     // 邮件相关日志
