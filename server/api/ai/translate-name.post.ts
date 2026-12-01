@@ -17,7 +17,7 @@ const translateNameSchema = z.union([
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
 
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = translateNameSchema.safeParse(body)
 
     if (!result.success) {

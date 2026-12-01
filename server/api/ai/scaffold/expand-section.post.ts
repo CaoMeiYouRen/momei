@@ -12,7 +12,7 @@ const expandSchema = z.object({
 
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const options = expandSchema.parse(body)
 
     const expansion = await TextService.expandSection(options, session.user.id)

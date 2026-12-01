@@ -12,7 +12,7 @@ const aggregateSchema = z.object({
 
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const { ids, language } = aggregateSchema.parse(body)
 
     const repo = dataSource.getRepository(Snippet)

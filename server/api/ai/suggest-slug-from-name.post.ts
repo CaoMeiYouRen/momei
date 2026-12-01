@@ -10,7 +10,7 @@ const suggestSlugFromNameSchema = z.object({
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
 
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = suggestSlugFromNameSchema.safeParse(body)
 
     if (!result.success) {

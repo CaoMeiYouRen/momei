@@ -22,7 +22,7 @@ export interface ParsedTranslateBody {
  */
 export async function parseTranslateBody(event: H3Event): Promise<ParsedTranslateBody> {
     const session = await requireAdminOrAuthor(event)
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = aiTranslateSchema.safeParse(body)
 
     if (!result.success) {

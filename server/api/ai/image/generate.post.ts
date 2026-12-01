@@ -7,7 +7,7 @@ import { aiGenerateImageSchema } from '@/utils/schemas/ai'
 export default defineEventHandler(async (event) => {
     const session = await requireAdminOrAuthor(event)
 
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = aiGenerateImageSchema.safeParse(body)
 
     if (!result.success) {

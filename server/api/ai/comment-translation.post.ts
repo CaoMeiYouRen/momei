@@ -34,7 +34,7 @@ function resolveCommentTranslationActorId(event: H3Event) {
 export { COMMENT_TRANSLATION_VISITOR_COOKIE_NAME }
 
 export default defineEventHandler(async (event) => {
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = commentTranslationBodySchema.safeParse(body)
 
     if (!result.success) {
