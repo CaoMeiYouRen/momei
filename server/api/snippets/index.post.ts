@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
         user = session.user
     }
 
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const data = snippetBodySchema.parse(body)
 
     const repo = dataSource.getRepository(Snippet)

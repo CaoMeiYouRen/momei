@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
     }
 
     // 读取并验证请求体
-    const body = await readBody(event)
+    const body: unknown = await readBody(event)
     const result = siteConfigSchema.safeParse(body)
 
     if (!result.success) {

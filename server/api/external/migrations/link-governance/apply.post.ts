@@ -12,7 +12,7 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 403, statusMessage: 'Forbidden: Admin access required' })
     }
 
-    const body = linkGovernanceRequestSchema.parse(await readBody(event))
+    const body = linkGovernanceRequestSchema.parse(await readBody<unknown>(event))
     const result = await runLinkGovernanceApply(body, user.id)
     return success(result)
 })

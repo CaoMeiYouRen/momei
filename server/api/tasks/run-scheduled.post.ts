@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
     const webhookSecret = config.webhookSecret || process.env.WEBHOOK_SECRET || tasksToken
 
     // 读取请求信息
-    const body = await readBody(event).catch(() => ({}))
+    const body: unknown = await readBody(event).catch(() => ({}))
     const query = getQuery(event)
     const headerToken = getHeader(event, 'X-Tasks-Token')
     const headerAuthorization = getHeader(event, 'Authorization')
