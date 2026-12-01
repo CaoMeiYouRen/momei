@@ -126,7 +126,9 @@ pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .gi
 
 无基线时只用固定上限。固定上限取 "poor" 线的 1.3–1.5 倍，避免环境抖动误判。
 
-**登记基线的高水位路由（必读）**：`.github/perf/cwv-baseline.json` 的 `home` 基线登记于外链不可达环境（`https://hm.baidu.com` 请求挂起，LCP 13,931ms），按 `×1.5` 放大后该路由的绝对上限为约 20.9s、回归线约 17.4s——即首页在 6–17s 区间内的 LCP 变化不会被拦截。这不是设计目标，而是环境水位被写进基线的结果；处置顺序为：① 在 CI（有外网）重采基线，使 `home` 回落到正常水位；② 重采前，首页**只有采集面**（`regression:weekly` 的 CWV 步为 `continue-on-error` 且不带 `--assert`），`performance` 分类分数也**未**纳入 `evaluateCwvGate`（门禁只校验 `lcp` / `cls` / `tbt`），因此不得宣称「首页 CWV 已受门禁保护」。重采动作与结果需在回归记录中留痕；把 `performance` 分数纳入门禁或对 `home` 显式登记环境豁免，属需阈值校准与确认的独立条目。
+**Lighthouse `performance` 分数**：门禁在 `lcp` / `cls` / `tbt` 之外同时校验 `performance` 分类分数——全局下限 40，首页环境豁免下限 35；相对登记基线下降超过 25% 且跌幅 > 8 分判红。
+
+**首页环境豁免**：`home` 依赖外部统计脚本（`hm.baidu.com`），不可达时 LCP 会被外链挂起主导（曾登记为 13.9s 量级）；因此 `home` 的 `lcp` / `cls` / `tbt` 三项登记为环境豁免（`CWV_ENVIRONMENT_EXEMPTIONS`），其真实约束由上面的 `performance` 分数承接。豁免只在 CLI 显式传入，纯函数默认不启用（fail-closed）。基线已在外链可达环境重采（桌面首页 Perf=59 / LCP 2.43s，移动首页 Perf=74 / LCP 2.42s），重采记录见 [首页 CWV 门禁真实约束（2026-12-01）](../design/governance/2026-12-01-cwv-home-gate.md)。
 
 采集失败、指标缺失与空报告一律判失败（fail-closed），避免门禁在产物结构或 Chrome 不可用时静默通过。**不得**把 web.dev 的 "good" 线直接当门禁：本地 TEST_MODE 基线长期高于该线（LCP 3.9–4.5s、首页 CLS ≈ 0.14），按 good 判定会把既有环境基线误判为回归。
 
@@ -140,22 +142,17 @@ pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .gi
 -   首屏关键 CSS（gzip）：<= 14KB
 -   单 PR 首屏 JS 增量（gzip，对比登记基线）：<= 20KB
 
-> 以上数值与 `scripts/perf/check-bundle-budget.mjs` 的 `BUDGETS` 保持一致，是**唯一的门禁口径**；修改任一数值必须同步「脚本 `BUDGETS` / `.github/perf/bundle-baseline.json` / 本节」三处，并在 [包体预算重定标（2026-11-27）](../design/governance/2026-11-27-bundle-budget-recalibration.md) 留证，不得无实测依据地机械回落。
+> 配额按实测留 **4–7% 余量**作为目标区间（低于下限时须先评估优化或登记保留理由；高于区间可随时收紧，无需等待下一阶段）。
 >
-> - **首屏 JS 310KB**：口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。当前实测 301,492 B（294.43KiB），余量约 15.9KB / 5.0%。入口体积的主要构成是应用启动闭包（含 Nuxt 运行时、全局组件与插件），进一步收敛需要按需 hydration 或拆包预研，属独立性能目标（见 [backlog 长期主线 #8](./../plan/backlog.md)）；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。
+> 以上数值与 `scripts/perf/check-bundle-budget.mjs` 的 `BUDGETS` 保持一致，是**唯一的门禁口径**；修改任一数值必须同步「脚本 `BUDGETS` / `.github/perf/bundle-baseline.json` / 本节」三处，并在最近一次重定标文档（[2026-11-27](../design/governance/2026-11-27-bundle-budget-recalibration.md) / [2026-12-01](../design/governance/2026-12-01-bundle-budget-evaluation.md)）留证，不得无实测依据地机械回落。
+>
+> - **首屏 JS 310KB**：口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。当前实测 301,586 B（294.52KiB），余量 15,854 B / 5.0%。入口体积的主要构成是应用启动闭包（含 Nuxt 运行时、全局组件与插件），进一步收敛需要按需 hydration 或拆包预研，属独立性能目标（见 [backlog 长期主线 #8](./../plan/backlog.md)）；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。
 > - **异步与共享 Chunk**：`100KB` 约束单条懒加载路由包；`192KB` 约束被多个 chunk 共用的包。二者口径互斥——共享包不计入单异步 Chunk，避免共享包变大时被单路由包均值掩盖。当前实测最大异步 chunk 95,415 B（93.18KiB）、最大共享 chunk 188,207 B（183.80KiB，markdown-it 渲染栈）。
 > - **关键 CSS 14KB**：MDI 图标 CSS 子集化后实测 11,170 B（10.91KiB），余量约 3.1KB / 22%；新增图标必须扩充子集而不是回退到全量字体 CSS（见 [包体余量与 MDI CSS 子集化（2026-11-27）](../design/governance/2026-11-27-bundle-budget-mdi-subset.md)）。组件样式**随消费方 chunk 归属**——入口 `keyCss` 只含基础层 `theme.css` 与全局 token 桥接，路由页消费的组件样式落对应路由 chunk。
 >
 > 配额来源、度量口径修正与历次回落见 [迁移方案 §8.4.1](../design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)、[质量门阈值重定标（2026-11-05）](../design/governance/2026-11-05-quality-gate-recalibration.md) 与 [包体二次收紧评估（2026-12-01）](../design/governance/2026-12-01-bundle-budget-evaluation.md)。
 
-### 4.1.1 CWV 门禁口径
-
-- 门禁分两层：绝对上限 `max(固定上限, 基线 × 1.5)` 与相对回归（+25%，另有噪声下限），用于吸收本机与 CI 的水位差。
-- 首页登记**环境豁免**（`CWV_ENVIRONMENT_EXEMPTIONS.home`）：`hm.baidu.com` 不可达时 LCP / CLS / TBT 不代表真实水位，三项不参与判定。
-- 首页的真实约束由 Lighthouse `performance` 分类分数承接：全局下限 40、首页 35，并对基线做 25% + 8 分的相对回归判定。
-- 口径与理由见 [首页 CWV 门禁真实约束（2026-12-01）](../design/governance/2026-12-01-cwv-home-gate.md)。
-
-### 4.1.2 包体增量的归因纪律
+### 4.1.1 包体增量的归因纪律
 
 -   把数值差异归因给某次依赖升级前，必须先做**新旧版本产物的字节级对照**（基础层同 sha256 即贡献 0）；仅凭「升级前后两次实测之差」会把跨批次累计差（token 桥接、样式新增等）算到单次升级头上。
 -   对照时必须核对**基线采集时点**：历史回归记录中同名指标的旧数值是最佳时点证据（例：某次升级实测与更早批次记录完全一致，差值实为两次采集之间的累计增量）。

@@ -1,5 +1,5 @@
 import { createServer } from 'node:http'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import type { AddressInfo } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
@@ -464,5 +464,24 @@ describe('waitForServer', () => {
             requestTimeoutMs: 10,
             logger: { info: vi.fn() },
         })).rejects.toThrow(/Server did not start within 30ms/)
+    })
+})
+
+describe('cleanupWindowsTempArtifacts', () => {
+    it('只清理 Windows 风格临时目录，保留仓库文件', async () => {
+        const { tmpdir } = await import('node:os')
+        const { join } = await import('node:path')
+        const { cleanupWindowsTempArtifacts } = await import('@/scripts/perf/cwv-baseline.mjs')
+
+        const root = await mkdtemp(join(tmpdir(), 'momei-cwv-cleanup-'))
+        try {
+            await mkdir(join(root, 'C:\\Users\\demo\\AppData\\Local\\lighthouse.abc'), { recursive: true })
+            await writeFile(join(root, 'keep.txt'), 'keep')
+
+            expect(cleanupWindowsTempArtifacts(root)).toBe(1)
+            expect(await readdir(root)).toEqual(['keep.txt'])
+        } finally {
+            await rm(root, { force: true, recursive: true })
+        }
     })
 })

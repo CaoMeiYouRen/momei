@@ -1,4 +1,4 @@
-import { promises as fs } from 'node:fs'
+import { promises as fs, readdirSync, rmSync } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 import http from 'node:http'
@@ -37,7 +37,9 @@ export const CWV_GATE_LIMITS = {
     absolute: { lcp: 6000, cls: 0.3, tbt: 800 },
     // Lighthouse performance 分类分数（0–100，越高越好）：低于下限即灾难性退化
     performance: { floor: 40, minDrop: 8 },
-    regression: { ratio: 0.25, minDelta: { lcp: 300, cls: 0.02, tbt: 100 } },
+    // `floor`：指标本身仍在可接受区间时跳过相对回归——CLS 0.0001 → 0.03、TBT 6ms → 238ms
+    // 属本机负载抖动；用比例判定会把可接受水位误判成回归（绝对上限仍生效）。
+    regression: { ratio: 0.25, minDelta: { lcp: 300, cls: 0.02, tbt: 100 }, floor: { cls: 0.1, tbt: 300 } },
 }
 
 /**
@@ -144,6 +146,11 @@ export function evaluateCwvGate(report, baseline, limits = CWV_GATE_LIMITS, exem
             if (typeof previous !== 'number' || previous <= 0) {
                 continue
             }
+            const noiseFloor = limits.regression.floor?.[key]
+            if (typeof noiseFloor === 'number' && value < noiseFloor) {
+                continue
+            }
+
             const delta = value - previous
             const ratioLimit = previous * (1 + limits.regression.ratio)
             if (delta > limits.regression.minDelta[key] && value > ratioLimit) {
@@ -337,6 +344,26 @@ function startProdServer(host, port) {
 
 // ── lhci CLI 封装 ─────────────────────────────────────
 
+/** 预载模块：把 chrome-launcher 的 WSL 误判强制为 false，避免 Windows 风格临时目录落在 cwd。 */
+const POSIX_TMP_PRELOAD = path.resolve('scripts/perf/lhci-posix-tmp.cjs')
+
+/**
+ * 清理历史遗留：`C:\Users\...\lighthouse.*` 这类目录是 chrome-launcher 在
+ * 「WSL 内核 + 非容器」环境把 Windows tmpdir 当相对路径创建的产物。
+ * 只删除匹配该前缀的顶层目录，避免误伤仓库文件。
+ */
+export function cleanupWindowsTempArtifacts(root = process.cwd()) {
+    let removed = 0
+    for (const name of readdirSync(root)) {
+        if (!/^[A-Za-z]:\\/.test(name)) {
+            continue
+        }
+        rmSync(path.join(root, name), { force: true, recursive: true })
+        removed += 1
+    }
+    return removed
+}
+
 function resolveLhciCliPath() {
     // 通过 pnpm 的顶层软链解析，避免把 @lhci/cli 版本号硬编码进脚本。
     return path.resolve('node_modules/@lhci/cli/src/cli.js')
@@ -364,10 +391,14 @@ async function runLhciCollect(url, { host, port, runs, workDir, formFactor = 'de
         }
 
         // 数组传参 + 不同 shell：chromeFlags 中的空格天然成组，也避免路径 / URL 被 shell 二次解释。
+        const nodeOptions = [process.env.NODE_OPTIONS, `--require ${POSIX_TMP_PRELOAD}`]
+            .filter(Boolean)
+            .join(' ')
         const child = spawn(process.execPath, [lhciCliPath, ...args], {
             cwd: workDir,
             stdio: ['ignore', 'pipe', 'pipe'],
             shell: false,
+            env: { ...process.env, NODE_OPTIONS: nodeOptions },
         })
 
         let stdout = ''
@@ -626,6 +657,7 @@ export async function runCwvBaseline(args, deps = {}) {
     const lhciDir = path.resolve('.lighthouseci')
     await ensureDir(lhciDir, { recursive: true })
 
+    cleanupWindowsTempArtifacts()
     log.info('Starting server...')
     let server
     if (args.mode === 'dev') {
@@ -686,7 +718,7 @@ export async function runCwvBaseline(args, deps = {}) {
                 report.gate = evaluateCwvGate(report, baseline, CWV_GATE_LIMITS, CWV_ENVIRONMENT_EXEMPTIONS)
                 log.info('=== CWV Gate ===')
                 if (report.gate.passed) {
-                    log.info(`  PASS（${report.gate.checkedPages.length} 页面；绝对上限 LCP≤${CWV_GATE_LIMITS.absolute.lcp}ms / CLS≤${CWV_GATE_LIMITS.absolute.cls} / TBT≤${CWV_GATE_LIMITS.absolute.tbt}ms，有基线时按 max(上限, 基线×${ELEVATED_CEILING_RATIO}) 放大；performance 分数下限 ${CWV_GATE_LIMITS.performance.floor}（home 豁免为 ${CWV_ENVIRONMENT_EXEMPTIONS.home.performanceFloor}）；回归阈值 +${Math.round(CWV_GATE_LIMITS.regression.ratio * 100)}%；home 的 LCP/CLS/TBT 按环境豁免登记）`)
+                    log.info(`  PASS（${report.gate.checkedPages.length} 页面；绝对上限 LCP≤${CWV_GATE_LIMITS.absolute.lcp}ms / CLS≤${CWV_GATE_LIMITS.absolute.cls} / TBT≤${CWV_GATE_LIMITS.absolute.tbt}ms，有基线时按 max(上限, 基线×${ELEVATED_CEILING_RATIO}) 放大；performance 分数下限 ${CWV_GATE_LIMITS.performance.floor}（home 豁免为 ${CWV_ENVIRONMENT_EXEMPTIONS.home.performanceFloor}）；回归阈值 +${Math.round(CWV_GATE_LIMITS.regression.ratio * 100)}%；home 的 LCP/CLS/TBT 按环境豁免登记：${CWV_ENVIRONMENT_EXEMPTIONS.home.reason}）`)
                 } else {
                     log.error(`  FAIL（${report.gate.failures.length} 项）`)
                     for (const failure of report.gate.failures) {
@@ -733,6 +765,7 @@ export async function runCwvBaseline(args, deps = {}) {
 
         return report
     } finally {
+        cleanupWindowsTempArtifacts()
         server.process.kill('SIGTERM')
         if (killTimeoutMs > 0) {
             const forceKillTimer = setTimeout(() => {

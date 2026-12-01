@@ -158,4 +158,48 @@ describe('evaluateCwvGate', () => {
         ])
     })
 
+
+    it('CLS 在 good 区间内的抖动不触发相对回归', () => {
+        const result = evaluateCwvGate(
+            buildReport({ 'article-detail': { lcp: 1000, cls: 0.03, tbt: 0 } }),
+            { summary: { 'article-detail': { performance: 60, lcp: 1000, cls: 0.0001, tbt: 0 } } },
+        )
+
+        expect(result.passed).toBe(true)
+    })
+
+    it('CLS 超过 good 区间后仍按相对回归判红', () => {
+        const result = evaluateCwvGate(
+            buildReport({ 'article-detail': { lcp: 1000, cls: 0.2, tbt: 0 } }),
+            { summary: { 'article-detail': { performance: 60, lcp: 1000, cls: 0.05, tbt: 0 } } },
+        )
+
+        expect(result.passed).toBe(false)
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'article-detail', metric: 'cls', reason: 'regression' }),
+        ])
+    })
+
+
+    it('TBT 在可接受区间内的抖动不触发相对回归', () => {
+        const result = evaluateCwvGate(
+            buildReport({ archives: { lcp: 1000, cls: 0.01, tbt: 238 } }),
+            { summary: { archives: { performance: 60, lcp: 1000, cls: 0.01, tbt: 6.5 } } },
+        )
+
+        expect(result.passed).toBe(true)
+    })
+
+    it('TBT 超过可接受区间后仍按相对回归判红', () => {
+        const result = evaluateCwvGate(
+            buildReport({ archives: { lcp: 1000, cls: 0.01, tbt: 450 } }),
+            { summary: { archives: { performance: 60, lcp: 1000, cls: 0.01, tbt: 200 } } },
+        )
+
+        expect(result.passed).toBe(false)
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'archives', metric: 'tbt', reason: 'regression' }),
+        ])
+    })
+
 })
