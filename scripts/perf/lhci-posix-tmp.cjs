@@ -13,8 +13,12 @@ const Module = require('node:module')
 
 const originalLoad = Module._load
 
+const IS_WSL_REQUEST_RE = /(^|[\\/])is-wsl([\\/]|$)/u
+
 Module._load = function patchedLoad(request, parent, isMain) {
-    if (request === 'is-wsl') {
+    // ESM -> CJS 互操作时 request 是绝对文件名（.../is-wsl/index.js），
+    // 因此不能只做等值比较，否则对 chrome-launcher@1.2.3（ESM 依赖）无效。
+    if (typeof request === 'string' && IS_WSL_REQUEST_RE.test(request)) {
         return false
     }
 

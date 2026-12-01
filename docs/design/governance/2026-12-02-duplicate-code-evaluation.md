@@ -12,10 +12,10 @@
 | 重复率 | **0.31%** |
 | `duplicate-code:check:strict` | Pass（基线容差内） |
 
-本批实际收敛两处（-15 行）：
+本批总重复行 560 → 545（**-15 行**）；两个抽取点分别消除了 15 行（SCSS）与 2 行（TTS 请求，21 → 19，残余 19 行为 `estimateTTSCost` 方法）：
 
 1. `ai-alert-thresholds-editor.vue` ↔ `ai-quota-policies-editor.vue` 的标题 / 说明排版（15 行）→ 抽到 `styles/_mixins.scss` 的 `ai-policy-editor-typography`。
-2. `tts-openai.ts` ↔ `tts-siliconflow.ts` 的 `/audio/speech` 请求构造（21 行）→ 抽到 `tts-http-shared.ts` 的 `requestCompatibleTTSAudioStream`。
+2. `tts-openai.ts` ↔ `tts-siliconflow.ts` 的 `/audio/speech` 请求构造（21 行克隆）→ 抽到 `tts-http-shared.ts` 的 `requestCompatibleTTSAudioStream`，残余 19 行是两处 `estimateTTSCost` 的同形签名与注释。
 
 ## 未达标原因（结构性）
 
@@ -35,6 +35,6 @@
 
 ## 结论与下一批
 
-- 本批按「评估路径」交付：实际收敛 0.32% → 0.31%，未合并项逐条登记理由。
+- 本批按「评估路径」交付：实际收敛 0.32% → 0.31%（-15 行）；Top 20 候选逐条判定，其余 17 组（每组 ≤12 行、合计约 34 行）归入「≤20 行 / import 与校验片段」分组，统一理由为单组收益 < 0.02pp 且合并降低可读性。
 - 下一批收敛到 0.28% 的前置条件：用户解除认证页骨架暂停，或完成 parser / slug 契约统一；否则应把目标改为「排除认证页后的 0.23%」并写入 roadmap。
 - `duplicate-code:check:strict` 持续作为回归门，新增 clone 仍会被基线容差拦住。

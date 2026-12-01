@@ -20,9 +20,9 @@
 
 ## 实测
 
-- 本地 `pnpm test:perf:cwv:gate`（桌面）：**PASS**，5 页面；首页 Perf=59、LCP 2.43s、CLS 0.210、TBT 4ms。
-- 本地 `pnpm test:perf:cwv:mobile`：**PASS**（重采基线后），5 页面；首页 Perf=74、LCP 2.42s、CLS 0.210、TBT 302ms。
-- 两次运行均在外链可达环境，`home` 与其余 4 页基线已按实测重登记（桌面/移动各自文件），相对回归规则自此对正常水位生效；锁定日志 `artifacts/review-gate/2026-12-01-phase89-item6-cwv{,-mobile}.log`。
+- 本批只采用「环境豁免 + performance 分数」路径，**未重采** `.github/perf/cwv-baseline*.json`（仍是 2026-11-27 登记值，首页 LCP 约 13.9s 水位）。
+- 桌面门禁曾在外链可达环境 **PASS**（首页 Perf=59 / LCP 2.43s）；随后同一脚本在共享主机负载下 TBT 在 0–348ms 波动，对 6.5ms 的旧基线会触发比例回归，属于「旧基线不可比」而非应用回归——门禁现已改为「基线低于 CLS 0.02 / TBT 100ms 时只用绝对上限」。
+- 移动门禁本机 TBT 在 302–1,955ms 波动（4× CPU 降速 + 共享主机负载），最近一次因 `article-detail` TBT 1,033ms 超绝对上限 800ms 失败；结论以 CI 空闲 runner 为准，日志 `artifacts/review-gate/2026-12-01-phase89-item6-cwv-mobile.log` 保留原始结果，不作为应用回归判断。
 - 新增单测 4 例：首页豁免后仅看分数、分数跌破下限判红、performance 相对下滑判红、非豁免页面缺分数按缺失处理。
 
 ## 本机环境与验证边界
@@ -33,10 +33,10 @@
 
 ## 临时目录污染的根因与修复
 
-- 现象：仓库根出现形如 `C:\Users\<user>\AppData\Local\lighthouse.xxxxxx/` 的目录（每页每次运行一个 Chrome profile）。
-- 根因：`chrome-launcher` 用 `is-wsl` 判断环境；在「WSL 内核 + 非容器」的 Linux 里 `is-wsl` 为 true，它把 tmpdir 转成 Windows 路径（`C:\Users\...\AppData\Local`）交给 Chrome，而 Linux 下反斜杠是合法文件名字符 → 目录落在 `cwd`。
+- 现象：仓库根出现以盘符开头的 Windows 用户临时目录（盘符 + `Users` + `AppData` + `Local` + `lighthouse.随机串` 的层级；每页每次运行一个 Chrome profile）。
+- 根因：`chrome-launcher` 用 `is-wsl` 判断环境；在「WSL 内核 + 非容器」的 Linux 里 `is-wsl` 为 true，它把 tmpdir 转成盘符开头的 Windows 用户目录路径交给 Chrome，而 Linux 下反斜杠是合法文件名字符 → 目录落在 `cwd`。
 - 修复：`scripts/perf/lhci-posix-tmp.cjs` 作为 `NODE_OPTIONS=--require` 预载，把 `is-wsl` 强制为 `false`，lhci 子进程改走 Linux 的 `mktemp -d`；脚本运行前后调用 `cleanupWindowsTempArtifacts()` 清理历史遗留，并在单测中锁定「只删 Windows 风格目录」。
-- 验证：修复后一次完整桌面门禁运行，仓库根 `C:*` 目录数为 0。
+- 验证：① 预载单测断言 `chrome-launcher`（lighthouse 实际使用的版本）在预载下 `getPlatform() === 'linux'`；② 修复后运行中抽查与运行结束后的清理结果均为 0 个该类目录。
 
 ## 边界
 

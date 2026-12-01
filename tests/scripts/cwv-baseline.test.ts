@@ -477,11 +477,38 @@ describe('cleanupWindowsTempArtifacts', () => {
         try {
             await mkdir(join(root, 'C:\\Users\\demo\\AppData\\Local\\lighthouse.abc'), { recursive: true })
             await writeFile(join(root, 'keep.txt'), 'keep')
+            // 诱饵：盘符前缀但不是 Windows 用户目录，不能删
+            await writeFile(join(root, 'C:notes.txt'), 'notes')
 
             expect(cleanupWindowsTempArtifacts(root)).toBe(1)
-            expect(await readdir(root)).toEqual(['keep.txt'])
+            expect((await readdir(root)).sort()).toEqual(['C:notes.txt', 'keep.txt'])
         } finally {
             await rm(root, { force: true, recursive: true })
         }
     })
+
+    describe('lhci-posix-tmp 预载', () => {
+        it('把 chrome-launcher 的 WSL 判定强制为 linux（覆盖 lighthouse 实际使用的 1.2.3）', async () => {
+            const { createRequire } = await import('node:module')
+            const { spawnSync } = await import('node:child_process')
+            const require = createRequire(import.meta.url)
+
+            const lhci = require.resolve('@lhci/cli/package.json')
+            const lighthouse = require.resolve('lighthouse/package.json', { paths: [lhci] })
+            const utilsPath = require.resolve('chrome-launcher/dist/utils.js', { paths: [lighthouse] })
+            const preload = require.resolve('../../scripts/perf/lhci-posix-tmp.cjs')
+
+            const result = spawnSync(process.execPath, [
+                '--input-type=module',
+                '-e',
+                `import('file://${utilsPath}').then((m) => console.log(m.getPlatform()))`,
+            ], {
+                encoding: 'utf8',
+                env: { ...process.env, NODE_OPTIONS: `--require ${preload}` },
+            })
+
+            expect(result.stdout.trim()).toBe('linux')
+        })
+    })
+
 })

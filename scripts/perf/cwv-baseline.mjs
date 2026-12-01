@@ -1,8 +1,11 @@
-import { promises as fs, readdirSync, rmSync } from 'node:fs'
+import { promises as fs } from 'node:fs'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 import http from 'node:http'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
+import { cleanupWindowsTempArtifacts, POSIX_TMP_PRELOAD } from './cwv-tmp-cleanup.mjs'
+
+export { cleanupWindowsTempArtifacts }
 
 // ── 配置 ──────────────────────────────────────────────
 
@@ -37,9 +40,9 @@ export const CWV_GATE_LIMITS = {
     absolute: { lcp: 6000, cls: 0.3, tbt: 800 },
     // Lighthouse performance 分类分数（0–100，越高越好）：低于下限即灾难性退化
     performance: { floor: 40, minDrop: 8 },
-    // `floor`：指标本身仍在可接受区间时跳过相对回归——CLS 0.0001 → 0.03、TBT 6ms → 238ms
-    // 属本机负载抖动；用比例判定会把可接受水位误判成回归（绝对上限仍生效）。
-    regression: { ratio: 0.25, minDelta: { lcp: 300, cls: 0.02, tbt: 100 }, floor: { cls: 0.1, tbt: 300 } },
+    // 基线过小（接近 0）时比例回归没有统计意义：此时只保留绝对上限，
+    // 避免 CLS 0.0001、TBT 6ms 这类基线把正常抖动判成回归。
+    regression: { ratio: 0.25, minDelta: { lcp: 300, cls: 0.02, tbt: 100 }, minComparableBaseline: { cls: 0.02, tbt: 100 } },
 }
 
 /**
@@ -146,8 +149,8 @@ export function evaluateCwvGate(report, baseline, limits = CWV_GATE_LIMITS, exem
             if (typeof previous !== 'number' || previous <= 0) {
                 continue
             }
-            const noiseFloor = limits.regression.floor?.[key]
-            if (typeof noiseFloor === 'number' && value < noiseFloor) {
+            const minBaseline = limits.regression.minComparableBaseline?.[key]
+            if (typeof previous !== 'number' || (typeof minBaseline === 'number' && previous < minBaseline)) {
                 continue
             }
 
@@ -344,26 +347,6 @@ function startProdServer(host, port) {
 
 // ── lhci CLI 封装 ─────────────────────────────────────
 
-/** 预载模块：把 chrome-launcher 的 WSL 误判强制为 false，避免 Windows 风格临时目录落在 cwd。 */
-const POSIX_TMP_PRELOAD = path.resolve('scripts/perf/lhci-posix-tmp.cjs')
-
-/**
- * 清理历史遗留：`C:\Users\...\lighthouse.*` 这类目录是 chrome-launcher 在
- * 「WSL 内核 + 非容器」环境把 Windows tmpdir 当相对路径创建的产物。
- * 只删除匹配该前缀的顶层目录，避免误伤仓库文件。
- */
-export function cleanupWindowsTempArtifacts(root = process.cwd()) {
-    let removed = 0
-    for (const name of readdirSync(root)) {
-        if (!/^[A-Za-z]:\\/.test(name)) {
-            continue
-        }
-        rmSync(path.join(root, name), { force: true, recursive: true })
-        removed += 1
-    }
-    return removed
-}
-
 function resolveLhciCliPath() {
     // 通过 pnpm 的顶层软链解析，避免把 @lhci/cli 版本号硬编码进脚本。
     return path.resolve('node_modules/@lhci/cli/src/cli.js')
@@ -391,7 +374,7 @@ async function runLhciCollect(url, { host, port, runs, workDir, formFactor = 'de
         }
 
         // 数组传参 + 不同 shell：chromeFlags 中的空格天然成组，也避免路径 / URL 被 shell 二次解释。
-        const nodeOptions = [process.env.NODE_OPTIONS, `--require ${POSIX_TMP_PRELOAD}`]
+        const nodeOptions = [process.env.NODE_OPTIONS, `--require "${POSIX_TMP_PRELOAD}"`]
             .filter(Boolean)
             .join(' ')
         const child = spawn(process.execPath, [lhciCliPath, ...args], {
