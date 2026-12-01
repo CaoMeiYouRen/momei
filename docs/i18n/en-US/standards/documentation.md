@@ -242,13 +242,14 @@ Enforced by `scripts/docs/check-source-of-truth.mjs` (see the script-level docbl
 
 | Condition | Behaviour |
 |:---|:---|
-**Gate split**: the `test` job in `test.yml` runs `docs:check:planning-docs`, `docs:check:line-count` and `docs:check:source-of-truth` on pull requests and pushes (checkout must use `fetch-depth: 0`, otherwise `source-of-truth` degrades to a warning under a shallow clone); `release:check` lists the same three as required; `regression:weekly` keeps the full regression as the second line. All three surfaces reuse the same scripts and thresholds.
-
 | Source has any git commit after `last_sync` | **error** (translation must catch up) |
 | Source has no git commit after `last_sync`, and `last_sync` within the tier ceiling | pass |
 | Source has no git commit after `last_sync`, but `last_sync` exceeds the tier ceiling | **warning** (soft signal, no block) |
 | Translated doc has no `last_sync` | error |
 | Source cannot be located / missing | error |
+
+**Gate split**: the `test` job in `test.yml` runs `docs:check:planning-docs`, `docs:check:line-count` and `docs:check:source-of-truth` on pull requests and pushes (checkout must use `fetch-depth: 0`, otherwise `source-of-truth` degrades to a warning under a shallow clone); `release:check` lists the same three as required; `regression:weekly` keeps the full regression as the second line. All three surfaces reuse the same scripts and thresholds.
+
 
 **Tier soft ceilings** (warning-only):
 

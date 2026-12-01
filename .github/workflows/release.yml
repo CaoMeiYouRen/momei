@@ -21,6 +21,10 @@ jobs:
       security-events: read
     steps:
       - uses: actions/checkout@v7
+        # release:check 把 docs:check:source-of-truth 列为 required；该检查用 git log
+        # 判定「源自 last_sync 之后是否改过」，浅克隆会降级为 warning 使 required 失效。
+        with:
+          fetch-depth: 0
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
       - name: Setup Node.js from .nvmrc
