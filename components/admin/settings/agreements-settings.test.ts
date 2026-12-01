@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { ref } from 'vue'
 import AgreementsSettings from './agreements-settings.vue'
+import AgreementEditDialog from './agreement-edit-dialog.vue'
 import { createLegacyToastApi, createLegacyConfirmApi } from '@/tests/helpers/caomei-service-mocks'
 import { clickWhenReady, settleUi } from '@/tests/helpers/ui-interaction'
 
@@ -156,9 +157,21 @@ vi.stubGlobal('useAppApi', () => ({
     $appFetch: mockFetch,
 }))
 
+// caomei-ui 的 toast / confirm store 通过私有 Symbol 注入，测试内无法直接 provide，
+// 故按 `use-admin-ai-page.test.ts` 同一手法改注入桩，使错误提示与删除确认可被断言。
+const storeRefs = vi.hoisted(() => ({ toast: null as unknown, confirm: null as unknown }))
+
+vi.mock('caomei-ui', async (importOriginal) => ({
+    ...await importOriginal<typeof import('caomei-ui')>(),
+    useToast: () => storeRefs.toast,
+    useConfirm: () => storeRefs.confirm,
+}))
+
 describe('AgreementsSettings', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        storeRefs.toast = mockToast
+        storeRefs.confirm = mockConfirm
     })
 
     it('renders active agreement summary and switches to translation mode in the dialog', async () => {
@@ -391,6 +404,8 @@ describe('AgreementsSettings - 行内操作', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
+        storeRefs.toast = mockToast
+        storeRefs.confirm = mockConfirm
     })
 
     it('renders aggregated rows through the cell slots', async () => {
@@ -468,5 +483,163 @@ describe('AgreementsSettings - 行内操作', () => {
         expect(failingFetch).toHaveBeenCalled()
         expect(wrapper.text()).toContain('尚未设置')
         expect(wrapper.find('.data-table').exists()).toBe(true)
+    })
+
+    it('edits an approved agreement and persists the PUT payload', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '完整列表'), '完整列表')
+        await clickWhenReady(findButton(wrapper, '编辑协议'), '编辑协议')
+
+        const textarea = wrapper.findAll('textarea').at(-1)!
+        await textarea.setValue('# updated')
+
+        await clickWhenReady(findButton(wrapper, '保存'), '保存')
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/ua-approved', expect.objectContaining({
+            method: 'PUT',
+            body: expect.objectContaining({
+                content: '# updated',
+                sourceAgreementId: null,
+            }),
+        }))
+        // 保存成功后重新拉取列表并关闭弹窗
+        expect(fetchMock.mock.calls.filter(([url]) => url === '/api/admin/agreements').length).toBeGreaterThan(2)
+        expect(wrapper.find('.dialog').exists()).toBe(false)
+    })
+
+    it('creates a new agreement when the edit id is empty', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '新增'), '新增')
+        await clickWhenReady(findButton(wrapper, '保存'), '保存')
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements', expect.objectContaining({
+            method: 'POST',
+            body: expect.objectContaining({
+                type: 'user_agreement',
+                language: 'zh-CN',
+            }),
+        }))
+    })
+
+    it('keeps the dialog open when saving fails', async () => {
+        const fetchMock = vi.fn((url: string, options?: { method?: string, query?: Record<string, unknown> }) => {
+            if (url === '/api/admin/agreements/ua-approved') {
+                return Promise.reject(new Error('save rejected'))
+            }
+
+            return (createRowFetch() as unknown as (u: string, o?: unknown) => unknown)(url, options)
+        })
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '完整列表'), '完整列表')
+        await clickWhenReady(findButton(wrapper, '编辑协议'), '编辑协议')
+        await clickWhenReady(findButton(wrapper, '保存'), '保存')
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/ua-approved', expect.objectContaining({ method: 'PUT' }))
+        // catch 分支承载错误文案兜底，删除该分支即红
+        expect(mockToast.add).toHaveBeenCalledWith(expect.objectContaining({
+            severity: 'error',
+            detail: 'save rejected',
+        }))
+        expect(wrapper.find('.dialog').exists()).toBe(true)
+    })
+
+    it('activates the approved version through the section endpoint', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '完整列表'), '完整列表')
+
+        // 可生效行的激活按钮是无文案图标按钮（label 为空），按「空标题且未禁用」定位
+        const activateButton = wrapper.findAll('button').find((button) => (
+            button.attributes('title') === '' && button.attributes('disabled') === undefined
+        ))
+        await clickWhenReady(activateButton, '设为生效版本')
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/user_agreement/activate', expect.objectContaining({
+            method: 'POST',
+            body: { agreementId: 'ua-approved' },
+        }))
+    })
+
+    it('deletes an agreement only after the confirm resolves to true', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '完整列表'), '完整列表')
+        await clickWhenReady(findButton(wrapper, '删除'), '删除')
+
+        expect(fetchMock).not.toHaveBeenCalledWith('/api/admin/agreements/ua-approved', expect.objectContaining({ method: 'DELETE' }))
+
+        const prompt = mockConfirm.require.mock.calls.at(-1)?.[0] as { accept: () => void }
+        prompt.accept()
+        await settleUi()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/ua-approved', expect.objectContaining({ method: 'DELETE' }))
+        expect(mockToast.add).toHaveBeenCalledWith(expect.objectContaining({
+            severity: 'success',
+            detail: 'pages.admin.settings.system.agreements.delete_success',
+        }))
+    })
+
+    it('keeps the agreement when the delete confirm is rejected', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, '完整列表'), '完整列表')
+        await clickWhenReady(findButton(wrapper, '删除'), '删除')
+
+        const prompt = mockConfirm.require.mock.calls.at(-1)?.[0] as { reject: () => void }
+        prompt.reject()
+        await settleUi()
+
+        expect(fetchMock).not.toHaveBeenCalledWith('/api/admin/agreements/ua-approved', expect.objectContaining({ method: 'DELETE' }))
+    })
+
+    it('generates an AI translation draft with the authoritative source id', async () => {
+        const fetchMock = createRowFetch()
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, 'AI 草案'), 'AI 草案')
+        // 此处只覆盖父级 handler；弹窗按钮 → emit 的生产端链路由 `agreement-edit-dialog.test.ts` 锁定
+        await wrapper.findComponent(AgreementEditDialog).vm.$emit('generate-ai-draft')
+        await settleUi()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/ai-draft', expect.objectContaining({
+            method: 'POST',
+            body: expect.objectContaining({
+                type: 'user_agreement',
+                sourceAgreementId: 'ua-approved',
+                targetLanguage: 'en-US',
+            }),
+        }))
+        expect(wrapper.find('.dialog').exists()).toBe(false)
+    })
+
+    it('keeps the AI draft dialog open when generation fails', async () => {
+        const fetchMock = vi.fn((url: string, options?: { method?: string, query?: Record<string, unknown> }) => {
+            if (url === '/api/admin/agreements/ai-draft') {
+                return Promise.reject(new Error('draft failed'))
+            }
+
+            return (createRowFetch() as unknown as (u: string, o?: unknown) => unknown)(url, options)
+        })
+        const wrapper = await mountWithRows(fetchMock)
+
+        await clickWhenReady(findButton(wrapper, 'AI 草案'), 'AI 草案')
+        // 此处只覆盖父级 handler；弹窗按钮 → emit 的生产端链路由 `agreement-edit-dialog.test.ts` 锁定
+        await wrapper.findComponent(AgreementEditDialog).vm.$emit('generate-ai-draft')
+        await settleUi()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/admin/agreements/ai-draft', expect.objectContaining({ method: 'POST' }))
+        expect(mockToast.add).toHaveBeenCalledWith(expect.objectContaining({
+            severity: 'error',
+            detail: 'draft failed',
+        }))
+        expect(wrapper.find('.dialog').exists()).toBe(true)
     })
 })

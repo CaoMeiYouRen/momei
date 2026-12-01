@@ -113,4 +113,30 @@ describe('agreement-edit-dialog 结构契约（视觉回归单元层基线）', 
 
         expect(wrapper.emitted('save')).toBeTruthy()
     })
+
+    it('参考语言新建态下「生成 AI 草案」按钮发出 generate-ai-draft', async () => {
+        const wrapper = await mountDialog({ formData: { ...baseFormData, sourceAgreementId: 'ua-v2' } })
+
+        const generateButton = wrapper.findAll('button')
+            .find((button) => button.text().includes('generate_ai_draft'))
+        expect(generateButton).toBeTruthy()
+        await generateButton?.trigger('click')
+
+        expect(wrapper.emitted('generate-ai-draft')).toHaveLength(1)
+    })
+
+    it('按钮禁用时不发事件：无权威来源或非参考语言', async () => {
+        const withoutSource = await mountDialog()
+        const disabledButton = withoutSource.findAll('button')
+            .find((button) => button.text().includes('generate_ai_draft'))
+        expect(disabledButton?.attributes('disabled')).toBeDefined()
+        await disabledButton?.trigger('click')
+        expect(withoutSource.emitted('generate-ai-draft')).toBeUndefined()
+
+        const nonReference = await mountDialog({
+            isReferenceLanguage: false,
+            formData: { ...baseFormData, sourceAgreementId: 'ua-v2' },
+        })
+        expect(nonReference.findAll('button').some((button) => button.text().includes('generate_ai_draft'))).toBe(false)
+    })
 })
