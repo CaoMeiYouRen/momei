@@ -28,12 +28,12 @@ overrides:
   '@nuxt/eslint-config>eslint-plugin-import-x': ^4.18.1
   minimatch@3>brace-expansion: ^1.1.20
   minimatch@5>brace-expansion: ^2.1.7
-  '@intlify/eslint-plugin-vue-i18n>glob': ^14.0.2
-  '@vercel/nft>glob': ^14.0.2
-  js-beautify>glob: ^14.0.2
-  mjml-cli>glob: ^14.0.2
-  workbox-build>glob: ^14.0.2
-  zhlint>glob: ^14.0.2
+  '@intlify/eslint-plugin-vue-i18n>glob': ^14.0.6
+  '@vercel/nft>glob': ^14.0.6
+  js-beautify>glob: ^14.0.6
+  mjml-cli>glob: ^14.0.6
+  workbox-build>glob: ^14.0.6
+  zhlint>glob: ^14.0.6
   source-map-js: ^1.2.2
   html-minifier: npm:html-minifier-terser@^7.2.0
   handlebars: ^4.7.10
@@ -92,6 +92,7 @@ overrides:
   '@intlify/shared': 11.4.16
   '@intlify/message-compiler': 11.4.16
   moment: ^2.31.0
+  glob@14: ^14.0.6
 
 importers:
 
@@ -7233,17 +7234,13 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  glob@14.0.4:
-    resolution: {integrity: sha512-mMiwNKoJZ4HAIRVJxotO6LsNRReA30gQwP9E2/p94tfLv+jygCNpKDjhhSL6OLY6LE371EZm5EAf7RpYuUqlsw==}
-    engines: {node: 18 || 20 || >=22}
-
   glob@14.0.6:
     resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
     engines: {node: 18 || 20 || >=22}
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
-    deprecated: Glob versions prior to v9 are no longer supported
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-directory@4.0.1:
     resolution: {integrity: sha512-wHTUcDUoZ1H5/0iVqEudYW4/kAlN5cZ3j/bXn0Dpbizl9iaUVeWSHqiOjsgk6OW2bkLclbBjzewBz6weQ1zA2Q==}
@@ -13754,7 +13751,7 @@ snapshots:
       debug: 4.4.3(supports-color@10.2.2)
       eslint: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
       eslint-compat-utils: 0.6.5(eslint@9.39.5(jiti@2.7.0)(supports-color@10.2.2))
-      glob: 14.0.4
+      glob: 14.0.6
       globals: 17.5.0
       ignore: 7.0.5
       import-fresh: 4.0.0
@@ -13913,7 +13910,7 @@ snapshots:
       '@lint-md/core': 2.6.0(supports-color@10.2.2)
       chalk: 4.1.2
       commander: 9.5.0
-      glob: 14.0.4
+      glob: 14.0.6
       piscina: 4.9.4
       strip-ansi: 6.0.1
       text-table: 0.2.0
@@ -19685,12 +19682,6 @@ snapshots:
   glob-parent@6.0.2:
     dependencies:
       is-glob: 4.0.3
-
-  glob@14.0.4:
-    dependencies:
-      minimatch: 11.0.8
-      minipass: 7.1.3
-      path-scurry: 3.0.0
 
   glob@14.0.6:
     dependencies:
@@ -25854,7 +25845,7 @@ snapshots:
   zhlint@0.8.2(supports-color@10.2.2):
     dependencies:
       chalk: 3.0.0
-      glob: 14.0.4
+      glob: 14.0.6
       ignore: 5.3.2
       minimist: 1.2.8
       remark-custom-container: 1.3.1
