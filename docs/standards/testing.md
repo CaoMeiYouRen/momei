@@ -28,6 +28,7 @@
 
 -   **once 队列跨测试累积陷阱**: `vi.clearAllMocks()` 只清调用记录与 instances，**不清** `mockResolvedValueOnce`/`mockImplementationOnce` 队列，也**不清默认实现**（`mockResolvedValue` / `mockImplementation`）。多个测试各自 `mockResolvedValueOnce` 而未被消费会污染后续断言；前序用例留下的 `mockImplementation` 则会让单例运行与整文件运行结果不同（新文件必在 `beforeEach` 对关键 mock 先 `mockReset()` 再重建默认值，如 `mockRepo.findOne.mockReset()`）。
 -   **类型安全 mock**: `vi.mocked(x).mockResolvedValue({...} as never)` 会绕过联合类型完整性检查（如 `AIProvider`），接口签名漂移时测试会静默失配。改用 `as unknown as AIProvider` 或与签名对齐的显式类型（如 `as Record<string, string | null>`），并 `import type` 生产类型。
+-   **服务端 handler 的 `useRuntimeConfig` 无法在单测内改写**：nitro 的 `useRuntimeConfig()` 在无 event 时返回模块级深冻结配置，auto-import 在测试装配期已绑定，`vi.stubGlobal` / `vi.mock('#imports')` / mock nitro config 模块均不生效。要覆盖「demoMode 分支」这类依赖运行时配置的守卫，应改为①断言 helper 语义（显式传入配置对象）、②在中间件层（如 `0-demo-guard`）做同路由同方法的拦截断言，或③让被测函数显式接收配置参数，而不是在测试里伪造全局配置。
 -   **守卫的「出现过」断言要钉调用形态**: `toContain('函数名')` 会被注释 / 说明文字命中，必须剥离注释后按调用形态（如 `函数名\(md\)`）匹配；接线类守卫还要做「删单处必红」与「注释诱饵仍绿」的双向判别力自检（判别力口径见 §7.3「守卫的『覆盖声明』与实现脱节」）。
 -   **阈值 / 计数守卫要成对锁定**: 只断言「不等于旧值」挡不住回退为新字面量（尤其当新字面量恰好等于当前配置值时），应同时锁定派生关系与「源码不得出现该字面量」。
 -   **HEAD 对照必须排除缓存污染**: 用 `git stash` / `git checkout HEAD -- <file>` 做回归证伪时，`node_modules/.vitest-cache` 可能仍复用旧模块的转换结果，得到「HEAD 同样失败」的错误结论；对照前先移走缓存，或改用独立 worktree 复跑，再把结论写进证据。
