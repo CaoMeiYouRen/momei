@@ -1,7 +1,8 @@
 import { randomBytes } from 'node:crypto'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { gzipSync } from 'node:zlib'
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { main } from '@/scripts/perf/check-bundle-budget.mjs'
 
 async function writeFixture(relativePath: string, content: string | Buffer) {
@@ -51,8 +52,17 @@ describe('check-bundle-budget main（fixture 产物）', () => {
         process.exitCode = originalExitCode
         infoSpy.mockRestore()
         warnSpy.mockRestore()
-        process.chdir(resolve(directory, '..'))
-        await rm(directory, { force: true, recursive: true })
+        if (directory) {
+            process.chdir(repoRoot)
+            await rm(directory, { force: true, recursive: true })
+        }
+    })
+
+    // 兜底：用例异常中断（例如 SIGKILL / 进程崩溃）时也不把 .tmp-bundle-budget-* 留在仓库根
+    afterAll(async () => {
+        process.chdir(repoRoot)
+        const leftovers = (await readdir(repoRoot)).filter((name) => name.startsWith('.tmp-bundle-budget-'))
+        await Promise.all(leftovers.map((name) => rm(join(repoRoot, name), { force: true, recursive: true })))
     })
 
     it('解析产物并落盘报告，预算内不置失败码', async () => {
@@ -62,7 +72,10 @@ describe('check-bundle-budget main（fixture 产物）', () => {
         await main()
 
         const report = JSON.parse(await readFile(join(directory, 'report.json'), 'utf8'))
-        expect(report.metrics.coreEntryJsGzipBytes).toBeGreaterThan(0)
+        // 锁死 manifest 口径：入口 + preload 两个 JS 的 gzip 之和（去重后），而不是「大于 0」
+        const expectedEntryBytes = gzipSync(await readFile(join(directory, '.output/public/_nuxt/entry.AAAA.js'))).length
+            + gzipSync(await readFile(join(directory, '.output/public/_nuxt/page-home.js'))).length
+        expect(report.metrics.coreEntryJsGzipBytes).toBe(expectedEntryBytes)
         expect(report.metrics.entryCalculation.strategy).toBe('manifest-entry-preload')
         expect(report.checks.some((check: { key: string }) => check.key === 'maxSharedChunkJsGzipBytes')).toBe(true)
         expect(process.exitCode ?? 0).toBe(0)

@@ -579,7 +579,14 @@ export async function runCwvBaseline(args, deps = {}) {
         server = startProd(args.host, args.port)
     }
 
-    await waitForReady(args.host, args.port)
+    try {
+        await waitForReady(args.host, args.port)
+    } catch (error) {
+        // 就绪探测失败时进程已经起来了，必须在这里收尾，否则会留下孤儿 dev/prod 服务
+        server.process.kill('SIGTERM')
+        throw error
+    }
+
     log.info('')
 
     try {
@@ -672,11 +679,14 @@ export async function runCwvBaseline(args, deps = {}) {
     } finally {
         server.process.kill('SIGTERM')
         if (killTimeoutMs > 0) {
-            setTimeout(() => {
-                if (!server.process.killed) {
+            const forceKillTimer = setTimeout(() => {
+                // `killed` 在 SIGTERM 发出后即为 true，不能用来判断进程是否已退出；
+                // `exitCode === null` 才表示仍在运行，据此保留 SIGKILL 兜底。
+                if (server.process.exitCode === null) {
                     server.process.kill('SIGKILL')
                 }
             }, killTimeoutMs)
+            forceKillTimer.unref?.()
         }
     }
 }

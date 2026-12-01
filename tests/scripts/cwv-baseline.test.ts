@@ -353,6 +353,69 @@ describe('runCwvBaseline', () => {
         expect(process.exitCode).toBe(1)
     })
 
+
+    it('就绪探测失败时先杀掉已启动的服务，避免留下孤儿进程', async () => {
+        const kill = vi.fn()
+        const deps = createDeps({
+            startProdServer: vi.fn(() => ({ process: { exitCode: null, kill } })),
+            waitForServer: vi.fn().mockRejectedValue(new Error('not ready')),
+        })
+
+        await expect(runCwvBaseline({
+            port: 3000, host: '127.0.0.1', output: 'out.json', baseline: 'b.json',
+            runs: 1, mode: 'prod', formFactor: 'desktop', assertGate: false,
+        }, deps)).rejects.toThrow('not ready')
+
+        expect(kill).toHaveBeenCalledWith('SIGTERM')
+    })
+
+    it('SIGTERM 后进程仍在运行时，超时兜底发 SIGKILL', async () => {
+        vi.useFakeTimers()
+        try {
+            const kill = vi.fn()
+            const deps = createDeps({
+                // SIGTERM 后 killed 已为 true，但 exitCode 仍为 null（进程没退）
+                startProdServer: vi.fn(() => ({ process: { exitCode: null, kill, killed: true } })),
+                collectPageResults: vi.fn().mockResolvedValue({}),
+                killTimeoutMs: 50,
+            })
+
+            await runCwvBaseline({
+                port: 3000, host: '127.0.0.1', output: 'out.json', baseline: 'b.json',
+                runs: 1, mode: 'prod', formFactor: 'desktop', assertGate: false,
+            }, deps)
+
+            expect(kill).toHaveBeenCalledWith('SIGTERM')
+            vi.advanceTimersByTime(60)
+            expect(kill).toHaveBeenCalledWith('SIGKILL')
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('进程已退出时不再发 SIGKILL', async () => {
+        vi.useFakeTimers()
+        try {
+            const kill = vi.fn()
+            const deps = createDeps({
+                startProdServer: vi.fn(() => ({ process: { exitCode: 0, kill } })),
+                collectPageResults: vi.fn().mockResolvedValue({}),
+                killTimeoutMs: 50,
+            })
+
+            await runCwvBaseline({
+                port: 3000, host: '127.0.0.1', output: 'out.json', baseline: 'b.json',
+                runs: 1, mode: 'prod', formFactor: 'desktop', assertGate: false,
+            }, deps)
+
+            vi.advanceTimersByTime(60)
+            expect(kill).toHaveBeenCalledTimes(1)
+            expect(kill).toHaveBeenCalledWith('SIGTERM')
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
     it('dev 模式走 startDevServer 且不校验 .output', async () => {
         const deps = createDeps({
             collectPageResults: vi.fn().mockResolvedValue({

@@ -4,6 +4,7 @@ import { User } from '~/server/entities/user'
 import { getAICostDisplayConfig } from '@/server/services/ai/cost-display'
 import { evaluateAIUsageAlerts } from '@/server/services/ai/usage-alerts'
 import { toNumber } from '@/utils/shared/coerce'
+import logger from '@/server/utils/logger'
 
 interface AIStatsOverviewRow {
     totalTasks?: string | number | null
@@ -63,10 +64,59 @@ interface AIStatsDailyTrendRow {
     quotaUnits?: string | number | null
 }
 
+/**
+ * 各 raw 查询的 SQL 别名。与 `.select(...)` / `.addSelect(...)` 的第二参数一一对应，
+ * 用数组常量而非散落字面量，便于端点级漂移断言与后续改名。
+ */
+export const AI_STATS_RAW_ALIASES = {
+    overview: ['totalTasks', 'estimatedCost', 'actualCost', 'estimatedQuotaUnits', 'quotaUnits', 'avgDurationMs'],
+    status: ['status', 'count'],
+    type: ['type', 'count'],
+    category: ['category', 'count', 'actualCost', 'quotaUnits'],
+    chargeStatus: ['chargeStatus', 'count'],
+    failureStage: ['failureStage', 'count'],
+    model: ['provider', 'model', 'count'],
+    topUser: ['userId', 'name', 'actualCost', 'quotaUnits', 'taskCount'],
+    dailyTrend: ['date', 'count', 'actualCost', 'quotaUnits'],
+} as const satisfies Record<string, readonly string[]>
+
+/** 找出 raw 结果里缺失的别名；空数组 / 空对象不视为漂移。 */
+export function findMissingRawAliases(raw: unknown, expected: readonly string[]): string[] {
+    if (raw === null || raw === undefined) {
+        return []
+    }
+
+    if (Array.isArray(raw)) {
+        if (raw.length === 0) {
+            return []
+        }
+
+        const first: unknown = raw[0]
+        if (!first || typeof first !== 'object') {
+            return [...expected]
+        }
+
+        return expected.filter((key) => !Object.hasOwn(first, key))
+    }
+
+    if (typeof raw !== 'object') {
+        return [...expected]
+    }
+
+    return expected.filter((key) => !Object.hasOwn(raw, key))
+}
+
 export default defineEventHandler(async (event) => {
     await requireAdmin(event)
 
     const repo = dataSource.getRepository(AITask)
+    const assertRawAliases = (raw: unknown, aliases: readonly string[], scope: string) => {
+        const missing = findMissingRawAliases(raw, aliases)
+        if (missing.length > 0) {
+            // 别名漂移不会让 TS 报错（raw 泛型是开发者断言），这里至少留下可观测告警
+            logger.warn(`[AI Admin Stats] raw alias drift (${scope}): ${missing.join(', ')}`)
+        }
+    }
 
     const overviewRaw = await repo.createQueryBuilder('task')
         .select('COUNT(*)', 'totalTasks')
@@ -77,12 +127,16 @@ export default defineEventHandler(async (event) => {
         .addSelect('COALESCE(AVG(task.durationMs), 0)', 'avgDurationMs')
         .getRawOne<AIStatsOverviewRow>()
 
+    assertRawAliases(overviewRaw, AI_STATS_RAW_ALIASES.overview, 'overview')
+
     // 1. 按状态统计
     const statusStats = await repo.createQueryBuilder('task')
         .select('task.status', 'status')
         .addSelect('COUNT(*)', 'count')
         .groupBy('task.status')
         .getRawMany<AIStatsStatusRow>()
+
+    assertRawAliases(statusStats, AI_STATS_RAW_ALIASES.status, 'status')
 
     const normalizedStatusStats = statusStats.map((item) => ({
         status: item.status,
@@ -96,6 +150,8 @@ export default defineEventHandler(async (event) => {
         .groupBy('task.type')
         .getRawMany<AIStatsTypeRow>()
 
+    assertRawAliases(typeStats, AI_STATS_RAW_ALIASES.type, 'type')
+
     const categoryStats = await repo.createQueryBuilder('task')
         .select('task.category', 'category')
         .addSelect('COUNT(*)', 'count')
@@ -105,6 +161,8 @@ export default defineEventHandler(async (event) => {
         .groupBy('task.category')
         .getRawMany<AIStatsCategoryRow>()
 
+    assertRawAliases(categoryStats, AI_STATS_RAW_ALIASES.category, 'category')
+
     const chargeStatusStats = await repo.createQueryBuilder('task')
         .select('task.chargeStatus', 'chargeStatus')
         .addSelect('COUNT(*)', 'count')
@@ -112,12 +170,16 @@ export default defineEventHandler(async (event) => {
         .groupBy('task.chargeStatus')
         .getRawMany<AIStatsChargeStatusRow>()
 
+    assertRawAliases(chargeStatusStats, AI_STATS_RAW_ALIASES.chargeStatus, 'chargeStatus')
+
     const failureStageStats = await repo.createQueryBuilder('task')
         .select('task.failureStage', 'failureStage')
         .addSelect('COUNT(*)', 'count')
         .where('task.failureStage IS NOT NULL')
         .groupBy('task.failureStage')
         .getRawMany<AIStatsFailureStageRow>()
+
+    assertRawAliases(failureStageStats, AI_STATS_RAW_ALIASES.failureStage, 'failureStage')
 
     // 3. 模型与提供商分布
     const modelStats = await repo.createQueryBuilder('task')
@@ -127,6 +189,8 @@ export default defineEventHandler(async (event) => {
         .groupBy('task.provider')
         .addGroupBy('task.model')
         .getRawMany<AIStatsModelRow>()
+
+    assertRawAliases(modelStats, AI_STATS_RAW_ALIASES.model, 'model')
 
     const topUsers = await repo.createQueryBuilder('task')
         .leftJoin(User, 'user', 'task.userId = user.id')
@@ -140,6 +204,8 @@ export default defineEventHandler(async (event) => {
         .orderBy('COALESCE(SUM(task.quotaUnits), 0)', 'DESC')
         .limit(5)
         .getRawMany<AIStatsTopUserRow>()
+
+    assertRawAliases(topUsers, AI_STATS_RAW_ALIASES.topUser, 'topUser')
 
     // 4. 最近 14 天的每日趋势
     const fourteenDaysAgo = new Date()
@@ -167,6 +233,8 @@ export default defineEventHandler(async (event) => {
         .groupBy('date')
         .orderBy('date', 'ASC')
         .getRawMany<AIStatsDailyTrendRow>()
+
+    assertRawAliases(dailyTrend, AI_STATS_RAW_ALIASES.dailyTrend, 'dailyTrend')
 
     const totalTasks = toNumber(overviewRaw?.totalTasks)
     const completedTasks = normalizedStatusStats.find((item) => item.status === 'completed')?.count || 0
