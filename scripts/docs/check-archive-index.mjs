@@ -14,8 +14,12 @@
  * - §2 的回归窗口 `entryCount`、近线归档块数、`todo` 分片数；
  * - §6 的「当前保留 …N 行」式陈述（应引用 §2，而不是复述数字）。
  *
- * 行数口径与 `docs:check:line-count` 一致（`countLines`），`todo.md` 例外（该文件未纳入 line-count 目标，
- * 文档声明的是 `wc -l` 口径）；条数口径复用周级回归的 `assessRegressionLogWindow`，避免第二份定义。
+ * 行数口径与 `docs:check:line-count` 一致（`countLines`，等价于 `wc -l + 1`，含末尾换行产生的空行），
+ * `todo.md` 例外（该文件未纳入 line-count 目标，文档声明的是 `wc -l` 口径，故脚本减 1）；
+ * 条数口径复用周级回归的 `assessRegressionLogWindow`，避免第二份定义。
+ *
+ * 边界：阶段状态词（未开始 / 进行中 / 已闭环 / 已阻塞）由 `docs:check:planning-docs` 校验；
+ * 「健康窗口」描述由 `docs:check:line-count` 阈值与人工复核承接。
  */
 
 import { readFileSync } from 'node:fs'
@@ -31,7 +35,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT = path.resolve(__dirname, '../..')
 export const INDEX_PATH = 'docs/plan/archive/index.md'
 export const SHARD_DIR = 'docs/plan/archive'
-export const SHARD_PREFIX = 'todo-archive-phases-'
 
 /** §2 里逐文件声明的行数；`counter: 'wc'` 表示按 `wc -l` 口径（末行换行不计）。 */
 export const BASELINE_FILES = [
@@ -49,7 +52,7 @@ export const TODO_ARCHIVE_PATH = 'docs/plan/todo-archive.md'
  * 命中「当前保留 / 当前为 … N 行」的残留复述；§6 只允许引用 §2。
  * 同时覆盖 `（行数 483）`、`行数：483` 等同义写法。
  */
-const STALE_INLINE_RE = /(?:当前|现)(?:保留|为)[^\n]*?(?:\d+`?\s*行|行数\s*[:：]?\s*`?\d+)/u
+const STALE_INLINE_RE = /(?:当前(?:保留|为)|(?<![体实发呈表显])现为)[^\n]*?(?:\d+`?\s*行|行数\s*[:：]?\s*`?\d+)|行数\s*[:：]\s*`?\d+/u
 
 export function parseArgs(argv = process.argv) {
     return parseCliOptions(argv, {
@@ -100,7 +103,7 @@ export function collectActualState(root = ROOT) {
     let regressionContent = ''
 
     for (const { key, file, counter } of BASELINE_FILES) {
-        const content = key === 'docs/reports/regression/current.md' ? (regressionContent ||= read(file)) : read(file)
+        const content = key === REGRESSION_PATH ? (regressionContent ||= read(file)) : read(file)
         files[key] = counter === 'wc'
             ? content.split('\n').length - 1
             : countLines(content)
