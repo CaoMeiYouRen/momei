@@ -159,6 +159,7 @@ export const aiLocalizedSettingDraftSchema = z.object({
     key: z.enum(SettingKey),
     targetLocale: z.string().min(2).max(10),
     sourceLocale: z.string().min(2).max(10).nullable().optional(),
+    // 运行时不做形状校验（与历史 z.any() 等价），仅声明消费面类型；服务层会自行归一化
     value: z.custom<LocalizedSettingValueV1 | string | null>().optional(),
 })
 

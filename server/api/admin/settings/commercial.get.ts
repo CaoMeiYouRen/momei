@@ -12,7 +12,11 @@ export default defineEventHandler(async (event) => {
     }
 
     const raw = await getSetting(SettingKey.COMMERCIAL_SPONSORSHIP)
-    const config = (raw ? JSON.parse(raw) : { enabled: false, donationLinks: [], socialLinks: [] }) as Record<string, unknown>
+    const parsedConfig: unknown = raw ? JSON.parse(raw) : null
+    // 历史脏数据可能是数组 / 标量：只接受普通对象，其余回落默认值，避免展开出数字键或字符索引
+    const config = parsedConfig && typeof parsedConfig === 'object' && !Array.isArray(parsedConfig)
+        ? parsedConfig as Record<string, unknown>
+        : { enabled: false, donationLinks: [], socialLinks: [] }
 
     return success({
         ...config,

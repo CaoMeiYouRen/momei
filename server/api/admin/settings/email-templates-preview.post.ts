@@ -8,6 +8,7 @@ import type { EmailTemplateSettingsFormValue } from '@/utils/shared/email-templa
 const previewSchema = z.object({
     templateId: z.enum(getSupportedEmailTemplateIds() as [string, ...string[]]),
     locale: z.string().trim().optional(),
+    // 运行时不做校验（与原 z.any() 等价），由 previewEmailTemplate → parseEmailTemplateSettingsConfig 兜底
     config: z.custom<EmailTemplateSettingsFormValue>().optional(),
 })
 

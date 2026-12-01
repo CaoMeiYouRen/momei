@@ -155,5 +155,46 @@ describe('server/utils/privacy.ts', () => {
             expect(safeData.uid).toBe('1234****7890')
             expect(safeData.addr).toBe('8.8.8.***')
         })
+
+        it('should redact structured values for sensitive fields instead of partially masking them', () => {
+            vi.stubEnv('NODE_ENV', 'production')
+            const safeData = createSafeLogData({
+                email: { to: 'alice@example.com', token: 'sk-secret-123' },
+                ip: ['10.0.0.1'],
+                userId: 1234567890n,
+            })
+
+            // 结构化值不得进入弱掩码（否则 token 段会原样泄漏）
+            expect(safeData.email).toBe('[REDACTED]')
+            expect(safeData.ip).toBe('[REDACTED]')
+            expect(safeData.userId).toBe('1234****7890')
+        })
+
+        it('should json-stringify non-sensitive structured values and tolerate cycles', () => {
+            const circular: Record<string, unknown> = { name: 'x' }
+            circular.self = circular
+
+            const safeData = createSafeLogData({
+                extra: { nested: true },
+                circular,
+                flag: false,
+                count: 3,
+            })
+
+            expect(safeData.extra).toBe('{"nested":true}')
+            expect(safeData.circular).toBe('')
+            expect(safeData.flag).toBe(false)
+            expect(safeData.count).toBe(3)
+        })
+
+        it('should stringify symbols and functions to empty strings instead of throwing', () => {
+            const safeData = createSafeLogData({
+                note: Symbol('x'),
+                handler: () => undefined,
+            })
+
+            expect(safeData.note).toBe('')
+            expect(safeData.handler).toBe('')
+        })
     })
 })

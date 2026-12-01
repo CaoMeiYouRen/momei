@@ -135,6 +135,17 @@ function stringifyLogValue(value: unknown): string {
     }
 }
 
+/** 敏感字段的掩码入参：只接受标量，结构化值直接按 [REDACTED] 处理，避免部分泄漏。 */
+function toSensitiveScalar(value: unknown): string | null {
+    if (typeof value === 'string') {
+        return value
+    }
+    if (typeof value === 'number' || typeof value === 'bigint' || typeof value === 'boolean') {
+        return String(value)
+    }
+    return null
+}
+
 export function createSafeLogData<T extends Record<string, unknown>>(data: T): Record<keyof T, SafeLogValue> {
     const safeData: Record<string, SafeLogValue> = {}
 
@@ -145,19 +156,20 @@ export function createSafeLogData<T extends Record<string, unknown>>(data: T): R
         }
 
         const lowerKey = key.toLowerCase()
+        const sensitiveScalar = toSensitiveScalar(value)
 
         // 邮箱字段
         if (lowerKey.includes('email') || lowerKey === 'mail') {
-            safeData[key] = maskEmail(stringifyLogValue(value))
+            safeData[key] = sensitiveScalar === null ? '[REDACTED]' : maskEmail(sensitiveScalar)
         } else if (lowerKey.includes('phone') || lowerKey.includes('mobile') || lowerKey.includes('tel')) {
             // 手机号字段
-            safeData[key] = maskPhone(stringifyLogValue(value))
+            safeData[key] = sensitiveScalar === null ? '[REDACTED]' : maskPhone(sensitiveScalar)
         } else if (lowerKey.includes('userid') || lowerKey === 'uid' || lowerKey === 'id') {
             // 用户ID字段
-            safeData[key] = maskUserId(stringifyLogValue(value))
+            safeData[key] = sensitiveScalar === null ? '[REDACTED]' : maskUserId(sensitiveScalar)
         } else if (lowerKey.includes('ip') || lowerKey.includes('addr')) {
             // IP地址字段
-            safeData[key] = maskIP(stringifyLogValue(value))
+            safeData[key] = sensitiveScalar === null ? '[REDACTED]' : maskIP(sensitiveScalar)
         } else if (lowerKey.includes('password') || lowerKey.includes('token') || lowerKey.includes('secret') || lowerKey.includes('key')) {
             // 密码、token等敏感字段完全隐藏
             safeData[key] = '[REDACTED]'

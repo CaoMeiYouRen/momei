@@ -174,4 +174,27 @@ describe('theme-config service', () => {
         expect(settingRepo.save).toHaveBeenCalledWith(expect.objectContaining({ key: 'theme_border_radius', value: '8' }))
         expect(settingRepo.save).toHaveBeenCalledWith(expect.objectContaining({ key: SettingKey.THEME_ACTIVE_CONFIG_ID, value: 'theme-1' }))
     })
+
+    it('把对象型主题配置序列化为 JSON 后再写入 Setting', async () => {
+        themeRepo.findOneBy.mockResolvedValue({
+            id: 'theme-1',
+            configData: JSON.stringify({
+                theme_custom_tokens: { primary: '#000' },
+                theme_border_radius: 8,
+            }),
+        })
+        settingRepo.findOneBy.mockResolvedValue(null)
+        settingRepo.save.mockImplementation((setting: Setting) => Promise.resolve(setting))
+
+        await applyThemeConfigService('theme-1')
+
+        expect(settingRepo.save).toHaveBeenCalledWith(expect.objectContaining({
+            key: 'theme_custom_tokens',
+            value: '{"primary":"#000"}',
+        }))
+        expect(settingRepo.save).toHaveBeenCalledWith(expect.objectContaining({
+            key: 'theme_border_radius',
+            value: '8',
+        }))
+    })
 })
