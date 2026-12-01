@@ -393,7 +393,6 @@ describe('typeormAdapter 边界与扩展操作', () => {
         })
     })
 
-
     it('consumeOne 只接受 string 与 number 主键，其余类型静默跳过', async () => {
         const { dataSource, userRepository } = createDataSource()
         userRepository.findOne
