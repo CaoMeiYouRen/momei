@@ -416,7 +416,7 @@ async function executeLinkGovernance(mode: LinkGovernanceMode, request: LinkGove
                     content = applyContentCandidateRewrite(content, candidate.value, resolution.targetValue)
                 } else if (candidate.field === 'coverImage') {
                     coverImage = resolution.targetValue
-                } else if (candidate.field === 'metadata.audio.url') {
+                } else {
                     metadata = {
                         ...(metadata || {}),
                         audio: {

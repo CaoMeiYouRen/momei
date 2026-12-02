@@ -28,7 +28,7 @@ type AgreementEntity = AgreementContent & {
 }
 
 function getAgreementReviewStatus(agreement: AgreementEntity): AgreementReviewStatus {
-    return agreement.reviewStatus || 'approved'
+    return agreement.reviewStatus
 }
 
 function isApprovedAgreement(agreement: AgreementEntity) {
@@ -105,7 +105,19 @@ function buildHistoryItem(agreement: AgreementEntity, activeAgreementId: string 
     }
 }
 
-async function resolveAgreementPair(type: AgreementType, preferredLanguage?: string) {
+interface ResolvedAgreementPair {
+    displayAgreement: AgreementEntity | null
+    authoritativeAgreement: AgreementEntity | null
+    mainLanguage: string
+    activeAgreementId: string | null
+    isReferenceTranslation: boolean
+    fallbackToAuthoritative: boolean
+    history: AgreementHistoryItem[]
+    sourceAgreement: AgreementEntity | null
+    records: AgreementEntity[]
+}
+
+async function resolveAgreementPair(type: AgreementType, preferredLanguage?: string): Promise<ResolvedAgreementPair> {
     const { mainLanguage, activeAgreementId } = await getAgreementContext(type)
     const records = await getAgreementRecords(type)
     const byId = new Map(records.map((record) => [record.id, record]))

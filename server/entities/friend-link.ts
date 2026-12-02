@@ -31,7 +31,7 @@ export class FriendLink extends BaseEntity {
     categoryId: string | null
 
     @CustomColumn({ type: 'varchar', length: 20, default: FriendLinkStatus.DRAFT, index: true })
-    status: FriendLinkStatus
+    status: FriendLinkStatus | null
 
     @CustomColumn({ type: 'varchar', length: 20, default: 'manual' })
     source: FriendLinkSource

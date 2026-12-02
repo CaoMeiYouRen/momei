@@ -227,14 +227,14 @@ export function parseExternalFeedXml(xml: string, source: ExternalFeedSourceConf
     try {
         const parsed = xmlParser.parse(xml) as Record<string, unknown>
 
-        if (parsed.rss && typeof parsed.rss === 'object' && parsed.rss !== null) {
+        if (parsed.rss && typeof parsed.rss === 'object') {
             const channel = (parsed.rss as Record<string, unknown>).channel
             if (channel && typeof channel === 'object') {
                 return normalizeRssItems(channel as Record<string, unknown>, source)
             }
         }
 
-        if (parsed.feed && typeof parsed.feed === 'object' && parsed.feed !== null) {
+        if (parsed.feed && typeof parsed.feed === 'object') {
             return normalizeAtomItems(parsed.feed as Record<string, unknown>, source)
         }
 

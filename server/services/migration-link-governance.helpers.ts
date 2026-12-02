@@ -559,12 +559,8 @@ export function resolveTargetPath(targetType: LinkGovernanceMappingSeed['targetT
         return category ? `/categories/${category.slug}` : null
     }
 
-    if (targetType === 'tag') {
-        const tag = resolveTagTarget(targetRef, runtime, slugCandidate)
-        return tag ? `/tags/${tag.slug}` : null
-    }
-
-    return null
+    const tag = resolveTagTarget(targetRef, runtime, slugCandidate)
+    return tag ? `/tags/${tag.slug}` : null
 }
 
 function matchSeed(seed: LinkGovernanceMappingSeed, candidateValue: string, sourceKind: LinkGovernanceSourceKind) {
