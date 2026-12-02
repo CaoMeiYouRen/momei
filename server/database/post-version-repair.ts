@@ -51,7 +51,8 @@ export function normalizePostVersionChain(versions: PostVersion[], postFallback?
     return sortedVersions.map((version, index) => {
         const snapshot = (version as PostVersionWithNullableFields).snapshot
             || buildLegacyPostVersionSnapshot(version, postFallback)
-        const source = version.source
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        const source = version.source || PostVersionSource.EDIT
         const changedFields = getChangedFields(previousSnapshot, snapshot)
         const previousVersion = index > 0 ? sortedVersions[index - 1] : null
 

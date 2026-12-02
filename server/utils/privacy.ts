@@ -129,7 +129,8 @@ function stringifyLogValue(value: unknown): string {
         return String(value)
     }
     try {
-        return JSON.stringify(value)
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        return JSON.stringify(value) ?? ''
     } catch {
         return ''
     }

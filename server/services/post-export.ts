@@ -163,12 +163,16 @@ export function absolutizeMarkdownMediaUrls(markdown: string, siteUrl?: string |
 export function formatPostToMarkdown(post: Post, options: PostMarkdownExportOptions = {}): string {
     const frontMatter: Record<string, unknown> = {
         title: post.title,
-        date: post.createdAt.toISOString(),
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        date: post.createdAt ? post.createdAt.toISOString() : new Date().toISOString(),
         categories: post.category ? [post.category.name] : [],
-        tags: post.tags.map((t) => t.name),
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        tags: post.tags?.map((t) => t.name) || [],
         abbrlink: post.slug,
         description: post.summary || '',
-        author: post.author.name || 'Unknown',
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        author: post.author?.name || 'Unknown',
         language: post.language,
     }
 

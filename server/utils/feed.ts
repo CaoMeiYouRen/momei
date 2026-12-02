@@ -80,7 +80,8 @@ export async function generateFeed(event: H3Event, options: FeedOptions = {}) {
     }).addSelect(['post.content'])
 
     // 应用统一的文章可见性过滤逻辑 (Mode: feed)
-    await applyPostVisibilityFilter(queryBuilder, event.context.user, 'feed')
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+    await applyPostVisibilityFilter(queryBuilder, event.context?.user, 'feed')
 
     queryBuilder.andWhere('post.language = :language', { language })
 

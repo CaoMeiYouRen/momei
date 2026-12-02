@@ -218,6 +218,7 @@ async function saveFriendLinkEntity(
         entity.createdById = operatorId
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 新建实体在入库前尚未应用数据库默认值
     if (!entity.status) {
         entity.status = FriendLinkStatus.DRAFT
     }

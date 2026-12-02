@@ -167,11 +167,14 @@ function createTransformHelpers({
         const joinedModelName = getModelName(joinedModel)
 
         const relation = metadata.relations.find((r) => {
-            if (r.inverseEntityMetadata.name.toLowerCase() === joinedModelName.toLowerCase()) {
-                return true
-            }
-            if (r.inverseEntityMetadata.tableName.toLowerCase() === joinedModelName.toLowerCase()) {
-                return true
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 函数形式的关联目标可能没有 inverseEntityMetadata
+            if (r.inverseEntityMetadata) {
+                if (r.inverseEntityMetadata.name.toLowerCase() === joinedModelName.toLowerCase()) {
+                    return true
+                }
+                if (r.inverseEntityMetadata.tableName.toLowerCase() === joinedModelName.toLowerCase()) {
+                    return true
+                }
             }
 
             let targetName = ''
