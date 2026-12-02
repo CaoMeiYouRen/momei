@@ -95,6 +95,7 @@
     - 验收：单规则复算 0 命中；每切片 lint / typecheck 通过并独立审查。
     - 不做：不批量删条件；不用 `ts-ignore` / `any` 逃逸；不改全局 `strict` 配置；不把 `.vue` 与 `packages/*` 纳入 typed 断言面。
 - **90.4.2 断言脚本与回写**：新增 `governance:check:unnecessary-condition`（沿用 ESLint API 临时提级），接入 `regression:weekly` 必过步；失败路径单测；issue #262 回写。
+- **执行进展（2026-12-03）**：按 5 批推进，typed 生产面命中由 **328** 降至 **224**（-104）。已完成 server/services 86 → 0（含 `marketingCampaign.targetCriteria`、`post.category`、`postVersion` 快照等实体可空类型按数据库 nullable 校正），以及 server/utils / database / middleware / routes 的首批清零；剩余 server/api 58、server/utils 52、composables 等 114，待下一批继续（断言脚本与 issue #262 回写未开始）。
     - 验收：负向验证（1 命中 → EXIT 1 → 还原 EXIT 0）；weekly 必过步生效；inventory 0 命中 / 0 豁免。
     - 不做：不在断言未稳定前把规则升 `error`。
 
