@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
     const campaign = new MarketingCampaign()
     campaign.title = result.data.title
     campaign.content = result.data.content
-    campaign.type = result.data.type ?? MarketingCampaignType.FEATURE
+    campaign.type = result.data.type
     campaign.targetCriteria = result.data.targetCriteria
     campaign.senderId = userId
 

@@ -5,7 +5,7 @@ import { generateAgreementTranslationDraft } from '@/server/services/ai/admin-dr
 import { assertDemoSettingsWriteAllowed } from '@/server/api/admin/settings/index.put'
 
 export default defineEventHandler(async (event) => {
-    assertDemoSettingsWriteAllowed(event.method || 'POST')
+    assertDemoSettingsWriteAllowed(event.method)
     const session = await requireAdmin(event)
     const body = await readValidatedBody(event, (payload) => aiAgreementDraftSchema.parse(payload))
 

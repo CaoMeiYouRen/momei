@@ -5,7 +5,7 @@ import { generateLocalizedSettingDraft } from '@/server/services/ai/admin-drafts
 import { assertDemoSettingsWriteAllowed } from '@/server/api/admin/settings/index.put'
 
 export default defineEventHandler(async (event) => {
-    assertDemoSettingsWriteAllowed(event.method || 'POST')
+    assertDemoSettingsWriteAllowed(event.method)
     const session = await requireAdmin(event)
     const body = await readValidatedBody(event, (payload) => aiLocalizedSettingDraftSchema.parse(payload))
 

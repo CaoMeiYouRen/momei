@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
             status: body.status || CampaignStatus.DRAFT,
             startDate: toDateOrNull(body.startDate),
             endDate: toDateOrNull(body.endDate),
-            targeting: body.targeting || {},
+            targeting: body.targeting,
             impressions: 0,
             clicks: 0,
             revenue: 0,

@@ -46,7 +46,7 @@ export default defineEventHandler(async (event) => {
     // 分批删除，避免长事务
     let totalDeleted = 0
 
-    while (true) {
+    for (;;) {
         const batch = await repo.find({
             select: { id: true },
             where,

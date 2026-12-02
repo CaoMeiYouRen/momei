@@ -34,7 +34,7 @@ export function assertDemoSettingsWriteAllowed(
 }
 
 export default defineEventHandler(async (event) => {
-    assertDemoSettingsWriteAllowed(event.method || 'PUT')
+    assertDemoSettingsWriteAllowed(event.method)
 
     const session = await requireAdmin(event)
 

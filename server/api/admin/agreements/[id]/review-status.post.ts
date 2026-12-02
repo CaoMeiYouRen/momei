@@ -5,7 +5,7 @@ import { agreementReviewStatusSchema } from '@/utils/schemas/agreement'
 import { assertDemoSettingsWriteAllowed } from '@/server/api/admin/settings/index.put'
 
 export default defineEventHandler(async (event) => {
-    assertDemoSettingsWriteAllowed(event.method || 'POST')
+    assertDemoSettingsWriteAllowed(event.method)
     await requireAdmin(event)
 
     const id = getRouterParam(event, 'id')

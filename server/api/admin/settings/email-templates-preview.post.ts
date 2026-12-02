@@ -13,7 +13,7 @@ const previewSchema = z.object({
 })
 
 export default defineEventHandler(async (event) => {
-    assertDemoSettingsWriteAllowed(event.method || 'POST')
+    assertDemoSettingsWriteAllowed(event.method)
     await requireAdmin(event)
 
     const body = await readValidatedBody(event, (payload) => previewSchema.parse(payload))

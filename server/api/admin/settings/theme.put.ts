@@ -30,10 +30,6 @@ export default defineEventHandler(async (event) => {
 
     const settingsToSave: Record<string, string | null> = {}
     for (const [key, value] of Object.entries(body)) {
-        if (value === undefined) {
-            continue
-        }
-
         const dbKey = keyMap[key] || key
         if (value === null) {
             settingsToSave[dbKey] = null
