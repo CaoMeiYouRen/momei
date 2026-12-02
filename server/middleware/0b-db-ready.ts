@@ -73,7 +73,8 @@ export async function ensureRequestDatabaseReady(event: H3Event) {
 
     await initializeDatabaseConnection()
 
-    if (!dataSource.isInitialized) {
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 初始化失败时连接可能仍未建立
+    if (dataSource.isInitialized === false) {
         const logger = await getDbReadyLogger()
         logger.warn(`[DBReady] Database warmup did not finish before handling ${pathname}`)
     }

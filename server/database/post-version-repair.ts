@@ -51,7 +51,7 @@ export function normalizePostVersionChain(versions: PostVersion[], postFallback?
     return sortedVersions.map((version, index) => {
         const snapshot = (version as PostVersionWithNullableFields).snapshot
             || buildLegacyPostVersionSnapshot(version, postFallback)
-        const source = version.source || PostVersionSource.EDIT
+        const source = version.source
         const changedFields = getChangedFields(previousSnapshot, snapshot)
         const previousVersion = index > 0 ? sortedVersions[index - 1] : null
 

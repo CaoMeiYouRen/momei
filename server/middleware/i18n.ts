@@ -16,7 +16,7 @@ import { resolveAppLocaleCode } from '@/i18n/config/locale-registry'
 export default defineEventHandler((event) => {
     // 这里只跳过内部构建产物与 favicon；其余请求仍维持统一 locale 上下文，
     // 避免把局部白名单分支误扩成整站多套解析口径。
-    if (event.path?.startsWith('/_') || event.path?.includes('favicon.ico')) {
+    if (event.path.startsWith('/_') || event.path.includes('favicon.ico')) {
         return
     }
 

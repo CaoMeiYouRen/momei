@@ -418,6 +418,7 @@ export const initializeDB = async () => {
             // 只把 promise 作为并发中的 full-init 锁；只要本轮没有把维护链完整跑完，下一次就必须允许重试。
             initializationPromise = null
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 并发初始化失败时 AppDataSource 可能仍为 null
             if (!isInitialized || !AppDataSource?.isInitialized) {
                 isInitialized = false
             }

@@ -42,11 +42,7 @@ export default defineEventHandler(async (event) => {
     // 记录响应
     if (!event.context.logResponseAdded) {
         event.context.logResponseAdded = true
-        const response = event.node?.res
-
-        if (!response) {
-            return
-        }
+        const response = event.node.res
 
         // 监听响应完成事件
         response.on('finish', () => {

@@ -167,13 +167,11 @@ function createTransformHelpers({
         const joinedModelName = getModelName(joinedModel)
 
         const relation = metadata.relations.find((r) => {
-            if (r.inverseEntityMetadata) {
-                if (r.inverseEntityMetadata.name.toLowerCase() === joinedModelName.toLowerCase()) {
-                    return true
-                }
-                if (r.inverseEntityMetadata.tableName.toLowerCase() === joinedModelName.toLowerCase()) {
-                    return true
-                }
+            if (r.inverseEntityMetadata.name.toLowerCase() === joinedModelName.toLowerCase()) {
+                return true
+            }
+            if (r.inverseEntityMetadata.tableName.toLowerCase() === joinedModelName.toLowerCase()) {
+                return true
             }
 
             let targetName = ''
@@ -231,7 +229,7 @@ function createTransformHelpers({
         return relations
     }
 
-    const useDatabaseGeneratedId = options?.advanced?.database?.generateId === false
+    const useDatabaseGeneratedId = options.advanced?.database?.generateId === false
     return {
         transformInput(
             data: Record<string, unknown>,
@@ -534,7 +532,7 @@ export const typeormAdapter =
                                     continue
                                 }
                                 const relationName = transformHelpers.getRelationName(model, joinedModel)
-                                if (relationName && r && relationName in r) {
+                                if (relationName && relationName in r) {
                                     const relationData = r[relationName] as ObjectLiteral | ObjectLiteral[] | null | undefined
                                     if (Array.isArray(relationData)) {
                                         transformed[relationName] = relationData.map((item: ObjectLiteral) => transformHelpers.transformOutput(item, joinedModel))

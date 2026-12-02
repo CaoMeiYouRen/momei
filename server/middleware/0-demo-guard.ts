@@ -9,7 +9,7 @@ export function runDemoGuard(
 
     // 仅在演示模式下运行拦截逻辑
     if (config.public.demoMode) {
-        const method = event.method || 'GET'
+        const method = event.method
         const { pathname: path } = getRequestURL(event)
 
         assertDemoModeRequestAllowed(path, method)

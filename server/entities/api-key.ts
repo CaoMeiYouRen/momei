@@ -24,5 +24,5 @@ export class ApiKey extends BaseEntity {
     userId: string
 
     @ManyToOne(() => User, (user) => user.apiKeys, { onDelete: 'CASCADE' })
-    user: User
+    user: User | null
 }
