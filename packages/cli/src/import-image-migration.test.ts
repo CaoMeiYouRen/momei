@@ -44,6 +44,7 @@ async function createImageFixture(reference = './images/cover.png') {
 }
 
 afterEach(async () => {
+    vi.unstubAllGlobals()
     await Promise.all(createdTempDirs.map((dir) => rm(dir, { recursive: true, force: true })))
     createdTempDirs.length = 0
 })
@@ -202,5 +203,112 @@ describe('migrateImportEntriesLocalImages', () => {
         expect(report.items[0]?.status).toBe('failed')
         expect(report.items[0]?.reason).toBe('s3 timeout')
         expect(entry.post.content).toBe(content)
+    })
+})
+
+describe('migrateImportEntriesLocalImages 边界分支', () => {
+    it('keeps image references inside fenced code blocks untouched', async () => {
+        const { root } = await createImageFixture()
+        const postDir = join(root, 'posts')
+        const content = [
+            '```md',
+            '![inside](./images/inside.png)',
+            '```',
+            '![outside](./images/cover.png)',
+        ].join('\n')
+        const entry = createParsedEntry(join(postDir, 'article.md'), content)
+        const authorizeDirectUpload = vi.fn(async () => ({
+            strategy: 'put-presign' as const,
+            method: 'PUT' as const,
+            url: 'https://upload.example.com/object',
+            headers: {},
+            publicUrl: 'https://cdn.example.com/cover.png',
+            objectKey: 'migrations/image/cover.png',
+            expiresIn: 300,
+        }))
+
+        const report = await migrateImportEntriesLocalImages([entry], {
+            sourceDir: root,
+            dryRun: false,
+            authorizeDirectUpload,
+            uploadWithPresign: vi.fn(async () => undefined),
+        })
+
+        expect(entry.post.content).toContain('![inside](./images/inside.png)')
+        expect(entry.post.content).toContain('![outside](https://cdn.example.com/cover.png)')
+        expect(report.summary.scanned).toBe(1)
+        expect(report.summary.replaced).toBe(1)
+    })
+
+    it('normalizes angle-bracket references with query and hash', async () => {
+        const { root } = await createImageFixture()
+        const postDir = join(root, 'posts')
+        const entry = createParsedEntry(join(postDir, 'article.md'), '![cover](<./images/cover.png?v=1#top>)')
+        const authorizeDirectUpload = vi.fn(async () => ({
+            strategy: 'put-presign' as const,
+            method: 'PUT' as const,
+            url: 'https://upload.example.com/object',
+            headers: {},
+            publicUrl: 'https://cdn.example.com/cover.png',
+            objectKey: 'migrations/image/cover.png',
+            expiresIn: 300,
+        }))
+
+        const report = await migrateImportEntriesLocalImages([entry], {
+            sourceDir: root,
+            dryRun: false,
+            authorizeDirectUpload,
+            uploadWithPresign: vi.fn(async () => undefined),
+        })
+
+        expect(report.summary.replaced).toBe(1)
+        expect(entry.post.content).toBe('![cover](<https://cdn.example.com/cover.png>)')
+    })
+
+    it('uses the default presigned uploader when no uploader is injected', async () => {
+        const { root } = await createImageFixture()
+        const postDir = join(root, 'posts')
+        const entry = createParsedEntry(join(postDir, 'article.md'), '![cover](./images/cover.png)')
+        const fetchMock = vi.fn(async () => new Response(null, { status: 200 }))
+        vi.stubGlobal('fetch', fetchMock)
+
+        const report = await migrateImportEntriesLocalImages([entry], {
+            sourceDir: root,
+            dryRun: false,
+            authorizeDirectUpload: vi.fn(async () => ({
+                strategy: 'put-presign' as const,
+                method: 'PUT' as const,
+                url: 'https://upload.example.com/object',
+                headers: {},
+                publicUrl: 'https://cdn.example.com/cover.png',
+                objectKey: 'migrations/image/cover.png',
+                expiresIn: 300,
+            })),
+        })
+
+        expect(fetchMock).toHaveBeenCalledWith('https://upload.example.com/object', expect.objectContaining({ method: 'PUT' }))
+        expect(report.summary.uploaded).toBe(1)
+
+        fetchMock.mockImplementationOnce(async () => new Response('nope', { status: 500, statusText: 'Server Error' }))
+        const failingEntry = createParsedEntry(join(postDir, 'article.md'), '![cover](./images/cover.png)')
+        const failingReport = await migrateImportEntriesLocalImages([failingEntry], {
+            sourceDir: root,
+            dryRun: false,
+            authorizeDirectUpload: vi.fn(async () => ({
+                strategy: 'put-presign' as const,
+                method: 'PUT' as const,
+                url: 'https://upload.example.com/object',
+                headers: {},
+                publicUrl: 'https://cdn.example.com/cover.png',
+                objectKey: 'migrations/image/cover.png',
+                expiresIn: 300,
+            })),
+        })
+
+        expect(failingReport.summary.failed).toBe(1)
+        expect(failingReport.summary.replaced).toBe(0)
+        expect(failingReport.items[0]?.reason).toContain('Direct upload failed (500 Server Error)')
+        expect(failingEntry.post.content).toBe('![cover](./images/cover.png)')
+
     })
 })
