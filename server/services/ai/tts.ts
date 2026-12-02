@@ -288,7 +288,7 @@ export class TTSService extends AIBaseService {
         const reader = stream.getReader()
         const chunks: Uint8Array[] = []
         try {
-            while (true) {
+            for (;;) {
                 const { done, value } = await reader.read()
                 if (done) {
                     break
@@ -448,7 +448,7 @@ export class TTSService extends AIBaseService {
 
             const payload: TTSTaskPayload = typeof task.payload === 'string'
                 ? JSON.parse(task.payload) as TTSTaskPayload
-                : (task.payload) ?? {}
+                : task.payload as TTSTaskPayload
             const postId = payload.postId
 
             const post = postId ? await postRepo.findOneBy({ id: postId }) : null
@@ -521,7 +521,7 @@ export class TTSService extends AIBaseService {
 
             try {
                 let chunkCount = 0
-                while (true) {
+                for (;;) {
                     // 检查总时间是否超限
                     if (Date.now() - startTime > MAX_TOTAL_TIME) {
                         throw new Error(`Speech synthesis timed out total execution time exceeded ${MAX_TOTAL_TIME}ms`)
@@ -548,7 +548,7 @@ export class TTSService extends AIBaseService {
                             logger.info(`[TTSService] Stream reading completed for task ${taskId}. Total chunks: ${chunkCount}, Total bytes: ${receivedBytes}`)
                             break
                         }
-                        if (value && value.length > 0) {
+                        if (value.length > 0) {
                             chunkCount++
                             if (receivedBytes === 0) {
                                 logger.info(`[TTSService] First audio chunk received for task ${taskId} (${value.length} bytes)`)

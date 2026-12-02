@@ -25,6 +25,7 @@ import {
     type SuggestImagePromptOptions,
 } from './text.shared'
 import { getAIProviderWithFallback } from '@/server/utils/ai'
+import type { AIChatResponse, AIProvider } from '@/types/ai'
 import { AI_PROMPTS, formatPrompt } from '@/server/utils/ai/prompt'
 import logger from '@/server/utils/logger'
 import { ContentProcessor } from '@/utils/shared/content-processor'
@@ -618,21 +619,19 @@ export class TextService extends AIBaseService {
             payload: { names: normalizedNames, to },
         })
 
-        const { provider, response, translatedNames } = await translateNamesContent(normalizedNames, to, userId)
-        if (provider && response) {
-            this.logUsage({ task: 'translate-name-batch', response, userId })
-            await this.recordTask({
-                userId,
-                category: 'text',
-                type: 'translate_name_batch',
-                provider: provider.name,
-                model: response.model,
-                payload: { names: normalizedNames, to },
-                response,
-                textLength: normalizedNames.join('').length,
-                settlementSource: 'actual',
-            })
-        }
+        const { provider, response, translatedNames } = await translateNamesContent(normalizedNames, to, userId) as { provider: AIProvider, response: AIChatResponse, translatedNames: string[] }
+        this.logUsage({ task: 'translate-name-batch', response, userId })
+        await this.recordTask({
+            userId,
+            category: 'text',
+            type: 'translate_name_batch',
+            provider: provider.name,
+            model: response.model,
+            payload: { names: normalizedNames, to },
+            response,
+            textLength: normalizedNames.join('').length,
+            settlementSource: 'actual',
+        })
 
         return translatedNames
     }
@@ -715,26 +714,24 @@ export class TextService extends AIBaseService {
         const { provider, response, categories } = await recommendCategoriesContent({
             ...options,
             categories: normalizedCategories,
-        }, userId)
-        if (provider && response) {
-            this.logUsage({ task: 'recommend-categories', response, userId })
-            await this.recordTask({
-                userId,
-                category: 'text',
-                type: 'recommend_categories',
-                provider: provider.name,
-                model: response.model,
-                payload: {
-                    title: options.title.slice(0, 200),
-                    content: options.content.slice(0, AI_CHUNK_SIZE),
-                    categories: normalizedCategories,
-                    language: options.language || 'zh-CN',
-                },
-                response,
-                textLength: options.title.length + options.content.length,
-                settlementSource: 'actual',
-            })
-        }
+        }, userId) as { provider: AIProvider, response: AIChatResponse, categories: string[] }
+        this.logUsage({ task: 'recommend-categories', response, userId })
+        await this.recordTask({
+            userId,
+            category: 'text',
+            type: 'recommend_categories',
+            provider: provider.name,
+            model: response.model,
+            payload: {
+                title: options.title.slice(0, 200),
+                content: options.content.slice(0, AI_CHUNK_SIZE),
+                categories: normalizedCategories,
+                language: options.language || 'zh-CN',
+            },
+            response,
+            textLength: options.title.length + options.content.length,
+            settlementSource: 'actual',
+        })
 
         return categories
     }

@@ -141,23 +141,23 @@ async function getAlertThresholdSettings() {
     }
 
     return {
-        enabled: validation.data.enabled ?? DEFAULT_ALERT_THRESHOLDS.enabled,
-        quotaUsageRatios: validation.data.quotaUsageRatios?.length
+        enabled: validation.data.enabled,
+        quotaUsageRatios: validation.data.quotaUsageRatios.length
             ? validation.data.quotaUsageRatios
             : DEFAULT_ALERT_THRESHOLDS.quotaUsageRatios,
-        costUsageRatios: validation.data.costUsageRatios?.length
+        costUsageRatios: validation.data.costUsageRatios.length
             ? validation.data.costUsageRatios
             : DEFAULT_ALERT_THRESHOLDS.costUsageRatios,
         failureBurst: {
-            enabled: validation.data.failureBurst?.enabled ?? DEFAULT_ALERT_THRESHOLDS.failureBurst.enabled,
-            windowMinutes: validation.data.failureBurst?.windowMinutes ?? DEFAULT_ALERT_THRESHOLDS.failureBurst.windowMinutes,
-            maxFailures: validation.data.failureBurst?.maxFailures ?? DEFAULT_ALERT_THRESHOLDS.failureBurst.maxFailures,
-            categories: validation.data.failureBurst?.categories?.length
+            enabled: validation.data.failureBurst.enabled,
+            windowMinutes: validation.data.failureBurst.windowMinutes,
+            maxFailures: validation.data.failureBurst.maxFailures,
+            categories: validation.data.failureBurst.categories.length
                 ? validation.data.failureBurst.categories
                 : DEFAULT_ALERT_THRESHOLDS.failureBurst.categories,
         },
-        dedupeWindowMinutes: validation.data.dedupeWindowMinutes ?? DEFAULT_ALERT_THRESHOLDS.dedupeWindowMinutes,
-        maxAlerts: validation.data.maxAlerts ?? DEFAULT_ALERT_THRESHOLDS.maxAlerts,
+        dedupeWindowMinutes: validation.data.dedupeWindowMinutes,
+        maxAlerts: validation.data.maxAlerts,
     }
 }
 

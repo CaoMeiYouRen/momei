@@ -266,7 +266,7 @@ export abstract class AIBaseService {
             }
 
             const nextStatus = status || (error ? 'failed' : 'completed')
-            const normalizedCategory = normalizeTaskCategory(category || task.category, type)
+            const normalizedCategory = normalizeTaskCategory(category, type)
             const derivedUsageSnapshot = usageSnapshot || normalizeUsageSnapshot({
                 category: normalizedCategory,
                 type,
@@ -336,15 +336,15 @@ export abstract class AIBaseService {
                 language: language ?? task.language,
                 estimatedCost: estimatedCost ?? task.estimatedCost,
                 actualCost: cost ?? task.actualCost,
-                estimatedQuotaUnits: derivedEstimatedQuotaUnits ?? task.estimatedQuotaUnits,
-                quotaUnits: resolvedChargeStatus === 'waived' ? 0 : (derivedQuotaUnits ?? task.quotaUnits),
+                estimatedQuotaUnits: derivedEstimatedQuotaUnits,
+                quotaUnits: resolvedChargeStatus === 'waived' ? 0 : derivedQuotaUnits,
                 chargeStatus: resolvedChargeStatus,
                 failureStage: resolvedFailureStage ?? null,
                 usageSnapshot: serializeUsageSnapshot(derivedUsageSnapshot) ?? task.usageSnapshot,
                 progress: progress ?? task.progress,
                 startedAt: resolvedStartedAt ?? task.startedAt,
                 completedAt: resolvedCompletedAt ?? task.completedAt,
-                durationMs: resolvedDurationMs ?? task.durationMs,
+                durationMs: resolvedDurationMs,
             })
 
             return await repo.save(task)

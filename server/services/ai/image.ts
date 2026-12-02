@@ -32,16 +32,17 @@ function parseImageTaskCheckpoint(taskResult: string | null | undefined) {
     }
 
     try {
-        const parsed = JSON.parse(taskResult) as Partial<ImageTaskCheckpoint>
-        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || typeof parsed.phase !== 'string') {
+        const parsed: unknown = JSON.parse(taskResult)
+        if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
             return null
         }
 
-        if (!['queued', 'provider_completed', 'assets_uploaded'].includes(parsed.phase)) {
+        const checkpoint = parsed as Partial<ImageTaskCheckpoint>
+        if (typeof checkpoint.phase !== 'string' || !['queued', 'provider_completed', 'assets_uploaded'].includes(checkpoint.phase)) {
             return null
         }
 
-        return parsed as ImageTaskCheckpoint
+        return checkpoint as ImageTaskCheckpoint
     } catch {
         return null
     }
@@ -156,7 +157,7 @@ export class ImageService extends AIBaseService {
                 generatedAt: new Date(),
             }
             const visualAssets = Array.isArray(post.metadata?.visualAssets)
-                ? post.metadata.visualAssets.filter((asset) => asset?.usage !== 'post-cover')
+                ? post.metadata.visualAssets.filter((asset) => asset.usage !== 'post-cover')
                 : []
 
             post.coverImage = persistedImages[0].url

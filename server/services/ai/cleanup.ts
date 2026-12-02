@@ -36,7 +36,7 @@ export async function purgeExpiredAiTasks(): Promise<{ deleted: number }> {
         const BATCH_SIZE = 500
         let totalDeleted = 0
 
-        while (true) {
+        for (;;) {
             const batch = await repo.find({
                 select: { id: true },
                 where: {
