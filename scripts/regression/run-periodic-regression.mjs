@@ -7,6 +7,7 @@ import { BASE_TARGETS } from '../docs/check-line-count.mjs'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 import {
     resolveRegressionWindowPath,
+    shouldWriteRegressionWindow,
     toPosixRelativePath,
     upsertRegressionWindowEntry,
 } from '../shared/regression-window.mjs'
@@ -562,19 +563,23 @@ export async function runPeriodicRegression(options = {}) {
         logHealth,
     })
 
-    await upsertRegressionWindowEntry(buildRegressionWindowEntry({
-        artifactJsonPath: resolvedProfile.artifactJsonPath,
-        artifactMarkdownPath: resolvedProfile.artifactMarkdownPath,
-        dateStr,
-        dryRun: options.dryRun,
-        logHealth,
-        profile: resolvedProfile,
-        projectRoot,
-        results,
-        summary,
-    }), {
-        projectRoot,
-    })
+    if (options.writeRegressionWindow ?? true) {
+        await upsertRegressionWindowEntry(buildRegressionWindowEntry({
+            artifactJsonPath: resolvedProfile.artifactJsonPath,
+            artifactMarkdownPath: resolvedProfile.artifactMarkdownPath,
+            dateStr,
+            dryRun: options.dryRun,
+            logHealth,
+            profile: resolvedProfile,
+            projectRoot,
+            results,
+            summary,
+        }), {
+            projectRoot,
+        })
+    } else {
+        console.info('  CI 环境：跳过回归窗口回填（记录只落在 artifact）')
+    }
 
     console.info(`\nReview Gate: ${summary.conclusion}`)
     console.info(`Artifacts: ${path.relative(projectRoot, artifacts.artifactMarkdownPath)}, ${path.relative(projectRoot, artifacts.artifactJsonPath)}`)
@@ -620,7 +625,10 @@ async function main() {
         throw new Error('[periodic-regression] Missing required --profile option')
     }
 
-    await runPeriodicRegression(options)
+    await runPeriodicRegression({
+        ...options,
+        writeRegressionWindow: shouldWriteRegressionWindow(),
+    })
 }
 
 if (isDirectExecution(import.meta.url)) {

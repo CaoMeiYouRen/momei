@@ -250,6 +250,7 @@ pnpm run test:coverage
 1.  周期性回归任务可以执行上述 4 类命令，但必须在任务记录中写明预算、结果和未覆盖边界。
 2.  `verify` 属于高成本命令，不得在普通文档改动或局部小修中默认执行。
 3.  若命令超时，必须记录停止位置、已完成项与后续补跑计划。
+4.  周期性回归在 CI 中只产出 `artifacts/review-gate/` 证据，**不回填** `docs/reports/regression/current.md`（`CI=true` 时自动跳过）：CI 工作区不会提交，回填只会让同一次运行内的 `docs:check:archive-index` 与已提交的自述数字必然冲突。窗口记录由本地执行后人工核对提交。
 
 ## 7. 高效运行技巧 (Running Tips)
 

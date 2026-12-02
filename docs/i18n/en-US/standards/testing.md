@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-01
+last_sync: 2026-12-02
 translation_tier: summary-sync
 ---
 
@@ -183,6 +183,8 @@ To balance quality and development speed, especially since full test suites (spe
 | Verify | `pnpm verify` | 60 minutes |
 
 Periodic regression should prefer the fixed entries `pnpm regression:weekly`, `pnpm regression:pre-release`, and `pnpm regression:phase-close` instead of mixing ad-hoc bundles of commands.
+
+In CI, periodic regression only produces evidence under `artifacts/review-gate/` and never backfills `docs/reports/regression/current.md` (`CI=true` skips it): a CI workspace is never committed, so backfilling would make `docs:check:archive-index` in the same run conflict with the committed self-report. The window record is written by a local run and committed after human review.
 
 ## 7. Nuxt Auto-Import Mock Changes
 

@@ -82,6 +82,16 @@ export function upsertRegressionWindowContent(content, entry) {
     return `${before}\n\n${block}\n\n${after}`
 }
 
+/**
+ * CI 运行的工作区是一次性的：自动回填的窗口记录不会被提交，却会在同一个 job 内让
+ * `docs:check:archive-index` 对已提交的自述数字产生必然漂移（2026-12-02 Release
+ * run 46827389975 即因此被阻断）。因此 CI 默认只产出 artifact 证据、不回填 tracked
+ * 文档；本地跑完再人工核对提交。
+ */
+export function shouldWriteRegressionWindow(env = process.env) {
+    return !['1', 'true'].includes(String(env.CI ?? '').trim().toLowerCase())
+}
+
 export async function upsertRegressionWindowEntry(entry, options = {}) {
     const projectRoot = options.projectRoot ?? process.cwd()
     const regressionWindowPath = options.regressionWindowPath ?? resolveRegressionWindowPath(projectRoot)

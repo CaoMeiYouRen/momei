@@ -8,6 +8,7 @@ import { isBlockingGuardFindingLevel, normalizeGuardFindingLevel } from '../shar
 import { resolveDependencyRiskPolicy } from '../security/dependency-risk-policy.mjs'
 import {
     resolveRegressionWindowPath,
+    shouldWriteRegressionWindow,
     toPosixRelativePath,
     upsertRegressionWindowEntry,
 } from '../shared/regression-window.mjs'
@@ -593,6 +594,7 @@ export async function runWorkflowPrecheck(options = {}) {
     const profile = resolveWorkflowPrecheckProfileFn(options.profile ?? 'test')
     const env = options.env ?? process.env
     const projectRoot = options.projectRoot ?? repoRoot
+    const writeRegressionWindow = options.writeRegressionWindow ?? true
 
     logger.info(`\n${SEPARATOR}`)
     logger.info(`  墨梅博客 - workflow pre-check (${profile.key})`)
@@ -667,18 +669,22 @@ export async function runWorkflowPrecheck(options = {}) {
         summary,
     }, null, 2), 'utf8')
 
-    await upsertRegressionWindowEntryFn(buildWorkflowPrecheckWindowEntryFn({
-        artifactJsonPath,
-        artifactMarkdownPath,
-        dateStr,
-        dryRun,
-        profile,
-        projectRoot,
-        results,
-        summary,
-    }), {
-        projectRoot,
-    })
+    if (writeRegressionWindow) {
+        await upsertRegressionWindowEntryFn(buildWorkflowPrecheckWindowEntryFn({
+            artifactJsonPath,
+            artifactMarkdownPath,
+            dateStr,
+            dryRun,
+            profile,
+            projectRoot,
+            results,
+            summary,
+        }), {
+            projectRoot,
+        })
+    } else {
+        logger.info('  CI 环境：跳过回归窗口回填（记录只落在 artifact）')
+    }
 
     return {
         artifacts: {
@@ -693,7 +699,10 @@ export async function runWorkflowPrecheck(options = {}) {
 
 export async function main(argv = process.argv) {
     const options = parseArgs(argv)
-    const result = await runWorkflowPrecheck(options)
+    const result = await runWorkflowPrecheck({
+        ...options,
+        writeRegressionWindow: shouldWriteRegressionWindow(),
+    })
 
     if (result.summary.conclusion === 'Reject') {
         process.exitCode = 1
