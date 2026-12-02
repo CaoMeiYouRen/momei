@@ -75,7 +75,7 @@ export function sliceSection(content, ordinal) {
     return section ? section.lines.join('\n').trimEnd() : null
 }
 
-/** 解析 §2 中声明的行数、`entryCount`、近线归档块数与 todo 分片数。 */
+/** 解析 §2 中声明的行数、`entryCount`、近线归档块数与 `todo.md` 分片数。 */
 export function parseBaselineDeclarations(section) {
     const files = {}
     for (const { key } of BASELINE_FILES) {
@@ -152,7 +152,7 @@ export function evaluateBaseline({ actual, declared }) {
     const scalarPairs = [
         ['entryCount', '回归窗口 entryCount'],
         ['archiveBlocks', '近线归档块数'],
-        ['shardCount', 'todo 分片数'],
+        ['shardCount', 'todo.md 分片数'],
     ]
 
     for (const [key, label] of scalarPairs) {

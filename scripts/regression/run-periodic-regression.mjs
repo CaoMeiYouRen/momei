@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { BASE_TARGETS } from '../docs/check-line-count.mjs'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 import {
+    FIRST_RECORD_HEADING_PATTERN,
     resolveRegressionWindowPath,
     shouldWriteRegressionWindow,
     toPosixRelativePath,
@@ -30,14 +31,9 @@ export const LOG_WINDOW_LIMITS = {
     maxLines: REGRESSION_WINDOW_TARGET.errorLimit,
 }
 
-const NON_RECORD_HEADINGS = new Set([
-    '当前窗口与索引',
-    '维护规则',
-    '归档规则',
-    // `docs/reports/regression/current.md` 的固定说明节不是一条活动记录；此前未登记会把
-    // 8 条真实记录判成 9 条超限，使「窗口是否已满」的结论依赖说明节是否存在。
-    '说明',
-])
+// 记录以日期标题为唯一结构判据（与 `upsertRegressionWindowEntry` 的插入锚点同源）：
+// 固定说明节与任何未带日期的标题天然不计入，不再依赖标题文本白名单——白名单是等值匹配，
+// 会随标题措辞变化而漏判或误判。
 
 function createPnpmStep(label, script, options = {}) {
     const passthroughArgs = options.passthroughArgs ?? []
@@ -174,9 +170,8 @@ export function resolveRegressionProfile(profile) {
 export function assessRegressionLogWindow(content) {
     const lines = content.split('\n')
     const recordHeadings = lines
-        .filter((line) => line.startsWith('## '))
+        .filter((line) => FIRST_RECORD_HEADING_PATTERN.test(line))
         .map((line) => line.slice(3).trim())
-        .filter((heading) => !NON_RECORD_HEADINGS.has(heading))
 
     const reasons = []
 

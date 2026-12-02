@@ -84,7 +84,7 @@ describe('run-periodic-regression', () => {
             '## 当前窗口与索引',
             '## 维护规则',
             '## 归档规则',
-            ...Array.from({ length: LOG_WINDOW_LIMITS.maxEntries + 1 }, (_, index) => `## 记录 ${index + 1}`),
+            ...Array.from({ length: LOG_WINDOW_LIMITS.maxEntries + 1 }, (_, index) => `## 2026-12-${String(index + 1).padStart(2, '0')} 记录 ${index + 1}`),
             ...Array.from({ length: LOG_WINDOW_LIMITS.maxLines }, () => '- filler'),
         ].join('\n')
 
@@ -102,7 +102,7 @@ describe('run-periodic-regression', () => {
         const content = [
             '# 回归日志',
             '## 说明',
-            ...Array.from({ length: LOG_WINDOW_LIMITS.maxEntries }, (_, index) => `## 记录 ${index + 1}`),
+            ...Array.from({ length: LOG_WINDOW_LIMITS.maxEntries }, (_, index) => `## 2026-12-${String(index + 1).padStart(2, '0')} 记录 ${index + 1}`),
         ].join('\n')
 
         const logHealth = assessRegressionLogWindow(content)
@@ -111,6 +111,21 @@ describe('run-periodic-regression', () => {
         expect(logHealth.entryCount).toBe(LOG_WINDOW_LIMITS.maxEntries)
         expect(logHealth.shouldArchive).toBe(false)
         expect(logHealth.recordHeadings).not.toContain('说明')
+    })
+
+    it('only counts dated headings as records', () => {
+        const content = [
+            '# 回归日志',
+            '## 维护规则',
+            '## 2026-12-01 收口',
+            '## 临时附录',
+        ].join('\n')
+
+        const logHealth = assessRegressionLogWindow(content)
+
+        // 记录以日期标题为结构判据，未带日期的附录不再计入窗口条数。
+        expect(logHealth.entryCount).toBe(1)
+        expect(logHealth.recordHeadings).toEqual(['2026-12-01 收口'])
     })
 
     it('treats archive overflow as a phase-close blocker but only warning for weekly cadence', () => {
