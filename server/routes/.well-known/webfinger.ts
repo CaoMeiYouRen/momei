@@ -7,7 +7,7 @@ import type { WebFingerResponse } from '@/types/federation'
  * 根据图片 URL 猜测 MIME 类型
  */
 function guessImageMimeType(url: string): string {
-    const ext = url.split('.').pop()?.toLowerCase()?.split('?')[0]
+    const ext = (url.split('.').pop() ?? '').toLowerCase().split('?')[0]
     const mimeTypes: Record<string, string> = {
         jpg: 'image/jpeg',
         jpeg: 'image/jpeg',
@@ -33,7 +33,7 @@ export default defineEventHandler(async (event): Promise<WebFingerResponse> => {
     const resource = query.resource as string
 
     // 验证资源格式
-    if (!resource?.startsWith('acct:')) {
+    if (!resource.startsWith('acct:')) {
         throw createError({
             statusCode: 400,
             message: 'Invalid resource format. Expected: acct:username@domain',

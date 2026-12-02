@@ -105,10 +105,10 @@ export async function safeFetchOutbound(
             redirect: 'manual',
         })
 
-        const contentEncoding = response.headers?.get?.('content-encoding')
+        const contentEncoding = response.headers.get('content-encoding')
         if (contentEncoding && isBrotliEncoding(contentEncoding)) {
             try {
-                await response.body?.cancel?.()
+                await response.body?.cancel()
             } catch {
                 // 取消失败不影响拒绝结果
             }
@@ -119,7 +119,7 @@ export async function safeFetchOutbound(
             return response
         }
 
-        const location = response.headers?.get?.('location')
+        const location = response.headers.get('location')
         if (!location) {
             return response
         }

@@ -7,13 +7,13 @@ export async function verifyCaptcha(token?: string, remoteip?: string) {
     /* 运行期回退：`authCaptchaSecretKey` 不再在 nuxt.config 里按构建期环境变量初始化
      * （否则生产容器里设置的 AUTH_CAPTCHA_SECRET_KEY 永远不会生效），见 nuxt.config 的注释。 */
     const secretKey = config.authCaptchaSecretKey || process.env.AUTH_CAPTCHA_SECRET_KEY
-    const provider = config.public.authCaptcha?.provider as
+    const provider = config.public.authCaptcha.provider as
         | 'cloudflare-turnstile'
         | 'google-recaptcha'
         | 'hcaptcha'
         | 'captchafox'
         | undefined
-    const siteKey = config.public.authCaptcha?.siteKey
+    const siteKey = config.public.authCaptcha.siteKey
 
     if (!secretKey) {
         // 如果没有配置密钥，则跳过验证（通常用于开发环境）

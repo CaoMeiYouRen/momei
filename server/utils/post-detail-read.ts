@@ -39,7 +39,7 @@ function applyLookup(queryBuilder: ReturnType<typeof createPostDetailQuery>['que
 }
 
 export async function readPostDetail(event: H3Event, lookup: PostDetailLookup) {
-    const session = event.context?.auth
+    const session = event.context.auth
     const isUserAdmin = session?.user && isAdmin(session.user.role)
     const { postRepo, queryBuilder } = createPostDetailQuery()
 

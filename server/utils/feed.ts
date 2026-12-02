@@ -182,7 +182,7 @@ export async function generateFeed(event: H3Event, options: FeedOptions = {}) {
             content,
             author: [
                 {
-                    name: post.author?.name || appName,
+                    name: post.author.name || appName,
                 },
             ],
             category: post.category ? [{ name: post.category.name }] : [],
