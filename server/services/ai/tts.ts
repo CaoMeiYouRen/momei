@@ -448,7 +448,7 @@ export class TTSService extends AIBaseService {
 
             const payload: TTSTaskPayload = typeof task.payload === 'string'
                 ? JSON.parse(task.payload) as TTSTaskPayload
-                : task.payload as TTSTaskPayload
+                : task.payload
             const postId = payload.postId
 
             const post = postId ? await postRepo.findOneBy({ id: postId }) : null
