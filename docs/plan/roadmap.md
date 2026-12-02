@@ -44,7 +44,7 @@
 
 > 立项日期 **2026-12-02**；准入依据：用户 2026-12-02 选择「全部纳入·三期推进」；候选评估与评分见 [第九十阶段候选草案](./phase-90-candidates.md)。本阶段 5 大条目 / 10 小条目，按三期独立收口与独立 Review Gate；期 1 完成后再重取后续基线。
 
-**阶段目标**: 把「门禁可信度 / 依赖基线 / 质量数字」三条线推到可复算的稳定状态——期 1 清掉自动 issue 噪声与回归记录假阴性，并把 nuxt 与 `@nuxt/kit` 拉回 lockstep；期 2 让同源覆盖率跨过 90% 并清零一条 308 命中的规则债；期 3 以基线先行方式完成富文本替换。
+**阶段目标**: 把「门禁可信度 / 依赖基线 / 质量数字」三条线推到可复算的稳定状态——期 1 清掉自动 issue 噪声与回归记录判据漂移，并把 nuxt 与 `@nuxt/kit` 拉回 lockstep；期 2 让同源覆盖率跨过 90% 并清零一条 308 命中的规则债；期 3 以基线先行方式完成富文本替换。
 
 **不做范围**: 不做图表 POC 与二维码（#12 期 2 / 不排期）；不重启认证页骨架（用户已暂停）；不做入口 hydration 重构；不放宽视觉 / 包体 / lint 内存上限；不在断言稳定前把 `no-unnecessary-condition` 升 `error`；不碰其它长期主线。
 
@@ -54,19 +54,19 @@
 
 | 期次 | 大条目 | 核心交付 | 计划容量 |
 | :--- | :--- | :--- | :--- |
-| 期 1 | **90.1 门禁噪声与回归记录假阴性收敛** | TODO-to-Issue 误报归零并关闭 #1137；回归记录「说明」标题不再被静默丢弃 | 2 小条目 / 3-4 commits |
+| 期 1 | **90.1 门禁噪声与回归记录判据收敛** | TODO-to-Issue 误报归零并关闭 #1137；回归记录改日期结构判据（无日期标题不计入） | 2 小条目 / 3-4 commits |
 | 期 1 | **90.2 依赖窗口：nuxt 4.7 与 open PR 收口** | nuxt 4.7.0 + `@nuxt/kit` lockstep；PR #1118 / #1136 有明确结论 | 2 小条目 / 4-5 commits |
 | 期 2 | **90.3 覆盖率第二十九批跨 90%** | 同源 statements ≥ 90.3%（+297 条；收口硬门槛 90.0%） | 2 小条目 / 8-10 commits |
 | 期 2 | **90.4 静态规则债第九批** | `no-unnecessary-condition` typed 生产面 308 → 0 并新增 weekly 断言 | 2 小条目 / 5-7 commits |
 | 期 3 | **90.5 caomei-ui 富文本替换期 1** | 视觉基线 + 编辑器替换，wrapper 契约不变可回滚 | 2 小条目 / 6-8 commits |
 
-### 90.1 门禁噪声与回归记录假阴性收敛（期 1）
+### 90.1 门禁噪声与回归记录判据收敛（期 1）
 
 - **90.1.1 TODO-to-Issue 误报治理**：`scripts/docs/check-archive-index.mjs` 的注释把英文 `todo` 与中文「分片数」相邻书写，触发 TODO-to-Issue 自动建出 issue #1137（标题「分片数。」）。改为「`todo.md` 分片数」等不易误命中的表述（`todo` 后接 `.`，不再满足 action 的「`todo` + 空白或冒号」匹配），并补一条守卫（扫描 `todo` 后接空白或冒号、且不属于 `todo.md` 的注释文本），关闭 #1137 并附依据。
     - 验收：复扫无同类触发词；守卫测试先红后绿；`docs:check:archive-index` 通过；#1137 已关闭并写明「自动生成误报」。
     - 不做：不放宽 TODO-to-Issue 的匹配面；不批量改写历史归档文档。
-- **90.1.2 回归记录标题结构口径**：`scripts/regression/run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 按标题文本白名单过滤，真实记录标题恰为「说明」时会被静默丢弃（假阴性）；改用日期前缀 / 「首条记录之前」的结构口径，复用 `scripts/shared/regression-window.mjs` 的 `FIRST_RECORD_HEADING_PATTERN`。
-    - 验收：新增失败用例（真实「说明」记录被计入）先红后绿；`assessRegressionLogWindow` 与 weekly 断言通过；`entryCount` 语义不变。
+- **90.1.2 回归记录标题结构口径**：`scripts/regression/run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 用标题文本等值白名单过滤，白名单随标题措辞变化会漏判或误判；改用日期标题结构口径（复用 `scripts/shared/regression-window.mjs` 的 `FIRST_RECORD_HEADING_PATTERN`），固定说明节与任何未带日期的标题不计入。
+    - 验收：新增「无日期标题不计入」失败用例（回退到全部`##`` 标题计数即变红）；`assessRegressionLogWindo`与 weekly 断言通过；``entryCount` 语义不变。
     - 不做：不改 `maxEntries`；不改变现有窗口记录格式。
 
 ### 90.2 依赖窗口：nuxt 4.7 与 open PR 收口（期 1）

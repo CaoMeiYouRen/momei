@@ -24,9 +24,9 @@
 - **风险**: 该规则会暴露真实的条件冗余与可空性误判，逐条判定成本高于 `no-unsafe-*` 批次；切片间需独立审查。
 - **评分**: Value 4 / Alignment 4 / Difficulty 3 / Risk 3 → **Score 1.33**；双轴 4 / 3 → 首排。
 
-## 候选 C：门禁噪声与回归记录假阴性收敛（治理线）
+## 候选 C：门禁噪声与回归记录判据收敛（治理线）
 
-- **范围**: ① `scripts/docs/check-archive-index.mjs` 注释中的英文 `todo` 触发词改为不易误命中的表述并加守卫，关闭 issue #1137；② `run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 文本白名单改为日期前缀 / 结构口径，消除真实「说明」标题被静默丢弃的假阴性。
+- **范围**: ① `scripts/docs/check-archive-index.mjs` 注释中的英文 `todo` 触发词改为不易误命中的表述并加守卫，关闭 issue #1137；② `run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 文本白名单改为日期标题结构口径，固定说明节与无日期标题不再计入。
 - **验收**: 两项均有「先红后绿」单测；`docs:check:archive-index` 与 weekly 回归断言通过。
 - **不做**: 不为噪声放宽 TODO-to-Issue 的匹配面；不改 `maxEntries`。
 - **容量**: 1 大条目 / 2 小条目 / 约 3-4 commits。

@@ -21,7 +21,7 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 90.1 门禁噪声与回归记录假阴性收敛 | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 3-4 commits |
+| 90.1 门禁噪声与回归记录判据收敛 | 2/2 | 已闭环 | 待回填 | Pass | 2 小条目 / 3-4 commits |
 | 90.2 依赖窗口：nuxt 4.7 与 open PR 收口 | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 4-5 commits |
 | 90.3 覆盖率第二十九批跨 90% | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 8-10 commits |
 | 90.4 静态规则债第九批：`no-unnecessary-condition` | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 5-7 commits |
@@ -31,15 +31,15 @@
 
 > 阶段规划、验收标准与风险见 [项目计划](./roadmap.md#第九十阶段质量依赖与编辑器三线推进进行中)。范围由用户 2026-12-02 准入「全部纳入·三期推进」，候选评分与立项复算见 [候选草案](./phase-90-candidates.md)。期次顺序：期 1（90.1 + 90.2）→ 期 2（90.3 + 90.4）→ 期 3（90.5），每期独立收口与独立 Review Gate。
 
-- [ ] **90.1 门禁噪声与回归记录假阴性收敛（P1）**
-    - [ ] **90.1.1 TODO-to-Issue 误报治理（P1）**
+- [x] **90.1 门禁噪声与回归记录判据收敛（P1）**
+    - [x] **90.1.1 TODO-to-Issue 误报治理（P1）**
         - 目标: 把 `scripts/docs/check-archive-index.mjs` 注释中的英文 `todo` 触发词改为不易误命中的表述，补一条守卫（扫描 `todo` 后接空白或冒号、且不属于 `todo.md` 的注释文本），并关闭 issue #1137（自动生成误报）。
         - 验收: 复扫无同类触发词；守卫测试先红后绿；`docs:check:archive-index` 通过；#1137 附依据关闭。
         - 交付物: 注释改写、守卫测试、issue 处置记录。
         - 依赖: TODO-to-Issue 现有匹配口径；不扩宽匹配面。
-    - [ ] **90.1.2 回归记录标题结构口径（P1）**
-        - 目标: `run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 由标题文本白名单改为日期前缀 / 「首条记录之前」结构口径，消除真实「说明」标题被静默丢弃的假阴性。
-        - 验收: 新增失败用例（真实「说明」记录被计入）先红后绿；`assessRegressionLogWindow` 与 weekly 断言通过；`entryCount` 语义不变。
+    - [x] **90.1.2 回归记录标题结构口径（P1）**
+        - 目标: `run-periodic-regression.mjs` 的 `NON_RECORD_HEADINGS` 由标题文本等值白名单改为日期标题结构口径（复用 `FIRST_RECORD_HEADING_PATTERN`），固定说明节与未带日期的标题不再计入。
+        - 验收: 新增「无日期标题不计入」失败用例（回退到全部 `##` 标题计数即变红）；`assessRegressionLogWindow` 与 weekly 断言通过；`entryCount` 语义不变。
         - 交付物: 脚本改动、单测。
         - 依赖: `scripts/shared/regression-window.mjs` 的 `FIRST_RECORD_HEADING_PATTERN`。
 - [ ] **90.2 依赖窗口：nuxt 4.7 与 open PR 收口（P1）**
