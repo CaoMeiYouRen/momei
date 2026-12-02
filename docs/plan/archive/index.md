@@ -11,7 +11,7 @@
 
 ## 2. 当前基线（2026-12-02）
 
-- `roadmap.md`: `567` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十九阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-89.md`；第八十九阶段已于 2026-12-02 归档，第九十阶段同日立项并写入主窗口正文）。
+- `roadmap.md`: `568` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十九阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-89.md`；第八十九阶段已于 2026-12-02 归档，第九十阶段同日立项并写入主窗口正文）。
 - `todo-archive.md`: `483` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十至第八十九阶段共 20 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 14 个 todo 分片；第六十五至第六十八阶段迁入 `todo-archive-phases-65-68.md`、第六十九阶段迁入 `todo-archive-phases-69.md`）。
 - `backlog.md`: `246` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 89.57%（`36,203 / 40,420`，89.1.1 闭环后）、#2 0.31%（37 clones / 545 行，89.4.1 闭环后）、#10 `no-unsafe-member-access` 生产面 0 命中、`no-unsafe-assignment` typed 五目录 0 命中（已接入断言脚本）、#11 等值待替换 0）。
 - `todo.md`: `98` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前进行中阶段为第九十阶段（5 大条目 / 10 小条目，2026-12-02 立项）。
