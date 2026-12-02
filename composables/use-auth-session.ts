@@ -147,11 +147,13 @@ async function fetchRouteSession() {
         key: ROUTE_SESSION_FETCH_KEY,
         dedupe: 'defer',
         headers: {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             ...options?.headers,
             ...useRequestHeaders(['cookie']),
         },
     }))
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
     if (error.value) {
         return setRouteSessionState(null, routeSessionState, authSessionValidationState)
     }

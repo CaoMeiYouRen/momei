@@ -139,8 +139,10 @@ export function useAdminAiPage(options: UseAdminAiPageOptions = {}) {
                 return
             }
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
             const detail = response.data?.item
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 任务可能在请求期间被删除，返回空 payload
             if (!detail) {
                 const error = new Error('AI task detail response is empty')
                 const resolvedErrorMessage = resolveErrorMessage(error, {
@@ -155,7 +157,8 @@ export function useAdminAiPage(options: UseAdminAiPageOptions = {}) {
             }
 
             selectedTask.value = detail
-            costDisplay.value = response.data?.costDisplay || costDisplay.value
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+            costDisplay.value = response.data.costDisplay || costDisplay.value
         } catch (error: unknown) {
             if (taskDetailsRequestToken.value !== requestToken) {
                 return

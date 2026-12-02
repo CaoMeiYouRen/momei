@@ -36,7 +36,7 @@ export function useAdInjection() {
                 },
             })
 
-            if (!response.data?.length) {
+            if (!response.data.length) {
                 return content // 没有广告位，返回原内容
             }
 
@@ -126,7 +126,7 @@ export function useAdInjection() {
             }[]
         }>(`/api/ads/placements?${params.toString()}`)
 
-        return response.data || []
+        return response.data
     }
 
     return {

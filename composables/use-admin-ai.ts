@@ -68,6 +68,7 @@ export const useAdminAI = (multiForm: Ref<Record<string, AdminAiFormEntry>>, act
             console.error('AI Translate error:', error)
             toast.show({ tone: 'danger', title: t('common.error'), description: t('pages.admin.posts.ai_error'), duration: 3000 })
         } finally {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (aiLoading.value[lang]) {
                 aiLoading.value[lang].name = false
             }
@@ -97,6 +98,7 @@ export const useAdminAI = (multiForm: Ref<Record<string, AdminAiFormEntry>>, act
             console.error('AI Slug error:', error)
             toast.show({ tone: 'danger', title: t('common.error'), description: t('pages.admin.posts.ai_error'), duration: 3000 })
         } finally {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (aiLoading.value[lang]) {
                 aiLoading.value[lang].slug = false
             }

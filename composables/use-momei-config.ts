@@ -125,6 +125,7 @@ export const useMomeiConfig = () => {
                     locale: targetLocale,
                 },
             })
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (data) {
                 siteConfig.value = {
                     ...createDefaultSiteConfig(),

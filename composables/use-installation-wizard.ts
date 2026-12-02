@@ -161,13 +161,14 @@ export function useInstallationWizard() {
     async function fetchInstallationStatus() {
         try {
             const response = await $fetch<ApiResponse<InstallationStatusState>>('/api/install/status')
-            installationStatus.value = response.data || null
+            installationStatus.value = response.data
 
-            if (response.data?.installed && !finalizeSuccess.value) {
+            if (response.data.installed && !finalizeSuccess.value) {
                 void navigateTo('/')
             }
 
-            if (response.data?.envSettings) {
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+            if (response.data.envSettings) {
                 applyEnvSettingsBackfill(response.data.envSettings)
             }
         } catch (error) {

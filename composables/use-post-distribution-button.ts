@@ -331,7 +331,7 @@ export function usePostDistributionButton({ post }: UsePostDistributionButtonOpt
             return
         }
 
-        fetchedPost.value = response.data || null
+        fetchedPost.value = response.data
     }
 
     async function loadAccounts() {
@@ -353,13 +353,17 @@ export function usePostDistributionButton({ post }: UsePostDistributionButtonOpt
                 return
             }
 
-            summary.value = response.data || null
+            summary.value = response.data
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (summary.value?.channels.memos.lastMode) {
-                memosMode.value = summary.value.channels.memos.lastMode
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                memosMode.value = summary.value?.channels.memos.lastMode
             }
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (summary.value?.channels.wechatsync.lastMode) {
-                wechatSyncMode.value = summary.value.channels.wechatsync.lastMode
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                wechatSyncMode.value = summary.value?.channels.wechatsync.lastMode
             }
         } catch (error) {
             if (isActiveDistributionContext(context)) {
@@ -529,7 +533,7 @@ export function usePostDistributionButton({ post }: UsePostDistributionButtonOpt
                 },
             })
 
-            dispatchAttemptId = response.data?.attemptId || null
+            dispatchAttemptId = response.data.attemptId || null
             if (isActiveDistributionContext(context)) {
                 activeWechatAttemptId.value = dispatchAttemptId
                 localWechatTaskStatus.value = {

@@ -73,7 +73,7 @@ function getErrorDetail(error: unknown): AdminListError {
         data?: { message?: string, statusMessage?: string }
         statusMessage?: string
         message?: string
-    }
+    } | null
 
     return candidate?.data?.message
         || candidate?.data?.statusMessage
