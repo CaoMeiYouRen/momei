@@ -108,6 +108,7 @@ export const PERIODIC_REGRESSION_PROFILES = {
             // 规则在主 lint 配置中为 [0]，此步是「0 命中」的唯一机检断言（约 2-3 分钟）。
             createPnpmStep('governance:check:unsafe-member-access', 'governance:check:unsafe-member-access', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:unsafe-assignment', 'governance:check:unsafe-assignment', { timeoutBudget: '10m' }),
+            createPnpmStep('governance:check:unnecessary-condition', 'governance:check:unnecessary-condition', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:token-map', 'governance:check:token-map', { timeoutBudget: '5m' }),
             createPnpmStep('probe:build-geometry', 'probe:build-geometry', { required: false, timeoutBudget: '10m' }),
         ],
