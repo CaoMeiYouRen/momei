@@ -218,7 +218,7 @@ export function extractVolcengineTranscript(payload: VolcengineResponseData | nu
 
     if (Array.isArray(result)) {
         const texts = result
-            .map((item) => item?.text)
+            .map((item) => item.text)
             .filter((text): text is string => typeof text === 'string')
         return texts.join('')
     }
@@ -353,9 +353,9 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
                     finalText = text
                 }
 
-                const hasDefiniteUtterance = Array.isArray(packet.data?.result)
-                    ? packet.data.result.some((item) => item?.definite === true)
-                    : Boolean(packet.data?.result?.utterances?.some((item) => item?.definite === true))
+                const hasDefiniteUtterance = Array.isArray(packet.data.result)
+                    ? packet.data.result.some((item) => item.definite === true)
+                    : Boolean(packet.data.result?.utterances?.some((item) => item.definite === true))
 
                 if (packet.isFinal || hasDefiniteUtterance) {
                     settle(() => {
@@ -363,10 +363,10 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
                         resolve({
                             text: finalText,
                             language: options.language || 'auto',
-                            duration: Number(packet.data?.audio_info?.duration ?? 0),
+                            duration: Number(packet.data.audio_info?.duration ?? 0),
                             confidence: 1,
                             usage: {
-                                audioSeconds: Number(packet.data?.audio_info?.duration ?? 0) / 1000,
+                                audioSeconds: Number(packet.data.audio_info?.duration ?? 0) / 1000,
                             },
                         })
                     })

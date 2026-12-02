@@ -339,19 +339,19 @@ export class GeminiProvider implements AIProvider {
         const urls: string[] = []
 
         // Extract from candidates (Gemini 3 support multiple candidates)
-        if (Array.isArray(response?.candidates)) {
+        if (Array.isArray(response.candidates)) {
             response.candidates.forEach((candidate) => {
-                const parts = candidate?.content?.parts
+                const parts = candidate.content?.parts
                 if (Array.isArray(parts)) {
                     parts.forEach((part) => {
-                        const inlineData = part?.inlineData || part?.inline_data
+                        const inlineData = part.inlineData || part.inline_data
                         const base64Data = inlineData?.data
                         if (typeof base64Data === 'string' && base64Data.length > 0) {
                             const mimeType = inlineData?.mimeType || inlineData?.mime_type || 'image/png'
                             urls.push(`data:${mimeType};base64,${base64Data}`)
                         }
 
-                        const imageUri = part?.imageUri || part?.image_uri
+                        const imageUri = part.imageUri || part.image_uri
                         if (typeof imageUri === 'string' && imageUri.length > 0) {
                             urls.push(imageUri)
                         }
@@ -361,13 +361,13 @@ export class GeminiProvider implements AIProvider {
         }
 
         // Handle Imagen older style response which might have generatedImages field
-        if (Array.isArray(response?.generatedImages) && response.generatedImages.length > 0) {
+        if (Array.isArray(response.generatedImages) && response.generatedImages.length > 0) {
             response.generatedImages.forEach((img) => {
-                const base64Data = img?.bytesBase64Encoded
+                const base64Data = img.bytesBase64Encoded
                 if (typeof base64Data === 'string' && base64Data.length > 0) {
                     urls.push(`data:image/png;base64,${base64Data}`)
                 }
-                const imageUri = img?.imageUri
+                const imageUri = img.imageUri
                 if (typeof imageUri === 'string' && imageUri.length > 0) {
                     urls.push(imageUri)
                 }

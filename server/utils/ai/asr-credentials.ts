@@ -47,20 +47,13 @@ export async function generateASRCredentials(options: ASRCredentialsOptions): Pr
         })
     }
 
-    if (provider === 'volcengine') {
-        return generateVolcengineCredentials({
-            mode,
-            issuedAt,
-            expiresAt,
-            connectId,
-            settings,
-            expiresIn,
-        })
-    }
-
-    throw createError({
-        statusCode: 400,
-        message: `Unsupported ASR provider: ${provider}`,
+    return generateVolcengineCredentials({
+        mode,
+        issuedAt,
+        expiresAt,
+        connectId,
+        settings,
+        expiresIn,
     })
 }
 

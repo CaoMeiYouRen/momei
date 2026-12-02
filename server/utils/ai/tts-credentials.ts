@@ -104,13 +104,6 @@ export function resolveTTSCredentialTtlMilliseconds(value: string | number | nul
 export async function generateTTSCredentials(options: TTSCredentialsOptions): Promise<TTSCredentials> {
     const { provider, mode, connectId, settings, expiresIn } = options
 
-    if (provider !== 'volcengine') {
-        throw createError({
-            statusCode: 400,
-            message: `TTS frontend direct only supports volcengine, got: ${provider}`,
-        })
-    }
-
     const now = Date.now()
     const issuedAt = now
     const expiresAt = now + expiresIn

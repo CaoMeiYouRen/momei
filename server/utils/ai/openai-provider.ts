@@ -40,9 +40,7 @@ export class OpenAIProvider implements AIProvider {
 
     constructor(config: AIConfig) {
         this.config = config
-        if (config.provider) {
-            this.name = config.provider
-        }
+        this.name = config.provider
     }
 
     async chat(options: AIChatOptions): Promise<AIChatResponse> {
@@ -206,7 +204,7 @@ export class OpenAIProvider implements AIProvider {
             }
         }
 
-        while (true) {
+        for (;;) {
             const { value, done } = await reader.read()
             buffer += decoder.decode(value || new Uint8Array(), { stream: !done })
 

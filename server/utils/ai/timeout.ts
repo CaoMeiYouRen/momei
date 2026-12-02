@@ -6,7 +6,7 @@ export async function withAITimeout<T>(
     taskLabel: string,
     timeoutMs = AI_HEAVY_TASK_TIMEOUT_MS,
 ): Promise<T> {
-    let timeoutId: ReturnType<typeof setTimeout> | null = null
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
 
     const timeoutPromise = new Promise<T>((_, reject) => {
         timeoutId = setTimeout(() => {
@@ -20,8 +20,6 @@ export async function withAITimeout<T>(
     try {
         return await Promise.race([operation, timeoutPromise])
     } finally {
-        if (timeoutId) {
-            clearTimeout(timeoutId)
-        }
+        clearTimeout(timeoutId)
     }
 }

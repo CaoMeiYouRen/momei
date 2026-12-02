@@ -45,7 +45,7 @@ export interface VolcengineFrameBody {
 
 export type VolcengineErrorPacket = VolcengineErrorFrame
 
-export type VolcengineParsedPayload = string | Record<string, unknown> | Buffer
+export type VolcengineParsedPayload = string | Record<string, unknown> | Buffer | null
 
 export interface VolcengineEventPacket {
     event: number

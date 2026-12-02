@@ -269,7 +269,7 @@ export function calculateQuotaUnits(options: {
         } else {
             baseMeasure = Math.max(1, Math.ceil((snapshot.textChars || 0) / 1000))
         }
-    } else if (normalizedCategory === 'podcast') {
+    } else {
         const usageMeasure = snapshot.totalTokens && snapshot.totalTokens > 0
             ? Math.max(1, Math.ceil(snapshot.totalTokens / 1000))
             : Math.max(1, Math.ceil((snapshot.textChars || 0) / 1000))
