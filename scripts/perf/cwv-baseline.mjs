@@ -150,7 +150,7 @@ export function evaluateCwvGate(report, baseline, limits = CWV_GATE_LIMITS, exem
                 continue
             }
             const minBaseline = limits.regression.minComparableBaseline?.[key]
-            if (typeof previous !== 'number' || (typeof minBaseline === 'number' && previous < minBaseline)) {
+            if (typeof minBaseline === 'number' && previous < minBaseline) {
                 continue
             }
 

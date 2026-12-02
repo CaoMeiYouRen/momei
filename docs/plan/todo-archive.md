@@ -28,13 +28,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十至第八十八阶段共 19 个近线归档块（约 `471` 行，`docs:check:line-count` 口径，低于 warning `500`，暂不迁出）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十至第八十九阶段共 20 个近线归档块（约 `483` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 14 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段与第六十九阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第八十九阶段：质量、门禁与性能三线推进（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第八十九阶段 · 2026-12-01 ~ 2026-12-02
+-   **大条目清单与状态**: 1. 覆盖率冲刺与 `no-unsafe-assignment` 首批（2/2，[x]）；2. 门禁复发通道收口（2/2，[x]）；3. CWV 首页门禁与包体二次收紧（2/2，[x]）；4. 结构复用收敛与脚本治理（2/2，[x]）
+-   **提交清单**: `49e1cef5`（立项）；`218b39d8` / `e4536110` / `6ccb04ab` / `6b2cec46` / `6829a879` / `fd3c2c79`（89.1.1 六批）；`110052b7` / `79f11cfe` / `3530bba9` / `17ba72a8` / `598c0690` / `b35e4e3a` / `59ef3fd8` / `b25d6d53` / `293d6071` / `129d4451`（89.1.2）；`234c688f` / `082ec9e0` / `2bc50406` / `cc9c4689`（89.2.1）；`3910c43e` / `adb287a9` / `ebe90c53`（89.2.2）；`99771fbc` / `eabf5bbb` / `21851345`（89.3）；`5fae400a`（89.4.2）；`5f1a7627`（89.4.1）；`e47cc9f3` / `5890dc1e`（CI 修复与依赖安全）
+-   **质量门结果**: `pnpm lint` 0 error（10 root + 3 cli 既有 warning）；`lint:css` / `lint:md` / `typecheck` 通过；干净全量 `test:coverage` EXIT 0（680 测试文件 / 6,488 例，同源 statements **89.57%**，+326 条）；定向测试（CWV 门禁 42 例、预算 / 归档索引 / weekly / TTS 101 例）通过；`test:perf:budget:strict` Pass（`keyCss` 10.91 / 14KB、`coreEntryJs` 294.52 / 310KB）；`test:perf:cwv:gate` PASS；`governance:check:unsafe-assignment` 0 命中；`docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}` 与 `governance:check:{index,scripts}` 全绿；`security:audit-deps:daily` Pass；CI `Test` run `46785931782` 全绿
+-   **Review Gate 结论与轮次**: 89.1.1 分区 A R1 Reject → R2 Pass、分区 B R1 Reject → R2 Pass / R3 Pass；89.1.2 分区 A/B R1 Reject → R2 Pass；89.2.1 R1 Reject → R2 Reject → R3 Pass；89.2.2 R1 Pass → R2 Pass；89.3 R1 Reject → R2 Reject（修复后待收口复审）；89.4.2 Pass；阶段收口审查见 `artifacts/review-gate/2026-12-02-phase89-close.md`
+-   **未覆盖边界**: ① `no-unsafe-assignment` 只承诺 typed 五目录，`.vue` / `packages/*` / `lib/` / `types/` 仍未覆盖；② 移动 CWV 门禁已改为 weekly `--assert`，但本机共享主机 TBT 波动大（302–1,955ms），基线仍为 2026-11-27 外链不可达水位，相对回归对小基数指标不生效、仅绝对上限兜底；③ duplicate ≤0.28% 依赖认证页骨架（用户已暂停）或跨包契约统一，本批按评估路径收口；④ `link-governance` handler 去重因触发 `listmonk` TS2589 深推导被回退；⑤ `index.put` 的 `event.method || 'PUT'` handler 分支无法在 vitest 内强制，作为残余风险登记
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-89.md)
 
 ## 第八十八阶段：质量滚动治理 VIII（已审计归档）
 

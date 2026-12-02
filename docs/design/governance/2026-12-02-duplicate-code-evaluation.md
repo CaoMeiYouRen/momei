@@ -12,7 +12,7 @@
 | 重复率 | **0.31%** |
 | `duplicate-code:check:strict` | Pass（基线容差内） |
 
-本批总重复行 560 → 545（**-15 行**）；两个抽取点分别消除了 15 行（SCSS）与 2 行（TTS 请求，21 → 19，残余 19 行为 `estimateTTSCost` 方法）：
+本批总重复行 560 → 545（**净 -15 行**）：SCSS 克隆 15 行完全消除、TTS 克隆 21 → 19 行（抽走请求构造，残余 19 行为 `estimateTTSCost` 的签名与注释），本应 -17 行；jscpd 重新配对后新增约 2 行，净值以实测为准：
 
 1. `ai-alert-thresholds-editor.vue` ↔ `ai-quota-policies-editor.vue` 的标题 / 说明排版（15 行）→ 抽到 `styles/_mixins.scss` 的 `ai-policy-editor-typography`。
 2. `tts-openai.ts` ↔ `tts-siliconflow.ts` 的 `/audio/speech` 请求构造（21 行克隆）→ 抽到 `tts-http-shared.ts` 的 `requestCompatibleTTSAudioStream`，残余 19 行是两处 `estimateTTSCost` 的同形签名与注释。
@@ -31,10 +31,10 @@
 | 通知 / 审计日志列表三处 | 40 | 三个列表的列定义与操作列几乎相同，但行操作语义不同（投递日志 / 历史 / 审计），需要先统一行模型 |
 | `friend-link` 两个实体 | 15 | TypeORM 装饰器列定义同形，抽基类会改变实体继承关系与迁移语义 |
 | `link-governance` apply/dry-run（API Key 与 admin 两对） | 30 | 已尝试抽共享 handler 工厂，触发 `listmonk.ts` 的 TS2589 深推导回归（HEAD 无此问题），按「不为去重引入类型回归」回退；需先解决 ofetch 泛型膨胀 |
-| 其余 20 组（≤20 行） | 约 70 | 单组收益 < 0.01pp，且多为 import / 校验片段，合并会降低可读性 |
+| 其余 17 组（≤20 行） | 约 34 | 单组收益 < 0.02pp，且多为 import / 校验片段，合并会降低可读性 |
 
 ## 结论与下一批
 
-- 本批按「评估路径」交付：实际收敛 0.32% → 0.31%（-15 行）；Top 20 候选逐条判定，其余 17 组（每组 ≤12 行、合计约 34 行）归入「≤20 行 / import 与校验片段」分组，统一理由为单组收益 < 0.02pp 且合并降低可读性。
+- 本批按「评估路径」交付：实际收敛 0.32% → 0.31%（净 -15 行）；Top 20 候选逐条判定，其余 17 组（每组 ≤12 行）统一归入「≤20 行 / import 与校验片段」分组，理由为单组收益 < 0.02pp 且合并降低可读性；两处分组明细相加与总数 37 一致（20 + 17）。
 - 下一批收敛到 0.28% 的前置条件：用户解除认证页骨架暂停，或完成 parser / slug 契约统一；否则应把目标改为「排除认证页后的 0.23%」并写入 roadmap。
 - `duplicate-code:check:strict` 持续作为回归门，新增 clone 仍会被基线容差拦住。

@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-02 -->
+## 2026-12-02 第八十九阶段收口（人工回填）
+
+- 执行入口: `pnpm lint`（0 error）/ `lint:css` / `lint:md` / `typecheck` / 全量 `test:coverage` / `pnpm build` / `test:perf:budget:strict` / `test:perf:cwv:gate` / `governance:check:{unsafe-member-access,unsafe-assignment}` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}` / `governance:check:{index,scripts}` / `security:audit-deps:daily` / `duplicate-code:check:strict`
+- 证据 artifact: `../../../artifacts/review-gate/2026-12-01-phase89-item1.md`、`2026-12-01-phase89-item{2,3,4,5}/`、`2026-12-02-phase89-close-cwv.log`、`2026-12-02-phase89-close.md`
+- 结果摘要: **Pass**。干净全量 coverage **680 文件 / 6,488 例通过（+1 跳过）**，同源 statements **89.57%**（36,203 / 40,420，+326 条）；`no-unsafe-assignment` typed 五目录 **74 → 0** 并接入 weekly；`docs:check:source-of-truth` 接入 PR / release required（`fetch-depth: 0` + 负向验证）；新增 `docs:check:archive-index`；duplicate **0.31%**（37 / 545）strict Pass；`test:perf:budget:strict` Pass（`keyCss` 10.91 / 14KB、`coreEntryJs` 294.52 / 310KB）；`test:perf:cwv:gate` PASS；`security:audit-deps:daily` Pass
+- 性能/包体: `keyCss` 配额 16 → **14KB**；`coreEntryJs` 维持 310KB（300KB 余量仅 1.83%）；首页 CWV 登记 `lcp/cls/tbt` 环境豁免，改由 Lighthouse `performance` 分数（全局 40 / 首页 35）约束；weekly CWV 步改为 `--assert` 桌面 + 移动
+- 回归窗口: **8 条记录 / 113 行**（`说明` 节不计入，`entryCount = 8`，已达 `maxEntries = 8` 上限）；下一阶段收口前须滚动归档最旧记录
+- Review Gate: 89.1.1 分区 A/B 均 R1 Reject → R2 Pass（B 区 R3 Pass）；89.1.2 双分区 R1 Reject → R2 Pass；89.2.1 R1 Reject → R2 Reject → R3 Pass；89.2.2 R1 Pass → R2 Pass；89.3 R1 Reject → R2 Reject → 修复后待收口复审；89.4.2 Pass
+- 未覆盖边界: `.vue` / `packages/*` / `lib/` / `types/` 不在 typed 断言面；移动 CWV 本机 TBT 波动大（302–1,955ms），首次 CI `--assert` 结果待回填；duplicate ≤0.28% 依赖认证页骨架（用户暂停）或跨包契约统一；`index.put` 的 handler `|| 'PUT'` 回退分支无法在 vitest 内强制
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-02 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-11-29 -->
 ## 2026-11-29 第八十八阶段收口（人工回填）
 

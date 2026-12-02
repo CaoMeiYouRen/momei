@@ -187,4 +187,16 @@ describe('evaluateCwvGate', () => {
     })
 
 
+    it('基线过小时仍受绝对上限约束', () => {
+        const result = evaluateCwvGate(
+            buildReport({ archives: { lcp: 1000, cls: 0.01, tbt: 900 } }),
+            { summary: { archives: { performance: 60, lcp: 1000, cls: 0.01, tbt: 6.5 } } },
+        )
+
+        expect(result.passed).toBe(false)
+        expect(result.failures).toEqual([
+            expect.objectContaining({ page: 'archives', metric: 'tbt', reason: 'absolute-ceiling' }),
+        ])
+    })
+
 })

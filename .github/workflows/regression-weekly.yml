@@ -22,7 +22,8 @@ permissions:
 #
 #  超时配置说明：
 #    regression:weekly 各 step timeoutBudget 累加约 80min（test:coverage 30m
-#    + security:audit-deps 10m + docs 检查 30m + i18n 审计 10m + governance 审计 20m），
+#    + security:audit-deps 10m + docs 检查 30m + i18n 审计 10m + governance 审计 20m
+#    + CWV 桌面 / 移动各约 5-8m（本轮起两条均带 --assert，失败即阻断）），
 #    补充检查（typecheck + build + lint:css + lint:md + perf:budget）约 15min，
 #    整体设为 120min 弹性余量。
 
@@ -126,15 +127,21 @@ jobs:
         if: always()
         run: pnpm run build
 
-      # CWV 基线以 warning 面接入：5 条公开路由的 LCP / CLS / TBT，
-      # 失败不阻断周回归，仅提供趋势数据；TEST_MODE 让无安装态也能渲染 /tags。
-      - name: CWV baseline (warning)
+      # CWV 门禁：桌面与移动都带 --assert，失败即阻断周回归（CI 是首页环境豁免下的最终裁决）。
+      # 5 条公开路由的 LCP / CLS / TBT + Lighthouse performance 分数；TEST_MODE 让无安装态也能渲染 /tags。
+      - name: CWV gate (desktop)
         if: always()
-        continue-on-error: true
         env:
           TEST_MODE: "true"
           NUXT_PUBLIC_TEST_MODE: "true"
-        run: pnpm run test:perf:cwv -- --mode=prod --runs=3
+        run: pnpm run test:perf:cwv:gate
+
+      - name: CWV gate (mobile)
+        if: always()
+        env:
+          TEST_MODE: "true"
+          NUXT_PUBLIC_TEST_MODE: "true"
+        run: pnpm run test:perf:cwv:mobile
 
       - name: CSS lint
         if: always()
@@ -166,7 +173,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cwv-baseline-${{ github.run_id }}
-          path: .lighthouseci/cwv-baseline.json
+          path: |
+            .lighthouseci/cwv-desktop.json
+            .lighthouseci/cwv-mobile.json
           if-no-files-found: warn
 
       - name: Upload coverage to Codecov

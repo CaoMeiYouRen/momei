@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-01
+last_sync: 2026-12-02
 ---
 
 # 墨梅專案路線圖
@@ -118,4 +118,4 @@ last_sync: 2026-12-01
 - **第八十六階段已審計歸檔（2026-11-27）**：品質、依賴、行動與效能收口。覆蓋率第二十六批把三組模組提升至 100% / 98.98% / 97.38%，同源 statements 達 **88.59%**；靜態規則第七批清零 `no-unnecessary-type-conversion` 42 處 / 27 檔案並升 `error`；三個高頻非字階字號改為等值 token（+50，覆蓋率 59.57% → **70.43%**）；新增 Dependabot major 門禁（檢查 + `semver-major` 標籤 + 分組 `update-types: [minor, patch]`），並複核依賴台帳與兩道安全門禁；行動端新增 28 個基線（骨架屏專用掛載）、公開表單 16px / 屬性 / 44px、7 路由觸控審計與 2 條 hover-only 替代；CWV 完成 5 路由雙跑（LCP 波動 ≤0.14%）並接入 weekly warning；MDI CSS 子集化至 10 個圖示，`keyCss` 60.49 → **10.92KiB** gzip，預算未放寬。12 條中 10 條完成；認證頁共用骨架因桌面 parity 超預算而取消（duplicate 維持 0.30%），merge queue 驗證改為 Dependabot 觀察，均依使用者決定。
 - **第八十七階段已審計歸檔（2026-11-28，範圍 C）**：僅自 backlog 長期主線 #8 與 #6 取用，處理效能 CWV 與包體預算、以及文件治理。內容包含：依實測收緊三項包體配額（`coreEntryJs` 335→310KB、`maxAsyncChunkJs` 130→100KB、`keyCss` 62→16KB，三處聯動）、新增 shared chunk 專屬預算與非同步面歸因輸出、把 `test:perf:cwv` 升級為 `--assert` 門檻（絕對上限＋相對登錄基線 25% 回歸）並補行動形態基線、把准入前的 `git fetch`／open PR／major 複核接入評審與准入清單、清除 3 處恆為 `unset` 的 `--surface-ground` 死宣告、評估 i18n 鏡像同步視窗可否收緊。不新增功能，不放寬任何閾值或預算。
 - **第八十八階段已審計歸檔（2026-11-29）**：品質滾動治理 VIII。覆蓋率第二十七批把三個模組提升到 100% / 100% / 93.62%，同源 statements 達 **88.80%**（35,640 / 40,132，+334）；靜態規則第八批分五個切片清零 **234 處** `no-unsafe-member-access`，規則維持 `[0]` 並新增 `governance:check:unsafe-member-access` 作為週級必過斷言；結構複用走評估路徑（duplicate **37 clones / 545 行 / 0.31%**），留下逐條判定與下一批候選；回歸視窗歸檔最舊記錄並新增順序不變量測試。獨立審查 R1 Reject → R2 Reject → **R3 Pass**（blocker 0）。
-- **第八十九階段進行中（2026-12-01 立項，三期推進）**：品質、門禁與效能。期 1 為覆蓋率第二十八批（同源 statements ≥ **89.5%**，自 88.80% 起步）與 `no-unsafe-assignment` 首批（typed 生產面 74 命中清零，新增 `governance:check:unsafe-assignment` 斷言），並收口門禁復發通道——`docs:check:source-of-truth` 接入 PR / release 必過檢查並留下負向驗證，`archive/index` 自述數字納入機檢；期 2 讓首頁 CWV 在門禁下有真實約束（CI 重採基線或 Lighthouse `performance` 分數閘門），並評估把 `coreEntryJs` 310→300KB、`keyCss` 16→14KB；期 3 把 duplicate 自 0.32% 收斂到 ≤ **0.28%**，並清理五項複審建議（RG-S01/S02/S03/S08/S09）。立項前置處置：回歸視窗固定 `說明` 節不再計為活動記錄（現 7 條）、9 份事實源鏡像重新同步。
+- **第八十九階段已審計歸檔（2026-12-02）**：品質、門禁與效能。期 1 把同源 statements 提升到 **89.57%**（36,203 / 40,420，+326 條），typed 面 `no-unsafe-assignment` 74 命中清零並新增 weekly 必過 `governance:check:unsafe-assignment`；`docs:check:source-of-truth` 接入 PR / release 必需門禁（`fetch-depth: 0`，負向驗證留痕），並新增 `docs:check:archive-index` 機檢索引自述數字。期 2 為首頁登記環境豁免，把真實約束改由 Lighthouse `performance` 分數（全域 40 / 首頁 35）承接，weekly 改為 desktop / mobile 雙形態 `--assert`；`keyCss` 收緊到 **14KB**，`coreEntryJs` 維持 310KB。期 3 以評估路徑把 duplicate 收斂到 **0.31%**，並關閉 RG-S01/S02/S03/S08/S09。
