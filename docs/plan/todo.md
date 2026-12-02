@@ -23,7 +23,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 90.1 门禁噪声与回归记录判据收敛 | 2/2 | 已闭环 | 待回填 | Pass | 2 小条目 / 3-4 commits |
 | 90.2 依赖窗口：nuxt 4.7 与 open PR 收口 | 0/2 | 已阻塞 | — | — | 2 小条目 / 4-5 commits |
-| 90.3 覆盖率第二十九批跨 90% | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 8-10 commits |
+| 90.3 覆盖率第二十九批跨 90% | 2/2 | 已闭环 | 7929b7fc / 5c84e43c | Pass | 2 小条目 / 8-10 commits |
 | 90.4 静态规则债第九批：`no-unnecessary-condition` | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 5-7 commits |
 | 90.5 caomei-ui 富文本替换期 1 | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 6-8 commits |
 
@@ -53,13 +53,13 @@
         - 验收: 两 PR 均有合并 / 关闭结论与依据；`security:audit-deps:daily` 无新增 high+；锁文件无重复映射键。
         - 交付物: PR 处置记录、合并提交或关闭说明。
         - 依赖: 可信作者判定（`git.md §6.1`）；CI 为最终裁决。
-- [ ] **90.3 覆盖率第二十九批跨 90%（P1）**
-    - [ ] **90.3.1 候选复算与模块补测（P1）**
+- [x] **90.3 覆盖率第二十九批跨 90%（P1）**
+    - [x] **90.3.1 候选复算与模块补测（P1）**
         - 目标: 同源 statements 由 **89.57%**（36,203 / 40,420）提升到 **≥ 90.3%**（36,500 条，**+297 条**）；从候选池选 **8-12 个模块**（前列未覆盖：`pages/admin/posts/index.vue` 58、`snippet-aggregate-dialog.vue` 52、`post-editor-header.vue` 51、`server/database/index.ts` 41、`marketing-campaign-form.vue` 40、`mcp-server/src/tools/posts.ts` 36、`run-daily-dependency-audit.mjs` 35、`post-editor-settings.vue` 32、`taxonomy-post-page.vue` 31、`packages/cli/src/hugo-parser.ts` 30、`pages/admin/submissions/index.vue` 30、`post-toc-drawer.vue` 27；12 个合计 463 条），失败 / 边界断言优先。
         - 验收: 同源 **≥ 90.3%**（按 coverage pct 两位小数判定，即 ≥ 36,500 条）且全量 `pnpm test:coverage` EXIT 0；无恒真断言、无新增 `.skip`。
         - 交付物: 测试文件、coverage 记录与同源复算说明。
         - 依赖: 90.2 完成后的稳定依赖基线；干净全量跑口径（清缓存）。
-    - [ ] **90.3.2 90% 里程碑登记（P1）**
+    - [x] **90.3.2 90% 里程碑登记（P1）**
         - 目标: 90.3.1 出口按当期同源复算登记 **≥ 90.3%** 并回写 backlog #1；阶段收口 **≥ 90.0%** 硬门槛写入收口清单，由收口 Review Gate 复核；若 90.5 新增源码导致回落，按同源复算追加补测（预算 ≤ +120 条）。
         - 验收: 90.3.1 出口复算表 ≥ 90.3%；backlog #1 基线回写；收口清单已登记 90.0% 硬门槛与追加补测规则。
         - 交付物: 复算表、backlog 回填、收口清单条目。

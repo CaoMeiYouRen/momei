@@ -85,6 +85,7 @@
     - 验收：同源 **≥ 90.3%**（按 coverage pct 两位小数判定，即 ≥ 36,500 条）且全量 `pnpm test:coverage` EXIT 0；无恒真断言、无新增 `.skip`。
     - 不做：不补纯视觉噪声（`canvas-nest-effect.vue`）；`admin-taxonomy-page.vue`（未覆盖 108 条）需先拆分，不在本批硬做。
 - **90.3.2 90% 里程碑登记**：90.3.1 出口按当期同源复算登记 **≥ 90.3%** 并回写 backlog #1；阶段收口的 **≥ 90.0%** 硬门槛写入收口清单（`pnpm regression:phase-close` 输出与 `planning.md §4.5` 阶段归档最小清单），由收口 Review Gate 复核；若 90.5 新增源码导致回落，按同源复算追加补测（预算 ≤ +120 条）。
+- **执行结果（2026-12-03）**：干净全量 `test:coverage`（`--maxWorkers=2`）**EXIT 0**，同源 statements 由 **89.53%（36,379 / 40,629）** 提升到 **90.33%（36,701 / 40,629）**，**+322 条**；689 文件 / 6,601 例通过（+1 跳过）。补测 11 个模块（`run-periodic-regression` 90.47%、`mcp tools/posts` 100%、`hugo-parser` 97.97%、`rate-limiter` 88.57%、`import-image-migration` 90.05%、`snippet-quick-capture` 94.44%、`post-toc-drawer` 92.5%、`theme-gallery-dialog` 95.38%、`theme-config-section` 89.88%、`localized-setting-editor` 96.82%、`snippet-aggregate-dialog` 80%），Review Gate R1 Pass（warning 已按「删守卫必红」补强）。backlog #1 基线已回写。
     - 验收：90.3.1 出口复算表 ≥ 90.3%；backlog #1 基线回写；收口清单已登记 90.0% 硬门槛与追加补测规则。
     - 不做：不为达标放宽阈值或删除既有测试。
 
