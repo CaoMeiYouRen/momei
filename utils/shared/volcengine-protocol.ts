@@ -134,7 +134,7 @@ export function buildVolcengineEventClientRequestFrame(options: {
     messageType?: number
     messageTypeFlags?: number
 }) {
-    const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload || {}))
+    const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload))
     const sessionBuffer = textEncoder.encode(options.sessionId)
 
     return buildVolcengineBinaryFrame({
@@ -158,7 +158,7 @@ export function buildVolcengineConnectionClientRequestFrame(options: {
     messageType?: number
     messageTypeFlags?: number
 }) {
-    const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload || {}))
+    const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload))
 
     return buildVolcengineBinaryFrame({
         messageType: options.messageType ?? VOLCENGINE_MESSAGE_TYPE.fullClientRequest,

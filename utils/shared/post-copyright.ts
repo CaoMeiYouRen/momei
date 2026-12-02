@@ -187,7 +187,7 @@ export function buildPostCopyrightNotice(options: PostCopyrightNoticeOptions): P
     const separator = options.separator || DEFAULT_SEPARATOR
     const licenseKey = resolveLicenseKey(locale, options.license, options.defaultLicense)
     const licenseName = messages.licenses[licenseKey] || COPYRIGHT_MESSAGES[FALLBACK_LOCALE].licenses[licenseKey]
-    const licenseUrl = COPYRIGHT_LICENSES[licenseKey]?.url || null
+    const licenseUrl = COPYRIGHT_LICENSES[licenseKey].url || null
     const authorName = resolveAuthorName(options.authorName, locale)
     const articleUrl = options.url.trim()
     const licenseStatement = licenseKey === 'all-rights-reserved'

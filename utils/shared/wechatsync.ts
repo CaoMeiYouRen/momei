@@ -133,7 +133,7 @@ export function normalizeWechatSyncAccount(account: WechatSyncRawAccount, checke
         uid: account.uid?.trim() || undefined,
         home: account.home?.trim() || undefined,
         supportTypes: Array.isArray(account.supportTypes)
-            ? account.supportTypes.filter((supportType) => Boolean(supportType?.trim()))
+            ? account.supportTypes.filter((supportType) => Boolean(supportType.trim()))
             : undefined,
         checked,
     }

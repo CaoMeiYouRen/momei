@@ -7,7 +7,7 @@ export function getErrorDetail(error: unknown, fallback: string): string {
         data?: { message?: string, statusMessage?: string }
         statusMessage?: string
         message?: string
-    }
+    } | null
 
     return candidate?.data?.message
         || candidate?.data?.statusMessage

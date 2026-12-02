@@ -96,7 +96,7 @@ const defaultAllowedTags = Array.isArray(sanitizeHtml.defaults.allowedTags)
     ? sanitizeHtml.defaults.allowedTags
     : []
 
-const defaultAllowedAttributes = sanitizeHtml.defaults.allowedAttributes || {}
+const defaultAllowedAttributes = sanitizeHtml.defaults.allowedAttributes
 
 function mergeAllowedAttributes(tag: string, attributes: string[]) {
     const baseAttributes = Array.isArray(defaultAllowedAttributes[tag])

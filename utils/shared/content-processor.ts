@@ -79,7 +79,7 @@ function prepareSplitContent(
 ): { chunkSize: number, minChunkSize: number, rawSegments: string[] } | null {
     const { chunkSize = 4000, minChunkSize = 200 } = options
 
-    if (!content?.trim()) {
+    if (!content.trim()) {
         return null
     }
 

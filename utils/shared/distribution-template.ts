@@ -467,7 +467,7 @@ export function buildDistributionMaterialBundle(
         html: true,
         withAnchor: true,
     })
-    const bodyMarkdown = post.content?.trim() || ''
+    const bodyMarkdown = post.content.trim()
     const bodyHtml = renderer.render(bodyMarkdown)
     const bodyPlain = stripMarkdownToPlainText(bodyMarkdown)
     const copyrightMarkdown = buildPostCopyrightNotice({
@@ -479,7 +479,7 @@ export function buildDistributionMaterialBundle(
     }).markdown
 
     const canonical = {
-        title: post.title?.trim() || '',
+        title: post.title.trim(),
         url: postUrl,
         summaryPlain,
         coverUrl: post.coverImage?.trim() || null,

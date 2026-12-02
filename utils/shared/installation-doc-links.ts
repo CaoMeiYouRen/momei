@@ -38,7 +38,7 @@ function resolveDocsLocale(locale: string): AppLocaleCode {
 }
 
 function resolveSupportedDocsPages(locale: string): InstallationDocsPage[] {
-    return SUPPORTED_TRANSLATED_DOCS[resolveDocsLocale(locale)] ?? SUPPORTED_TRANSLATED_DOCS['zh-CN']
+    return SUPPORTED_TRANSLATED_DOCS[resolveDocsLocale(locale)]
 }
 
 function resolveDocsHref(locale: string, docsPage: InstallationDocsPage) {
