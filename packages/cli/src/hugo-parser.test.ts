@@ -1,8 +1,12 @@
-import { mkdtemp, rmdir, unlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, rmdir, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, it, expect } from 'vitest'
-import { convertHugoToMomeiPost, parseHugoMarkdown, type HugoFrontMatter } from './hugo-parser'
+import { afterEach, describe, it, expect, vi } from 'vitest'
+import { convertHugoToMomeiPost, HugoParser, parseHugoMarkdown, type HugoFrontMatter } from './hugo-parser'
+
+afterEach(() => {
+    vi.restoreAllMocks()
+})
 
 async function withHugoTempFile(content: string, run: (filePath: string) => Promise<void>) {
     const directory = await mkdtemp(join(tmpdir(), 'momei-hugo-'))
@@ -257,5 +261,145 @@ describe('Hugo Parser - convertHugoToMomeiPost: Basic Conversion', () => {
 
         const result = convertHugoToMomeiPost(frontMatter, 'c', 't.md')
         expect(result.category).toBe('parent')
+    })
+})
+
+describe('Hugo Parser - 边界与目录扫描', () => {
+    it('normalizes array tags/keywords and rejects non-string categories', () => {
+        const post = convertHugoToMomeiPost({
+            categories: [{ name: 'ignored' }] as unknown as string,
+            date: 'not-a-date',
+            keywords: [' k1 ', ''],
+            tags: [' a ', 'b'],
+            title: 'Array fields',
+        }, 'body', 'posts/array.md')
+
+        expect(post.tags).toEqual(['a', 'b'])
+        expect(post.category).toBeNull()
+        expect(post.publishedAt).toBeUndefined()
+        expect(post.status).toBe('draft')
+    })
+
+    it('falls back to manual TOML detection when gray-matter cannot detect it', async () => {
+        await withHugoTempFile('+++\ntitle = "Manual TOML"\n+++\n\nbody', async (filePath) => {
+            const { frontMatter, content } = await parseHugoMarkdown(filePath)
+
+            expect(frontMatter.title).toBe('Manual TOML')
+            expect(content).toBe('body')
+        })
+    })
+
+    it('scans a directory, skips unparsable files and reports progress in verbose mode', async () => {
+        const directory = await mkdtemp(join(tmpdir(), 'momei-hugo-dir-'))
+        try {
+            const nested = join(directory, 'posts')
+            await mkdir(nested, { recursive: true })
+            await writeFile(join(nested, 'ok.md'), '---\ntitle: Ok\ndate: 2024-01-01\n---\n\nbody')
+            await writeFile(join(nested, 'broken.md'), '+++\ntitle = [\n+++\n\nbody')
+            const logs: string[] = []
+            const errors: string[] = []
+            const logSpy = vi.spyOn(console, 'log').mockImplementation((...args: unknown[]) => {
+                logs.push(args.map(String).join(' '))
+            })
+            const errorSpy = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+                errors.push(args.map(String).join(' '))
+            })
+
+            const results = await new HugoParser().parse(directory, true)
+
+            expect(results).toHaveLength(1)
+            expect(results[0]?.post.title).toBe('Ok')
+            expect(logs.join('\n')).toContain('Found 2 markdown files')
+            expect(errors.join('\n')).toContain('Failed to parse')
+            logSpy.mockRestore()
+            errorSpy.mockRestore()
+        } finally {
+            await rm(directory, { recursive: true, force: true })
+        }
+    })
+})
+
+describe('Hugo Parser - 字段归一化边界', () => {
+    it('uses array keywords as tags when tags are absent', () => {
+        const result = convertHugoToMomeiPost({
+            keywords: [' k1 ', '', 'k2'],
+            title: 'Keywords',
+        } as HugoFrontMatter, 'c', 't.md')
+
+        expect(result.tags).toEqual(['k1', 'k2'])
+    })
+
+    it('drops invalid dates instead of throwing', () => {
+        const result = convertHugoToMomeiPost({
+            date: 'not-a-date',
+            title: 'Invalid date',
+        } as HugoFrontMatter, 'c', 't.md')
+
+        expect(result.publishedAt).toBeUndefined()
+    })
+
+    it('treats an empty YAML frontmatter block as empty data', async () => {
+        await withHugoTempFile('---\n---\nbody', async (filePath) => {
+            const { frontMatter, content } = await parseHugoMarkdown(filePath)
+
+            expect(frontMatter).toEqual({})
+            expect(content.trim()).toBe('body')
+        })
+    })
+
+    it('parses TOML frontmatter through the TOML engine', async () => {
+        await withHugoTempFile('+++\ntitle = "TOML Engine"\ntags = ["a", "b"]\n+++\n\nbody', async (filePath) => {
+            const { frontMatter, content } = await parseHugoMarkdown(filePath)
+
+            expect(frontMatter.title).toBe('TOML Engine')
+            expect(frontMatter.tags).toEqual(['a', 'b'])
+            expect(content.trim()).toBe('body')
+        })
+    })
+})
+
+describe('Hugo Parser - 归一化剩余分支', () => {
+    it('accepts a single string keyword when tags are absent', () => {
+        const result = convertHugoToMomeiPost({
+            keywords: 'single',
+            title: 'String keyword',
+        } as HugoFrontMatter, 'c', 't.md')
+
+        expect(result.tags).toEqual(['single'])
+    })
+
+    it('rejects non-string non-Date date values', () => {
+        const result = convertHugoToMomeiPost({
+            date: 12345,
+            title: 'Number date',
+        } as unknown as HugoFrontMatter, 'c', 't.md')
+
+        expect(result.publishedAt).toBeUndefined()
+    })
+
+    it('drops tag entries without a tag field', () => {
+        const result = convertHugoToMomeiPost({
+            tags: [{ foo: 'bar' }, 'ok'] as unknown as string[],
+            title: 'Mixed tags',
+        }, 'c', 't.md')
+
+        expect(result.tags).toEqual(['ok'])
+    })
+
+    it('handles a whitespace-only YAML frontmatter block', async () => {
+        await withHugoTempFile('---\n   \n---\nbody', async (filePath) => {
+            const { frontMatter } = await parseHugoMarkdown(filePath)
+
+            expect(frontMatter).toEqual({})
+        })
+    })
+
+    it('parses TOML frontmatter with nested tables', async () => {
+        await withHugoTempFile('+++\ntitle = "Nested"\n[params]\nlang = "zh"\n+++\n\nbody', async (filePath) => {
+            const { frontMatter } = await parseHugoMarkdown(filePath)
+
+            expect(frontMatter.title).toBe('Nested')
+            expect((frontMatter.params as Record<string, string>).lang).toBe('zh')
+        })
     })
 })

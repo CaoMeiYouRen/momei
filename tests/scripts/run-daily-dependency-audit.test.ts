@@ -1,9 +1,13 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
     buildDailyDependencyAuditFailureSummary,
     buildDailyDependencyAuditSummary,
     parseArgs,
     renderDailyDependencyAuditMarkdown,
+    runDailyDependencyAudit,
     serializeAllowlistReview,
 } from '@/scripts/security/run-daily-dependency-audit.mjs'
 import { evaluateAllowlistReviewDates, evaluateDependencyRiskGate, parseAuditReport } from '@/scripts/security/check-dependency-risk.mjs'
@@ -289,5 +293,70 @@ describe('run-daily-dependency-audit 台账复核日期', () => {
 
         expect(summary.allowlistReview).toBeNull()
         expect(renderDailyDependencyAuditMarkdown(summary)).not.toContain('## Allowlist 复核日期')
+    })
+})
+
+describe('runDailyDependencyAudit', () => {
+    it('reads the allowlist and audit report from disk and builds the daily summary', async () => {
+        const root = await mkdtemp(join(tmpdir(), 'momei-daily-audit-'))
+        try {
+            const allowlistPath = join(root, 'allowlist.json')
+            const inputPath = join(root, 'audit.json')
+            await writeFile(allowlistPath, JSON.stringify({ entries: [] }), 'utf8')
+            await writeFile(inputPath, JSON.stringify({
+                vulnerabilities: {
+                    vite: {
+                        name: 'vite',
+                        severity: 'high',
+                        via: [{
+                            name: 'vite',
+                            severity: 'high',
+                            title: 'vite risk',
+                            url: 'https://github.com/advisories/GHSA-risk',
+                        }],
+                        nodes: ['node_modules/vite'],
+                        fixAvailable: { name: 'vite', version: '7.3.9', isSemVerMajor: false },
+                    },
+                },
+            }), 'utf8')
+
+            const summary = await runDailyDependencyAudit({
+                allowlist: allowlistPath,
+                input: inputPath,
+                minSeverity: 'high',
+                policy: 'daily',
+                registry: 'https://registry.npmjs.org/',
+                runUrl: 'https://example.com/runs/2',
+            })
+
+            expect(summary.status).toBe('risk_found')
+            expect(summary.reviewGate.conclusion).toBe('Reject')
+            expect(summary.runUrl).toBe('https://example.com/runs/2')
+            expect(summary.policy.key).toBe('daily')
+        } finally {
+            await rm(root, { recursive: true, force: true })
+        }
+    })
+})
+
+describe('run-daily-dependency-audit CLI 参数', () => {
+    it('rejects unsupported mode and policy values', () => {
+        expect(() => parseArgs(['--mode=bogus'])).toThrow('Unsupported mode: bogus')
+        expect(() => parseArgs(['--policy=bogus'])).toThrow('Unsupported dependency risk policy: bogus')
+    })
+
+    it('accepts a resolved policy object in the summary builder', () => {
+        const summary = buildDailyDependencyAuditSummary({
+            allowlist: 'allowlist.json',
+            generatedAt: '2026-05-25T12:00:00.000Z',
+            minSeverity: 'high',
+            policy: { key: 'daily' },
+            registry: 'https://registry.npmjs.org/',
+            result: { allowlisted: [], blocking: [], relevantRisks: [] },
+            risks: [],
+            runUrl: '',
+        })
+
+        expect(summary.conclusion).toBe('无高危风险')
     })
 })

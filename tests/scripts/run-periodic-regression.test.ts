@@ -1,6 +1,10 @@
+import { EventEmitter } from 'node:events'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { spawn } from 'node:child_process'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BASE_TARGETS } from '@/scripts/docs/check-line-count.mjs'
 import {
     buildEvidence,
@@ -10,7 +14,53 @@ import {
     resolveRegressionProfile,
     resolveRegressionFailureSummary,
     summarizeRegressionRun,
+    runPeriodicRegression,
 } from '@/scripts/regression/run-periodic-regression.mjs'
+
+vi.mock('node:child_process', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('node:child_process')>()
+    return {
+        ...actual,
+        spawn: vi.fn(),
+    }
+})
+
+const createdRoots: string[] = []
+
+async function createProjectRoot() {
+    const root = await mkdtemp(join(tmpdir(), 'momei-regression-'))
+    createdRoots.push(root)
+    await mkdir(join(root, 'docs', 'reports', 'regression'), { recursive: true })
+    await writeFile(
+        join(root, 'docs', 'reports', 'regression', 'current.md'),
+        '# 当前回归窗口\n\n## 说明\n\n- 固定说明\n\n## 2026-12-01 收口\n\n- body\n',
+        'utf8',
+    )
+    return root
+}
+
+function createFakeChild(exitCode: number, output = '') {
+    const child = new EventEmitter() as EventEmitter & {
+        stdout: EventEmitter
+        stderr: EventEmitter
+    }
+    child.stdout = new EventEmitter()
+    child.stderr = new EventEmitter()
+    queueMicrotask(() => {
+        if (output) {
+            child.stdout.emit('data', Buffer.from(output))
+        }
+        child.emit('exit', exitCode)
+    })
+    return child
+}
+
+afterEach(async () => {
+    vi.restoreAllMocks()
+    vi.mocked(spawn).mockReset()
+    await Promise.all(createdRoots.map((root) => rm(root, { recursive: true, force: true })))
+    createdRoots.length = 0
+})
 
 describe('run-periodic-regression', () => {
     it('行数窗口与 docs:check:line-count 的 current.md 目标同源', () => {
@@ -291,5 +341,94 @@ describe('run-periodic-regression', () => {
 
     it('throws for unsupported regression profiles', () => {
         expect(() => resolveRegressionProfile('nightly')).toThrow(/Unsupported regression profile/)
+    })
+
+    it('prepares a dry-run profile and writes both artifacts without touching the regression window', async () => {
+        const root = await createProjectRoot()
+        const result = await runPeriodicRegression({
+            projectRoot: root,
+            profile: 'weekly',
+            dryRun: true,
+            mode: 'warn',
+            writeRegressionWindow: false,
+        })
+
+        expect(result.summary.conclusion).toBe('Prepared')
+        expect(result.results.every((item) => item.skipped)).toBe(true)
+        const evidence = await readFile(result.artifacts.artifactMarkdownPath, 'utf8')
+        expect(evidence).toContain('- 结论: Prepared')
+        const payload = JSON.parse(await readFile(result.artifacts.artifactJsonPath, 'utf8'))
+        expect(payload.profile).toBe('weekly')
+        expect(payload.results.length).toBe(result.results.length)
+    })
+
+    it('stops at the first required failure in error mode and exits non-zero', async () => {
+        const root = await createProjectRoot()
+        vi.mocked(spawn).mockImplementation(() => createFakeChild(1, 'boom') as never)
+        const exitSpy = vi.spyOn(process, 'exit').mockImplementation((() => undefined) as never)
+        const stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+        const stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+
+        const result = await runPeriodicRegression({
+            projectRoot: root,
+            profile: 'weekly',
+            mode: 'error',
+            writeRegressionWindow: false,
+        })
+
+        expect(result.summary.conclusion).toBe('Reject')
+        expect(result.results).toHaveLength(1)
+        expect(result.summary.blockers[0]).toContain('failed')
+        expect(exitSpy).toHaveBeenCalledWith(1)
+        stdoutSpy.mockRestore()
+        stderrSpy.mockRestore()
+    })
+
+    it('records spawn errors as failures with the error message', async () => {
+        const root = await createProjectRoot()
+        vi.mocked(spawn).mockImplementation(() => {
+            const child = new EventEmitter() as EventEmitter & {
+                stdout: EventEmitter
+                stderr: EventEmitter
+            }
+            child.stdout = new EventEmitter()
+            child.stderr = new EventEmitter()
+            queueMicrotask(() => child.emit('error', new Error('spawn EACCES')))
+            return child as never
+        })
+        vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+        vi.spyOn(process.stderr, 'write').mockImplementation(() => true)
+
+        const result = await runPeriodicRegression({
+            projectRoot: root,
+            profile: 'weekly',
+            dryRun: false,
+            mode: 'warn',
+            writeRegressionWindow: false,
+        })
+
+        expect(result.results[0]?.ok).toBe(false)
+        expect(result.results[0]?.output).toBe('spawn EACCES')
+        expect(result.summary.conclusion).toBe('Reject')
+    })
+
+    it('appends a regression window entry when window writing is enabled', async () => {
+        const root = await createProjectRoot()
+        vi.mocked(spawn).mockImplementation(() => createFakeChild(0) as never)
+        vi.spyOn(process.stdout, 'write').mockImplementation(() => true)
+
+        const before = await readFile(join(root, 'docs', 'reports', 'regression', 'current.md'), 'utf8')
+        await runPeriodicRegression({
+            projectRoot: root,
+            profile: 'weekly',
+            mode: 'warn',
+            writeRegressionWindow: true,
+        })
+        const after = await readFile(join(root, 'docs', 'reports', 'regression', 'current.md'), 'utf8')
+
+        expect(after.length).toBeGreaterThan(before.length)
+        expect(after).toContain('weekly')
+        expect(after).toContain('- 固定说明')
+        expect(after).toContain('## 2026-12-01 收口')
     })
 })
