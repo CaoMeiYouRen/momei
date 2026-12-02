@@ -75,7 +75,7 @@
     - 验收：lockstep 测试通过；`pnpm build` Exit 0；`test:perf:budget:strict` Pass；E2E 关键路径通过；CI Test 全绿。
     - 不做：不拆成两次抬升；不改 lockstep 测试放宽约束。
 - **90.2.2 open PR 收口**：#1136（glob `GHSA-qxr8-q827-836c`，medium）当前与 master 冲突且 Test 红，重跑 dependfix 或重开分支后重验合并；#1118 由 90.2.1 替代后关闭。
-- **执行结果（2026-12-03）**：`nuxt` 4.7.1 与 `@nuxt/kit` 4.7.1 安装成功、lockstep 测试通过，但 `pnpm build` 在本机共享 16GB 主机上连续 4 次被全局 OOM kill（进程峰值 anon-rss 9.4–10.8GB，同期其它项目占用 4–7GB），无法完成本地构建与 E2E 验证；按本条 kill-switch 回退到 `nuxt ^4.6.4` / `@nuxt/kit 4.6.1`，PR #1118 保持打开，待空闲窗口或 CI 复核后重开。
+- **执行结果（2026-12-03）**：`nuxt` 4.7.1 与 `@nuxt/kit` 4.7.1 安装成功、lockstep 测试通过，但 `pnpm build` 在本机共享 16GB 主机上连续 4 次被全局 OOM kill（进程峰值 anon-rss 9.4–12.8GB，同期其它项目占用 4–7GB；4.7.1 最后一次峰值 12.8GB，较 4.6.4 明显上升，疑似构建内存回归，需独立评估），无法完成本地构建与 E2E 验证；按本条 kill-switch 回退到 `nuxt ^4.6.4` / `@nuxt/kit 4.6.1`，PR #1118 保持打开，待空闲窗口或 CI 复核后重开。
     - 验收：两 PR 均有合并 / 关闭结论与依据；`security:audit-deps:daily` 无新增 high+；锁文件无重复映射键。
     - 不做：不合并不可信来源 PR；不为过红放宽 lint 内存上限（OOM 为既有环境问题，以 CI 为裁决）。
 
