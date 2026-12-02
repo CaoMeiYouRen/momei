@@ -38,6 +38,16 @@ function createEvent(body: Record<string, unknown>, options: { method?: string, 
     }
 }
 
+/** 取第一次 setSettings 调用的入参；CI 的 noUncheckedIndexedAccess 下 calls[0] 可能为 undefined。 */
+function firstSettingsCall() {
+    const call = mocks.setSettings.mock.calls[0]
+    if (!call) {
+        throw new Error('expected setSettings to be called')
+    }
+
+    return call
+}
+
 describe('PUT /api/admin/settings', () => {
     let handler: (event: unknown) => Promise<unknown>
     // 迁移到 tests/ 后 handler 保留原签名（EventHandler），调用侧统一走 unknown 入参
@@ -72,7 +82,7 @@ describe('PUT /api/admin/settings', () => {
         }))
 
         expect(mocks.setSettings).toHaveBeenCalledTimes(1)
-        const [payload, meta] = mocks.setSettings.mock.calls[0]
+        const [payload, meta] = firstSettingsCall()
         expect(payload).toEqual({ [SettingKey.SITE_NAME]: '墨梅' })
         expect(meta).toEqual({
             operatorId: 'admin-1',
@@ -86,7 +96,7 @@ describe('PUT /api/admin/settings', () => {
     it('applies default audit metadata when reason and source are absent', async () => {
         await handler(createEvent({}, { userAgent: 'vitest-agent' }))
 
-        const [, meta] = mocks.setSettings.mock.calls[0]
+        const [, meta] = firstSettingsCall()
         expect(meta).toEqual({
             operatorId: 'admin-1',
             ipAddress: '203.0.113.9',
@@ -105,7 +115,7 @@ describe('PUT /api/admin/settings', () => {
             },
         }))
 
-        const [payload] = mocks.setSettings.mock.calls[0]
+        const [payload] = firstSettingsCall()
         expect(typeof payload[SettingKey.AI_QUOTA_POLICIES]).toBe('string')
         expect(JSON.parse(payload[SettingKey.AI_QUOTA_POLICIES])).toEqual([
             {
@@ -129,7 +139,7 @@ describe('PUT /api/admin/settings', () => {
             },
         }))
 
-        const [payload] = mocks.setSettings.mock.calls[0]
+        const [payload] = firstSettingsCall()
         expect(JSON.parse(payload[SettingKey.AI_QUOTA_POLICIES])[0].subjectValue).toBe('author')
     })
 
@@ -149,7 +159,7 @@ describe('PUT /api/admin/settings', () => {
             },
         }))
 
-        const [payload] = mocks.setSettings.mock.calls[0]
+        const [payload] = firstSettingsCall()
         const parsed = JSON.parse(payload[SettingKey.AI_ALERT_THRESHOLDS])
         expect(payload[SettingKey.AI_ALERT_THRESHOLDS]).toContain('\n  ')
         expect(parsed.enabled).toBe(false)
@@ -174,7 +184,7 @@ describe('PUT /api/admin/settings', () => {
             },
         }))
 
-        const [payload] = mocks.setSettings.mock.calls[0]
+        const [payload] = firstSettingsCall()
         const parsed = JSON.parse(payload[SettingKey.AI_COST_FACTORS])
         expect(parsed.currencyCode).toBe('USD')
         expect(parsed.quotaUnitPrice).toBe(2)
@@ -203,7 +213,7 @@ describe('PUT /api/admin/settings', () => {
             },
         }))
 
-        const [payload] = mocks.setSettings.mock.calls[0]
+        const [payload] = firstSettingsCall()
         const parsed = JSON.parse(payload[SettingKey.EXTERNAL_FEED_SOURCES])
         expect(parsed[0]).toMatchObject({ id: 'feed-1', provider: 'rss', includeInHome: true, priority: 0 })
     })

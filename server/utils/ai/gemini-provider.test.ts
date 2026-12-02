@@ -12,6 +12,15 @@ vi.mock('@/utils/shared/url', () => ({
 
 import { GeminiProvider } from './gemini-provider'
 
+function firstFetchCall() {
+    const call = mockFetch.mock.calls[0]
+    if (!call) {
+        throw new Error('expected $fetch to be called')
+    }
+
+    return call
+}
+
 function createProvider(overrides: Record<string, unknown> = {}) {
     return new GeminiProvider({
         enabled: true,
@@ -53,7 +62,7 @@ describe('GeminiProvider', () => {
             expect(result.model).toBe('gemini-1.5-flash-002')
             expect(result.usage).toEqual({ promptTokens: 7, completionTokens: 3, totalTokens: 10 })
 
-            const [url, init] = mockFetch.mock.calls[0]
+            const [url, init] = firstFetchCall()
             expect(url).toContain('/v1beta/models/gemini-1.5-flash:generateContent?key=test-key')
             expect(init.headers.Authorization).toBe('Bearer proxy-token')
             expect(init.body.systemInstruction.parts[0].text).toBe('你是编辑助手\n保持简洁')
@@ -77,7 +86,7 @@ describe('GeminiProvider', () => {
             expect(result.model).toBe('gemini-2.0-flash')
             expect(result.usage).toBeUndefined()
 
-            const [url, init] = mockFetch.mock.calls[0]
+            const [url, init] = firstFetchCall()
             expect(url).toContain('/v1beta/models/gemini-2.0-flash:generateContent')
             expect(init.headers.Authorization).toBeUndefined()
             expect(init.body.systemInstruction).toBeUndefined()
@@ -134,7 +143,7 @@ describe('GeminiProvider', () => {
             ])
             expect(result.usage).toEqual({ promptTokens: 2, completionTokens: 5, totalTokens: 7 })
 
-            const [url, init] = mockFetch.mock.calls[0]
+            const [url, init] = firstFetchCall()
             expect(url).toContain('/v1beta/models/gemini-1.5-flash:generateContent?key=test-key')
             expect(init.body.generationConfig.imageConfig).toEqual({ aspectRatio: '16:9', imageSize: '1K' })
         })
@@ -157,7 +166,7 @@ describe('GeminiProvider', () => {
             ])
             expect(result.usage).toBeUndefined()
 
-            const [url, init] = mockFetch.mock.calls[0]
+            const [url, init] = firstFetchCall()
             expect(url).toContain('/v1beta/models/imagen-3.0-generate-001:generateImage?key=test-key')
             expect(init.body.prompt).toEqual({ text: '风景' })
             expect(init.body.imageGenerationParams).toEqual({
