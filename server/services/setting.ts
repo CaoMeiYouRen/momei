@@ -643,7 +643,7 @@ export const getAllSettings = async (options?: { includeSecrets?: boolean, shoul
         }
 
         const maskedValue = options?.shouldMask && typeof resolved.value === 'string'
-            ? maskSettingValue(resolved.value ?? '', resolved.maskType)
+            ? maskSettingValue(resolved.value, resolved.maskType)
             : resolved.value
 
         result.push({
@@ -696,7 +696,6 @@ export const setSettings = async (settings: Record<string, unknown>, auditContex
         const currentMaskType = resolveSettingMaskType(key, previousValue ?? '', existingSetting?.maskType)
         const isExistingMaskedPlaceholder = normalizedIncomingValue !== null
             && existingSetting !== null
-            && existingSetting !== undefined
             && (
                 isMaskedSettingPlaceholder(normalizedIncomingValue, existingSetting.maskType)
                 || isMaskedSettingPlaceholder(normalizedIncomingValue, currentMaskType)

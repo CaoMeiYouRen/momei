@@ -233,7 +233,7 @@ function checkEnvInstallationFlag(): boolean {
  */
 async function checkDatabaseConnection(): Promise<boolean> {
     try {
-        if (!dataSource?.isInitialized) {
+        if (!dataSource.isInitialized) {
             return false
         }
         // 尝试执行一个简单的查询来验证连接
@@ -348,7 +348,7 @@ export async function getInstallationStatus(): Promise<InstallationStatus> {
 
     const isNodeVersionSafe = nodeMajorVersion >= minNodeVersion
     const osInfo = `${os.type()} ${os.release()} (${os.arch()})`
-    const databaseType: string = dataSource?.options.type || 'unknown'
+    const databaseType: string = dataSource.options.type
     let databaseVersion = 'Unknown'
     const runtime = detectInstallationRuntime()
 

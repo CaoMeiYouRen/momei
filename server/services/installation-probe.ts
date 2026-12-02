@@ -8,7 +8,7 @@ export interface InstallationProbeStatus {
 }
 
 async function checkDatabaseConnection() {
-    if (!dataSource?.isInitialized) {
+    if (!dataSource.isInitialized) {
         return false
     }
 

@@ -110,7 +110,7 @@ export const applyThemeConfigService = async (id: string) => {
         }
         // 只有非空值才更新，避免 null 覆盖已有的保底设置
         if (value !== null && typeof value !== 'undefined') {
-            setting.value = typeof value === 'string' ? value : (JSON.stringify(value) ?? '')
+            setting.value = typeof value === 'string' ? value : JSON.stringify(value)
             await settingRepo.save(setting)
         }
     }

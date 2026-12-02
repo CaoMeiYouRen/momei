@@ -37,7 +37,7 @@ export function generateShortCode(length = 6): string {
     while (result.length < length) {
         const bytes = randomBytes(length - result.length)
         for (const byte of bytes) {
-            if (byte !== undefined && byte < maxByte) {
+            if (byte < maxByte) {
                 result += chars.charAt(byte % charLen)
             }
         }

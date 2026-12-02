@@ -26,7 +26,7 @@ export async function executePublishEffects(post: Post, intent: PublishIntent) {
                 intent.pushCriteria,
             )
 
-            if (intent.pushOption === 'now' && campaign) {
+            if (intent.pushOption === 'now') {
                 await sendMarketingCampaign(campaign.id)
             }
         } catch (error) {

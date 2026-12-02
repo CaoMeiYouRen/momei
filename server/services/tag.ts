@@ -134,7 +134,7 @@ export async function updateTag(id: string, data: Partial<TagData>): Promise<Tag
  * 如果标签不存在，将根据名称自动生成 slug。
  */
 export async function ensureTags(tagNames: (string | PostTagBindingInput)[], language: string): Promise<Tag[]> {
-    if (!tagNames || tagNames.length === 0) {
+    if (tagNames.length === 0) {
         return []
     }
 

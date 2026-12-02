@@ -166,7 +166,7 @@ async function applyPostChanges(
 
         // 状态转换校验（非管理员）
         if (!isNew && currentStatus !== targetStatus && !options.isAdmin) {
-            const allowedTransitions = POST_STATUS_TRANSITIONS[currentStatus] || []
+            const allowedTransitions = POST_STATUS_TRANSITIONS[currentStatus]
             if (!allowedTransitions.includes(targetStatus)) {
                 throw createError({
                     statusCode: 400,
