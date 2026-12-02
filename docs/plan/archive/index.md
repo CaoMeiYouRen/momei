@@ -11,10 +11,10 @@
 
 ## 2. 当前基线（2026-12-02）
 
-- `roadmap.md`: `500` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十九阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-89.md`；第八十九阶段已于 2026-12-02 归档）。
+- `roadmap.md`: `567` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第八十九阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-89.md`；第八十九阶段已于 2026-12-02 归档，第九十阶段同日立项并写入主窗口正文）。
 - `todo-archive.md`: `483` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十至第八十九阶段共 20 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 14 个 todo 分片；第六十五至第六十八阶段迁入 `todo-archive-phases-65-68.md`、第六十九阶段迁入 `todo-archive-phases-69.md`）。
-- `backlog.md`: `245` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 11 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十九阶段上收条目已回填到主线 #1 / #2 / #6 / #8 / #10，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 89.57%（`36,203 / 40,420`，89.1.1 闭环后）、#2 0.31%（37 clones / 545 行，89.4.1 闭环后）、#10 `no-unsafe-member-access` 生产面 0 命中、`no-unsafe-assignment` typed 五目录 0 命中（已接入断言脚本）、#11 等值待替换 0）。
-- `todo.md`: `36` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前无进行中阶段（第八十九阶段已于 2026-12-02 归档）。
+- `backlog.md`: `246` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 89.57%（`36,203 / 40,420`，89.1.1 闭环后）、#2 0.31%（37 clones / 545 行，89.4.1 闭环后）、#10 `no-unsafe-member-access` 生产面 0 命中、`no-unsafe-assignment` typed 五目录 0 命中（已接入断言脚本）、#11 等值待替换 0）。
+- `todo.md`: `98` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前进行中阶段为第九十阶段（5 大条目 / 10 小条目，2026-12-02 立项）。
 - `docs/reports/regression/current.md`: `113` 行（`docs:check:line-count` 口径），**8 条阶段记录 + 固定说明节**（2026-12-01 口径修复后 `说明` 节不计入 `entryCount`，当前 `entryCount = 8`，已达 `maxEntries = 8` 上限）——第八十三至第八十九阶段收口 7 条 + 2026-11-26 workflow pre-check 1 条；更早窗口依次迁入 `archive/2026-11-24-phase83-close.md`、`archive/2026-11-23-phase82-pre-close.md`、`archive/2026-11-22-caomei-ui-1-4-0.md`、`archive/2026-11-18-to-2026-11-21.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
@@ -56,6 +56,7 @@
 ## 6. 本轮结论与下一步
 
 - 本轮（2026-12-02）完成第八十九阶段归档收口：`roadmap.md` 迁出第八十九阶段正文至 `roadmap-phases-89.md`（主窗口保留摘要表 + 最近阶段归档结论，`500` 行）；`todo-archive.md` 收录第八十九阶段 v1 归档块（`483` 行，20 个近线块）；`todo.md` 置为无进行中阶段（占位行，`36` 行）；四语 roadmap 摘要镜像改为归档态并抬 `last_sync: 2026-12-02`；`docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}` 全绿。
+- 本轮（2026-12-02）完成第九十阶段立项：用户准入「全部纳入·三期推进」，5 大条目 / 10 小条目写入 `roadmap.md` 与 `todo.md`（期 1 门禁噪声 + 依赖窗口 → 期 2 覆盖率跨 90% + 规则债 → 期 3 富文本替换）；`backlog.md` 回填 #1 / #9 / #10 / #12 的上收阶段与目标；四语 roadmap 摘要镜像同步为进行中；候选评分与立项复算见 `phase-90-candidates.md`。
 
 
 > **维护约定**: 本文件中的行数声明必须与 `pnpm docs:check:line-count` 输出逐字对账后再写入；任何涉及 `docs/plan/` 文件的增删改后，先复跑脚本再更新本文件，防止声明漂移。
