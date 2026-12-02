@@ -51,6 +51,7 @@ overrides:
   esbuild: "^0.28.1"
   # GHSA-25mm-r35j-6hgm：node-pre-gyp 链上的 tar < 8 存在高危解压问题；仅构建期使用。
   # GHSA-ghv9-86vm-4v8m：cross-spawn < 7.1.0 命令注入，transitive（eslint / execa 链）。
+  conventional-changelog-cmyr-config: "^3.1.2"
   cross-spawn: "^7.1.0"
   tar: "^8.0.5"
   # GHSA-g3hv-75wg-m249（minimatch >=7.0.0 <11.0.1，medium）：不用裸名 override，改为按
