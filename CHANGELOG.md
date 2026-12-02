@@ -1,5 +1,99 @@
 # momei
 
+# [1.32.0](https://github.com/CaoMeiYouRen/momei/compare/v1.31.0...v1.32.0) (2026-12-02)
+
+
+### ⚡ 性能优化
+
+* **css:** MDI 图标 CSS 子集化，keyCss 降至 10.92KiB ([76d08b7](https://github.com/CaoMeiYouRen/momei/commit/76d08b7))
+* **performance:** 收紧 keyCss 并让首页 CWV 由 performance 分数约束 ([99771fb](https://github.com/CaoMeiYouRen/momei/commit/99771fb))
+* **perf:** 收紧包体配额、新增 shared chunk 预算与 CWV 断言门禁 ([34dbdb6](https://github.com/CaoMeiYouRen/momei/commit/34dbdb6))
+
+
+### ✨ 新功能
+
+* **docs:** 新增归档索引自述数字机检 ([3910c43](https://github.com/CaoMeiYouRen/momei/commit/3910c43))
+* **mobile:** 补齐公开页触控命中区与 hover 兜底 ([0685cf3](https://github.com/CaoMeiYouRen/momei/commit/0685cf3))
+* **mobile:** 补齐评论框与剩余公开表单的移动端输入体验 ([e07990c](https://github.com/CaoMeiYouRen/momei/commit/e07990c))
+* **perf:** 建立 CWV 基线并接入周回归 warning 面 ([abd882c](https://github.com/CaoMeiYouRen/momei/commit/abd882c))
+* **posts:** 移动端目录抽屉与分享触控尺寸 ([ec6d284](https://github.com/CaoMeiYouRen/momei/commit/ec6d284))
+* **posts:** 阅读页窄屏表格滚动与代码复制可达 ([09e4f6c](https://github.com/CaoMeiYouRen/momei/commit/09e4f6c))
+* **ui:** 移动壳层、表单与列表体验收口 ([17fe475](https://github.com/CaoMeiYouRen/momei/commit/17fe475))
+
+
+### 🐛 Bug 修复
+
+* **ai:** 保留 SiliconFlow 上游错误消息回退 ([193d16a](https://github.com/CaoMeiYouRen/momei/commit/193d16a))
+* **ci:** CI 环境跳过回归窗口回填，避免发版前自检自相矛盾 ([5a94b6f](https://github.com/CaoMeiYouRen/momei/commit/5a94b6f))
+* **ci:** 修复 E2E/视觉在安全模式守卫下的启动与构建回退 ([b2a92ef](https://github.com/CaoMeiYouRen/momei/commit/b2a92ef))
+* **deps:** 升级 conventional-changelog-cmyr-config 至 3.1.2 恢复 26 发布链路 ([8a5ee89](https://github.com/CaoMeiYouRen/momei/commit/8a5ee89))
+* **deps:** 升级 cross-spawn 与 tar 修复 high+ 安全告警 ([5890dc1](https://github.com/CaoMeiYouRen/momei/commit/5890dc1))
+* **deps:** 回退 semantic-release 至 25.0.9 以恢复发布说明生成 ([62edc1b](https://github.com/CaoMeiYouRen/momei/commit/62edc1b))
+* **docs:** 修正 en-US 镜像表格截断并给 release 回归补全历史 ([2bc5040](https://github.com/CaoMeiYouRen/momei/commit/2bc5040))
+* **governance:** 修复字号 inventory 的注释屏蔽盲区 ([0aba192](https://github.com/CaoMeiYouRen/momei/commit/0aba192))
+* **governance:** 同步四语镜像并收窄复审遗留项 ([75f4470](https://github.com/CaoMeiYouRen/momei/commit/75f4470))
+* **governance:** 清残留命中并补断言载体，修复审查 RG-B01/W02 ([9ecfe80](https://github.com/CaoMeiYouRen/momei/commit/9ecfe80))
+* **governance:** 清理第八十八阶段复审遗留的 5 项 suggest ([5fae400](https://github.com/CaoMeiYouRen/momei/commit/5fae400))
+* **i18n:** 修正评论验证码文案键名 ([017e5c8](https://github.com/CaoMeiYouRen/momei/commit/017e5c8))
+* **i18n:** 移除无效的请求级 ALS 注入并沉淀处置决策 ([0684712](https://github.com/CaoMeiYouRen/momei/commit/0684712)), closes [#5](https://github.com/CaoMeiYouRen/momei/issues/5)
+* **mobile:** 修正记住我命中区与触控审计口径 ([ab02573](https://github.com/CaoMeiYouRen/momei/commit/ab02573))
+* **perf:** 修复 CWV 的 Windows 临时目录污染并稳定门禁噪声 ([2185134](https://github.com/CaoMeiYouRen/momei/commit/2185134))
+* **perf:** 按包名解析 CWV 的 lhci CLI 路径 ([e2aa8b1](https://github.com/CaoMeiYouRen/momei/commit/e2aa8b1))
+* **perf:** 让 WSL 临时目录补丁真正生效并校正门禁口径 ([eabf5bb](https://github.com/CaoMeiYouRen/momei/commit/eabf5bb))
+* **regression:** 回归窗口不再把固定说明节计为活动记录 ([290104c](https://github.com/CaoMeiYouRen/momei/commit/290104c))
+* **security:** 为出站请求增加 SSRF 校验 ([09eeac7](https://github.com/CaoMeiYouRen/momei/commit/09eeac7))
+* **security:** 保护定时任务入口与外部迁移接口 ([14a7435](https://github.com/CaoMeiYouRen/momei/commit/14a7435))
+* **security:** 修复文章导出越权与评论访问控制 ([49161fa](https://github.com/CaoMeiYouRen/momei/commit/49161fa))
+* **security:** 修复限流绕过并改用异步密码校验 ([3ad4a67](https://github.com/CaoMeiYouRen/momei/commit/3ad4a67))
+* **security:** 公开接口审计使用可信来源 IP ([c834171](https://github.com/CaoMeiYouRen/momei/commit/c834171))
+* **security:** 加固安装流程并移除首用户提权 ([b7ebf39](https://github.com/CaoMeiYouRen/momei/commit/b7ebf39))
+* **security:** 加固演示模式、Cookie 签名与安全响应头 ([885e53e](https://github.com/CaoMeiYouRen/momei/commit/885e53e))
+* **security:** 后台与外部接口审计使用可信来源 IP ([0091cfd](https://github.com/CaoMeiYouRen/momei/commit/0091cfd))
+* **security:** 增加安全运行配置项并收紧演示模式默认值 ([e8f41c4](https://github.com/CaoMeiYouRen/momei/commit/e8f41c4))
+* **security:** 封堵上传路径穿越与危险文件类型 ([74253f6](https://github.com/CaoMeiYouRen/momei/commit/74253f6))
+* **security:** 收敛浏览量去重与页脚代码输出 ([8f531fe](https://github.com/CaoMeiYouRen/momei/commit/8f531fe))
+* **security:** 统一多角色管理员判断与外部接口审计 IP ([7b2227b](https://github.com/CaoMeiYouRen/momei/commit/7b2227b))
+* **security:** 补充通知邮件 HTML 转义工具 ([06a405c](https://github.com/CaoMeiYouRen/momei/commit/06a405c))
+* **security:** 阻断作者通过定时发布绕过审核 ([c44c544](https://github.com/CaoMeiYouRen/momei/commit/c44c544))
+* **sentry:** 关闭 11.16 构建期注入以修复服务端启动崩溃 ([3b9cb5e](https://github.com/CaoMeiYouRen/momei/commit/3b9cb5e)), closes [#10](https://github.com/CaoMeiYouRen/momei/issues/10)
+* **server:** 敏感日志字段与非标量配置的安全收窄 ([b25d6d5](https://github.com/CaoMeiYouRen/momei/commit/b25d6d5))
+* **server:** 用类型守卫收窄 consumeOne 查询结果 ([293d607](https://github.com/CaoMeiYouRen/momei/commit/293d607))
+* **server:** 避免脱敏与主题配置字符串化出现 [object Object] ([59ef3fd](https://github.com/CaoMeiYouRen/momei/commit/59ef3fd))
+* **test:** 修正 governance 分支测试的 exitCode 类型 ([6c7cadf](https://github.com/CaoMeiYouRen/momei/commit/6c7cadf))
+* **test:** 归一化 process.exitCode 类型读取 ([635d9bc](https://github.com/CaoMeiYouRen/momei/commit/635d9bc))
+* **types:** 复审修正插件声明与 RSS 条目类型 ([b0cd302](https://github.com/CaoMeiYouRen/momei/commit/b0cd302)), closes [#1](https://github.com/CaoMeiYouRen/momei/issues/1) [#10](https://github.com/CaoMeiYouRen/momei/issues/10)
+* **types:** 清零 no-unsafe-argument 余量并收窄迁移豁免 ([8c73ef6](https://github.com/CaoMeiYouRen/momei/commit/8c73ef6))
+* **types:** 清零 no-unsafe-argument 第三批（server 数据与 AI 链路） ([8e9f29c](https://github.com/CaoMeiYouRen/momei/commit/8e9f29c))
+* **types:** 清零 no-unsafe-argument 第二批（lib 与 composables） ([5fb22ce](https://github.com/CaoMeiYouRen/momei/commit/5fb22ce))
+* **types:** 清零 no-unsafe-argument 首批并补 markdown-it 插件类型 ([25c9803](https://github.com/CaoMeiYouRen/momei/commit/25c9803))
+
+
+### 📦 代码重构
+
+* **ai:** 为 Gemini 与 Anthropic 响应补类型收窄 ([ed949b6](https://github.com/CaoMeiYouRen/momei/commit/ed949b6))
+* **ai:** 收敛写作任务骨架并抽取 admin 页说明块 mixin ([2ac918f](https://github.com/CaoMeiYouRen/momei/commit/2ac918f)), closes [#2](https://github.com/CaoMeiYouRen/momei/issues/2)
+* **ai:** 收窄 ASR/TTS/图像响应类型并清零切片 2 命中 ([09f56e8](https://github.com/CaoMeiYouRen/momei/commit/09f56e8))
+* **ai:** 类型化 AI 统计响应与邮件回退模板数据 ([991e34e](https://github.com/CaoMeiYouRen/momei/commit/991e34e))
+* **ai:** 统一 AI 文本改写端点壳层 ([cfa05aa](https://github.com/CaoMeiYouRen/momei/commit/cfa05aa))
+* **api:** 按 unknown 读取 admin 端点请求体 ([3530bba](https://github.com/CaoMeiYouRen/momei/commit/3530bba))
+* **api:** 按 unknown 读取 AI 端点请求体 ([17ba72a](https://github.com/CaoMeiYouRen/momei/commit/17ba72a))
+* **api:** 按 unknown 读取其余端点请求体 ([598c069](https://github.com/CaoMeiYouRen/momei/commit/598c069))
+* **api:** 收窄端点错误视图与 raw 查询行类型 ([8ae75fa](https://github.com/CaoMeiYouRen/momei/commit/8ae75fa))
+* **api:** 类型化 AI 端点与 TTS 任务负载并收窄错误视图 ([56f5582](https://github.com/CaoMeiYouRen/momei/commit/56f5582))
+* **docs:** 归档索引机检复用规划文档解析并补编排用例 ([adb287a](https://github.com/CaoMeiYouRen/momei/commit/adb287a))
+* **lint:** 清零 no-unnecessary-type-conversion 并升为 error ([fde8a16](https://github.com/CaoMeiYouRen/momei/commit/fde8a16))
+* **reuse:** 收敛 TTS 请求构造与策略编辑器排版 ([5f1a762](https://github.com/CaoMeiYouRen/momei/commit/5f1a762))
+* **server:** 抽取 ActivityPub actor 上下文解析 ([6d173e7](https://github.com/CaoMeiYouRen/momei/commit/6d173e7))
+* **server:** 收窄 API 与装饰器的非空断言 ([e625a1e](https://github.com/CaoMeiYouRen/momei/commit/e625a1e))
+* **server:** 收窄日志与工具层的 any 赋值面 ([110052b](https://github.com/CaoMeiYouRen/momei/commit/110052b))
+* **server:** 收窄服务层与数据库适配器的 any 赋值面 ([79f11cf](https://github.com/CaoMeiYouRen/momei/commit/79f11cf))
+* **server:** 类型化 logger/author/error/audio 等工具模块 ([627a222](https://github.com/CaoMeiYouRen/momei/commit/627a222))
+* **server:** 类型化安装探测、适配器与邮件模板数据 ([6a00880](https://github.com/CaoMeiYouRen/momei/commit/6a00880))
+* **settings:** 抽取设置字段取值归一 ([6ceb276](https://github.com/CaoMeiYouRen/momei/commit/6ceb276))
+* **shared:** 类型化会话 atom 与展示工具回调 ([ceca8e0](https://github.com/CaoMeiYouRen/momei/commit/ceca8e0))
+* **ui:** 清零 .vue 非空断言并把规则面纳入 .vue ([dde8afb](https://github.com/CaoMeiYouRen/momei/commit/dde8afb))
+* **utils:** 收窄设置与工具层的非空断言 ([bef0f87](https://github.com/CaoMeiYouRen/momei/commit/bef0f87))
+
 # [1.31.0](https://github.com/CaoMeiYouRen/momei/compare/v1.30.0...v1.31.0) (2026-11-21)
 
 
