@@ -163,12 +163,12 @@ export function absolutizeMarkdownMediaUrls(markdown: string, siteUrl?: string |
 export function formatPostToMarkdown(post: Post, options: PostMarkdownExportOptions = {}): string {
     const frontMatter: Record<string, unknown> = {
         title: post.title,
-        date: post.createdAt ? post.createdAt.toISOString() : new Date().toISOString(),
+        date: post.createdAt.toISOString(),
         categories: post.category ? [post.category.name] : [],
-        tags: post.tags?.map((t) => t.name) || [],
+        tags: post.tags.map((t) => t.name),
         abbrlink: post.slug,
         description: post.summary || '',
-        author: post.author?.name || 'Unknown',
+        author: post.author.name || 'Unknown',
         language: post.language,
     }
 

@@ -145,12 +145,12 @@ function buildDiffItem(field: DiffFieldDefinition, currentSnapshot: PostVersionS
 
 function mapVersionItem(version: PostVersion): PostVersionListItem {
     const changedFields = version.changedFields || []
-    const source = version.source || PostVersionSource.EDIT
+    const source = version.source
 
     return {
         id: version.id,
         postId: version.postId,
-        sequence: version.sequence || 0,
+        sequence: version.sequence,
         parentVersionId: version.parentVersionId ?? null,
         restoredFromVersionId: version.restoredFromVersionId ?? null,
         source,
@@ -229,7 +229,7 @@ function mapRestoredPost(post: Post) {
         copyright: post.copyright ?? null,
         metaVersion: post.metaVersion || 1,
         metadata: post.metadata ? JSON.parse(JSON.stringify(post.metadata)) as PostMetadata : null,
-        tags: (post.tags || []).map((tag) => tag.name),
+        tags: post.tags.map((tag) => tag.name),
     }
 }
 
@@ -336,7 +336,7 @@ export async function getPostVersionDiffService(
         currentVersion: mapVersionDetail(currentVersion),
         compareVersion: compareVersion ? mapVersionDetail(compareVersion) : null,
         compareTarget,
-        items: postVersionDiffFields.map((field) => buildDiffItem(field, currentVersion.snapshot, compareSnapshot)),
+        items: postVersionDiffFields.map((field) => buildDiffItem(field, currentVersion.snapshot ?? buildLegacyPostVersionSnapshot(currentVersion), compareSnapshot)),
     }
 }
 
@@ -348,6 +348,7 @@ export async function restorePostVersionService(
 ): Promise<PostVersionRestoreResult> {
     const post = await getPostWithAccess(postId, actor, true)
     const targetVersion = await getVersionEntity(postId, versionId)
+    const targetSnapshot = targetVersion.snapshot ?? buildLegacyPostVersionSnapshot(targetVersion)
     const latestVersion = await getLatestVersion(postId)
 
     if (latestVersion?.snapshotHash === targetVersion.snapshotHash) {
@@ -359,25 +360,25 @@ export async function restorePostVersionService(
     }
 
     const tagRepo = dataSource.getRepository(Tag)
-    const restoredTags = targetVersion.snapshot.tagIds.length > 0
-        ? await tagRepo.findBy({ id: In(targetVersion.snapshot.tagIds) })
+    const restoredTags = targetSnapshot.tagIds.length > 0
+        ? await tagRepo.findBy({ id: In(targetSnapshot.tagIds) })
         : []
     const restoredTagMap = new Map(restoredTags.map((tag) => [tag.id, tag]))
 
-    post.title = targetVersion.snapshot.title
-    post.content = targetVersion.snapshot.content
-    post.summary = targetVersion.snapshot.summary
-    post.coverImage = targetVersion.snapshot.coverImage
-    post.categoryId = targetVersion.snapshot.categoryId
-    post.visibility = targetVersion.snapshot.visibility
-    post.copyright = targetVersion.snapshot.copyright
-    post.metaVersion = targetVersion.snapshot.metaVersion
-    post.metadata = targetVersion.snapshot.metadata ? JSON.parse(JSON.stringify(targetVersion.snapshot.metadata)) as PostMetadata : null
-    post.tags = targetVersion.snapshot.tagIds
+    post.title = targetSnapshot.title
+    post.content = targetSnapshot.content
+    post.summary = targetSnapshot.summary
+    post.coverImage = targetSnapshot.coverImage
+    post.categoryId = targetSnapshot.categoryId
+    post.visibility = targetSnapshot.visibility
+    post.copyright = targetSnapshot.copyright
+    post.metaVersion = targetSnapshot.metaVersion
+    post.metadata = targetSnapshot.metadata ? JSON.parse(JSON.stringify(targetSnapshot.metadata)) as PostMetadata : null
+    post.tags = targetSnapshot.tagIds
         .map((tagId) => restoredTagMap.get(tagId))
         .filter((tag): tag is Tag => Boolean(tag))
 
-    const missingTagCount = targetVersion.snapshot.tagIds.length - post.tags.length
+    const missingTagCount = targetSnapshot.tagIds.length - post.tags.length
     if (missingTagCount > 0) {
         logger.warn('Restoring post version skipped missing tags', {
             postId,

@@ -197,7 +197,7 @@ function extractRemoteCampaignId(response: unknown) {
     const candidate = response as {
         data?: { id?: number | string }
         id?: number | string
-    }
+    } | null
 
     const rawId = candidate?.data?.id ?? candidate?.id
     const parsed = Number(rawId)

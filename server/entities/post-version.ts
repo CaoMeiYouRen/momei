@@ -26,16 +26,16 @@ export class PostVersion extends BaseEntity {
     source: PostVersionSource
 
     @CustomColumn({ type: 'varchar', length: 255, nullable: true, comment: '提交摘要' })
-    commitSummary: string
+    commitSummary: string | null
 
     @CustomColumn({ type: 'json', nullable: true, comment: '本次变更涉及的字段' })
-    changedFields: PostVersionDiffField[]
+    changedFields: PostVersionDiffField[] | null
 
     @CustomColumn({ type: 'varchar', length: 64, nullable: true, index: true, comment: '快照哈希' })
-    snapshotHash: string
+    snapshotHash: string | null
 
     @CustomColumn({ type: 'json', nullable: true, comment: '结构化版本快照' })
-    snapshot: PostVersionSnapshot
+    snapshot: PostVersionSnapshot | null
 
     @CustomColumn({ type: 'varchar', length: 255, nullable: false })
     title: string
@@ -68,5 +68,5 @@ export class PostVersion extends BaseEntity {
         nullable: true,
     })
     @JoinColumn()
-    author: User
+    author: User | null
 }

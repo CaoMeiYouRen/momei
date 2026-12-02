@@ -28,7 +28,7 @@ export class MarketingCampaign extends BaseEntity {
      * 格式如: { categoryIds: [], tagIds: [] }
      */
     @CustomColumn({ type: 'simple-json', nullable: true })
-    targetCriteria: MarketingCampaignTargetCriteria
+    targetCriteria: MarketingCampaignTargetCriteria | null
 
     @CustomColumn({ type: 'varchar', length: 36, nullable: false })
     senderId: string

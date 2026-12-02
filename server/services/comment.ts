@@ -376,9 +376,9 @@ export const commentService = {
                 createdAt: serializeCommentDate(comment.createdAt),
                 updatedAt: serializeCommentDate(comment.updatedAt),
                 replies: [] as Comment[],
-                sourceLanguage: comment.post?.language ? resolveAppLocaleCode(comment.post.language) : undefined,
+                sourceLanguage: comment.post.language ? resolveAppLocaleCode(comment.post.language) : undefined,
                 sourcePostId: comment.postId,
-                sourcePostTitle: comment.post?.title || null,
+                sourcePostTitle: comment.post.title || null,
                 isCrossLocaleFallback: context ? comment.postId !== context.currentPostId : false,
                 preferredTranslation: context ? mapPreferredTranslation(comment, context.currentLanguage) : null,
             }) as Comment & { translationCache?: unknown }

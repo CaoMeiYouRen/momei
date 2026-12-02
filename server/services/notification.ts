@@ -255,7 +255,7 @@ export async function createCampaignFromPost(
     const postUrl = `${siteUrl}${langPrefix}/posts/${post.slug || post.id}`
 
     // 格式化元数据
-    const authorName = post.author?.name || 'Admin'
+    const authorName = post.author.name || 'Admin'
     const categoryName = post.category?.name || '未分类'
     const publishDate = post.publishedAt
         ? new Date(post.publishedAt).toLocaleString(post.language === 'zh-CN' ? 'zh-CN' : 'en-US', {
@@ -273,7 +273,7 @@ export async function createCampaignFromPost(
     // 提取正文摘要，不带多余的 HTML 容器，真正的模板在发送阶段渲染
     const excerpt = post.summary || htmlToPlainText(post.content).substring(0, 200).trim()
     campaign.content = appendPostCopyrightNotice(excerpt, {
-        authorName: post.author?.name || post.author?.email || null,
+        authorName: post.author.name || post.author.email || null,
         url: postUrl,
         license: post.copyright,
         defaultLicense,
@@ -287,7 +287,7 @@ export async function createCampaignFromPost(
     campaign.targetCriteria = {
         ...(criteria || {
             categoryIds: post.categoryId ? [post.categoryId] : [],
-            tagIds: post.tags?.map((t) => t.id) || [],
+            tagIds: post.tags.map((t) => t.id),
         }),
         articleLocale: post.language,
         articleId: post.id,

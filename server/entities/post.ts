@@ -89,7 +89,7 @@ export class Post extends BaseEntity {
         onDelete: 'SET NULL',
         nullable: true,
     })
-    category: Category
+    category: Category | null
 
     @ManyToMany(() => Tag, (tag) => tag.posts)
     @JoinTable({
