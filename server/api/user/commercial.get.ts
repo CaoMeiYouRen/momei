@@ -21,8 +21,8 @@ export default defineEventHandler(async (event) => {
     return {
         code: 200,
         data: {
-            socialLinks: user.socialLinks || [],
-            donationLinks: user.donationLinks || [],
+            socialLinks: user.socialLinks,
+            donationLinks: user.donationLinks,
         },
     }
 })

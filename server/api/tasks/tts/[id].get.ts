@@ -19,7 +19,7 @@ function shouldAttemptAudioRecovery(task: Pick<AITask, 'type' | 'status' | 'upda
         return false
     }
 
-    const updatedAtTimestamp = Date.parse(String(task.updatedAt || ''))
+    const updatedAtTimestamp = Date.parse(String(task.updatedAt))
 
     if (!Number.isFinite(updatedAtTimestamp)) {
         return false

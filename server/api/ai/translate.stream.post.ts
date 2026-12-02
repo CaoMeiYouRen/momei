@@ -29,7 +29,7 @@ export default defineEventHandler(async (event) => {
     setResponseHeader(event, 'Cache-Control', 'no-cache')
     setResponseHeader(event, 'Connection', 'keep-alive')
 
-    const response = event.node?.res as SseWritableResponse | undefined
+    const response = event.node.res as SseWritableResponse | undefined
     if (!response) {
         throw createError({
             statusCode: 500,

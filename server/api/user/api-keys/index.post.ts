@@ -19,7 +19,7 @@ export default defineEventHandler(async (event) => {
     apiKey.key = hashedKey
     apiKey.prefix = prefix
 
-    if (body.expiresIn && body.expiresIn !== 'never') {
+    if (body.expiresIn !== 'never') {
         const days = Number.parseInt(body.expiresIn.replace('d', ''))
         apiKey.expiresAt = dayjs().add(days, 'day').toDate()
     }

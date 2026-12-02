@@ -22,7 +22,7 @@ export default defineEventHandler(async (event) => {
 
     try {
         // 检查数据库连接
-        if (!dataSource?.isInitialized) {
+        if (!dataSource.isInitialized) {
             throw createError({
                 statusCode: 500,
                 statusMessage: 'Database not initialized',

@@ -100,16 +100,16 @@ export default defineEventHandler(async (event) => {
                 const localizedCopyrightOwner: ResolvedLocalizedSetting = localizedSettings[SettingKey.SITE_COPYRIGHT_OWNER] ?? createEmptyLocalizedResolved(SettingKey.SITE_COPYRIGHT_OWNER)
 
                 const siteName = settings[SettingKey.SITE_NAME] || ''
-                const siteTitle = typeof localizedTitle?.value === 'string' ? localizedTitle.value : ''
-                const siteDescription = typeof localizedDescription?.value === 'string' ? localizedDescription.value : ''
+                const siteTitle = typeof localizedTitle.value === 'string' ? localizedTitle.value : ''
+                const siteDescription = typeof localizedDescription.value === 'string' ? localizedDescription.value : ''
                 let siteKeywords = ''
-                if (Array.isArray(localizedKeywords?.value)) {
+                if (Array.isArray(localizedKeywords.value)) {
                     siteKeywords = serializeLocalizedStringList(localizedKeywords.value)
-                } else if (typeof localizedKeywords?.value === 'string') {
+                } else if (typeof localizedKeywords.value === 'string') {
                     siteKeywords = localizedKeywords.value
                 }
-                const siteOperator = typeof localizedOperator?.value === 'string' ? localizedOperator.value : ''
-                const localizedCopyrightText = typeof localizedCopyrightOwner?.value === 'string'
+                const siteOperator = typeof localizedOperator.value === 'string' ? localizedOperator.value : ''
+                const localizedCopyrightText = typeof localizedCopyrightOwner.value === 'string'
                     ? localizedCopyrightOwner.value
                     : ''
                 const resolvedSiteTitle = siteTitle || siteName

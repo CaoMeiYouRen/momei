@@ -293,9 +293,9 @@ async function startVolcengineSession(peer: PeerWithVolcState, options: { langua
                 return
             }
 
-            const hasDefiniteUtterance = Array.isArray(packet.data?.result)
-                ? packet.data.result.some((item) => item?.definite === true)
-                : Boolean(packet.data?.result?.utterances?.some((item) => item?.definite === true))
+            const hasDefiniteUtterance = Array.isArray(packet.data.result)
+                ? packet.data.result.some((item) => item.definite === true)
+                : Boolean(packet.data.result?.utterances?.some((item) => item.definite === true))
 
             peer.send(JSON.stringify({
                 type: 'transcript',

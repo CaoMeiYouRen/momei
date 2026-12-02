@@ -65,7 +65,8 @@ export default defineEventHandler(async (event) => {
             },
         })
 
-        if (!response?.user) {
+        const payload = response as { user?: { id: string } } | null
+    if (!payload?.user) {
             throw createError({
                 statusCode: 500,
                 statusMessage: 'Failed to create admin user',

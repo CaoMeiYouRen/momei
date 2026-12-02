@@ -15,7 +15,7 @@ export default defineEventHandler(async (event) => {
         ...body,
         author: { id: user.id },
         authorId: user.id,
-        status: body.status || SnippetStatus.INBOX,
+        status: body.status,
     })
 
     await repo.save(snippet)
