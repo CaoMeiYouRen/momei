@@ -28,10 +28,7 @@ export function getPresetValue(
         return ''
     }
     const presetKey = resolveThemePresetKey(settings.themePreset)
-    const preset = PRESETS[presetKey] || PRESETS.default
-    if (!preset) {
-        return ''
-    }
+    const preset = PRESETS[presetKey]
     if (type === 'radius') {
         return preset.radius || ''
     }

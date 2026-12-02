@@ -12,7 +12,7 @@ export function useUnsavedChangesGuard(options: UseUnsavedChangesGuardOptions) {
     const confirm = useConfirm()
 
     const isGuardActive = () => {
-        const enabled = options.enabled === undefined || options.enabled === null
+        const enabled = options.enabled === undefined
             ? true
             : toValue(options.enabled)
 

@@ -176,7 +176,7 @@ export const useTheme = () => {
         } = effectiveSettings.value
 
         const presetKey = (themePreset || 'default') as ThemePresetKey
-        const preset = PRESETS[presetKey] || PRESETS.default
+        const preset = PRESETS[presetKey]
 
         // 辅助函数：确保十六进制颜色以 # 开头且格式正确，否则 CSS 会失效
         const formatColor = (color: string | null | undefined, fallback: string) => {
