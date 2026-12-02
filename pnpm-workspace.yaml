@@ -49,7 +49,10 @@ overrides:
   preact: "^10.28.2"
   vite: "8.1.6"
   esbuild: "^0.28.1"
-  tar: "^7.5.16"
+  # GHSA-25mm-r35j-6hgm：node-pre-gyp 链上的 tar < 8 存在高危解压问题；仅构建期使用。
+  # GHSA-ghv9-86vm-4v8m：cross-spawn < 7.1.0 命令注入，transitive（eslint / execa 链）。
+  cross-spawn: "^7.1.0"
+  tar: "^8.0.5"
   # GHSA-g3hv-75wg-m249（minimatch >=7.0.0 <11.0.1，medium）：不用裸名 override，改为按
   # 父级定向抬版，只处理声明落在受影响区间的消费者（^9 / ^10）。声明 ^3 / ^5 的消费者回落
   # 到自身安全版本（均 <7，不在受影响区间），避免把 eslint 的 ^3 链与 glob 7 链一并打断。
