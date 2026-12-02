@@ -126,6 +126,7 @@ async function setupVoiceAudioPipeline(context: {
         return
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
     const canUseAudioWorklet = context.audioContext.audioWorklet
         && typeof AudioWorkletNode !== 'undefined'
 
@@ -344,12 +345,14 @@ export function usePostEditorVoice(options: UsePostEditorVoiceOptions = {}) {
 
     // 初始化时从 localStorage 读取模式，并检查云端配置
     if (import.meta.client) {
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
         hasRecordingSupport.value = navigator.mediaDevices
             && typeof navigator.mediaDevices.getUserMedia === 'function'
             && typeof MediaRecorder !== 'undefined'
 
         const savedMode = localStorage.getItem('momei_voice_mode') as VoiceTranscriptionMode
         const validModes: VoiceTranscriptionMode[] = ['web-speech', 'cloud-batch', 'cloud-stream']
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
         if (savedMode && validModes.includes(savedMode)) {
             mode.value = savedMode
         }

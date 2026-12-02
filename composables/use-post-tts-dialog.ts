@@ -131,7 +131,7 @@ export function usePostTtsDialog(options: {
             const response = await $appFetch<ApiResponse<TTSConfigResponse>>('/api/ai/tts/config')
             const data = response.data
             availableProviders.value = data.availableProviders
-            providerModes.value = data.providerModes || {}
+            providerModes.value = data.providerModes
             if (!config.value.provider) {
                 config.value.provider = data.defaultProvider
             }

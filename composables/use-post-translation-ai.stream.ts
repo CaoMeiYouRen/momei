@@ -185,7 +185,7 @@ export async function readTranslationStream(
     const decoder = new TextDecoder()
     let buffer = ''
 
-    while (true) {
+    for (;;) {
         const { value, done } = await reader.read()
         buffer += decoder.decode(value || new Uint8Array(), { stream: !done })
 

@@ -211,7 +211,7 @@ export function usePostEditorAI(
                     language: post.value.language,
                 },
             })
-            titleSuggestions.value = data || []
+            titleSuggestions.value = data
             if (titleSuggestions.value.length > 0) {
                 titleOp.value?.show?.(event as Event, currentTarget)
             }
@@ -639,7 +639,7 @@ export function usePostEditorAI(
                 },
             })
 
-            reviewSuggestions.value = data || []
+            reviewSuggestions.value = data
             lastReviewHash.value = currentHash
             lastReviewCompleted.value = true
             lastReviewAt.value = Date.now()
@@ -720,7 +720,7 @@ export function usePostEditorAI(
                 },
             })
 
-            perspectiveResults.value = data || []
+            perspectiveResults.value = data
             lastPerspectiveHash.value = currentHash
             lastPerspectiveCompleted.value = true
             consolidatedFailedSections.value = consolidatedFailedSections.value.filter((section) => section !== 'perspective')
@@ -820,7 +820,7 @@ export function usePostEditorAI(
 
         if (needReview) {
             if (reviewResult.status === 'fulfilled' && reviewResult.value) {
-                reviewSuggestions.value = reviewResult.value.data || []
+                reviewSuggestions.value = reviewResult.value.data
                 lastReviewHash.value = reviewHash
                 lastReviewCompleted.value = true
                 lastReviewAt.value = Date.now()
@@ -833,7 +833,7 @@ export function usePostEditorAI(
 
         if (needPerspective) {
             if (perspectiveResult.status === 'fulfilled' && perspectiveResult.value) {
-                perspectiveResults.value = perspectiveResult.value.data || []
+                perspectiveResults.value = perspectiveResult.value.data
                 lastPerspectiveHash.value = perspectiveHash
                 lastPerspectiveCompleted.value = true
             } else {

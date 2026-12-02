@@ -327,7 +327,7 @@ export async function pollTranslationTaskStatus(options: {
     translationProgress: Ref<PostTranslationProgress>
     t: Composer['t']
 }) {
-    while (true) {
+    for (;;) {
         const response = await $fetch<ApiResponse<{
             status: 'pending' | 'processing' | 'completed' | 'failed'
             progress: number
@@ -633,5 +633,5 @@ export async function requestTranslatedTaxonomyNames(names: string[], targetLang
         },
     })
 
-    return response.data || []
+    return response.data
 }

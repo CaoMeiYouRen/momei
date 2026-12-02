@@ -136,7 +136,7 @@ export function usePostEditorPage() {
     const md = ref<MarkdownEditorExpose | null>(null)
     const headerRef = ref<HeaderExpose | null>(null)
 
-    const localeItems = computed(() => (locales.value || []) as LocaleOption[])
+    const localeItems = computed(() => locales.value as LocaleOption[])
     const languageOptions = computed(() =>
         localeItems.value.map((item) => ({
             label: t(`common.languages.${item.code}`),
@@ -273,6 +273,7 @@ export function usePostEditorPage() {
                 query: { limit: 100, language, aggregate: true },
             })
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (response.data) {
                 categories.value = buildPreferredTaxonomyOptions(response.data.items, {
                     contentLanguage: language,
@@ -290,6 +291,7 @@ export function usePostEditorPage() {
                 query: { limit: 100, language },
             })
 
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
             if (response.data) {
                 tagEntities.value = response.data.items
                 allTags.value = response.data.items.map((tag) => tag.name)
@@ -403,7 +405,7 @@ export function usePostEditorPage() {
                 publishedAt: post.value.publishedAt,
                 criteria: {
                     categoryIds: post.value.categoryId ? [post.value.categoryId] : [],
-                    tagIds: post.value.tags || [],
+                    tagIds: post.value.tags,
                 },
             })
             return
@@ -542,6 +544,7 @@ export function usePostEditorPage() {
             }
 
             if (
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
                 previousQuery
                 && areRouteQueryValuesEqual(nextQuery.language, previousQuery.language)
                 && areRouteQueryValuesEqual(nextQuery.sourceId, previousQuery.sourceId)

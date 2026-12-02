@@ -142,6 +142,7 @@ export function hasUnsavedNewDraftContent(post: PostEditorData): boolean {
         post.categoryId,
         post.publishedAt,
         post.isPinned,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
         post.visibility !== undefined && post.visibility !== PostVisibility.PUBLIC,
         post.tags,
         post.metadata,
@@ -224,7 +225,7 @@ async function searchTranslationPosts(context: TranslationActionContext, event: 
 }
 
 async function syncTranslations(context: TranslationActionContext, translationId: string) {
-    if (!translationId?.trim()) {
+    if (!translationId.trim()) {
         context.translations.value = []
         return
     }
@@ -487,7 +488,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
                 return
             }
 
-            if (!tag.name?.trim()) {
+            if (!tag.name.trim()) {
                 return
             }
 
@@ -523,11 +524,11 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
 
     const hasSelectedScopesContent = (scopes: TranslationScopeField[]) => scopes.some((scope) => {
         if (scope === 'title') {
-            return Boolean(options.post.value.title?.trim())
+            return Boolean(options.post.value.title.trim())
         }
 
         if (scope === 'content') {
-            return Boolean(options.post.value.content?.trim())
+            return Boolean(options.post.value.content.trim())
         }
 
         if (scope === 'summary') {
@@ -546,7 +547,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
             return Boolean(getAudioState(options.post.value as PostEditorData & LegacyAudioCompat).metadataAudio?.url)
         }
 
-        return (options.post.value.tags?.length || 0) > 0
+        return options.post.value.tags.length > 0
     })
 
     const confirmTranslationOverwrite = async (
@@ -638,6 +639,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
         }
 
         const source = await fetchSourcePostDetail(payload.sourcePostId)
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
         if (!source) {
             return
         }
@@ -663,6 +665,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
             targetLanguage: payload.targetLanguage,
             scopes: payload.scopes,
             auxiliaryFieldExecutor: async (field) => {
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
                 if (field !== 'tags' || !payload.scopes.includes('tags')) {
                     return
                 }
