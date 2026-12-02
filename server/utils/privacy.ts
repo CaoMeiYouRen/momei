@@ -129,7 +129,7 @@ function stringifyLogValue(value: unknown): string {
         return String(value)
     }
     try {
-        return JSON.stringify(value) ?? ''
+        return JSON.stringify(value)
     } catch {
         return ''
     }

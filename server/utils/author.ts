@@ -24,7 +24,7 @@ export async function processAuthorPrivacy<T>(author: T, isAdmin: boolean, email
             ...record,
             [hashField]: await sha256(typeof record[emailField] === 'string'
                 ? record[emailField]
-                : JSON.stringify(record[emailField]) ?? ''),
+                : JSON.stringify(record[emailField])),
         }
 
         // 非管理员隐藏 Email 原文
@@ -53,7 +53,7 @@ export async function processAuthorsPrivacy<T>(
     emailField = 'email',
     hashField = 'emailHash',
 ): Promise<T[]> {
-    if (!items || items.length === 0) {
+    if (items.length === 0) {
         return items
     }
 

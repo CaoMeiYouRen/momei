@@ -81,7 +81,7 @@ export async function userToActor(user: User, siteUrl: string): Promise<Activity
  */
 export function postToNote(post: Post, siteUrl: string): ActivityPubNote {
     const author = post.author
-    const tags = post.tags || []
+    const tags = post.tags
 
     const authorUrl = `${siteUrl}/fed/actor/${author.username}`
     const postUrl = `${siteUrl}/posts/${post.slug}`

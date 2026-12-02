@@ -41,7 +41,7 @@ export class EmailI18nManager {
             return cached
         }
 
-        const config = EMAIL_SUPPORTED_LOCALES[locale]
+        const config = EMAIL_SUPPORTED_LOCALES[locale] as EmailLocaleConfig | undefined
         if (!config) {
             logger.warn(`Email locale '${locale}' not found, using default '${this.defaultLocale}'`)
             return EMAIL_SUPPORTED_LOCALES[this.defaultLocale]
@@ -63,8 +63,8 @@ export class EmailI18nManager {
     ): EmailLocaleConfig[T] | null {
         const resolvedLocale = resolveEmailLocale(locale || getLocale())
         const config = this.loadLocale(resolvedLocale)
-        const result = config[emailType]
-        return result ? (result) : null
+        const result = config[emailType] as EmailLocaleConfig[T] | undefined
+        return result ?? null
     }
 
     /**

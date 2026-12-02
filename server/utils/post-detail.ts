@@ -62,10 +62,10 @@ function mapRelatedItem(post: Post): PostRelatedItem {
         title: post.title,
         summary: post.summary,
         coverImage: post.coverImage,
-        publishedAt: post.publishedAt ?? post.createdAt ?? null,
+        publishedAt: post.publishedAt ?? post.createdAt,
         language: post.language,
         category: mapRelatedTaxonomyItem(post.category),
-        tags: post.tags?.map((tag) => mapRelatedTaxonomyItem(tag)).filter((tag): tag is PostRelatedTaxonomyItem => Boolean(tag)) || [],
+        tags: post.tags.map((tag) => mapRelatedTaxonomyItem(tag)).filter((tag): tag is PostRelatedTaxonomyItem => Boolean(tag)),
     }
 }
 
@@ -75,7 +75,7 @@ function getCategoryClusterKey(post: Pick<Post, 'category'>) {
 
 function getTagClusterKeys(post: Pick<Post, 'tags'>) {
     return new Set(
-        (post.tags || [])
+        post.tags
             .map((tag) => resolveTranslationClusterId(tag.translationId, tag.slug, tag.id))
             .filter((clusterId): clusterId is string => Boolean(clusterId)),
     )
@@ -119,7 +119,7 @@ function mapNavigationItem(post: Post | null): PostNavigationItem | null {
         title: post.title,
         summary: post.summary,
         coverImage: post.coverImage,
-        publishedAt: post.publishedAt ?? post.createdAt ?? null,
+        publishedAt: post.publishedAt ?? post.createdAt,
         language: post.language,
     }
 }
@@ -169,13 +169,6 @@ export async function getAdjacentPublicPosts(postRepo: Repository<Post>, current
     nextPost: PostNavigationItem | null
 }> {
     const currentTimeline = currentPost.publishedAt ?? currentPost.createdAt
-
-    if (!currentTimeline) {
-        return {
-            previousPost: null,
-            nextPost: null,
-        }
-    }
 
     const timelineColumn = 'COALESCE(post.publishedAt, post.createdAt)'
 

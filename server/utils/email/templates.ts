@@ -248,7 +248,7 @@ export class EmailTemplateEngine {
                 }),
             )
 
-            if (errors && errors.length > 0) {
+            if (errors.length > 0) {
                 logger.email.templateError({
                     templateName,
                     error: `MJML compilation warnings: ${errors.map((e) => e.message).join(', ')}`,

@@ -81,8 +81,9 @@ export async function seedTestData(ds: DataSource) {
                     }),
                 })
 
-                if (response?.user) {
-                    await userRepo.update(response.user.id, {
+                const payload = response as { user?: { id: string } } | null
+                if (payload?.user) {
+                    await userRepo.update(payload.user.id, {
                         role: 'admin',
                         emailVerified: true,
                     })

@@ -80,7 +80,7 @@ export async function generateFeed(event: H3Event, options: FeedOptions = {}) {
     }).addSelect(['post.content'])
 
     // 应用统一的文章可见性过滤逻辑 (Mode: feed)
-    await applyPostVisibilityFilter(queryBuilder, event.context?.user, 'feed')
+    await applyPostVisibilityFilter(queryBuilder, event.context.user, 'feed')
 
     queryBuilder.andWhere('post.language = :language', { language })
 
@@ -148,7 +148,7 @@ export async function generateFeed(event: H3Event, options: FeedOptions = {}) {
     })
 
     feedPosts.forEach((post: Post) => {
-        const itemDate = post.publishedAt || post.createdAt || new Date()
+        const itemDate = post.publishedAt || post.createdAt
         let content = md.render(post.content)
 
         const legacy = getLegacyAudio(post)

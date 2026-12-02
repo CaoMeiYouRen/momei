@@ -181,6 +181,7 @@ export async function checkPostAccess(
                     data: filterSensitivePostData(post),
                 }
             }
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 关联用户可能在请求处理期间被删除
             const uid = user?.id
             const isSub = uid ? await isUserSubscriber(uid) : false
             if (!isSub) {

@@ -101,13 +101,9 @@ async function getTransporter() {
         transporterVerified = false
     }
 
-    if (!transporterVerified && cachedTransporter) {
+    if (!transporterVerified) {
         try {
-            const verified = await cachedTransporter.verify()
-            if (!verified) {
-                emailLogger.error('Email transporter verification failed')
-                throw new Error('Email transporter configuration is invalid')
-            }
+            await cachedTransporter.verify()
             transporterVerified = true
         } catch (error) {
             emailLogger.error('Email transporter verification error', error)
@@ -167,13 +163,6 @@ export async function sendEmail(options: EmailOptions) {
 
         const transporter = await getTransporter()
 
-        if (!transporter) {
-            emailLogger.warn('Email configuration is missing. Skipping email sending.', {
-                to: options.to,
-                subject: options.subject,
-            })
-            return { messageId: 'skipped-no-config' }
-        }
 
         const mailOptions = {
             from: options.from || EMAIL_FROM,
