@@ -17,7 +17,7 @@ function toCard(post: Post): KanbanCard {
         title: post.title,
         summary: post.summary || null,
         status: post.status,
-        updatedAt: post.updatedAt ? (post.updatedAt).toISOString() : null,
+        updatedAt: post.updatedAt.toISOString(),
         language: post.language,
         categoryName: post.category?.name || null,
         // metadata 为 JSON 列，历史 / 导入数据可能不是契约值；用 || 兜底归一，避免卡片从看板三列同时消失

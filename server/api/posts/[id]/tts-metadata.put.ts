@@ -265,7 +265,7 @@ export default defineEventHandler(async (event) => {
 
     if (existingTask) {
         const completedAt = new Date()
-        const startedAt = existingTask.startedAt ?? existingTask.createdAt ?? null
+        const startedAt = existingTask.startedAt ?? existingTask.createdAt
 
         existingTask.category = taskCategory
         existingTask.type = taskType
@@ -291,9 +291,7 @@ export default defineEventHandler(async (event) => {
         existingTask.failureStage = failureStage
         existingTask.usageSnapshot = serializeUsageSnapshot(usageSnapshot)
         existingTask.completedAt = completedAt
-        existingTask.durationMs = startedAt
-            ? Math.max(0, completedAt.getTime() - startedAt.getTime())
-            : existingTask.durationMs
+        existingTask.durationMs = Math.max(0, completedAt.getTime() - startedAt.getTime())
 
         await taskRepo.save(existingTask)
 

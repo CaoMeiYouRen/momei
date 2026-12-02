@@ -13,6 +13,7 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 400, statusMessage: 'Post ID required' })
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
     const session = event.context?.auth
 
     const post = await dataSource.getRepository(Post).findOne({
@@ -52,7 +53,9 @@ export default defineEventHandler(async (event) => {
 
     const comments = await commentService.getCommentsByPostId(postId, {
         isAdmin: isUserAdmin,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
         viewerEmail: (session?.user?.email || guestEmail) ?? undefined,
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
         viewerId: session?.user?.id,
     })
 

@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
 
     // 仅在状态发生改变时校验转换逻辑
     if (currentStatus !== targetStatus && !isAdmin) {
-        const allowedTransitions = POST_STATUS_TRANSITIONS[currentStatus] || []
+        const allowedTransitions = POST_STATUS_TRANSITIONS[currentStatus]
         if (!allowedTransitions.includes(targetStatus)) {
             throw createError({
                 statusCode: 400,

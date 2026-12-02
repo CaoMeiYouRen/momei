@@ -20,6 +20,7 @@ const postIdParamSchema = z.object({
 export default defineEventHandler(async (event) => {
     const { postId } = postIdParamSchema.parse({ postId: getRouterParam(event, 'id') })
     const body = await readValidatedBody(event, (value) => commentBodySchema.parse(value))
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
     const session = event.context?.auth
 
     const post = await dataSource.getRepository(Post).findOne({

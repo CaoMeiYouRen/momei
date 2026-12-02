@@ -86,7 +86,9 @@ export default defineEventHandler(async (event) => {
         const postsPerPage = await getSetting(SettingKey.POSTS_PER_PAGE, '10')
         return postQuerySchema.parse(applyDefaultPaginationLimit(normalizedQuery, postsPerPage))
     })
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
     const user = event.context?.user
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
     const isSharedPublicResponse = query.scope === 'public' && !event.context?.auth?.user && !user
     const publicCacheKey = buildPostsPublicListCacheKey(query)
 
@@ -103,7 +105,9 @@ export default defineEventHandler(async (event) => {
         isSharedPublicResponse,
         loader: async () => {
             // requireAdminOrAuthor ensures user exists for manage scope
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
             const currentUserId = event.context?.user?.id
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
             const currentUserRole = event.context?.user?.role
 
             // 如果数据库未初始化，返回空列表
