@@ -98,7 +98,9 @@ export const PRESETS: Record<ThemePresetKey, ThemePresetDefinition> = {
 /** 解析持久化的 preset 值；非法 / 已下线的值统一回退到 default，避免整站样式计算抛错。 */
 export function resolveThemePresetDefinition(preset: string | null | undefined): ThemePresetDefinition {
     const presetKey = (preset || 'default') as ThemePresetKey
-    return (PRESETS as Record<string, ThemePresetDefinition | undefined>)[presetKey] ?? PRESETS.default
+    return Object.hasOwn(PRESETS, presetKey)
+        ? PRESETS[presetKey]
+        : PRESETS.default
 }
 
 export const useTheme = () => {

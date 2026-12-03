@@ -68,6 +68,7 @@ export function summarizeHits(results, projectRoot = process.cwd()) {
             hits.push({
                 column: message.column,
                 line: message.line,
+                message: message.message,
                 path: relativePath,
             })
         }
@@ -99,7 +100,7 @@ export async function main(argv = process.argv) {
 
     console.warn(`[unnecessary-condition] ${hits.length} 命中（规则在主配置为 [0]，故 lint 不会提示）：`)
     for (const hit of hits) {
-        console.warn(`- ${hit.path}:${hit.line}:${hit.column}`)
+        console.warn(`- ${hit.path}:${hit.line}:${hit.column} ${hit.message ?? ''}`)
     }
 
     if (resolveExitCode(args.mode, hits.length) !== 0) {

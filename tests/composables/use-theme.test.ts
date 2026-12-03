@@ -13,3 +13,10 @@ describe('resolveThemePresetDefinition', () => {
         expect(resolveThemePresetDefinition('unknown-preset')).toBe(PRESETS.default)
     })
 })
+
+describe('resolveThemePresetDefinition prototype keys', () => {
+    it('falls back for inherited object keys', () => {
+        expect(resolveThemePresetDefinition('constructor')).toBe(PRESETS.default)
+        expect(resolveThemePresetDefinition('toString')).toBe(PRESETS.default)
+    })
+})

@@ -13,7 +13,7 @@ import {
  * 解析主题预设 key，非法值回退到 'default'
  */
 export function resolveThemePresetKey(preset: string | null | undefined): ThemePresetKey {
-    return preset && preset in PRESETS ? preset as ThemePresetKey : 'default'
+    return preset && Object.hasOwn(PRESETS, preset) ? preset as ThemePresetKey : 'default'
 }
 
 /**

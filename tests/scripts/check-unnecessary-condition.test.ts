@@ -27,6 +27,20 @@ describe('check-unnecessary-condition', () => {
         expect(hits).toEqual([{ column: 2, line: 9, path: 'server/api/x.ts' }])
     })
 
+    it('把未使用的 disable 指令计入命中', () => {
+        const hits = summarizeHits([
+            result('/repo/server/utils/a.ts', [{
+                ruleId: null as unknown as string,
+                line: 7,
+                column: 1,
+                message: 'Unused eslint-disable directive (no problems were reported from \'@typescript-eslint/no-unnecessary-condition\').',
+            } as never]),
+        ], '/repo')
+
+        expect(hits).toHaveLength(1)
+        expect(hits[0]?.line).toBe(7)
+    })
+
     it('退出码只由 mode 与命中数决定', () => {
         expect(resolveExitCode('error', 0)).toBe(0)
         expect(resolveExitCode('error', 3)).toBe(1)
