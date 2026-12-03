@@ -28,13 +28,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十至第八十九阶段共 20 个近线归档块（约 `483` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十至第九十阶段共 21 个近线归档块（约 `495` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 14 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段与第六十九阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第九十阶段：质量、依赖与编辑器三线推进（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第九十阶段 · 2026-12-02 ~ 2026-12-03
+-   **大条目清单与状态**: 1. 门禁噪声与回归记录判据收敛（2/2，[x]）；2. 依赖窗口：nuxt 4.7 与 open PR 收口（0/2，[已阻塞]，构建内存回归按 kill-switch 回退，不阻塞本阶段归档，后续跟踪见 backlog #10）；3. 覆盖率第二十九批跨 90%（2/2，[x]）；4. 静态规则债第九批 `no-unnecessary-condition`（2/2，[x]）；5. caomei-ui 富文本替换期 1（2/2，[x]）
+-   **提交清单**: `c6a51761`（立项）；`3ef0ac4f` / `093cbdfd`（90.1）；`b4dec390` / `bb63ba62` / `0e8aabbc`（90.2 阻塞回退）；`5c84e43c` / `7929b7fc` / `5e95e52b` / `ae75d540`（90.3）；`5966be43`……`ee1f7150`（90.4，19 批）；`590e6ac9`……`592fd8d5`（90.5，含 11 项 CI 视觉基线与 parity 刷新）
+-   **质量门结果**: `pnpm lint` / `typecheck` 0 error；90.3.1 出口同源 **90.33%**（36,701 / 40,629，+322，689 文件 / 6,601 例）；阶段收口同源 **90.29%**（36,617 / 40,553，690 文件 / 6,605 例，因移除 mavon 覆盖行回落 0.04pp）；`pnpm build` EXIT 0；`test:perf:budget:strict` Pass（`coreEntryJs` 287.17 / 310KB、`keyCss` 10.91 / 14KB）；`governance:check:unnecessary-condition` 0 命中（负向 1 → EXIT 1）；CI `Test` `47053013019` 全绿（Visual / parity / E2E / Coverage）；docs 六项机检全绿
+-   **Review Gate 结论与轮次**: 90.1 R1 Reject → R2 Reject → R3 Pass；90.3 R1 Pass；90.4 R1 Reject → R2 Pass；90.5 R1 Reject → R2 Reject → R3 Pass（以「进行中」提交后补齐基线）；归档文档 R1 Reject → R2 Pass；阶段收口由 CI 全绿与本地门禁覆盖
+-   **未覆盖边界**: ① `no-unnecessary-condition` 仅覆盖 typed 五目录；② nuxt 4.7 构建内存回归（峰值 14.3GB）未解决，PR #1118 / #1136 未处置；③ 编辑器原生 HTML 预览关闭、KaTeX/Mermaid 走 CDN；④ 图表 POC（backlog #12 期 2）未启动
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-90.md)
 
 ## 第八十九阶段：质量、门禁与性能三线推进（已审计归档）
 

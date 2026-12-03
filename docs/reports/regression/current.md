@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-03 -->
+## 2026-12-03 第九十阶段收口（人工回填）
+
+- 执行入口: `pnpm lint` / `pnpm typecheck` / 干净全量 `pnpm exec vitest run --coverage --maxWorkers=2` / `pnpm build` / `test:perf:budget:strict` / `governance:check:unnecessary-condition` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `47053013019`
+- 证据 artifact: CI run `47053013019`（Visual Regression / parity / E2E / Coverage 全绿）、本地 lint/typecheck/coverage/build/perf 日志与会话内 Review Gate 轮次
+- 结果摘要: **Pass**。lint / typecheck 0 error；全量 690 文件 / 6,605 例通过（+1 跳过）；收口同源 statements **90.29%**（36,617 / 40,553，90.3.1 出口为 90.33% / +322，期末因移除 mavon 覆盖行回落 0.04pp，仍高于 90.0 硬门槛）；`pnpm build` EXIT 0；`test:perf:budget:strict` Pass（`coreEntryJs` 287.17 / 310KB、`keyCss` 10.91 / 14KB）；`governance:check:unnecessary-condition` 0 命中；新增编辑器视觉基线 11 项与 parity 参考态按 CI 刷新
+- 回归窗口: 本条写入前已把最旧 2026-11-25 第八十四阶段窗口迁入 `archive/2026-11-25-phase84-close.md`，维持 8 条上限
+- Review Gate: 90.1 R3 Pass / 90.3 R1 Pass / 90.4 R2 Pass / 90.5 R3 Pass；归档文档 R1 Reject → R2 Pass；阶段收口以 CI 全绿与本地门禁为裁决
+- 未覆盖边界: `no-unnecessary-condition` 仅 typed 五目录；nuxt 4.7 构建内存回归未解决（90.2 阻塞）；编辑器原生 HTML / KaTeX CDN 能力偏差；图表 POC 未启动
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-03 -->
+
 <!-- regression-window:start:periodic-regression:pre-release:2026-12-02 -->
 ## 2026-12-02 发版前周期性回归（人工回填，修正自动回填）
 
@@ -98,15 +110,4 @@
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-26 -->
 
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-25 -->
-## 2026-11-25 第八十四阶段收口（人工回填）
-
-- 执行入口: 分项执行 `pnpm lint` / `typecheck` / `lint:css` / `lint-md` / `test:visual` / `test:visual:parity` / 干净全量 `vitest run --coverage`（清缓存 + `--fsModuleCache=false`）与全部 `docs:check:*`
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-24-phase84-item{1,2,3,4,5,6}-*.md`、`../../../artifacts/coverage/2026-11-24-phase84-item4/`、`../../../artifacts/governance/eslint-rules-inventory-84-final.json`
-- 结果摘要: **Pass**。lint 0 error / typecheck EXIT 0 / lint:css 0 error / lint-md 通过；干净全量 coverage EXIT 0（649 文件 / 6,177 tests / 1 skipped），statements **87.92%**（34,929 / 39,726，较 87.58% +0.34pp）；`test:visual` 32/32、parity 本机 82/83（`user-settings-dark` 3,199px / 0.247% 既有头像数据态，CI 裁决）；duplicate-code 0.31% strict Pass；inventory `no-unsafe-argument` 0 命中 / 0 warning / 0 豁免 / effectiveSeverity 2；字号 inventory `scale 0` / token 274（59.96%）；docs 门禁 line-count / planning-docs / links / i18n / markers / source-of-truth 全部通过
-- 回归窗口: 7 个活动窗口 / 8 条记录（2026-11-18 ~ 2026-11-25），归档判定=窗口健康。
-- Review Gate: `Pass`（84.1 / 84.2 / 84.3 / 84.4 / 84.5 / 84.6 各自 Gate 见 todo-archive；归档文档本轮 Gate Pass）。
-- 未覆盖边界: i18n ALS 真正修复转 backlog #5；`login`/`register` 认证页骨架、CLI parser 契约统一待下一批；本机 vitest `virtual:intlify-i18n` 缓存污染需清缓存或依赖 CI；typed `no-unsafe-argument` 不覆盖 `.vue`。
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-25 -->
 
