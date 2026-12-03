@@ -3,7 +3,6 @@
         "admin": {
             "ad": {
                 "campaigns": {
-                    "clicks": "點擊次數",
                     "empty": "目前尚無廣告活動",
                     "end_date": "結束日期",
                     "impressions": "展示次數",

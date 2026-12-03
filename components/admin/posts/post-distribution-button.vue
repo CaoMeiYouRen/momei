@@ -229,7 +229,7 @@
                     <section class="post-distribution-dialog__channel-card">
                         <div class="post-distribution-dialog__channel-header">
                             <div>
-                                <h4>{{ $t('pages.admin.posts.distribution.channels.hexo_repository_sync') }}</h4>
+                                <h4>{{ $t('common.hexo_repository_sync') }}</h4>
                                 <small>{{ renderHexoRepositorySyncMessage(summary.channels.hexoRepositorySync) }}</small>
                             </div>
                             <CaomeiTag :tone="severityToTone(renderStatusSeverity(summary.channels.hexoRepositorySync.status))">

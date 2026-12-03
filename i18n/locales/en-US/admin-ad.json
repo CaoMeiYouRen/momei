@@ -3,7 +3,6 @@
         "admin": {
             "ad": {
                 "campaigns": {
-                    "clicks": "Clicks",
                     "empty": "No ad campaigns found",
                     "end_date": "End Date",
                     "impressions": "Impressions",

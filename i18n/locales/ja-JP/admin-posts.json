@@ -185,7 +185,6 @@
                         "update": "内容更新"
                     },
                     "channels": {
-                        "hexo_repository_sync": "リモートリポジトリ同期",
                         "memos": "Memos",
                         "wechatsync": "WechatSync"
                     },
@@ -303,7 +302,6 @@
                     "probe_metadata_success": "音声メタデータを更新しました",
                     "size": "音声サイズ"
                 },
-                "podcast_column": "ポッドキャスト",
                 "publish_confirm_message": "この文章を公開してもよろしいですか？公開後は訪問者が閲覧できます。",
                 "publish_confirm_title": "記事公開の確認",
                 "push_criteria_hint": "システムは、この記事のカテゴリまたはタグを購読しているユーザーを自動的に照合します。",

@@ -2,7 +2,6 @@
     "pages": {
         "admin": {
             "external_links": {
-                "clicks": "クリック数",
                 "empty": "外部リンクはまだありません",
                 "messages": {
                     "copy_success": "リンクをクリップボードにコピーしました",

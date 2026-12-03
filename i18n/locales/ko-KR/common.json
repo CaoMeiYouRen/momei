@@ -195,7 +195,11 @@
         "email_required": "이메일을 입력해 주세요",
         "password": "비밀번호",
         "password_required": "비밀번호를 입력해 주세요",
-        "reset_password": "비밀번호 재설정"
+        "reset_password": "비밀번호 재설정",
+        "clicks": "클릭 수",
+        "hexo_repository_sync": "원격 저장소 동기화",
+        "browser_notification": "브라우저 알림",
+        "email_address": "이메일 주소"
     },
     "error": {
         "unauthorized": "인증되지 않았습니다. 먼저 로그인해 주세요",

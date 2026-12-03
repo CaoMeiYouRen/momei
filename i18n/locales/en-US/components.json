@@ -126,7 +126,6 @@
     "submit": "Post Comment",
     "nickname": "Nickname",
     "nickname_placeholder": "How should we call you?",
-    "email": "Email Address",
     "email_placeholder": "For avatar & notifications (Will not be public)",
     "website": "Website",
     "website_placeholder": "https://...",

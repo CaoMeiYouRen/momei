@@ -185,7 +185,6 @@
                         "update": "更新內容"
                     },
                     "channels": {
-                        "hexo_repository_sync": "遠端倉庫同步",
                         "memos": "Memos",
                         "wechatsync": "WechatSync"
                     },
@@ -303,7 +302,6 @@
                     "probe_metadata_success": "音訊中繼資料已更新",
                     "size": "音訊大小"
                 },
-                "podcast_column": "播客",
                 "publish_confirm_message": "您確定要發佈這篇文章嗎？發佈後訪客即可查看。",
                 "publish_confirm_title": "確認發佈文章",
                 "push_criteria_hint": "系統將自動比對已訂閱本文所屬分類或標籤的使用者。",

@@ -600,7 +600,7 @@ const linkColumns = computed<DataTableColumn<FriendLinkItem>[]>(() => [
     { key: 'status', header: tt('pages.admin.friend_links.link_status') },
     { key: 'healthStatus', header: tt('pages.admin.friend_links.health_status') },
     { key: 'isFeatured', header: tt('pages.admin.friend_links.featured') },
-    { key: 'isPinned', header: tt('pages.admin.friend_links.pinned') },
+    { key: 'isPinned', header: tt('common.pinned') },
     { key: 'sortOrder', header: tt('pages.admin.friend_links.sort_order') },
     { key: 'lastCheckedAt', header: tt('pages.admin.friend_links.last_checked_at') },
     { key: 'actions', header: tt('common.actions') },

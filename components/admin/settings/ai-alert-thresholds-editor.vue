@@ -202,7 +202,7 @@ const alertCategoryOptions = computed(() => [
     { label: t('pages.admin.settings.system.ai_editor.scope_image'), value: 'image' },
     { label: t('pages.admin.settings.system.ai_editor.scope_asr'), value: 'asr' },
     { label: t('pages.admin.settings.system.ai_editor.scope_tts'), value: 'tts' },
-    { label: t('pages.admin.settings.system.ai_editor.scope_podcast'), value: 'podcast' },
+    { label: t('common.podcast'), value: 'podcast' },
 ])
 
 function createDefaultAlertThresholdForm(): AlertThresholdFormState {

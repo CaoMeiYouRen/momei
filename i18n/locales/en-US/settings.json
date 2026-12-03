@@ -70,7 +70,6 @@
                     "security": "Deliver login security and other high-priority security events by email."
                 },
                 "browser": {
-                    "title": "Browser Notifications",
                     "description": "Browser delivery preferences stay enabled by default. Even if permission has not been granted yet, you can save the policy first and authorize the browser later."
                 },
                 "browser_status": "Browser Notification Status",

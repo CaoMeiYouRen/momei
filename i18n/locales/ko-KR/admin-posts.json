@@ -185,7 +185,6 @@
                         "update": "업데이트"
                     },
                     "channels": {
-                        "hexo_repository_sync": "원격 저장소 동기화",
                         "memos": "Memos",
                         "wechatsync": "WechatSync"
                     },
@@ -303,7 +302,6 @@
                     "probe_metadata_success": "오디오 메타데이터가 업데이트되었습니다",
                     "size": "크기"
                 },
-                "podcast_column": "팟캐스트",
                 "publish_confirm_message": "이 게시글을 발행하시겠습니까? 발행 즉시 방문자에게 표시됩니다.",
                 "publish_confirm_title": "게시글 발행 확인",
                 "push_criteria_hint": "시스템이 이 게시글의 카테고리와 태그를 기준으로 관련 구독자를 자동으로 매칭합니다.",

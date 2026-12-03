@@ -235,7 +235,7 @@ const columns = computed<DataTableColumn<AdCampaign>[]>(() => [
     { key: 'startDate', header: t('pages.admin.ad.campaigns.start_date') },
     { key: 'endDate', header: t('pages.admin.ad.campaigns.end_date') },
     { key: 'impressions', header: t('pages.admin.ad.campaigns.impressions'), sortable: true },
-    { key: 'clicks', header: t('pages.admin.ad.campaigns.clicks'), sortable: true },
+    { key: 'clicks', header: t('common.clicks'), sortable: true },
     { key: 'revenue', header: t('pages.admin.ad.campaigns.revenue') },
     {
         key: 'actions',

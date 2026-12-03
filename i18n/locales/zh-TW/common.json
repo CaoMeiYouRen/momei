@@ -195,7 +195,11 @@
         "email_required": "請輸入電子郵件",
         "password": "密碼",
         "password_required": "請輸入密碼",
-        "reset_password": "重設密碼"
+        "reset_password": "重設密碼",
+        "clicks": "點擊次數",
+        "hexo_repository_sync": "遠端倉庫同步",
+        "browser_notification": "瀏覽器通知",
+        "email_address": "電子郵件"
     },
     "error": {
         "unauthorized": "未授權，請先登入",

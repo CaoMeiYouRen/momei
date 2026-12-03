@@ -441,7 +441,7 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
         },
         {
             key: 'audioUrl',
-            header: t('pages.admin.posts.podcast_column'),
+            header: t('common.podcast'),
             headerStyle: { minWidth: '14rem' },
             headerClass: 'text-center',
             bodyClass: 'text-center',

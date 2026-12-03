@@ -128,7 +128,6 @@
                         "scope_all": "全部任务",
                         "scope_asr": "语音识别",
                         "scope_image": "图像",
-                        "scope_podcast": "播客",
                         "scope_text": "文本",
                         "scope_tts": "文本转语音",
                         "subject_type": "主体类型",
@@ -451,12 +450,10 @@
                     },
                     "hexo_sync": {
                         "providers": {
-                            "gitee": "Gitee",
-                            "github": "GitHub"
+                            "gitee": "Gitee"
                         }
                     },
                     "notifications": {
-                        "browser": "浏览器通知",
                         "description": "设置管理员在特定站务事件发生时的接收偏好。及时的站务提醒有助于您快速响应用户互动与系统异常。",
                         "email": "邮件通知",
                         "event": "站务场景",
@@ -485,7 +482,6 @@
                         "external_feeds": "外部 RSS / RSSHub 聚合",
                         "footer": "页脚设置",
                         "friend_links": "友链设置",
-                        "hexo_repository_sync": "远程仓库同步",
                         "listmonk": "listmonk Newsletter 分发",
                         "live2d": "看板娘 (Live2D)",
                         "memos": "Memos 同步",

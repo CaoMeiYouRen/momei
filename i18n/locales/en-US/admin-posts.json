@@ -182,7 +182,6 @@
                         "update": "Update"
                     },
                     "channels": {
-                        "hexo_repository_sync": "Remote Repository Sync",
                         "memos": "Memos",
                         "wechatsync": "WechatSync"
                     },
@@ -303,7 +302,6 @@
                     "probe_metadata_success": "Audio metadata updated",
                     "size": "Audio Size"
                 },
-                "podcast_column": "Podcast",
                 "publish_confirm_message": "Are you sure you want to publish this post? Visitors will be able to view it after publishing.",
                 "publish_confirm_title": "Confirm Publish",
                 "push_criteria_hint": "The system will automatically match users who subscribe to this post's category or tags.",

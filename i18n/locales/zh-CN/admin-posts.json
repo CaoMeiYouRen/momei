@@ -185,7 +185,6 @@
                         "update": "更新内容"
                     },
                     "channels": {
-                        "hexo_repository_sync": "远程仓库同步",
                         "memos": "Memos",
                         "wechatsync": "WechatSync"
                     },
@@ -303,7 +302,6 @@
                     "probe_metadata_success": "音频元数据已更新",
                     "size": "音频大小"
                 },
-                "podcast_column": "播客",
                 "publish_confirm_message": "您确定要发布这篇文章吗？发布后访客即可查看。",
                 "publish_confirm_title": "确认发布文章",
                 "push_criteria_hint": "系统将自动匹配订阅了本文所属分类或标签的用户。",

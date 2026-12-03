@@ -211,7 +211,7 @@
                     </div>
                 </div>
                 <div class="stat-item">
-                    <label>{{ $t('pages.admin.external_links.clicks') }}</label>
+                    <label>{{ $t('common.clicks') }}</label>
                     <div class="stat-value">
                         {{ currentStats.clickCount }}
                     </div>
@@ -288,7 +288,7 @@ const columns = computed<DataTableColumn<any>[]>(() => [
     { key: 'shortCode', header: t('pages.admin.external_links.short_code') },
     { key: 'originalUrl', header: t('pages.admin.external_links.original_url') },
     { key: 'status', header: t('common.status_label') },
-    { key: 'clickCount', header: t('pages.admin.external_links.clicks'), sortable: true },
+    { key: 'clickCount', header: t('common.clicks'), sortable: true },
     { key: 'showRedirectPage', header: t('pages.admin.external_links.show_redirect') },
     {
         key: 'actions',

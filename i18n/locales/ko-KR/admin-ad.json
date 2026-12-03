@@ -3,7 +3,6 @@
         "admin": {
             "ad": {
                 "campaigns": {
-                    "clicks": "클릭 수",
                     "empty": "등록된 광고 캠페인이 없습니다",
                     "end_date": "종료일",
                     "impressions": "노출 수",

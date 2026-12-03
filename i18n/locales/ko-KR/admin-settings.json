@@ -128,7 +128,6 @@
                         "scope_all": "모든 작업",
                         "scope_asr": "ASR",
                         "scope_image": "이미지",
-                        "scope_podcast": "팟캐스트",
                         "scope_text": "텍스트",
                         "scope_tts": "TTS",
                         "subject_type": "대상 유형",
@@ -451,12 +450,10 @@
                     },
                     "hexo_sync": {
                         "providers": {
-                            "gitee": "Gitee",
-                            "github": "GitHub"
+                            "gitee": "Gitee"
                         }
                     },
                     "notifications": {
-                        "browser": "브라우저 알림",
                         "description": "특정 사이트 이벤트가 발생했을 때 관리자가 어떤 방식으로 알림을 받을지 설정합니다. 적시에 도착한 운영 알림은 사용자 상호작용과 시스템 이상에 빠르게 대응하는 데 도움이 됩니다.",
                         "email": "이메일 알림",
                         "event": "운영 시나리오",
@@ -485,7 +482,6 @@
                         "external_feeds": "외부 RSS / RSSHub 집계",
                         "footer": "푸터 설정",
                         "friend_links": "친구 링크 설정",
-                        "hexo_repository_sync": "원격 저장소 동기화",
                         "listmonk": "listmonk 뉴스레터 배포",
                         "live2d": "Live2D 위젯",
                         "memos": "Memos 동기화",

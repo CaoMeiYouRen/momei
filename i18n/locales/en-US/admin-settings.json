@@ -128,7 +128,6 @@
                         "scope_all": "All tasks",
                         "scope_asr": "Speech recognition",
                         "scope_image": "Images",
-                        "scope_podcast": "Podcast",
                         "scope_text": "Text",
                         "scope_tts": "Text to speech",
                         "subject_type": "Subject type",
@@ -451,12 +450,10 @@
                     },
                     "hexo_sync": {
                         "providers": {
-                            "gitee": "Gitee",
-                            "github": "GitHub"
+                            "gitee": "Gitee"
                         }
                     },
                     "notifications": {
-                        "browser": "Browser Notifications",
                         "description": "Configure administrator preferences for specific site events. Timely notifications help you respond quickly to user interactions and system anomalies.",
                         "email": "Email Notifications",
                         "event": "Site Event",
@@ -485,7 +482,6 @@
                         "external_feeds": "External RSS / RSSHub aggregation",
                         "footer": "Footer Settings",
                         "friend_links": "Friend Link Settings",
-                        "hexo_repository_sync": "Remote Repository Sync",
                         "listmonk": "listmonk Newsletter Distribution",
                         "live2d": "Board Mascot (Live2D)",
                         "memos": "Memos Sync",

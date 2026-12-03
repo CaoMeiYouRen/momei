@@ -195,7 +195,11 @@
         "email_required": "メールアドレスは必須です",
         "password": "パスワード",
         "password_required": "パスワードは必須です",
-        "reset_password": "パスワードを再設定"
+        "reset_password": "パスワードを再設定",
+        "clicks": "クリック数",
+        "hexo_repository_sync": "リモートリポジトリ同期",
+        "browser_notification": "ブラウザ通知",
+        "email_address": "メールアドレス"
     },
     "error": {
         "unauthorized": "未認証です。先にログインしてください",

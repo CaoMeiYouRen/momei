@@ -14,7 +14,6 @@
                 "markdown_help": "支持 Markdown 语法",
                 "name": "您的称呼",
                 "name_placeholder": "支持昵称",
-                "email": "电子邮箱",
                 "email_placeholder": "用于接收审核反馈",
                 "url": "个人站点",
                 "submit": "立即投稿",
@@ -63,7 +62,6 @@
             "404_desc": "很抱歉，您访问的页面不存在或已被移除。您可以尝试搜索其他内容或返回首页。"
         },
         "user_agreement": {
-            "title": "用户协议",
             "date_fallback": "未设置",
             "meta": {
                 "description": "查看墨梅博客的用户协议与站点使用条款，了解访问、注册与内容发布相关规则。"
@@ -315,7 +313,6 @@
                 "description": "增强包目前处于早期开发阶段。留下你的联系方式，我们会在开放时第一时间通知你，并邀请你参与内测。",
                 "name_label": "你的名字",
                 "name_placeholder": "请输入你的称呼",
-                "email_label": "电子邮箱",
                 "email_placeholder": "用于接收增强包上线通知",
                 "submit": "加入候补名单",
                 "success": "已成功加入候补名单！我们会在增强包开放时第一时间通知你。",

@@ -23,7 +23,7 @@ const {
 const translations: Record<string, string> = {
     'pages.admin.settings.system.sections.memos': 'Memos',
     'pages.admin.settings.system.sections.listmonk': 'listmonk',
-    'pages.admin.settings.system.sections.hexo_repository_sync': '远程仓库同步',
+    'common.hexo_repository_sync': '远程仓库同步',
     'pages.admin.settings.system.sections.external_feeds': '外部动态',
     'pages.admin.settings.system.hints.hexo_sync_owner': '仓库 Owner',
     'pages.admin.settings.system.hints.hexo_sync_repo': '仓库名称',
@@ -47,7 +47,7 @@ const translations: Record<string, string> = {
     'pages.admin.settings.system.external_feeds.refresh_cache_hint': '修改来源配置后，可立即拉取最新 RSS / RSSHub 快照。',
     'pages.admin.settings.system.external_feeds.refresh_cache_success': '外部动态缓存已刷新。',
     'pages.admin.settings.system.external_feeds.refresh_cache_failed': '刷新外部动态缓存失败。',
-    'pages.admin.settings.system.hexo_sync.providers.github': 'GitHub',
+    'common.platforms.github': 'GitHub',
     'pages.admin.settings.system.hexo_sync.providers.gitee': 'Gitee',
     'pages.admin.settings.system.memos.visibility.PUBLIC': 'Public',
     'pages.admin.settings.system.memos.visibility.PROTECTED': 'Protected',

@@ -174,7 +174,7 @@
 
                     <div class="cta-form__field">
                         <label class="cta-form__label" for="benefits-email">
-                            {{ $t('pages.enhanced_pack.cta_form.email_label') }}
+                            {{ $t('common.email_address') }}
                         </label>
                         <input
                             id="benefits-email"

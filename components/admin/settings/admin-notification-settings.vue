@@ -170,7 +170,7 @@ const settings = ref<AdminNotificationSettingItem[]>([])
 const columns = computed<DataTableColumn<AdminNotificationSettingItem>[]>(() => [
     { key: 'event', header: t('pages.admin.settings.system.notifications.event') },
     { key: 'isEmailEnabled', header: t('pages.admin.settings.system.notifications.email'), headerClass: 'text-center', bodyClass: 'text-center' },
-    { key: 'isBrowserEnabled', header: t('pages.admin.settings.system.notifications.browser'), headerClass: 'text-center', bodyClass: 'text-center' },
+    { key: 'isBrowserEnabled', header: t('common.browser_notification'), headerClass: 'text-center', bodyClass: 'text-center' },
 ])
 const loading = ref(false)
 const saving = ref(false)

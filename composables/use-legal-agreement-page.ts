@@ -42,7 +42,7 @@ function createLegalAgreementPageCopy(t: ReturnType<typeof useI18n>['t'], agreem
         historyTitle: t('legal.history_title'),
         legalNotice: t('legal.notice'),
         referenceTranslationTag: t('legal.reference_translation_tag'),
-        title: t('pages.user_agreement.title'),
+        title: t('legal.user_agreement'),
         versionFallback: t('legal.version_fallback'),
     }
 }
@@ -57,7 +57,7 @@ export async function useLegalAgreementPage(options: UseLegalAgreementPageOption
 
     const titleKey = agreementType === 'privacy_policy'
         ? 'pages.privacy_policy.title'
-        : 'pages.user_agreement.title'
+        : 'legal.user_agreement'
 
     usePageSeo({
         type: 'website',

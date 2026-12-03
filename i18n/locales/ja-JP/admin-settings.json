@@ -128,7 +128,6 @@
                         "scope_all": "全タスク",
                         "scope_asr": "音声認識",
                         "scope_image": "画像",
-                        "scope_podcast": "ポッドキャスト",
                         "scope_text": "テキスト",
                         "scope_tts": "音声合成",
                         "subject_type": "主体タイプ",
@@ -451,12 +450,10 @@
                     },
                     "hexo_sync": {
                         "providers": {
-                            "gitee": "Gitee",
-                            "github": "GitHub"
+                            "gitee": "Gitee"
                         }
                     },
                     "notifications": {
-                        "browser": "ブラウザ通知",
                         "description": "特定のサイト運営イベント発生時に、管理者がどの通知を受け取るかを設定します。適時の通知はユーザー反応やシステム異常への素早い対応に役立ちます。",
                         "email": "メール通知",
                         "event": "運営イベント",
@@ -485,7 +482,6 @@
                         "external_feeds": "外部 RSS / RSSHub 集約",
                         "footer": "フッター設定",
                         "friend_links": "友链設定",
-                        "hexo_repository_sync": "リモートリポジトリ同期",
                         "listmonk": "listmonk Newsletter 配信",
                         "live2d": "Live2D",
                         "memos": "Memos 同期",

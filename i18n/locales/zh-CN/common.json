@@ -195,7 +195,11 @@
         "email_required": "请输入邮箱",
         "password": "密码",
         "password_required": "请输入密码",
-        "reset_password": "重置密码"
+        "reset_password": "重置密码",
+        "clicks": "点击次数",
+        "hexo_repository_sync": "远程仓库同步",
+        "browser_notification": "浏览器通知",
+        "email_address": "电子邮箱"
     },
     "error": {
         "unauthorized": "未授权，请先登录",

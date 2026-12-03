@@ -2,7 +2,6 @@
     "pages": {
         "admin": {
             "external_links": {
-                "clicks": "Clicks",
                 "empty": "No external links found",
                 "messages": {
                     "copy_success": "Link copied to clipboard",

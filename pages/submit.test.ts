@@ -70,7 +70,7 @@ const translate = (key: string) => {
             return 'Your name'
         case 'pages.submit.form.name_placeholder':
             return 'How should we credit you?'
-        case 'pages.submit.form.email':
+        case 'common.email_address':
             return 'Email'
         case 'pages.submit.form.email_placeholder':
             return 'you@example.com'

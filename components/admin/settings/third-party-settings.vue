@@ -178,7 +178,7 @@
 
         <div class="third-party-settings__section">
             <h3 class="third-party-settings__section-title">
-                {{ $t('pages.admin.settings.system.sections.hexo_repository_sync') }}
+                {{ $t('common.hexo_repository_sync') }}
             </h3>
 
             <SettingFormField
@@ -464,7 +464,7 @@ const visibilityOptions = computed(() => [
 ])
 
 const hexoProviderOptions = computed(() => [
-    { label: t('pages.admin.settings.system.hexo_sync.providers.github'), value: 'github' },
+    { label: t('common.platforms.github'), value: 'github' },
     { label: t('pages.admin.settings.system.hexo_sync.providers.gitee'), value: 'gitee' },
 ])
 </script>

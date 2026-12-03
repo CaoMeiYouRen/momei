@@ -74,7 +74,7 @@
                             </CaomeiMessage>
                         </div>
                         <div class="submit-form__field">
-                            <label for="email">{{ $t('pages.submit.form.email') }} *</label>
+                            <label for="email">{{ $t('common.email_address') }} *</label>
                             <CaomeiInput
                                 id="email"
                                 v-model="form.contributorEmail"

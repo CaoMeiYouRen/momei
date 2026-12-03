@@ -2,7 +2,6 @@
     "pages": {
         "admin": {
             "external_links": {
-                "clicks": "点击次数",
                 "empty": "暂无外链",
                 "messages": {
                     "copy_success": "链接已复制到剪贴板",

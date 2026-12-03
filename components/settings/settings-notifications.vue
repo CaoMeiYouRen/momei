@@ -153,7 +153,7 @@
                         <div class="subscription-settings__channel-header">
                             <div class="subscription-settings__channel-copy">
                                 <h4 class="subscription-settings__channel-title">
-                                    {{ $t("pages.settings.notifications.browser.title") }}
+                                    {{ $t("common.browser_notification") }}
                                 </h4>
                                 <p class="subscription-settings__description subscription-settings__description--compact">
                                     {{ $t("pages.settings.notifications.browser.description") }}

@@ -14,7 +14,6 @@
                 "markdown_help": "Markdown syntax supported",
                 "name": "Your Name",
                 "name_placeholder": "Nicknames supported",
-                "email": "Email Address",
                 "email_placeholder": "For review feedback",
                 "url": "Personal Site",
                 "submit": "Submit Post",
@@ -63,7 +62,6 @@
             "404_desc": "Sorry, the page you are looking for does not exist or has been moved. You can try searching for something else or return to the home page."
         },
         "user_agreement": {
-            "title": "User Agreement",
             "date_fallback": "Not set",
             "meta": {
                 "description": "Read the Momei user agreement to understand the terms for access, registration, publishing, and site usage."
@@ -315,7 +313,6 @@
                 "description": "The Enhanced Pack is in early development. Leave your contact info and we'll notify you as soon as it opens, and invite you to participate in the beta.",
                 "name_label": "Your Name",
                 "name_placeholder": "Enter your name",
-                "email_label": "Email Address",
                 "email_placeholder": "For receiving launch notifications",
                 "submit": "Join Waitlist",
                 "success": "You've been added to the waitlist! We'll notify you as soon as the Enhanced Pack opens.",

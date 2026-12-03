@@ -2,7 +2,6 @@
     "pages": {
         "admin": {
             "external_links": {
-                "clicks": "클릭 수",
                 "empty": "등록된 외부 링크가 없습니다",
                 "messages": {
                     "copy_success": "URL이 클립보드에 복사되었습니다",

@@ -30,7 +30,7 @@
                     />
                 </div>
                 <div class="comment-form__field">
-                    <label for="email">{{ $t('comments.email') }}*</label>
+                    <label for="email">{{ $t('common.email_address') }}*</label>
                     <CaomeiInput
                         id="email"
                         v-model="form.authorEmail"
