@@ -426,13 +426,13 @@ const extendedLogger: ExtendedLogger = {
             // 根据查询类型和环境调整日志级别
             if (data.slow || data.sensitive) {
                 databaseLogger.warn(message, {
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- query 在外部调用方可能缺省
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
                     query: data.sensitive ? '[REDACTED]' : data.query?.substring(0, 200),
                     params: data.sensitive ? '[REDACTED]' : truncateLogValue(data.params),
                 })
             } else if (__DEV__) {
                 databaseLogger.debug(message, {
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- query 在外部调用方可能缺省
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
                     query: data.query?.substring(0, 200),
                     params: truncateLogValue(data.params),
                 })

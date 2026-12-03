@@ -21,8 +21,10 @@ export default defineEventHandler(async (event) => {
     return {
         code: 200,
         data: {
-            socialLinks: user.socialLinks,
-            donationLinks: user.donationLinks,
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
+            socialLinks: user.socialLinks || [],
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
+            donationLinks: user.donationLinks || [],
         },
     }
 })

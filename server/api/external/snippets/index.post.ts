@@ -2,7 +2,6 @@ import { dataSource } from '@/server/database'
 import { Snippet } from '@/server/entities/snippet'
 import { validateApiKeyRequest } from '@/server/utils/validate-api-key'
 import { snippetBodySchema } from '@/utils/schemas/snippet'
-import { SnippetStatus } from '@/types/snippet'
 import { toPlainObject } from '@/server/utils/object'
 
 export default defineEventHandler(async (event) => {

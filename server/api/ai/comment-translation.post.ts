@@ -45,7 +45,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const session = event.context?.auth
     const signedGuestEmail = getCookie(event, 'momei_guest_email')
     const guestEmail = verifyCookieValue(signedGuestEmail)
@@ -70,9 +70,9 @@ export default defineEventHandler(async (event) => {
         commentId: result.data.commentId,
         targetLanguage: result.data.targetLanguage,
         isAdmin: Boolean(session?.user && isAdmin(session.user.role)),
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
         viewerEmail: (session?.user?.email || guestEmail) ?? undefined,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
         viewerId: session?.user?.id,
     })
 

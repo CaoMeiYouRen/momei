@@ -102,7 +102,7 @@ export function resolveTTSCredentialTtlMilliseconds(value: string | number | nul
  * 生成 TTS 前端直连凭证
  */
 export async function generateTTSCredentials(options: TTSCredentialsOptions): Promise<TTSCredentials> {
-    const { provider, mode, connectId, settings, expiresIn } = options
+    const { mode, connectId, settings, expiresIn } = options
 
     const now = Date.now()
     const issuedAt = now

@@ -64,9 +64,9 @@ export default defineEventHandler(async (event) => {
         return archiveQuerySchema.parse(applyDefaultPaginationLimit(normalizedQuery, postsPerPage))
     })
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const session = event.context?.auth
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const user = event.context?.user
     const isSharedPublicResponse = query.scope === 'public' && !session?.user && !user
     const archiveCacheKey = buildArchiveCacheKey(query)

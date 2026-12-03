@@ -376,10 +376,10 @@ export const commentService = {
                 createdAt: serializeCommentDate(comment.createdAt),
                 updatedAt: serializeCommentDate(comment.updatedAt),
                 replies: [] as Comment[],
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
                 sourceLanguage: comment.post?.language ? resolveAppLocaleCode(comment.post.language) : undefined,
                 sourcePostId: comment.postId,
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
                 sourcePostTitle: comment.post?.title || null,
                 isCrossLocaleFallback: context ? comment.postId !== context.currentPostId : false,
                 preferredTranslation: context ? mapPreferredTranslation(comment, context.currentLanguage) : null,

@@ -28,7 +28,6 @@ export default defineEventHandler(async (event) => {
 
     const subscriberRepo = dataSource.getRepository(Subscriber)
     const existing = await subscriberRepo.findOne({ where: { email } })
-    let isNewSub = false
 
     if (existing) {
         if (existing.isActive) {
@@ -45,13 +44,11 @@ export default defineEventHandler(async (event) => {
         existing.language = language
         existing.userId = user?.id || null
         await subscriberRepo.save(existing)
-        isNewSub = true
     } else {
         const subscriber = new Subscriber()
         assignDefined(subscriber, result.data, ['email', 'language'])
         subscriber.userId = user?.id || null
         await subscriberRepo.save(subscriber)
-        isNewSub = true
     }
 
     notifyAdmins(AdminNotificationEvent.NEW_USER, {

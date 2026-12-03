@@ -272,7 +272,7 @@ export class VolcengineTTSProvider implements Partial<AIProvider> {
                             return
                         }
 
-                        if (typeof packet.payload === 'object') {
+                        if (packet.payload !== null && typeof packet.payload === 'object') {
                             const objectPayload = packet.payload as Record<string, any>
                             let audioBase64 = ''
                             if (typeof objectPayload.data === 'string') {

@@ -44,7 +44,7 @@ const homePostQuerySchema = z.object({
 
 function stripHomepageAuthorPrivateFields(items: Post[]) {
     for (const item of items) {
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
         if (!item.author) {
             continue
         }
@@ -60,9 +60,9 @@ function buildHomePostsCacheKey(language?: string) {
 
 export default defineEventHandler(async (event) => {
     const query = await getValidatedQuery(event, (value) => homePostQuerySchema.parse(value))
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const user = event.context?.user
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const isSharedPublicResponse = !event.context?.auth?.user && !user
     const cacheKey = buildHomePostsCacheKey(query.language)
 

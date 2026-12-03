@@ -27,9 +27,9 @@ function buildSearchPublicCacheKey(query: SearchQuery) {
 
 export default defineEventHandler(async (event) => {
     const query = await getValidatedQuery(event, (q) => searchQuerySchema.parse(q))
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const user = event.context?.user
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const isSharedPublicResponse = !event.context?.auth?.user && !user
     const publicCacheKey = buildSearchPublicCacheKey(query)
 
@@ -136,7 +136,7 @@ export default defineEventHandler(async (event) => {
             const [items, total] = await qb.getManyAndCount()
 
             // 处理作者哈希并保护隐私
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
             const session = event.context?.auth
             const isUserAdmin = session?.user && isAdmin(session.user.role)
             await processAuthorsPrivacy(items, !!isUserAdmin)

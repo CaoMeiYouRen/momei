@@ -69,9 +69,9 @@ export default defineEventHandler(async (event) => {
 
     // 验证选项
     const body = RequestSchema.parse({
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
         provider: providerField?.data?.toString(),
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
         language: languageField?.data?.toString(),
     })
 

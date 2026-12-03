@@ -104,13 +104,11 @@ export async function safeFetchOutbound(
             body: currentBody,
             redirect: 'manual',
         })
-
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
         const contentEncoding = response.headers?.get?.('content-encoding')
         if (contentEncoding && isBrotliEncoding(contentEncoding)) {
             try {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
                 await response.body?.cancel?.()
             } catch {
                 // 取消失败不影响拒绝结果
@@ -121,9 +119,7 @@ export async function safeFetchOutbound(
         if (!REDIRECT_STATUSES.has(response.status)) {
             return response
         }
-
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
         const location = response.headers?.get?.('location')
         if (!location) {
             return response

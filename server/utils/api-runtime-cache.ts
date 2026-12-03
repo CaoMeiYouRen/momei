@@ -90,7 +90,7 @@ export function applyRuntimeApiCacheControl(event: H3Event, isSharedPublicRespon
     const cacheControl = isSharedPublicResponse
         ? `public, max-age=${ttlSeconds}`
         : 'private, no-store'
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 测试桩与非常规适配器可能不提供 event.node
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
     event.node?.res?.setHeader('Cache-Control', cacheControl)
 }
 

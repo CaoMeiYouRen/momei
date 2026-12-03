@@ -167,7 +167,7 @@ function createTransformHelpers({
         const joinedModelName = getModelName(joinedModel)
 
         const relation = metadata.relations.find((r) => {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 函数形式的关联目标可能没有 inverseEntityMetadata
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
             if (r.inverseEntityMetadata) {
                 if (r.inverseEntityMetadata.name.toLowerCase() === joinedModelName.toLowerCase()) {
                     return true

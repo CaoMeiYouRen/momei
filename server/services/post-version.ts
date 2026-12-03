@@ -150,7 +150,7 @@ function mapVersionItem(version: PostVersion): PostVersionListItem {
     return {
         id: version.id,
         postId: version.postId,
-        sequence: version.sequence,
+        sequence: version.sequence || 0,
         parentVersionId: version.parentVersionId ?? null,
         restoredFromVersionId: version.restoredFromVersionId ?? null,
         source,

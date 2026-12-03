@@ -53,7 +53,7 @@ export async function processAuthorsPrivacy<T>(
     emailField = 'email',
     hashField = 'emailHash',
 ): Promise<T[]> {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
     if (!items || items.length === 0) {
         return items
     }

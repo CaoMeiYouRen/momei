@@ -104,7 +104,7 @@ async function getTransporter() {
     if (!transporterVerified) {
         try {
             const verified = await cachedTransporter.verify()
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 邮件服务可在运行期返回 false
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 历史数据/测试桩可能为缺省值，类型层未声明可空
             if (!verified) {
                 emailLogger.error('Email transporter verification failed')
                 throw new Error('Email transporter configuration is invalid')

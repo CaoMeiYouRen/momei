@@ -66,9 +66,9 @@ export default defineEventHandler(async (event) => {
     const draftCount = Number(draftResult?.count ?? 0)
 
     // ====== 3. 发文趋势 ======
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     const dbType = dataSource.options?.type
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省，保留可选链
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     if (typeof dbType !== 'string' || !dbType) {
         throw createError({ statusCode: 500, statusMessage: 'Database type is not configured' })
     }
