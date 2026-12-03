@@ -65,7 +65,7 @@
 
 #### 3.4.1 当前实现边界 (2026-03)
 
--   当前后台 Markdown 编辑器统一通过 `components/admin/mavon-editor-client.client.vue`（保留组件名作为回滚面）加载 `CaomeiRichTextEditor`（内核 `md-editor-v3@7`）；`mavon-editor` 与旧 `utils/web/admin-markdown-editor.ts` 已于第九十阶段 90.5.2 移除。视觉基线、toolbar 映射与上传前缀等剩余边界见 [backlog #12](../plan/backlog.md)。
+-   当前后台 Markdown 编辑器统一通过 `components/admin/mavon-editor-client.client.vue`（保留组件名作为回滚面）加载 `CaomeiRichTextEditor`（内核 `md-editor-v3@7`）；`mavon-editor` 与旧 `utils/web/admin-markdown-editor.ts` 已于第九十阶段 90.5.2 移除。视觉基线、toolbar 映射与上传前缀等剩余边界见 [backlog #12](../../plan/backlog.md)。
 -   当前共有 3 个直接消费场景：文章编辑页、营销活动内容表单、协议内容编辑表单。其中文章编辑页是最高风险入口，因为它同时叠加了自动保存、版本恢复、翻译工作流、语音输入和发布分发能力。
 
 #### 3.4.2 兼容性根因结论
