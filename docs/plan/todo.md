@@ -25,11 +25,11 @@
 | 90.2 依赖窗口：nuxt 4.7 与 open PR 收口 | 0/2 | 已阻塞 | — | — | 2 小条目 / 4-5 commits |
 | 90.3 覆盖率第二十九批跨 90% | 2/2 | 已闭环 | 7929b7fc / 5c84e43c | Pass | 2 小条目 / 8-10 commits |
 | 90.4 静态规则债第九批：`no-unnecessary-condition` | 2/2 | 已闭环 | 5966be43……ee1f7150（19 批） | Pass | 2 小条目 / 5-7 commits |
-| 90.5 caomei-ui 富文本替换期 1 | 0/2 | 进行中 | 待提交（90.5.2 主体） | 进行中 | 2 小条目 / 6-8 commits |
+| 90.5 caomei-ui 富文本替换期 1 | 2/2 | 已闭环 | 590e6ac9……19eac0b6 | Pass | 2 小条目 / 6-8 commits |
 
 ### 第九十阶段：质量、依赖与编辑器三线推进（进行中，2026-12-02 立项）
 
-> 阶段规划、验收标准与风险见 [项目计划](./roadmap.md#第九十阶段质量依赖与编辑器三线推进进行中)。范围由用户 2026-12-02 准入「全部纳入·三期推进」，候选评分与立项复算见 [候选草案](./phase-90-candidates.md)。期次顺序：期 1（90.1 + 90.2）→ 期 2（90.3 + 90.4）→ 期 3（90.5），每期独立收口与独立 Review Gate。90.2 于 2026-12-03 因共享主机内存不足、`pnpm build` 连续 OOM，按 kill-switch 回退并置为已阻塞（详见 roadmap 90.2 执行结果）；90.5.2 主体已落地（CI 全绿），90.5.1 空态与营销弹窗基线已采，内容/预览/窄屏三态转 E2E，未勾选。
+> 阶段规划、验收标准与风险见 [项目计划](./roadmap.md#第九十阶段质量依赖与编辑器三线推进进行中)。范围由用户 2026-12-02 准入「全部纳入·三期推进」，候选评分与立项复算见 [候选草案](./phase-90-candidates.md)。期次顺序：期 1（90.1 + 90.2）→ 期 2（90.3 + 90.4）→ 期 3（90.5），每期独立收口与独立 Review Gate。90.2 于 2026-12-03 因共享主机内存不足、`pnpm build` 连续 OOM，按 kill-switch 回退并置为已阻塞（详见 roadmap 90.2 执行结果）；90.5 已闭环：空态 / 内容态 / 预览态 / 窄屏与营销弹窗基线全部按 CI 渲染落盘，编辑器替换与 parity 刷新均通过 CI。
 
 - [x] **90.1 门禁噪声与回归记录判据收敛（P1）**
     - [x] **90.1.1 TODO-to-Issue 误报治理（P1）**
@@ -75,13 +75,13 @@
         - 验收: 负向验证（1 命中 → EXIT 1 → 还原 EXIT 0）；weekly 必过步生效；inventory 0 命中 / 0 豁免。
         - 交付物: 断言脚本、单测、issue 回写。
         - 依赖: `check-unsafe-assignment.mjs` 的既有实现模式。
-- [ ] **90.5 caomei-ui 富文本替换期 1（P2）**
-    - [ ] **90.5.1 视觉基线补齐（P2）**
+- [x] **90.5 caomei-ui 富文本替换期 1（P2）**
+    - [x] **90.5.1 视觉基线补齐（P2）**
         - 目标: 按 [高级组件接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md) §5 先采参考态（仍是 mavon 实现）：文章编辑页三态（空 / 有内容 / 预览，TEST_MODE 种子文章）、营销弹窗编辑器态、窄屏 1 条。
         - 验收: 参考态落盘且 CI Visual 通过；偏差处置表登记口径；不放宽预算。
         - 交付物: 视觉参考态、定向 spec、偏差处置记录。
         - 依赖: 现有 admin parity 预算与 TEST_MODE 种子数据。
-    - [ ] **90.5.2 替换实现与回归（P2）**
+    - [x] **90.5.2 替换实现与回归（P2）**
         - 目标: 以 `CaomeiRichTextEditor` 替换 `mavon-editor`，保留 `AdminMavonEditorClient` 组件名与 props 作为回滚面；覆盖 toolbar 映射、图片上传 `uploader` 回填、预览代码复制、暗色 token、四语 locale、`ClientOnly` 异步加载。
         - 验收: 文章编辑 / 营销推送保存、上传、预览、暗色、四语正常；`test:visual` / `parity` 在预算内；`test:perf:budget:strict` 不回归；移除 `mavon-editor` 后 build 通过。
         - 交付物: wrapper 实现、消费方适配、视觉 / 包体 / 构建证据。
