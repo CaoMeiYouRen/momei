@@ -18,9 +18,9 @@
 | 覆盖率 | 同源 statements **90.29%**（36,617 / 40,553）；functions 87.77%；branches **79.98%** | 90%+ 目标已达成，纯 statements 冲刺边际收益下降 |
 | duplicate-code | **0.31%**（37 clones / 545 行） | ≤0.28% 仍受认证页骨架暂停与跨包契约约束，暂不作为首选 |
 | 字号 token | 461 条声明 / 324 条 token 化 **70.28%** / 等价待替换 **0** | 剩余为非字阶与暗色 tint，需逐档评估，优先级低 |
-| i18n 重复组 | **64 组 / 149 keys / 33 组跨模块** | 有脚本门禁，适合做一轮低风险收敛 |
+| i18n 重复组 | **64 组 / 149 keys / 33 组跨模块**（收敛后 56 组 / 131 keys / 25 组跨模块） | 有脚本门禁，适合做一轮低风险收敛 |
 | 包体 | `coreEntryJs` 287.17 / 310KB；`maxAsync` 93.18 / 100KB；`maxShared` 183.80 / 192KB；`keyCss` 10.91 / 14KB | 入口余量因 90.5 移除 mavon 上升，可评估阅读页异步面 |
-| ESLint 候选 | `explicit-function-return-type` 1465 / 278；`prefer-nullish-coalescing` 1419 / 257；`explicit-module-boundary-types` 546 / 208；`restrict-template-expressions` 全量 **246 / 80 文件**（typed 五目录约 **240**，`lib/` 余 **6**）；`no-unnecessary-condition` typed 断言面 0、inventory 全生产面余 6 / 3 文件 | 下一批优先选边界清晰、运行期收益明确的规则 |
+| ESLint 候选 | `explicit-function-return-type` 1465 / 278；`prefer-nullish-coalescing` 1419 / 257；`explicit-module-boundary-types` 546 / 208；`restrict-template-expressions` 收敛前全量 **246 / 80 文件**，显式关闭 `allowAny` / `allowNullish` 后修复 **63** 处，typed 生产 TS 面（含 `lib/` / `types/`）**0 命中**；`no-unnecessary-condition` typed 断言面 0、inventory 全生产面余 6 / 3 文件 | 下一批优先选边界清晰、运行期收益明确的规则 |
 | 回归窗口 | 8 条 / 已达 `maxEntries = 8` 上限 | 阶段收口写入新记录前必须滚动归档最旧窗口 |
 
 > 说明: 覆盖率、字号与 ESLint 计数均为 2026-12-03 复算（`governance:inventory:eslint-rules` 于 10:58 完成）；`no-unnecessary-condition` 的 typed 断言面已清零，inventory 全生产面仍余 6 / 3 文件，属于未纳入断言面的目录。91.2 开工时仍须重跑复算。
@@ -41,17 +41,19 @@
 
 ### 候选 B：静态规则债第九批 `restrict-template-expressions`
 
-- **范围**: 以 2026-12-03 inventory 复算的全量 246 / 80 为基线（typed 五目录约 240，`lib/` 余 6；2026-12-01 为 248 / 82），按 `server/utils`、`server/services`、`utils/shared`、`server/database`、`composables` 等分 3-4 个切片；逐条把可能输出 `[object Object]` / `undefined` 的模板插值改为显式 `String()`、可选链或类型收窄；新增 `governance:check:restrict-template-expressions` 断言脚本并接入 `regression:weekly`；主配置维持 `[0]` 直到断言稳定；回写 issue #262。
-- **验收**: typed 五目录复算 0 命中 / 0 显式豁免；inventory 全量余 `lib/` 6 命中登记为未覆盖；断言脚本正向 0、负向 1 → exit 1 且有失败路径单测；`lint` / `typecheck` / 全量测试通过；不新增 `any` / `ts-ignore`；相关模板输出测试保持通过。
-- **不做**: 不批量用 `String()` 包裹对象后直接通过；不改全局 `strict`；断言面维持 typed 五目录，不把 `.vue` / `packages/*` / `lib` 纳入。
+- **范围**: 以 2026-12-03 inventory 复算的全量 246 / 80 为收敛前基线（2026-12-01 为 248 / 82）；先把规则选项收敛为 `allowNumber` / `allowBoolean` / `allowRegExp`，再逐条处理剩余对象 / unknown / nullish 插值，优先类型收窄与显式序列化；新增 `governance:check:restrict-template-expressions` 断言脚本（目标含 `lib/` / `types/`）并接入 `regression:weekly`；主配置维持 `[0]` 直到断言稳定；回写 issue #262。
+- **验收**: typed 生产 TS 面（含 `lib/` / `types/`）复算 0 命中 / 0 显式豁免；断言脚本正向 0、负向 1 → exit 1 且有失败路径单测；`lint` / `typecheck` / 全量测试通过；不新增 `any` / `ts-ignore`；相关模板输出测试保持通过。
+- **不做**: 不批量用 `String()` 包裹对象后直接通过；不改全局 `strict`；断言面排除 `.vue` 与 `packages/*`，但包含 `lib/` / `types/`。
 - **风险**: 逐条判断类型来源的成本高于 `no-unsafe-*` 批次；模板输出语义可能被无意改变，需保留失败 / 边界断言。
 - **容量**: 1 大条目 / 3 小条目 / 约 7-9 commits。
 - **评分**: Value 4 / Alignment 4 / Difficulty 3 / Risk 2 → **Score 1.60**；双轴 重要 3 / 紧急 2 → 延后（按治理节奏推进）。
+- **执行结果（2026-12-03）**: 显式关闭 `allowAny` / `allowNullish` / `allowNever` 后暴露并修复 **63** 处 nullish / any 插值；断言脚本含 `lib/` / `types/` 并补 fatal 检查，负向验证 1 → EXIT 1 → 还原 0；typed 生产 TS 面 **0 命中**，issue #262 已回写。
 
 ### 候选 C：测试有效性转向分支覆盖 80%
 
-- **范围**: 在 statements 90%+ 已达成的前提下，把本批目标从纯 statements 改为 branches **79.98% → ≥80.3%**（约 +90 分支）或 functions **87.77% → ≥88.3%**；从 coverage 报告按未覆盖分支数选 4-6 个模块，优先失败 / 边界断言，不写恒真断言；不新增无意义的 `/* c8 ignore */`。
-- **验收**: branches ≥80.3% 或 functions ≥88.3%（二选一，开工时按实测复算）；statements 不回落；干净全量 `pnpm test:coverage` EXIT 0；定向测试清单与前后对比落盘。
+- **范围**: 在 statements 90%+ 已达成的前提下，把本批目标从纯 statements 改为 branches **79.96% → ≥80.3%**（约 +90 分支）；从 coverage 报告按未覆盖分支数选 8 个模块，优先失败 / 边界断言，不写恒真断言；不新增无意义的 `/* c8 ignore */`。
+- **验收**: branches ≥80.3%（开工时按实测复算）；statements 不低于 90.29%；干净全量 `pnpm test:coverage` EXIT 0；定向测试清单与前后对比落盘。
+- **执行结果（2026-12-03）**: 变更 8 个测试文件（5 新增 + 3 修改），定向套件 61 例，branches **79.96% → 80.31%**（22,453 / 27,956）、functions 87.80%、statements 90.34%；全量 696 文件 / 6,648 例（+1 跳过）EXIT 0。
 - **不做**: 不为凑数覆盖纯视觉噪声；不补与行为无关的 getter / 常量；不把覆盖率门槛写死到脚本前先证明有效性。
 - **风险**: 分支覆盖容易被低价值分支稀释；需要以失败 / 边界用例为主，并在收口说明「本批覆盖了什么风险」。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-5 commits。
@@ -61,6 +63,7 @@
 
 - **范围**: 对 64 组 / 149 keys 做三类复核（动态 key 拼接、模块内语义不同、跨模块对象语义不同）；优先处理 33 组跨模块，语义完全一致的合并到 `common.*` / `legal.*`，语义不同但保留的写入 `duplicate-group-allowlist.json` 并补理由；同步五语并跑 runtime 审计。
 - **验收**: 重复组数下降 ≥10 或跨模块组下降 ≥8；allowlist 每条均有保留理由；`i18n:audit:duplicates:gate` / `i18n:audit:missing` / `docs:check:i18n` 通过；抽检公开页无 raw key。
+- **执行结果（2026-12-03）**: 8 组跨模块同义文案收敛，64 → **56 组**、33 → **25 组跨模块**，allowlist 移除 8 条；三项门禁通过，8 个受影响测试文件 77 例通过。
 - **不做**: 不为降数字强行合并语义不同字段；不扩 allowlist 掩盖新增重复；不改 locale 注册与路由策略。
 - **风险**: 合并会改变文案归属，需同步检查引用方与翻译记忆；跨模块组可能涉及后台与公开页不同语气。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-5 commits。

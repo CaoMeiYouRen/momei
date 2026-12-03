@@ -11,10 +11,10 @@
 
 ## 2. 当前基线（2026-12-03）
 
-- `roadmap.md`: `588` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-90.md`；第九十阶段已于 2026-12-03 归档，第九十一阶段同日立项并保留主窗口规划）。
+- `roadmap.md`: `592` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-90.md`；第九十阶段已于 2026-12-03 归档，第九十一阶段同日立项并保留主窗口规划）。
 - `todo-archive.md`: `495` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十至第九十阶段共 21 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 14 个 todo 分片；第六十五至第六十八阶段迁入 `todo-archive-phases-65-68.md`、第六十九阶段迁入 `todo-archive-phases-69.md`）。
 - `backlog.md`: `248` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 周期性回归验证层 + 跨主线待跟踪项；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，第九十一阶段立项回填到 #1 / #5 / #10，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 **90.33%**（`36,701 / 40,629`，90.3.1 出口）/ **90.29%**（`36,617 / 40,553`，阶段收口同源复算）、#2 0.31%（37 clones / 545 行，89.4.1 闭环后）、#10 `no-unsafe-member-access` typed 五目录 0 命中（inventory 余 4 / 2 文件，未纳入断言面）、`no-unsafe-assignment` typed 五目录 0 命中（inventory 余 5 / 2 文件，已接入断言脚本）、#11 等值待替换 0）。
-- `todo.md`: `89` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前为第九十一阶段进行中（2026-12-03 立项，4 大条目 / 9 小条目）。
+- `todo.md`: `93` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前为第九十一阶段进行中（2026-12-03 立项，4 大条目 / 9 小条目）。
 - `docs/reports/regression/current.md`: `114` 行（`docs:check:line-count` 口径），**8 条阶段记录 + 固定说明节**（`entryCount = 8`，已达 `maxEntries = 8` 上限）——第八十五至第九十阶段收口 6 条 + 2026-12-02 发版前回归 1 条 + 2026-11-26 workflow pre-check 1 条；更早窗口依次迁入 `archive/2026-11-25-phase84-close.md`、`archive/2026-11-24-phase83-close.md`、`archive/2026-11-23-phase82-pre-close.md`、`archive/2026-11-22-caomei-ui-1-4-0.md`、`archive/2026-11-18-to-2026-11-21.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
