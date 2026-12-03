@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-02
+last_sync: 2026-12-03
 translation_tier: summary-sync
 ---
 
