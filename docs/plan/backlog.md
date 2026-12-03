@@ -118,9 +118,9 @@
 - **目标**: 把富文本、图表、二维码等能力收敛到 caomei-ui 高级组件，简化接入方式；未使用到的组件不替换；每次替换前先建立视觉基线，差异超出预算即停止。
 - **专项设计事实源**: [caomei-ui 高级组件接入评估（2026-12-02）](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md)。
 - **状态**: 进行中（90.5.2 主体已落地；90.5.1 视觉基线待补）。
-- **最近一次上收阶段**: 第九十阶段（90.5.2 替换实现，2026-12-03 **进行中**：已移除 `mavon-editor` 与 `utils/web/admin-markdown-editor.ts`，wrapper 切换为 `CaomeiRichTextEditor`（`md-editor-v3@7`），文章页 `height="100%"` 铺满、弹窗保持 500px；**90.5.1 的文章编辑页三态 / 营销弹窗 / 窄屏基线尚未采集**，toolbar 映射、上传前缀（`posts/{id}/image/`）、parity 与 `test:perf:budget:strict` 证据待补）。
+- **最近一次上收阶段**: 第九十阶段（90.5.2 替换实现，2026-12-03 **进行中**：已移除 `mavon-editor` 与 `utils/web/admin-markdown-editor.ts`，wrapper 切换为 `CaomeiRichTextEditor`（`md-editor-v3@7`），文章页 `height="100%"` 铺满、弹窗保持 500px；90.5.1 已补文章编辑页空态（明暗）与营销弹窗 CI 基线；有内容 / 预览 / 窄屏三态因 CodeMirror 光标与滚动噪声暂转 E2E 覆盖；toolbar 映射与上传前缀已接线，`test:perf:budget:strict` Pass、parity 参考态已按 CI 刷新）。
 - **当前基线**: 富文本经 `components/admin/mavon-editor-client.client.vue` 封装为 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`），消费于文章编辑、营销推送与协议编辑三处；`mavon-editor` 依赖与旧 util 已移除；仓库**无图表库**（AI 统计与仪表盘趋势均为文本列表）；**无二维码生成**（仅展示上传图片）；`caomei-ui@1.4.0` 提供 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`）与 `CaomeiChart`（peer `echarts@^6` + `vue-echarts@^8`），**不提供 QR 组件**。
-- **下一次可切片方向**: 90.5.1 补齐文章编辑页空/有内容/预览三态、营销弹窗编辑器态与窄屏 1 条基线，并补 toolbar 映射与上传前缀契约；期 2 图表 POC（只做 `/admin/ai` 使用统计一个代表页，确认图型可读与包体预算后再决定全量）待下一阶段评估；二维码不排期（未使用且无组件）。
+- **下一次可切片方向**: 90.5.1 补文章编辑页有内容/预览/窄屏三态视觉基线（当前转 E2E），并复核编辑器上传前缀契约；期 2 图表 POC（只做 `/admin/ai` 使用统计一个代表页，确认图型可读与包体预算后再决定全量）待下一阶段评估；二维码不排期（未使用且无组件）。
 - **红线**: 未使用组件不替换；无视觉基线不替换；不为替换放宽 parity / 包体预算；不把图表 POC 与富文本替换放进同一提交。
 
 ## 周期性回归验证层
