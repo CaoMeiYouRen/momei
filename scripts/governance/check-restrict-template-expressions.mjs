@@ -5,13 +5,12 @@
  * 背景：该规则在主配置中保持 `[0]`（静态规则债批次推进中的显式决定），
  * 因此 `pnpm lint` 不会暴露新命中；若只靠文档写「0 命中」，结论无法被复算。
  * 本脚本以 ESLint Node API 临时把规则提到 `error`，沿用主配置的
- * `allowNumber / allowBoolean / allowRegExp` 选项，只对根项目的 typed 生产 TS 面
- * （server / composables / utils / middleware / plugins，排除测试与脚本）求值，
+ * `allowNumber / allowBoolean / allowRegExp` 选项，对根项目的 typed 生产 TS 面
+ * （server / composables / utils / middleware / plugins / lib / types，排除测试与脚本）求值，
  * 任一命中即非零退出，把「0 命中」变成可机检断言。
  *
  * 边界：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project）；`packages/*` 子包为非
- * type-aware 配置，本规则在子包内不生效；`lib/` 与 `types/` 不在本脚本目标目录内（仍有
- * 个位数命中），均属未覆盖面而非已覆盖。
+ * type-aware 配置，本规则在子包内不生效；上述两面为未覆盖边界。
  */
 
 import process from 'node:process'
@@ -19,7 +18,7 @@ import { ESLint } from 'eslint'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 
 export const RULE_ID = '@typescript-eslint/restrict-template-expressions'
-export const DEFAULT_TARGETS = ['server', 'composables', 'utils', 'middleware', 'plugins']
+export const DEFAULT_TARGETS = ['server', 'composables', 'utils', 'middleware', 'plugins', 'lib', 'types']
 const TEST_FILE_PATTERN = /\.(test|spec)\.[cm]?[jt]sx?$/
 const RULE_OPTIONS = {
     allowBoolean: true,
