@@ -59,7 +59,9 @@ export function summarizeHits(results, projectRoot = process.cwd()) {
         }
 
         for (const message of result.messages) {
-            if (message.ruleId !== RULE_ID) {
+            const isUnusedDirective = message.ruleId === null
+                && message.message.includes('Unused eslint-disable directive')
+            if (message.ruleId !== RULE_ID && !isUnusedDirective) {
                 continue
             }
 
@@ -81,6 +83,7 @@ export async function main(argv = process.argv) {
         overrideConfig: [
             {
                 files: ['**/*.{ts,tsx,mts,cts}'],
+                linterOptions: { reportUnusedDisableDirectives: 'error' },
                 rules: { [RULE_ID]: 'error' },
             },
         ],

@@ -243,6 +243,12 @@ const i18nLintConfigs = enableI18nLint
     : []
 
 export default withNuxt(
+    {
+        // `no-unnecessary-condition` 在主配置保持 [0]，由 governance 断言脚本临时提级；
+        // 仅在 typed 生产面保留对应 disable 指令，避免 `eslint --fix` 将「当前未启用规则」的指令删除。
+        files: ['server/**/*.{ts,tsx,mts,cts}', 'composables/**/*.{ts,tsx,mts,cts}', 'utils/**/*.{ts,tsx,mts,cts}', 'middleware/**/*.{ts,tsx,mts,cts}', 'plugins/**/*.{ts,tsx,mts,cts}'],
+        linterOptions: { reportUnusedDisableDirectives: 'off' },
+    },
     globalIgnores([
         'node_modules',
         '.husky',
