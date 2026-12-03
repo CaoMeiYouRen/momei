@@ -12,6 +12,7 @@
             :disabled="disabled"
             :readonly="readonly"
             :height="height"
+            :toolbars="mdToolbars"
             :uploader="uploader"
             :label="label"
         />
@@ -44,6 +45,7 @@ const props = withDefaults(defineProps<{
     readonly?: boolean
     height?: string
     label?: string
+    postId?: string | null
 }>(), {
     language: undefined,
     toolbars: null,
@@ -58,11 +60,41 @@ const props = withDefaults(defineProps<{
     readonly: false,
     height: undefined,
     label: undefined,
+    postId: null,
 })
 
 const model = defineModel<string>({ default: '' })
 const attrs = useAttrs()
-const { uploadFile } = useUpload({ type: UploadType.IMAGE })
+const { uploadFile } = useUpload({ type: UploadType.IMAGE, postId: () => props.postId })
+
+const TOOLBAR_ALIASES: Record<string, string> = {
+    bold: 'bold',
+    italic: 'italic',
+    header: 'title',
+    quote: 'quote',
+    unorderedlist: 'unordered-list',
+    orderedlist: 'ordered-list',
+    link: 'link',
+    imagelink: 'image',
+    code: 'code',
+    table: 'table',
+    subfield: 'preview',
+    fullscreen: 'fullscreen',
+    readmodel: 'previewOnly',
+    undo: 'revoke',
+    redo: 'next',
+}
+
+/** 把旧 mavon toolbar 开关映射为 md-editor-v3 的字符串工具栏；未传时使用编辑器默认。 */
+const mdToolbars = computed(() => {
+    if (!props.toolbars) {
+        return undefined
+    }
+    const list = Object.entries(props.toolbars)
+        .filter(([, enabled]) => enabled)
+        .map(([key]) => TOOLBAR_ALIASES[key.toLowerCase()] ?? key)
+    return list.length > 0 ? list : undefined
+})
 
 const containerClass = computed(() => ({
     'admin-markdown-editor--readonly': props.readonly,
