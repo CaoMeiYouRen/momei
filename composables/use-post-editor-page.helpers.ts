@@ -181,7 +181,7 @@ export async function preloadSourcePost(options: LoadPostOptions) {
 
 export async function loadExistingPostDetail(options: LoadPostOptions) {
     try {
-        const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${options.route.params.id}`)
+        const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${String(options.route.params.id)}`)
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (!data) {
             return
@@ -289,7 +289,7 @@ export async function persistPost(options: SavePostOptions, publish: boolean, pa
         return
     }
 
-    const response = await $fetch<{ code: number, data?: { status?: PostStatus } }>(`/api/posts/${options.route.params.id}`, {
+    const response = await $fetch<{ code: number, data?: { status?: PostStatus } }>(`/api/posts/${String(options.route.params.id)}`, {
         method: 'PUT',
         body: payload,
     })

@@ -108,11 +108,11 @@ function createTransformHelpers({
             case 'in':
                 return In(value as unknown[])
             case 'contains':
-                return Like(`%${value}%`)
+                return Like(`%${String(value)}%`)
             case 'starts_with':
-                return Like(`${value}%`)
+                return Like(`${String(value)}%`)
             case 'ends_with':
-                return Like(`%${value}`)
+                return Like(`%${String(value)}`)
             default:
                 return value
         }
