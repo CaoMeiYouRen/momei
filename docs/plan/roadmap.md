@@ -42,6 +42,77 @@
 - 第一至第五十三阶段的完整正文已迁入区间归档分片，第五十四至第九十一阶段的完整正文已迁入阶段区间分片（主窗口仅保留摘要表与归档结论），避免旧阶段长期挤占当前阅读面。
 - 后续若近线窗口再次膨胀，继续按 [archive/index.md](./archive/index.md) 的区间分片规则向深度归档推进。
 
+## 第九十二阶段：阅读性能与质量续航（进行中）
+
+> 立项日期 **2026-12-04**；准入依据：用户 2026-12-04 在候选页选择「甲：A+B+C+D」；候选评估与评分见 [第九十二阶段候选草案](./phase-92-candidates.md)。四条均为 backlog 长期主线切片（#8 / #10 / #1 / #5）。本阶段 4 大条目 / 9 小条目，按 92.1 → 92.2 → 92.3 → 92.4 顺序推进，每条目独立 Review Gate。
+
+**阶段目标**: 以文章详情页按需 hydration 改善阅读性能；把 `explicit-module-boundary-types` 在 `server/services` + `composables` 两目录首批清零；branches **80.31% → ≥80.6%**；i18n 重复组 **56 → ≤48**，或跨模块 **25 → ≤19**（优先动态 key 映射重构）。
+
+**容量基线**: 4 大条目 / 9 小条目 / 约 19-25 commits；单条目 4-8 commits，按「阅读性能 → 规则债 → 覆盖率 → i18n」顺序执行。
+
+**不做范围**: 不做编辑器能力补齐与图表 POC；不清零全仓 546 个 `explicit-module-boundary-types` 命中；不继续 duplicate ≤0.28%；不做字号归一与暗色 tint；不放宽包体 / 视觉 / 覆盖率 / lint 阈值；不启动会员 / 播客 / 视频 / 语种扩展。
+
+**确认档与止损（规划规范 §3.3）**: 92.1 落在 `1.0 < Score <= 1.5` 受控纳入档（Score 1.14），经用户 2026-12-04 明确纳入并保留 kill-switch；理由是 A 为 backlog #8 已明确的下一切片，能带来真实阅读体验收益，且以设计先行 + kill-switch 控制风险。92.2（1.75）、92.3（2.33）、92.4（1.67）按常规准入。92.1 kill-switch：文章详情 LCP 相对基线回归 >10%、CLS 超出 `test:perf:cwv:gate` 相对回归阈值或包体越线任一出现，即回退延迟 hydration 并退回评估；92.2 kill-switch：单切片出现无法判定的签名误判或运行期回归即停止该切片；92.3 kill-switch：无法在不写低价值测试的前提下达标，保留 80.31% 并把剩余量退回 backlog #1；92.4 kill-switch：动态 key 改造导致状态标签行为回归，保留原映射并只补 allowlist 理由。
+
+**回滚边界**: 92.1 按组件独立回退延迟 hydration；92.2 回退对应切片，断言脚本可独立移除；92.3 仅回退测试；92.4 回退 locale key / 静态映射与 allowlist 条目。
+
+| 大条目 | 核心交付 | 计划容量 |
+| :--- | :--- | :--- |
+| **92.1 文章详情页按需 hydration** | 设计评估 + 至少 2 个非关键组件延迟 hydration；包体 / LCP 不回归 | 2 小条目 / 5-7 commits |
+| **92.2 静态规则债第十批 `explicit-module-boundary-types` 首批** | `server/services` + `composables` 约 223 命中清零，新增限定目录断言 | 3 小条目 / 6-8 commits |
+| **92.3 测试有效性：branches 80.31% → ≥80.6%** | 4-6 个模块失败 / 边界补测，覆盖率门槛不回落 | 2 小条目 / 4-5 commits |
+| **92.4 国际化重复组第二轮** | 56 组 / 131 keys / 25 组跨模块；动态 key 映射优先，目标 ≥8 组或 ≥6 组跨模块下降 | 2 小条目 / 4-5 commits |
+
+### 92.1 文章详情页按需 hydration
+
+- **目标**: 在不影响正文 SSR、SEO 与首屏元信息的前提下，为文章详情页的非关键组件引入延迟 hydration，降低首屏执行成本。
+- **优先级**: P1。
+- **范围**: 先落 hydration / chunk 归因评估；再对 `TableOfContents` / `PostTocDrawer` / `CommentList` / `ReaderControls` / 相关推荐等至少 2 个非首屏组件使用 `Lazy` + `hydrate-on-visible` 或等价方案；保持 `ArticleContent` 与结构化数据 SSR。
+- **验收**: 评估文档落盘；至少 2 个组件延迟 hydration；`coreEntryJs` 不高于 2026-12-04 基线 287.17KB（允许 ≤1% 构建噪声且不越 310KB 预算）、`maxAsync` ≤100KB、`maxShared` ≤192KB；文章详情 LCP 回归 ≤10%，CLS 在 `test:perf:cwv:gate` 相对回归阈值内；`test:perf:budget:strict` / `test:perf:cwv:gate` / E2E / 视觉回归通过。
+- **不做**: 不延迟正文与首屏元信息；不改 SEO / 结构化数据；不为通过预算删功能或放宽阈值。
+- **依赖**: 当前 `.output` 包体基线；CWV 门禁与视觉基线。
+- **交付物**: hydration 评估文档、组件改动、包体 / CWV / E2E 证据。
+- **风险**: 延迟 hydration 可能引入交互延迟、CLS 或水合不匹配；本机 CWV 受外链可达性影响，以 CI 为最终裁决。
+
+### 92.2 静态规则债第十批 `explicit-module-boundary-types` 首批
+
+- **目标**: 在 `server/services` 与 `composables` 两目录把 `explicit-module-boundary-types` 的约 223 命中清零，并用限定目录断言锁住。
+- **优先级**: P1。
+- **范围**: 按 `server/services` 115、`composables` 108 分 3 个切片；优先补导出函数 / 公共方法的显式返回与参数类型；新增 `governance:check:explicit-module-boundary-types`（只扫两目录）并接入 weekly；回写 #262。
+- **验收**: 两目录单规则复算 0 命中 / 0 显式豁免；断言脚本负向 1 → exit 1、正向 0；`lint` / `typecheck` / 全量测试通过；无 `any` / `ts-ignore` 逃逸。
+- **不做**: 不清零全仓 546 命中；不把 `.vue` / `packages/*` 纳入断言面；不改全局 `strict`。
+- **依赖**: 开工重跑 `governance:inventory:eslint-rules` 复算；规则在主配置维持 `[0]`。
+- **交付物**: 分切片提交、断言脚本与单测、#262 回写。
+- **风险**: 导出签名面大、评审面积广；纯类型注解为主，运行期风险低。
+
+### 92.3 测试有效性：branches 80.31% → ≥80.6%
+
+- **目标**: 在 91.3 的 80.31% 基础上再推进一档分支覆盖，保持失败 / 边界优先的测试有效性口径。
+- **优先级**: P2。
+- **范围**: 以干净全量 coverage 复算 80.31%（22,453 / 27,956）；按未覆盖分支数选 4-6 个模块补测；目标 branches ≥80.6%（约 +80 分支）或 functions ≥88.3%（二选一，开工时按实测确认）；statements 不低于 90.34%。
+- **验收**: 目标覆盖率达成；干净全量 `pnpm test:coverage` EXIT 0；新增测试文件与前后对比落盘；无 `.skip` / `c8 ignore` 滥用。
+- **不做**: 不为凑数覆盖纯视觉噪声；不补恒真断言；不放宽覆盖率阈值。
+- **依赖**: 92.2 收口后重跑 coverage，避免规则改动影响基线。
+- **交付物**: 模块清单、测试提交、coverage 产物。
+- **风险**: 分支覆盖边际成本上升；需以失败 / 边界用例为主。
+
+### 92.4 国际化重复组第二轮
+
+- **目标**: 把剩余 56 组 / 131 keys（25 组跨模块）再收敛一批，优先处理动态 key 拼接。
+- **优先级**: P2。
+- **范围**: 优先把 `statuses.${status}` / `status_${status}` 等有限状态枚举改为显式静态映射，再合并语义完全一致字段；语义不同但保留的补 allowlist 理由；同步五语。
+- **验收**: 重复组数下降 ≥8 或跨模块组下降 ≥6；`i18n:audit:duplicates:gate` / `i18n:audit:missing` / `i18n:check-sync` 通过；抽检公开页与后台状态页无 raw key。
+- **不做**: 不为降数字强行合并语义不同字段；不扩 allowlist 掩盖新增重复；不改 locale 注册与路由策略。
+- **依赖**: 91.4 收口后的 56 组基线；`duplicate-group-allowlist.json`。
+- **交付物**: 静态映射改造、locale 资源、allowlist、runtime 审计记录。
+- **风险**: 动态 key 改造会触及状态枚举与组件渲染；需保留现有状态标签行为。
+
+> **阶段风险与观察项**: ① 回归窗口已达 8/8 上限，阶段收口写入新记录前必须先把最旧 2026-11-26 第八十五阶段窗口迁入 `docs/reports/regression/archive/`；② 92.1 必须先落 hydration 评估文档，未评估前不得直接改文章页；③ 92.2 只承诺两目录首批，不承诺全仓 546 命中；④ 92.3 的 80.6% 目标按开工实测复算，未达按 kill-switch 保留 80.31%；⑤ 92.4 的动态 key 改造需先证明状态集合有限，避免把运行时查找改成更大的静态表。
+
+### 第九十二阶段归档结论
+
+> 待阶段收口时填写。
+
 ## 第九十一阶段：依赖清红与质量有效性（已审计归档）
 
 > 本阶段完整规划正文已迁入 [archive/roadmap-phases-91.md](./archive/roadmap-phases-91.md)；各条目的执行明细与验收结论见 [待办事项归档](./todo-archive.md) 的第九十一阶段归档块。
