@@ -95,7 +95,7 @@
     - 验收：单规则复算 0 命中；每切片 lint / typecheck 通过并独立审查。
     - 不做：不批量删条件；不用 `ts-ignore` / `any` 逃逸；不改全局 `strict` 配置；不把 `.vue` 与 `packages/*` 纳入 typed 断言面。
 - **90.4.2 断言脚本与回写**：新增 `governance:check:unnecessary-condition`（沿用 ESLint API 临时提级），接入 `regression:weekly` 必过步；失败路径单测；issue #262 回写。
-- **执行进展（2026-12-03）**：按 5 批推进，typed 生产面命中由 **328** 降至 **224**（-104）。已完成 server/services 86 → 0（含 `marketingCampaign.targetCriteria`、`post.category`、`postVersion` 快照等实体可空类型按数据库 nullable 校正），以及 server/utils / database / middleware / routes 的首批清零；剩余 server/api 58、server/utils 52、composables 等 114，待下一批继续（断言脚本与 issue #262 回写未开始）。
+- **执行结果（2026-12-03）**：typed 生产面 `no-unnecessary-condition` **328 → 0**（19 批）。实体可空类型按数据库 nullable 校正（`marketingCampaign.targetCriteria`、`post.category`、`postVersion` 快照/作者、`friendLink.status`、`apiKey.user`）；对类型乐观但运行期可缺省的防御链（H3 context、浏览器能力、历史数据、测试桩）保留并逐条注明原因。新增 `governance:check:unnecessary-condition`（含 unused-disable 检查）并接入 weekly 必过步；`use-theme` 非法 preset 增加 `default` 回退与回归测试。Review Gate R1 Reject（theme preset 崩溃 / 空白噪声 / tts null / 可空列兜底）→ 修复 → **R2 Pass**。`pnpm lint` / `typecheck` 0 error，全量 691 文件 / 6,608 例通过（+1 跳过），断言脚本负向验证 1 命中 → EXIT 1、还原后 0。
     - 验收：负向验证（1 命中 → EXIT 1 → 还原 EXIT 0）；weekly 必过步生效；inventory 0 命中 / 0 豁免。
     - 不做：不在断言未稳定前把规则升 `error`。
 

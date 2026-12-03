@@ -21,8 +21,8 @@ permissions:
 #    - 本工作流: 每周定时，深度检查（~60-90min），不阻断合并，监测趋势
 #
 #  超时配置说明：
-#    regression:weekly 各 step timeoutBudget 累加约 80min（test:coverage 30m
-#    + security:audit-deps 10m + docs 检查 30m + i18n 审计 10m + governance 审计 20m
+#    regression:weekly 各 step timeoutBudget 累加约 90min（test:coverage 30m
+#    + security:audit-deps 10m + docs 检查 30m + i18n 审计 10m + governance 审计 30m
 #    + CWV 桌面 / 移动各约 5-8m（本轮起两条均带 --assert，失败即阻断）），
 #    补充检查（typecheck + build + lint:css + lint:md + perf:budget）约 15min，
 #    整体设为 120min 弹性余量。

@@ -24,7 +24,7 @@
 | 90.1 门禁噪声与回归记录判据收敛 | 2/2 | 已闭环 | 待回填 | Pass | 2 小条目 / 3-4 commits |
 | 90.2 依赖窗口：nuxt 4.7 与 open PR 收口 | 0/2 | 已阻塞 | — | — | 2 小条目 / 4-5 commits |
 | 90.3 覆盖率第二十九批跨 90% | 2/2 | 已闭环 | 7929b7fc / 5c84e43c | Pass | 2 小条目 / 8-10 commits |
-| 90.4 静态规则债第九批：`no-unnecessary-condition` | 0/2 | 进行中 | 5966be43 等 5 批 | 进行中 | 2 小条目 / 5-7 commits |
+| 90.4 静态规则债第九批：`no-unnecessary-condition` | 2/2 | 已闭环 | 5966be43……ee1f7150（19 批） | Pass | 2 小条目 / 5-7 commits |
 | 90.5 caomei-ui 富文本替换期 1 | 0/2 | 未开始 | 待提交 | — | 2 小条目 / 6-8 commits |
 
 ### 第九十阶段：质量、依赖与编辑器三线推进（进行中，2026-12-02 立项）
@@ -64,13 +64,13 @@
         - 验收: 90.3.1 出口复算表 ≥ 90.3%；backlog #1 基线回写；收口清单已登记 90.0% 硬门槛与追加补测规则。
         - 交付物: 复算表、backlog 回填、收口清单条目。
         - 依赖: 90.3.1 出口数据。
-- [ ] **90.4 静态规则债第九批：`no-unnecessary-condition`（P2）**
-    - [ ] **90.4.1 分切片清零（P2）**
+- [x] **90.4 静态规则债第九批：`no-unnecessary-condition`（P2）**
+    - [x] **90.4.1 分切片清零（P2）**
         - 目标: typed 生产面按目录分 3-4 切片清零（2026-11-21 口径 308 命中，开工复算）；逐条判定冗余条件与可空性误判，优先暴露真实缺陷；规则维持 `[0]`。
         - 验收: 单规则复算 0 命中；每切片 lint / typecheck 通过并独立审查。
         - 交付物: 代码修正、切片清单、inventory 证据。
         - 依赖: `governance:inventory:eslint-rules` 与 typed 五目录口径。
-    - [ ] **90.4.2 断言脚本与回写（P2）**
+    - [x] **90.4.2 断言脚本与回写（P2）**
         - 目标: 新增 `governance:check:unnecessary-condition`（ESLint API 临时提级）并接入 `regression:weekly` 必过步；失败路径单测；issue #262 回写。
         - 验收: 负向验证（1 命中 → EXIT 1 → 还原 EXIT 0）；weekly 必过步生效；inventory 0 命中 / 0 豁免。
         - 交付物: 断言脚本、单测、issue 回写。
