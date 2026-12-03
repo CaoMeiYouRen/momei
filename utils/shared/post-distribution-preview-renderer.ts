@@ -234,7 +234,7 @@ function renderWechatMpReferencesAsTemplateStyle(renderedHtml: string) {
             const listItems = Array.from((String(listHtml)).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/giu))
             const lines = listItems.map((entry, index) => normalizeWechatMpReferenceItem(entry[1] || '', index + 1)).join('')
 
-            return `<h4 style="text-align:left;line-height:1.75;font-family:${WECHAT_MP_FONT_FAMILY};font-size:14px;font-weight:bold;margin:2em 8px 0.5em;color:rgba(15, 76, 129, 1)">${title}</h4><p style="text-align:left;line-height:1.75;font-family:${WECHAT_MP_FONT_FAMILY};font-size:80%;margin:0.5em 8px;color:#3f3f3f">${lines}</p>`
+            return `<h4 style="text-align:left;line-height:1.75;font-family:${WECHAT_MP_FONT_FAMILY};font-size:14px;font-weight:bold;margin:2em 8px 0.5em;color:rgba(15, 76, 129, 1)">${String(title)}</h4><p style="text-align:left;line-height:1.75;font-family:${WECHAT_MP_FONT_FAMILY};font-size:80%;margin:0.5em 8px;color:#3f3f3f">${lines}</p>`
         },
     )
 }
@@ -262,7 +262,7 @@ function styleWechatMpInlineReferenceMarkers(renderedHtml: string) {
                 return _token
             }
 
-            return `${prefix}<span style="text-align:left;line-height:1.75;color:#576b95">${markerLabel}<sup style="font-size:90%;opacity:0.8;margin-left:1px">[${rawIndex}]</sup></span>`
+            return `${prefix}<span style="text-align:left;line-height:1.75;color:#576b95">${markerLabel}<sup style="font-size:90%;opacity:0.8;margin-left:1px">[${String(rawIndex)}]</sup></span>`
         })
         return `>${styledText}<`
     })

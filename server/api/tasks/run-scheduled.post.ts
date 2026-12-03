@@ -82,7 +82,7 @@ export default defineEventHandler(async (event) => {
             })
             throw createError({
                 statusCode: 401,
-                statusMessage: `Unauthorized: ${validationResult.reason}`,
+                statusMessage: `Unauthorized: ${String(validationResult.reason)}`,
             })
         }
 

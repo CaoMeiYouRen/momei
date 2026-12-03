@@ -55,7 +55,7 @@ export async function purgeExpiredAiTasks(): Promise<{ deleted: number }> {
             totalDeleted += result.affected ?? 0
 
             logger.info(
-                `[AITaskCleanup] Deleted ${result.affected} AI tasks (status=completed|failed, olderThan=${cutoff.toISOString()})`,
+                `[AITaskCleanup] Deleted ${String(result.affected)} AI tasks (status=completed|failed, olderThan=${cutoff.toISOString()})`,
             )
         }
 

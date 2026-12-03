@@ -340,10 +340,13 @@ export default withNuxt(
             '@typescript-eslint/no-confusing-void-expression': [0], // 要求类型为 void 的表达式出现在语句位置
             '@typescript-eslint/use-unknown-in-catch-callback-variable': [0], // 允许在 catch 子句中使用 any 类型的错误变量
             '@typescript-eslint/restrict-template-expressions': [0, {
-                allowNumber: true,
+                allowAny: false,
                 allowBoolean: true,
+                allowNever: false,
+                allowNullish: false,
+                allowNumber: true,
                 allowRegExp: true,
-            }], // 允许在模板字符串中使用 number / boolean / RegExp；对象与 nullish 仍由批次治理
+            }], // 允许 number / boolean / RegExp；any 与 nullish 仍由批次治理
             '@typescript-eslint/no-non-null-assertion': [0], // 允许使用非空断言操作符 (!)
             '@typescript-eslint/no-unnecessary-condition': [0], // 允许在条件表达式中包含不必要的条件
             '@typescript-eslint/restrict-plus-operands': [0], // 允许在加法操作中使用不同类型的操作数

@@ -66,7 +66,7 @@ export function usePostExport() {
             const url = window.URL.createObjectURL(blob)
             const a = document.createElement('a')
             a.href = url
-            a.download = `momei-export-${new Date().toISOString().split('T')[0]}.zip`
+            a.download = `momei-export-${String(new Date().toISOString().split('T')[0])}.zip`
             document.body.appendChild(a)
             a.click()
             a.remove()

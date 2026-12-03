@@ -118,10 +118,10 @@ export async function getNotificationDeliveryLogs(filters: NotificationDeliveryL
 
     if (filters.recipient) {
         queryBuilder.andWhere(new Brackets((subQueryBuilder) => {
-            subQueryBuilder.where('log.recipient LIKE :recipient', { recipient: `%${filters.recipient}%` })
-                .orWhere('user.name LIKE :recipient', { recipient: `%${filters.recipient}%` })
-                .orWhere('user.email LIKE :recipient', { recipient: `%${filters.recipient}%` })
-                .orWhere('log.userId LIKE :recipient', { recipient: `%${filters.recipient}%` })
+            subQueryBuilder.where('log.recipient LIKE :recipient', { recipient: `%${String(filters.recipient)}%` })
+                .orWhere('user.name LIKE :recipient', { recipient: `%${String(filters.recipient)}%` })
+                .orWhere('user.email LIKE :recipient', { recipient: `%${String(filters.recipient)}%` })
+                .orWhere('log.userId LIKE :recipient', { recipient: `%${String(filters.recipient)}%` })
         }))
     }
 

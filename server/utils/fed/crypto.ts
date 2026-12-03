@@ -168,7 +168,7 @@ export function generateHTTPSignature(
             const value = name === '(request-target)'
                 ? `${method.toLowerCase()} ${new URL(url).pathname}`
                 : headers[name]
-            return `${name}: ${value}`
+            return `${name}: ${String(value)}`
         })
         .join('\n')
 

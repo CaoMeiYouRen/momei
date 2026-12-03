@@ -73,7 +73,7 @@ function rewriteMarkdownMediaUrlsInTextSegment(segment: string, siteUrl: string)
     }
 
     const rewrittenSegment = protectedSegment
-        .replace(/!\[([^\]]*)\]\((\/[^)\s]+)(\s+"[^"]*")?\)/gu, (_match: string, alt: string, url: string, title = '') => `![${alt}](${buildAbsoluteUrl(siteUrl, url)}${title})`)
+        .replace(/!\[([^\]]*)\]\((\/[^)\s]+)(\s+"[^"]*")?\)/gu, (_match: string, alt: string, url: string, title = '') => `![${alt}](${buildAbsoluteUrl(siteUrl, url)}${String(title)})`)
         .replace(/<(img|audio|source|video)\b([^>]*?)\s(src|poster)=(['"])(\/[^'"]+)\4([^>]*)>/giu, (...args) => {
             const [match, tag, before, attribute, quote, url, after] = args as [string, string, string, string, string, string, string]
             return match.replace(`<${tag}${before} ${attribute}=${quote}${url}${quote}${after}>`, `<${tag}${before} ${attribute}=${quote}${buildAbsoluteUrl(siteUrl, url)}${quote}${after}>`)
@@ -139,7 +139,7 @@ export function absolutizeMarkdownMediaUrls(markdown: string, siteUrl?: string |
             const closingLineEnd = markdown.indexOf('\n', cursor)
             const closingNextIndex = closingLineEnd === -1 ? markdown.length : closingLineEnd + 1
             const closingLine = markdown.slice(cursor, closingLineEnd === -1 ? markdown.length : closingLineEnd)
-            const closingPattern = new RegExp(`^ {0,3}${fenceChar}{${minimumDelimiterLength},}[ \t]*$`, 'u')
+            const closingPattern = new RegExp(`^ {0,3}${String(fenceChar)}{${minimumDelimiterLength},}[ \t]*$`, 'u')
 
             blockEnd = closingNextIndex
             if (closingPattern.test(closingLine)) {

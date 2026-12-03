@@ -260,7 +260,7 @@ export default defineEventHandler(async (event) => {
         })
         await postRepo.save(post)
 
-        logger.info(`[TTS Metadata] Updated post ${postId} audio metadata: ${body.audioUrl}`)
+        logger.info(`[TTS Metadata] Updated post ${postId} audio metadata: ${String(body.audioUrl)}`)
     }
 
     if (existingTask) {

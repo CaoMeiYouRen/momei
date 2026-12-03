@@ -249,7 +249,7 @@ export class FallbackAIProvider implements AIProvider {
 
             // 抛出综合错误，包含主备双方的失败信息
             throw new Error(
-                `AI ${operation} failed. Primary (${this.primary.name}): ${lastPrimaryError?.message}. `
+                `AI ${operation} failed. Primary (${this.primary.name}): ${String(lastPrimaryError?.message)}. `
                 + `Fallback (${this.fallback.name}): ${fallbackError.message}`,
             )
         }

@@ -36,7 +36,7 @@ export async function probeRemoteAudio(url: string) {
 
         // 3. 使用 parseFromTokenizer 进行流式解析
         const metadata = await parseFromTokenizer(tokenizer)
-        logger.info(`[AudioProbe] 成功解析元数据: container=${metadata.format.container}, duration=${metadata.format.duration}s`)
+        logger.info(`[AudioProbe] 成功解析元数据: container=${String(metadata.format.container)}, duration=${String(metadata.format.duration)}s`)
 
         // 4. 统一 MIME 类型识别逻辑
         let finalMimeType = headerMimeType
@@ -52,7 +52,7 @@ export async function probeRemoteAudio(url: string) {
         }
     } catch (error: unknown) {
         const failure = toErrorLike(error)
-        logger.warn(`[AudioProbe] 流式解析失败，尝试回退模式: ${failure.message}`)
+        logger.warn(`[AudioProbe] 流式解析失败，尝试回退模式: ${String(failure.message)}`)
         // 如果流式解析失败，退回到基础的 HEAD 请求获取基本信息
         try {
             const response = await safeFetchOutbound(url, { method: 'HEAD' })
@@ -68,8 +68,8 @@ export async function probeRemoteAudio(url: string) {
             }
         } catch (fallbackError: unknown) {
             const fallbackFailure = toErrorLike(fallbackError)
-            logger.error(`[AudioProbe] 探测完全失败: ${fallbackFailure.message}`)
-            throw new Error(`Audio probe failed: ${failure.message}`)
+            logger.error(`[AudioProbe] 探测完全失败: ${String(fallbackFailure.message)}`)
+            throw new Error(`Audio probe failed: ${String(failure.message)}`)
         }
     }
 }

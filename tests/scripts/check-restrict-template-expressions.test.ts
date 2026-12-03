@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseArgs, resolveExitCode, RULE_ID, summarizeHits } from '@/scripts/governance/check-restrict-template-expressions.mjs'
+import { hasFatalErrors, parseArgs, resolveExitCode, RULE_ID, summarizeHits } from '@/scripts/governance/check-restrict-template-expressions.mjs'
 
 function result(filePath: string, messages: { ruleId: string, line?: number, column?: number }[]) {
     return {
@@ -51,6 +51,11 @@ describe('check-restrict-template-expressions', () => {
         expect(parseArgs([])).toEqual({ mode: 'error' })
         expect(parseArgs(['--mode=warn'])).toEqual({ mode: 'warn' })
         expect(() => parseArgs(['--mode=panic'])).toThrow(/Unsupported mode/)
+    })
+
+    it('解析失败时必须显式失败，不能当作 0 命中', () => {
+        expect(hasFatalErrors([{ fatalErrorCount: 0 }])).toBe(false)
+        expect(hasFatalErrors([{ fatalErrorCount: 1 }])).toBe(true)
     })
 
     it('命中时以 error 模式返回失败，供 weekly 必过步断言', () => {

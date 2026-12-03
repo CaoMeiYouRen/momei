@@ -50,7 +50,7 @@ function safeParametersFormat(parameters?: any[]): string {
                 }
                 return `'${parameter}'`
             }
-            return `${parameter}`
+            return String(parameter)
         })
         return `\n${safeParams.join(', ')}`
     }
@@ -235,7 +235,7 @@ export class CustomLogger implements Logger {
             } else if (value.count > 1) {
                 // 输出汇总信息
                 const [queryType] = key.split(':', 1)
-                this.loggerService.debug(`Query summary: ${queryType} executed ${value.count} times in last period`)
+                this.loggerService.debug(`Query summary: ${String(queryType)} executed ${value.count} times in last period`)
             }
         }
 

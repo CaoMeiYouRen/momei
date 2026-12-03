@@ -215,8 +215,8 @@ export default defineEventHandler(async (event) => {
 
             if (query.search) {
                 qb.andWhere(new Brackets((subQb: WhereExpressionBuilder) => {
-                    subQb.where('post.title LIKE :search', { search: `%${query.search}%` })
-                        .orWhere('post.summary LIKE :search', { search: `%${query.search}%` })
+                    subQb.where('post.title LIKE :search', { search: `%${String(query.search)}%` })
+                        .orWhere('post.summary LIKE :search', { search: `%${String(query.search)}%` })
                 }))
             }
 

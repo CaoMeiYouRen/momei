@@ -368,7 +368,7 @@ export function useASRDirect(options: ASRDirectOptions) {
             }>(`${activeCredentials.endpoint}/audio/transcriptions`, {
                 method: 'POST',
                 headers: {
-                    Authorization: `Bearer ${activeCredentials.apiKey}`,
+                    Authorization: `Bearer ${String(activeCredentials.apiKey)}`,
                 },
                 body: formData,
             })

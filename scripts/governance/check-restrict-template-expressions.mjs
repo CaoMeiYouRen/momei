@@ -21,7 +21,10 @@ export const RULE_ID = '@typescript-eslint/restrict-template-expressions'
 export const DEFAULT_TARGETS = ['server', 'composables', 'utils', 'middleware', 'plugins', 'lib', 'types']
 const TEST_FILE_PATTERN = /\.(test|spec)\.[cm]?[jt]sx?$/
 const RULE_OPTIONS = {
+    allowAny: false,
     allowBoolean: true,
+    allowNever: false,
+    allowNullish: false,
     allowNumber: true,
     allowRegExp: true,
 }
@@ -29,6 +32,11 @@ const RULE_OPTIONS = {
 /** 退出码决策：命中且 mode=error 才失败；warn 模式始终 0。 */
 export function resolveExitCode(mode, hitCount) {
     return mode === 'error' && hitCount > 0 ? 1 : 0
+}
+
+/** 解析失败 / 文件掉出 tsconfig 时必须显式失败，避免「0 命中」假绿。 */
+export function hasFatalErrors(results) {
+    return results.some((result) => (result.fatalErrorCount ?? 0) > 0)
 }
 
 export function parseArgs(argv = process.argv) {
@@ -97,6 +105,11 @@ export async function main(argv = process.argv) {
     })
 
     const results = await eslint.lintFiles(DEFAULT_TARGETS)
+    if (hasFatalErrors(results)) {
+        console.error('[restrict-template-expressions] fatal: ESLint 解析或 project 加载失败')
+        process.exitCode = 1
+        return { hits: [], passed: false }
+    }
     const hits = summarizeHits(results)
 
     if (hits.length === 0) {

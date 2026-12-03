@@ -560,12 +560,12 @@ export function generateFallbackHtml(title: string, safeData: FallbackTemplateDa
 <body>
     <div class="container">
         <div class="header">
-            <div class="logo">${safeData.appName}</div>
+            <div class="logo">${String(safeData.appName)}</div>
           <div class="subtitle">${safeData.headerSubtitle || '专业 · 高性能 · 国际化博客平台'}</div>
         </div>
         <div class="content">
           <div class="greeting">${safeData.greeting || '您好！'}</div>
-            <div class="message">${safeData.message}</div>
+            <div class="message">${String(safeData.message)}</div>
 
             ${safeData.verificationCode
                     ? `
@@ -580,7 +580,7 @@ export function generateFallbackHtml(title: string, safeData: FallbackTemplateDa
             ${safeData.actionUrl
                     ? `
             <div style="text-align: center;">
-                <a href="${safeData.actionUrl}" class="button">${safeData.buttonText}</a>
+                <a href="${safeData.actionUrl}" class="button">${String(safeData.buttonText)}</a>
             </div>
             <div style="margin-top: 20px; font-size: 14px; color: #4a5568;">
               <strong>${safeData.cannotClickButtonTitle || '无法点击按钮？'}</strong>${safeData.cannotClickButtonHint || '请复制以下链接到浏览器地址栏：'}<br/>
@@ -605,12 +605,12 @@ export function generateFallbackHtml(title: string, safeData: FallbackTemplateDa
         <div class="footer">
             <div style="font-size: 14px; color: #718096; margin-bottom: 12px;">${safeData.helpText || '需要帮助？联系我们的客服团队'}</div>
             <div class="footer-links">
-              <a href="${safeData.contactEmail}">${safeData.contactLinkLabel || '联系方式'}</a>
-              <a href="${safeData.baseUrl}/privacy">${safeData.privacyPolicyLabel || '隐私政策'}</a>
-              <a href="${safeData.baseUrl}/terms">${safeData.termsLabel || '服务条款'}</a>
+              <a href="${String(safeData.contactEmail)}">${safeData.contactLinkLabel || '联系方式'}</a>
+              <a href="${String(safeData.baseUrl)}/privacy">${safeData.privacyPolicyLabel || '隐私政策'}</a>
+              <a href="${String(safeData.baseUrl)}/terms">${safeData.termsLabel || '服务条款'}</a>
             </div>
-            <div class="footer-copyright">© ${safeData.currentYear} ${safeData.appName}. ${safeData.allRightsReserved || '保留所有权利。'}</div>
-            <div class="footer-note">${safeData.footerNote}</div>
+            <div class="footer-copyright">© ${String(safeData.currentYear)} ${String(safeData.appName)}. ${safeData.allRightsReserved || '保留所有权利。'}</div>
+            <div class="footer-note">${String(safeData.footerNote)}</div>
         </div>
     </div>
 </body>

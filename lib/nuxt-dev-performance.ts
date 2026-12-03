@@ -45,11 +45,11 @@ function createNitroResolveProbe() {
     function getPackageBucket(source: string) {
         if (source.startsWith('@')) {
             const [scope, name] = source.split('/')
-            return name ? `pkg:${scope}/${name}` : `pkg:${scope}`
+            return name ? `pkg:${String(scope)}/${name}` : `pkg:${String(scope)}`
         }
 
         const [name] = source.split('/')
-        return `pkg:${name}`
+        return `pkg:${String(name)}`
     }
 
     function classifyProbeBucket(value: string) {

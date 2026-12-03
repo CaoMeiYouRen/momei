@@ -311,7 +311,7 @@ export function handlePreviewOpen(isNew: boolean, post: Ref<PostEditorData>, loc
     }
 
     if (import.meta.client) {
-        window.open(localePath(`/posts/${post.value.slug || post.value.id}`), '_blank')
+        window.open(localePath(`/posts/${String(post.value.slug || post.value.id)}`), '_blank')
     }
 }
 

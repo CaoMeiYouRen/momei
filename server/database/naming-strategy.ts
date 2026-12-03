@@ -31,7 +31,7 @@ export class SnakeCaseNamingStrategy extends DefaultNamingStrategy implements Na
     }
 
     classTableInheritanceParentColumnName(parentTableName: any, parentTableIdPropertyName: any): string {
-        return snakeCase(`${parentTableName}_${parentTableIdPropertyName}`)
+        return snakeCase(`${String(parentTableName)}_${String(parentTableIdPropertyName)}`)
     }
 
     eagerJoinRelationAlias(alias: string, propertyPath: string): string {

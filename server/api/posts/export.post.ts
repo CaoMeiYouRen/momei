@@ -34,7 +34,7 @@ export default defineEventHandler(async (event) => {
 
     const zipBuffer = await createPostsZip(posts)
     const date = new Date().toISOString().split('T')[0]
-    const filename = `momei-export-${date}.zip`
+    const filename = `momei-export-${String(date)}.zip`
 
     setHeaders(event, {
         'Content-Type': 'application/zip',

@@ -21,11 +21,11 @@ export function maskEmail(email: string): string {
 
     // 如果用户名长度小于等于3，只显示第一个字符
     if (username.length <= 3) {
-        return `${username[0]}***@${domain}`
+        return `${String(username[0])}***@${domain}`
     }
 
     // 显示前1个字符和后1个字符，中间用*代替
-    const maskedUsername = `${username[0]}${'*'.repeat(Math.min(username.length - 2, 4))}${username[username.length - 1]}`
+    const maskedUsername = `${String(username[0])}${'*'.repeat(Math.min(username.length - 2, 4))}${String(username[username.length - 1])}`
     return `${maskedUsername}@${domain}`
 }
 
@@ -77,11 +77,11 @@ export function maskPhone(phone: string): string {
             maskedNationalNumber = `${nationalNumber.slice(0, 2)} *** ${nationalNumber.slice(-2)}`
         } else {
             // 短号码：显示第1位和最后1位
-            maskedNationalNumber = `${nationalNumber[0]} *** ${nationalNumber[nationalNumber.length - 1]}`
+            maskedNationalNumber = `${String(nationalNumber[0])} *** ${String(nationalNumber[nationalNumber.length - 1])}`
         }
 
         // 返回带国家码的脱敏号码
-        return `+${countryCode} ${maskedNationalNumber}`
+        return `+${String(countryCode)} ${maskedNationalNumber}`
 
     } catch (error) {
         // 如果解析失败，使用简单的字符串脱敏逻辑作为后备方案
@@ -136,7 +136,7 @@ export function maskUsername(username: string): string {
 
     // 长度 ≤ 4：显示首尾字符，中间用 ***
     if (username.length <= 4) {
-        return `${username[0]}***${username[username.length - 1]}`
+        return `${String(username[0])}***${String(username[username.length - 1])}`
     }
 
     // 长度 > 4：显示前2位和后2位，中间用 ***
@@ -156,7 +156,7 @@ export function maskIP(ip: string): string {
     if (ip.includes('.')) {
         const parts = ip.split('.')
         if (parts.length === 4) {
-            return `${parts[0]}.${parts[1]}.${parts[2]}.***`
+            return `${String(parts[0])}.${String(parts[1])}.${String(parts[2])}.***`
         }
     }
 

@@ -350,8 +350,8 @@ const extendedLogger: ExtendedLogger = {
         loginAttempt: (data) => {
             const safeData = createSafeLogData(data)
             const message = data.success
-                ? `Login attempt successful for ${safeData.email || safeData.userId}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${safeData.ip}` : ''}`
-                : `Login attempt failed for ${safeData.email || 'unknown'}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${safeData.ip}` : ''}`
+                ? `Login attempt successful for ${String(safeData.email || safeData.userId)}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
+                : `Login attempt failed for ${safeData.email || 'unknown'}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
 
             if (data.success) {
                 securityLogger.info(message, { provider: data.provider, userAgent: data.userAgent })
@@ -361,27 +361,27 @@ const extendedLogger: ExtendedLogger = {
         },
         loginSuccess: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `User logged in successfully${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${safeData.ip}` : ''}`
+            const message = `User logged in successfully${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
             securityLogger.info(message, { userId: safeData.userId, email: safeData.email, provider: data.provider, userAgent: data.userAgent })
         },
         loginFailure: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `Login failed: ${data.reason}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${safeData.ip}` : ''}`
+            const message = `Login failed: ${data.reason}${data.provider ? ` via ${data.provider}` : ''}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
             securityLogger.warn(message, { email: safeData.email, provider: data.provider, userAgent: data.userAgent })
         },
         passwordReset: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `Password reset initiated${data.ip ? ` from ${safeData.ip}` : ''}`
+            const message = `Password reset initiated${data.ip ? ` from ${String(safeData.ip)}` : ''}`
             securityLogger.info(message, { userId: safeData.userId, email: safeData.email })
         },
         accountLocked: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `Account locked: ${data.reason || 'Unknown reason'}${data.ip ? ` from ${safeData.ip}` : ''}`
+            const message = `Account locked: ${data.reason || 'Unknown reason'}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
             securityLogger.error(message, { userId: safeData.userId, email: safeData.email })
         },
         permissionDenied: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `Permission denied: ${data.action} on ${data.resource}${data.ip ? ` from ${safeData.ip}` : ''}`
+            const message = `Permission denied: ${data.action} on ${data.resource}${data.ip ? ` from ${String(safeData.ip)}` : ''}`
             securityLogger.warn(message, { userId: safeData.userId, resource: data.resource, action: data.action })
         },
     },
@@ -390,7 +390,7 @@ const extendedLogger: ExtendedLogger = {
     api: {
         request: (data) => {
             const safeData = createSafeLogData(data)
-            const message = `${data.method} ${data.path}${data.ip ? ` from ${safeData.ip}` : ''}${data.locale ? ` [${data.locale}]` : ''}`
+            const message = `${data.method} ${data.path}${data.ip ? ` from ${String(safeData.ip)}` : ''}${data.locale ? ` [${data.locale}]` : ''}`
             apiLogger.http(message, { userId: safeData.userId, userAgent: data.userAgent })
         },
         response: (data) => {

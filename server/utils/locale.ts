@@ -150,7 +150,7 @@ export function normalizeLocale(locale: string): AuthBoundaryLocale {
 
     const languagePrefix = cleanLocale.split('-')[0]
     const prefixMatch = AUTH_BOUNDARY_LOCALES.find(
-        (supportedLocale) => supportedLocale.toLowerCase().startsWith(`${languagePrefix}-`)
+        (supportedLocale) => supportedLocale.toLowerCase().startsWith(`${String(languagePrefix)}-`)
             || supportedLocale.toLowerCase() === languagePrefix,
     )
     if (prefixMatch) {
