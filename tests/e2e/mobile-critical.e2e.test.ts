@@ -53,9 +53,9 @@ test.describe('Mobile Critical Admin Flow E2E Tests', () => {
 
         await page.locator('.title-input input').fill('Mobile editor smoke')
 
-        const contentEditor = page.locator('.mavon-editor textarea, .mavon-editor .auto-textarea-input').first()
+        const contentEditor = page.locator('.admin-markdown-editor .cm-content').first()
         await expect(contentEditor).toBeVisible({ timeout: 20000 })
         await contentEditor.fill('Mobile editor content smoke test.')
-        await expect(contentEditor).toHaveValue(/Mobile editor content smoke test\./)
+        await expect(contentEditor).toContainText(/Mobile editor content smoke test\./)
     })
 })

@@ -88,6 +88,7 @@
                     ref="md"
                     v-model="post.content"
                     class="mavon-editor"
+                    height="100%"
                     :placeholder="$t('pages.admin.posts.content_placeholder')"
                     @img-add="imgAdd"
                 />
