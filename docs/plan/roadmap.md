@@ -108,6 +108,8 @@
     - 验收：文章编辑 / 营销推送保存、上传、预览、暗色、四语正常；`test:visual` / `parity` 在预算内；`test:perf:budget:strict` 不回归；移除 `mavon-editor` 后 build 通过。
     - 不做：不做图表 POC（backlog #12 期 2）；不放宽视觉 / 包体预算；不换组件名与消费方契约。
 
+- **执行进展（2026-12-03）**：90.5.2 主体已落地——`mavon-editor` 与 `utils/web/admin-markdown-editor.ts` 已移除，wrapper 切换为 `CaomeiRichTextEditor`（`md-editor-v3@7`），文章页 `height="100%"` 铺满、协议/营销弹窗保持 500px，移动 E2E 与协议视觉基线通过，`pnpm build` EXIT 0。**90.5.1 的文章编辑页三态 / 营销弹窗 / 窄屏基线仍未采集**，toolbar 映射、图片上传前缀（`posts/{id}/image/`）、parity 与 `test:perf:budget:strict` 证据待补；90.5 保持进行中，不勾选完成。
+
 > **阶段风险与观察项**：① 覆盖率每 0.1pp 约需 40 条，90.3.1 的目标 90.3% 为 90.5 新增源码预留约 0.3pp 缓冲，收口硬门槛仍是 90.0%；② `no-unnecessary-condition` 的 308 为 2026-11-21 口径，开工须重跑 inventory，且逐条判定可暴露真实条件缺陷，不得批量删条件；③ nuxt 4.7 为 minor 升级，kit override 必须同批抬升，否则 root postinstall 直接失败（PR #1118 已实证）；④ 富文本替换是管理端高风险面，必须先采基线再换实现，保留 wrapper 与 props 以便回滚；⑤ PR #1136 的 lint OOM 属既有环境问题，以 CI 为裁决，不放宽 lint 内存上限；⑥ 回归窗口为 8/8 上限，阶段收口记录写入前须滚动归档最旧窗口。
 
 ## 第八十九阶段：质量、门禁与性能三线推进（已审计归档）
