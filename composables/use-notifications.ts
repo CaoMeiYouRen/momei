@@ -24,7 +24,7 @@ export function useNotifications() {
     }, 60 * 1000 * 2, { immediate: false })
 
     const session = authClient.useSession()
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
     const authStatus = computed(() => session.value?.data ? 'authenticated' : 'unauthenticated')
     const isBrowserPushSupported = computed(() => {
         if (typeof window === 'undefined') {
@@ -209,7 +209,7 @@ export function useNotifications() {
     }
 
     const connectSSE = () => {
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
         if (typeof window === 'undefined' || !window.EventSource) {
             startPolling()
             return

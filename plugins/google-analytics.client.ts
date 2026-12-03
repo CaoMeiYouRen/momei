@@ -7,7 +7,7 @@ import type { GoogleAnalyticsMethods } from '@/types/google-analytics'
 
 // Google Analytics gtag 函数定义
 function gtag(...args: unknown[]) {
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
     if (typeof window !== 'undefined' && window.dataLayer) {
         window.dataLayer.push(args)
     }
@@ -21,7 +21,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
     if (googleAnalyticsId && import.meta.client) {
         const initGA = () => {
             // 初始化 Google Analytics 全局变量
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
             window.dataLayer = window.dataLayer || []
 
             // 将 gtag 函数添加到 window 对象
@@ -42,7 +42,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
             // 自动跟踪路由变化
             const router = useRouter()
             router.afterEach((to) => {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
                 if (window.gtag) {
                     window.gtag('config', googleAnalyticsId, {
                         page_path: to.fullPath,
@@ -74,7 +74,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
                         page_location?: string
                         page_path?: string
                     }) {
-                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
                         if (window.gtag) {
                             window.gtag('config', googleAnalyticsId, pageConfig)
                         }
@@ -86,7 +86,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
                      * @param parameters 事件参数
                      */
                     trackEvent(eventName: string, parameters?: Record<string, unknown>) {
-                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
                         if (window.gtag) {
                             window.gtag('event', eventName, parameters)
                         }
@@ -97,7 +97,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
                      * @param properties 用户属性
                      */
                     setUserProperties(properties: Record<string, unknown>) {
-                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
                         if (window.gtag) {
                             window.gtag('set', properties)
                         }
@@ -109,7 +109,7 @@ export default defineNuxtPlugin((): { provide: { googleAnalytics: GoogleAnalytic
                      * @param configOptions 配置对象
                      */
                     setConfig(measurementId: string, configOptions?: Record<string, unknown>) {
-                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
                         if (window.gtag) {
                             window.gtag('config', measurementId, configOptions)
                         }

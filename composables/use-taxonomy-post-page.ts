@@ -45,11 +45,11 @@ export async function useTaxonomyPostPage(options: UseTaxonomyPostPageOptions) {
         watch: [page, slug],
     })
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const posts = computed(() => postsData.value?.data?.items ?? [])
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const total = computed(() => postsData.value?.data?.total ?? 0)
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const totalPages = computed(() => postsData.value?.data?.totalPages ?? 0)
 
     // 将 taxonomy 实体的翻译信息同步到 i18n 路由参数，驱动语言切换器正确生成链接

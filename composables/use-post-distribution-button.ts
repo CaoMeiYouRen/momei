@@ -355,15 +355,13 @@ export function usePostDistributionButton({ post }: UsePostDistributionButtonOpt
 
             summary.value = response.data
 
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
-            if (summary.value?.channels.memos.lastMode) {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
-                memosMode.value = summary.value?.channels.memos.lastMode
+            const currentSummary = summary.value
+            if (currentSummary?.channels.memos.lastMode) { // eslint-disable-line @typescript-eslint/no-unnecessary-condition -- 运行期能力可能缺省
+                memosMode.value = currentSummary.channels.memos.lastMode
             }
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
-            if (summary.value?.channels.wechatsync.lastMode) {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
-                wechatSyncMode.value = summary.value?.channels.wechatsync.lastMode
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
+            if (currentSummary?.channels.wechatsync.lastMode) {
+                wechatSyncMode.value = currentSummary.channels.wechatsync.lastMode
             }
         } catch (error) {
             if (isActiveDistributionContext(context)) {

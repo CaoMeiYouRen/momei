@@ -35,15 +35,15 @@ function normalizeDistributionSourceTag(tag: string | StructuredDistributionTag)
             : null
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const normalizedName = tag.name?.trim()
     if (!normalizedName) {
         return null
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const normalizedSlug = tag.slug?.trim() || normalizedName
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     const normalizedId = tag.id?.trim() || normalizedSlug
 
     return {
@@ -148,7 +148,7 @@ export function createExpandedPreviewController(options: {
             return null
         }
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (!import.meta.client || !navigator.clipboard) {
             options.showErrorToast(new Error(options.t('common.error_loading')), {
                 fallbackKey: 'pages.admin.posts.distribution.preview.copy_formatted_failed',

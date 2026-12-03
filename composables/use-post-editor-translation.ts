@@ -142,7 +142,7 @@ export function hasUnsavedNewDraftContent(post: PostEditorData): boolean {
         post.categoryId,
         post.publishedAt,
         post.isPinned,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         post.visibility !== undefined && post.visibility !== PostVisibility.PUBLIC,
         post.tags,
         post.metadata,
@@ -639,7 +639,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
         }
 
         const source = await fetchSourcePostDetail(payload.sourcePostId)
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (!source) {
             return
         }
@@ -665,7 +665,7 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
             targetLanguage: payload.targetLanguage,
             scopes: payload.scopes,
             auxiliaryFieldExecutor: async (field) => {
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                 if (field !== 'tags' || !payload.scopes.includes('tags')) {
                     return
                 }

@@ -24,7 +24,7 @@ export function seedAuthRouteSession(session: AuthClientSession, resolvedAt = Da
 export default defineNuxtPlugin(() => {
     const event = useRequestEvent()
 
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- H3 context 在单元测试与非常规适配器中可能缺省
     if (!event?.context?.authSessionResolved) {
         return
     }

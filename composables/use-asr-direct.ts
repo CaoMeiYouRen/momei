@@ -138,14 +138,14 @@ export function useASRDirect(options: ASRDirectOptions) {
             try {
                 const nextCredentials = await ensureCredentials({ preferFresh: true })
 
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                 if (manualDisconnect || currentReconnectVersion !== reconnectVersion) {
                     return
                 }
 
                 await connectVolcengineWebSocket(nextCredentials)
 
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                 if (manualDisconnect || currentReconnectVersion !== reconnectVersion) {
                     if (ws) {
                         const activeSocket = ws

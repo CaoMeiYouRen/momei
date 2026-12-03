@@ -95,6 +95,12 @@ export const PRESETS: Record<ThemePresetKey, ThemePresetDefinition> = {
     },
 }
 
+/** 解析持久化的 preset 值；非法 / 已下线的值统一回退到 default，避免整站样式计算抛错。 */
+export function resolveThemePresetDefinition(preset: string | null | undefined): ThemePresetDefinition {
+    const presetKey = (preset || 'default') as ThemePresetKey
+    return (PRESETS as Record<string, ThemePresetDefinition | undefined>)[presetKey] ?? PRESETS.default
+}
+
 export const useTheme = () => {
     // 虽然 isDark 在 CSS 变量生成中不再直接使用（因为我们同时生成了亮暗两套变量），
     // 但 useDark 仍然需要保留以管理 html 端的 class 状态。
@@ -176,7 +182,7 @@ export const useTheme = () => {
         } = effectiveSettings.value
 
         const presetKey = (themePreset || 'default') as ThemePresetKey
-        const preset = PRESETS[presetKey]
+        const preset = resolveThemePresetDefinition(themePreset)
 
         // 辅助函数：确保十六进制颜色以 # 开头且格式正确，否则 CSS 会失效
         const formatColor = (color: string | null | undefined, fallback: string) => {

@@ -103,7 +103,7 @@ export function useUpload(options: UseUploadOptions = {}) {
             },
         })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
         if (data?.[0]?.url) {
             return data[0].url
         }
@@ -118,7 +118,7 @@ export function useUpload(options: UseUploadOptions = {}) {
             const prefix = resolveUploadPrefix(type)
             const directUpload = await requestDirectUpload(file, type, prefix)
 
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 浏览器能力在类型层被声明为非可选，保留防御判断
             if (directUpload?.strategy === 'put-presign') {
                 const response = await fetch(directUpload.url, {
                     method: directUpload.method,

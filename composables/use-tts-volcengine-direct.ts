@@ -227,7 +227,7 @@ export function useTTSVolcengineDirect() {
                 // event=352: 音频数据
                 if (pkt.event === 352) {
                     const rawPayload = pkt.rawPayload
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                     if (rawPayload && rawPayload.length > 0) {
                         audioChunks.push(rawPayload)
                         progress.value = Math.min(70, 20 + Math.round((audioChunks.length / 20) * 50))
@@ -262,7 +262,7 @@ export function useTTSVolcengineDirect() {
                 }
 
                 // event=154: 用量信息
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                 if (pkt.event === 154 && pkt.rawPayload) {
                     const decoded = pkt.compression === VOLCENGINE_COMPRESSION.none
                         ? decodeVolcengineSerializedPayload(pkt.rawPayload, pkt.serialization)
@@ -407,7 +407,7 @@ export function useTTSVolcengineDirect() {
                 // event=361: 音频数据（对齐服务端处理逻辑）
                 if (pkt.event === 361) {
                     const payload = pkt.rawPayload
-                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                     if (payload && payload.length > 0) {
                         audioChunks.push(payload)
                         totalBytes += payload.length
@@ -460,7 +460,7 @@ export function useTTSVolcengineDirect() {
                 }
 
                 // event=363: 播客结束（可能带 audio_url）— 主动触发结束
-                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+                // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
                 if (pkt.event === 363 && !settled) {
                     // 发 FinishConnection 通知服务端结束
                     try {

@@ -19,9 +19,9 @@ export function useI18nDate() {
     const session = authClient.useSession()
 
     const userTimezone = computed(() => {
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         const user = session.value?.data?.user
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (typeof user === 'object' && user !== null && 'timezone' in user && typeof user.timezone === 'string') {
             return user.timezone
         }

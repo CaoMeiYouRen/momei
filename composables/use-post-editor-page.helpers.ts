@@ -39,7 +39,7 @@ export function buildComparablePostEditorState(post: PostEditorData) {
         metadata: post.metadata,
         categoryId: post.categoryId,
         copyright: post.copyright,
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 单元测试覆盖了运行期缺省值，类型层未声明可空，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         tags: [...(post.tags || [])],
         isPinned: post.isPinned,
         language: post.language,
@@ -145,7 +145,7 @@ export async function preloadSourcePost(options: LoadPostOptions) {
 
     try {
         const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${sourceId}`)
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (!data) {
             return
         }
@@ -182,7 +182,7 @@ export async function preloadSourcePost(options: LoadPostOptions) {
 export async function loadExistingPostDetail(options: LoadPostOptions) {
     try {
         const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${options.route.params.id}`)
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (!data) {
             return
         }
@@ -196,7 +196,7 @@ export async function loadExistingPostDetail(options: LoadPostOptions) {
             ...options.post.value,
             ...detailedPost,
             slug: detailedPost.slug || '',
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
             status: (detailedPost.status as PostStatus) || PostStatus.DRAFT,
             visibility: detailedPost.visibility || PostVisibility.PUBLIC,
             views: detailedPost.views || 0,
@@ -278,7 +278,7 @@ export async function persistPost(options: SavePostOptions, publish: boolean, pa
             body: payload,
         })
 
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行时/浏览器能力在类型层被声明为非可选，保留防御判断
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
         if (response.code === 200 && response.data?.id) {
             options.post.value.id = response.data.id
             options.post.value.status = response.data.status || PostStatus.DRAFT
