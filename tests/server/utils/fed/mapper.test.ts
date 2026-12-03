@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { postToNote, buildCollection } from '@/server/utils/fed/mapper'
+import { buildCollection, postToCreateActivity, postToNote, userToActor } from '@/server/utils/fed/mapper'
 import type { User } from '@/server/entities/user'
 import type { Post } from '@/server/entities/post'
 
@@ -135,6 +135,51 @@ describe('Fed Mapper Utils', () => {
 
             expect(collection.id).toBe(`${siteUrl}/fed/actor/testuser/following`)
             expect(collection.totalItems).toBe(10)
+        })
+    })
+
+    describe('additional branches', () => {
+        it('maps a user to an actor with and without an image', async () => {
+            const actor = await userToActor(mockUser, siteUrl)
+            expect(actor.id).toBe(`${siteUrl}/fed/actor/${mockUser.username}`)
+            expect(actor.icon).toEqual({ type: 'Image', url: mockUser.image })
+
+            const actorWithoutImage = await userToActor(Object.assign({}, mockUser, { name: '', image: null }) as unknown as User, siteUrl)
+            expect(actorWithoutImage.name).toBe(mockUser.username)
+            expect(actorWithoutImage.icon).toBeUndefined()
+        })
+
+        it('wraps a note in a Create activity', () => {
+            const activity = postToCreateActivity(mockPost, siteUrl)
+            expect(activity.type).toBe('Create')
+            expect(activity.id).toBe(`${siteUrl}/fed/note/${mockPost.id}#create`)
+            expect(activity.actor).toBe(`${siteUrl}/fed/actor/${mockUser.username}`)
+        })
+
+        it('falls back to octet-stream for unknown cover extensions', () => {
+            const note = postToNote(createMockPost({ coverImage: 'https://example.com/cover.unknown' }), siteUrl)
+            expect(note.attachment?.[0]?.mediaType).toBe('application/octet-stream')
+        })
+
+        it('handles empty username and name fallbacks', async () => {
+            const actor = await userToActor(Object.assign({}, mockUser, { username: '', name: '' }) as unknown as User, siteUrl)
+            expect(actor.preferredUsername).toBe('')
+            expect(actor.name).toBe('')
+        })
+
+        it('omits empty content, summary, tags and extension-less cover media', () => {
+            const note = postToNote(createMockPost({
+                content: '',
+                summary: null,
+                tags: [],
+                category: null,
+                coverImage: 'https://example.com/cover',
+            }), siteUrl)
+
+            expect(note.content).toBe('')
+            expect(note.summary).toBeUndefined()
+            expect(note.tag).toBeUndefined()
+            expect(note.attachment?.[0]?.mediaType).toBe('application/octet-stream')
         })
     })
 })

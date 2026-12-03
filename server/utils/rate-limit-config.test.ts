@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import { DEFAULT_RULES, getRateLimitRules, matchRateLimitRule } from './rate-limit-config'
 
 describe('rate-limit-config', () => {
@@ -62,6 +62,19 @@ describe('rate-limit-config', () => {
             expect(authRule.skip).toBe(true)
             expect(matchRateLimitRule('/api/auth/signin', 'POST', authRule)).toBe(true)
         })
+
+        it('should apply custom match and ignore an empty methods list', () => {
+            const rule = {
+                name: 'TEST',
+                prefix: '/api/posts',
+                window: 60,
+                max: 10,
+                methods: [],
+                match: (path: string) => path.endsWith('/views'),
+            }
+            expect(matchRateLimitRule('/api/posts/1/views', 'POST', rule)).toBe(true)
+            expect(matchRateLimitRule('/api/posts/1', 'POST', rule)).toBe(false)
+        })
     })
 
     describe('getRateLimitRules', () => {
@@ -92,5 +105,40 @@ describe('rate-limit-config', () => {
             const matched = rules.find((r) => matchRateLimitRule('/api/posts', 'GET', r))
             expect(matched?.name).toBe('DEFAULT_GET')
         })
+
+        it('should apply valid environment overrides', () => {
+            process.env.NUXT_RATE_LIMIT_SEARCH_MAX = '99'
+            process.env.NUXT_RATE_LIMIT_SEARCH_WINDOW = '120'
+
+            const rule = getRateLimitRules().find((r) => r.name === 'SEARCH')
+            expect(rule).toMatchObject({ max: 99, window: 120 })
+        })
+
+        it('should apply a max-only override without changing the window', () => {
+            process.env.NUXT_RATE_LIMIT_SEARCH_MAX = '99'
+
+            const rule = getRateLimitRules().find((r) => r.name === 'SEARCH')
+            expect(rule).toMatchObject({ max: 99, window: 60 })
+        })
+
+        it('should apply a window-only override without changing the max', () => {
+            process.env.NUXT_RATE_LIMIT_SEARCH_WINDOW = '120'
+
+            const rule = getRateLimitRules().find((r) => r.name === 'SEARCH')
+            expect(rule).toMatchObject({ max: 10, window: 120 })
+        })
+
+        it('should ignore invalid or non-positive environment overrides', () => {
+            process.env.NUXT_RATE_LIMIT_SEARCH_MAX = '0'
+            process.env.NUXT_RATE_LIMIT_SEARCH_WINDOW = 'abc'
+
+            const rule = getRateLimitRules().find((r) => r.name === 'SEARCH')
+            expect(rule).toMatchObject({ max: 10, window: 60 })
+        })
     })
+})
+
+afterEach(() => {
+    delete process.env.NUXT_RATE_LIMIT_SEARCH_MAX
+    delete process.env.NUXT_RATE_LIMIT_SEARCH_WINDOW
 })
