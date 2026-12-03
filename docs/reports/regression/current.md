@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-04 -->
+## 2026-12-04 第九十一阶段收口（人工回填）
+
+- 执行入口: `pnpm test:coverage`（干净全量 final6）/ `pnpm typecheck` / `test:perf:budget:strict` / `duplicate-code:check:strict` / `i18n:audit:missing` / `i18n:audit:duplicates:gate` / `i18n:check-sync` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `47144786258`
+- 证据 artifact: CI runs `47144786258` / `47144779715` / `47144786293` / `47144786302`；`artifacts/review-gate/2026-12-03-phase91-coverage-final6.log`、`...-security-alerts.json`
+- 结果摘要: **Pass**。全量 696 文件 / 6,648 例通过（+1 跳过）EXIT 0；branches **80.31%**（22,453 / 27,956）、functions 87.80%、statements 90.34%、lines 90.48%；`pnpm typecheck` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 287.17 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.91 / 14KB）；`duplicate-code:check:strict` 0.31%（37 clones / 537 行）Pass；i18n gate / missing / sync 通过；docs 六项全绿；CI Test / CodeQL / Pages / Docker / TODO 全 success
+- 回归窗口: 本条写入前把最旧 2026-11-26 workflow pre-check 迁入 `archive/2026-11-26-workflow-precheck.md`，维持 8 条上限
+- Review Gate: 91.1 R1 Pass；91.2 R1 Reject → R2 Pass；91.3 R1 Reject → R2 Pass；91.4 R1 Reject → R2 Pass；归档文档 R1 Reject（断链 / 索引矛盾 / EOF）→ R2 Pass
+- 未覆盖边界: `.vue` / `packages/*` 不在 typed 断言面；nuxt 4.7 构建内存回归按重开条件跟踪；i18n 仍有 56 组 allowlist（25 组跨模块）；`install-security` 的 `?token=`、`fed mapper` 的 `buildOutboxCollection`、agreements PUT 的少数字段回退分支未覆盖
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-04 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-03 -->
 ## 2026-12-03 第九十阶段收口（人工回填）
 
@@ -86,17 +98,6 @@
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
 
-<!-- regression-window:start:workflow-precheck:test:2026-11-26 -->
-## 2026-11-26 workflow pre-check（test，自动回填）
-
-- 执行入口: `pnpm run ci:precheck -- --profile=test`
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-26-ci-precheck-test.md` / `../../../artifacts/review-gate/2026-11-26-ci-precheck-test.json`
-- 结果摘要: `Pass`；blocker=0，warning=0。
-- 已执行验证: test critical files=PASS，test environment=PASS，security:validate-overrides=PASS，security:audit-deps=PASS，AI governance check=PASS
-- Review Gate: `Pass` / `none`；主要问题=无。
-- 未覆盖边界: 真实发布凭据链路仍以 GitHub Actions runtime 为准。
-
-<!-- regression-window:end:workflow-precheck:test:2026-11-26 -->
 
 <!-- regression-window:start:periodic-regression:phase-close:2026-11-26 -->
 ## 2026-11-26 第八十五阶段收口（人工回填）
