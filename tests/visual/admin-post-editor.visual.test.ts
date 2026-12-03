@@ -37,8 +37,7 @@ test.describe('文章编辑页：Markdown 编辑器', () => {
 
             await expectLocatorScreenshot(area, `admin-post-editor-empty-${theme}.png`)
 
-            await editor.locator('.cm-content').click()
-            await page.keyboard.type(SAMPLE_CONTENT)
+            await editor.locator('.cm-content').fill(SAMPLE_CONTENT)
             await waitForVisualStable(page)
             await expectLocatorScreenshot(area, `admin-post-editor-content-${theme}.png`)
 
@@ -55,8 +54,7 @@ test.describe('文章编辑页：Markdown 编辑器', () => {
         await page.setViewportSize({ width: 390, height: 844 })
         await applyTheme(page, 'light')
         const editor = await prepareEditor(page)
-        await editor.locator('.cm-content').click()
-        await page.keyboard.type(SAMPLE_CONTENT)
+        await editor.locator('.cm-content').fill(SAMPLE_CONTENT)
         await waitForVisualStable(page)
 
         await expectLocatorScreenshot(page.locator('.editor-area'), 'admin-post-editor-narrow-light.png')
