@@ -56,7 +56,7 @@ test.describe('文章编辑页：Markdown 编辑器', () => {
 
             await area.locator('[title="预览"]').first().click()
             await waitForVisualStable(page)
-            await expectLocatorScreenshot(editor.locator('.md-editor-preview-wrapper'), `admin-post-editor-preview-${theme}.png`)
+            await expectLocatorScreenshot(editor, `admin-post-editor-preview-${theme}.png`)
         })
     }
 
