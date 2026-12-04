@@ -269,16 +269,18 @@
                         :license="post.copyright"
                     />
 
-                    <ArticleShare
+                    <LazyArticleShare
                         v-if="!post.locked"
+                        hydrate-on-visible
                         :title="post.title"
                         :text="shareText"
                         :url="shareUrl"
                         :image="post.coverImage || null"
                     />
 
-                    <ArticleSponsor
+                    <LazyArticleSponsor
                         v-if="!post.locked"
+                        hydrate-on-visible
                         :social-links="post.author?.socialLinks"
                         :donation-links="post.author?.donationLinks"
                     />
@@ -423,7 +425,11 @@
                         <hr class="post-detail__divider">
                         <SubscriberForm v-if="!post.locked" />
 
-                        <CommentList v-if="!post.locked" :post-id="post.id" />
+                        <LazyCommentList
+                            v-if="!post.locked"
+                            hydrate-on-visible
+                            :post-id="post.id"
+                        />
                     </footer>
                 </main>
             </div>

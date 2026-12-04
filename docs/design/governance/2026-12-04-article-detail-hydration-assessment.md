@@ -103,3 +103,47 @@ CWV 基线取 `.github/perf/cwv-baseline.json`（2026-11-27 桌面 prod，3 次�
 - 不改造目录的 markdown 解析链路，不拆 markdown-it 共享栈。
 - 不调整广告位加载时序，不新增第三方依赖。
 - 不放宽任何包体、CWV、视觉或覆盖率阈值。
+
+## 8. 实施结果（92.1.2，2026-12-04）
+
+### 8.1 改动
+
+`pages/posts/[id].vue` 将三个页脚组件改为 Nuxt 内置按需 hydration：
+
+- `LazyCommentList` + `hydrate-on-visible`
+- `LazyArticleShare` + `hydrate-on-visible`
+- `LazyArticleSponsor` + `hydrate-on-visible`
+
+`ArticleContent`、`TableOfContents`、`ReaderControls`、SEO / 结构化数据与正文 SSR 均未改动。
+
+### 8.2 构建产物
+
+| 指标 | 改动前 | 改动后 | 判定 |
+| :--- | ---: | ---: | :--- |
+| 文章详情路由 chunk | 56,690 B 原始 | 36,613 B 原始 | −20,077 B；评论 / 分享 / 赞助拆为 11,445 + 5,261 + 5,259 B 异步 chunk |
+| `coreEntryJs` | 287.17KB | 287.39KB | +0.22KB（0.08%，≤1% 噪声，≤310KB） |
+| `maxAsyncChunkJs` | 94.49KB | 94.49KB | 不变，≤100KB |
+| `maxSharedChunkJs` | 183.79KB | 183.79KB | 不变，≤192KB |
+| `keyCss` | 10.91KB | 10.91KB | 不变，≤14KB |
+
+### 8.3 浏览器实测（本地 `.output` + Chromium，1440×900）
+
+- 首屏未滚动时：`.comment-system` 已由 SSR 输出，仍为 loading 占位；`/api/posts/<id>/comments` 请求数 = 0。
+- 滚动进入评论区后：评论组件水合，请求数 = 1，loading 结束并进入空列表态。
+- 分享组件：滚动到视口后点击主按钮，`article-share__dialog` 可见；`article-share__title` 计算样式 `font-size: 20px` / `color: rgb(15, 23, 42)`。
+- 赞助组件：当前测试库唯一公开文章的作者未配置社交 / 赞助链接，`v-if` 不渲染，无法做点击取证；由组件单测（`components/article-sponsor.test.ts`）与类型检查覆盖，SSR 逻辑未改。
+- 截图：`artifacts/review-gate/2026-12-04-92.1.2-before-scroll.png`、`2026-12-04-92.1.2-after-scroll.png`。
+
+### 8.4 门禁与已知环境偏差
+
+| 检查 | 结果 |
+| :--- | :--- |
+| `pnpm test:perf:budget` | Pass（见 §8.2） |
+| `pnpm test:perf:cwv:gate`（`CHROME_PATH` 指向 Playwright Chromium） | Pass；article-detail LCP 2.74s / CLS 0.030 / TBT 39ms（本机网络恢复后的水位，门禁 5 页面全过） |
+| E2E `tests/e2e/posts.e2e.test.ts` | 2 passed |
+| 组件测试 comment-list / article-share / article-sponsor | 28 passed（7 文件） |
+| `pnpm test:visual` | 25/37 失败，全部为 admin / installation 页面，差异比例约 1%，与本改动无交集 |
+| `pnpm test:visual:parity` | 82/83 失败（含未受影响的首页、列表、后台路由），post-detail 未归因差异 0.318% / 0.372% |
+
+视觉两套在本机为环境级基线漂移（同一轮构建下未受影响路由同样失败），不作为本条代码信号；以 CI 视觉 / parity 结果为最终裁决。若 CI 仅 post-detail 失败，则按组件独立回退 `Lazy` 前缀复测。
+
