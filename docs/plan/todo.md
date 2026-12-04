@@ -19,7 +19,7 @@
 
 ## 当前进行中阶段
 
-第九十二阶段于 2026-12-04 立项，主题为「阅读性能与质量续航」；准入依据为用户在候选页选择「甲：A+B+C+D」，候选评估见 [第九十二阶段候选草案](./phase-92-candidates.md)。本阶段 4 大条目 / 9 小条目，按 92.1 → 92.2 → 92.3 → 92.4 顺序推进。
+第九十二阶段于 2026-12-04 立项，主题为「阅读性能与质量续航」；准入依据为用户在候选页选择「甲：A+B+C+D」，候选评估见 [第九十二阶段候选草案](./phase-92-candidates.md)。本阶段 5 大条目 / 14 小条目，按 92.1 → 92.4 → 92.5（B 类插队，优先于 92.2 / 92.3）→ 92.2 → 92.3 顺序推进；92.5 为 2026-12-04 UI 审计的必修项。
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -27,6 +27,7 @@
 | 92.2 静态规则债第十批首批 | 0/3 | 进行中 | `a37e1f39` / `dd8d7c1c`（切片 1-2） | — | 6-8 → — |
 | 92.3 测试有效性分支覆盖 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
 | 92.4 国际化重复组第二轮 | 2/2 | 已闭环 | `91016b4a` / `186b2531` | Pass | 4-5 → 2 |
+| 92.5 UI 审计修复（B 类插队） | 0/5 | 未开始 | 待提交 | — | 8-10 → — |
 
 - [x] **92.1 文章详情页按需 hydration（P1）**
     - [x] **92.1.1 hydration 评估与基线（P1）**
@@ -82,6 +83,41 @@
         - 交付物: 门禁日志、runtime 审计记录、backlog 更新。
         - 依赖: 92.4.1。
         - 完成: `i18n:audit:duplicates:gate`（48 组）、`i18n:audit:missing`、`i18n:check-sync` 通过；`.output` 预览下抽检 15 条公开 / 后台路由（含友链、投稿、评论、治理、推送、AI、设置），无旧 key 与 raw key；backlog #5 基线更新为 48 组 / 107 keys / 17 组跨模块。
+
+- [ ] **92.5 UI 审计修复（B 类插队，P1）**
+    - 插队原因: 2026-12-04 全站 UI 审计（`artifacts/ui-audit/REPORT.md`）发现 2 个 blocker（管理端暗色 hero 不可读、强调色文本 3.67:1）与 8 个 warning，直接影响暗色可用性与 WCAG 对比度；用户 2026-12-04 明确要求 blocker / warning 必修，故按 [规划规范 §3.4](../standards/planning.md) 的 B 类（高风险合规 + 用户指定）插入当前阶段，优先于 92.2 切片 3 与 92.3。
+    - 目标: 关闭审计报告中的 UI-B01 / UI-B02 与 UI-W01–UI-W08；blocker 与 warning 全部必修，suggest 已转 backlog #11。
+    - 范围: 管理端暗色 hero / 范围卡、强调色文本、文章正文行宽与 `text-wrap`、热门标签 / 分类空态、管理端表格标题截断、capture 焦点环、`div @click` 键盘语义、编辑器 `100dvh`、首页 hydration mismatch。
+    - 验收: 审计报告 2 blocker + 8 warning 全部关闭；明暗双态与 390/768/1440 证据回填；`test:visual` / `test:visual:parity` / 定向 E2E 通过；不新增硬编码浅色渐变与低于 4.5:1 的正文文本。
+    - 不做: 不重做设计体系、不扩展 U1–U6、不做字号归一与全站暗色 tint 重构、不处理 suggest 项。
+    - 依赖: UI 审计报告；现有视觉基线。
+    - 交付物: 修复提交、`docs/reports/regression/current.md` 回归摘要、审计报告回填。
+    - 风险: 暗色 token 调整可能改变 parity 参考态；按 allowlist 归因，必要时以 CI 重采基线。
+    - [ ] **92.5.1 blocker：暗色 hero 与强调色对比度（P1）**
+        - 目标: 修复 UI-B01 / UI-B02：`styles/pages/_admin-dashboard.scss` 的 hero / 范围卡改用随主题派生的渐变与语义 tone；eyebrow 改语义色；`--m-accent-color` 作为文本时改用更深 token 或 primary。
+        - 验收: 暗色 hero 标题 / eyebrow / 摘要 / 范围卡在 390/768/1440 可读；正文文本对比度 ≥4.5:1、大字 ≥3:1；浅色「阅读更多」≥4.5:1；亮色基调不变；若 parity 系统性差异无法归因，回退该批样式并保留审计项。
+        - 交付物: 样式改动、明暗截图、对比度记录。
+        - 依赖: 无。
+    - [ ] **92.5.2 warning：阅读宽度与内容态（P1）**
+        - 目标: 修复 UI-W01–UI-W04：正文 `max-width: 65ch`（约 700–740px）；标题 / 正文补 `text-wrap`；热门标签 / 分类空态复用 `AppEmptyState`；390 下表格标题截断带省略号并可查看全文。
+        - 验收: 正文英文 ≤75 字符 / 中文 ≤45 字；空态含图标 + 说明 + 主操作；表格标题截断有省略号；390/768/1440 截图。
+        - 交付物: 样式 / 组件改动、三档截图。
+        - 依赖: 92.5.1（同一视觉批次）。
+    - [ ] **92.5.3 warning：焦点、键盘语义与 100vh（P1）**
+        - 目标: 修复 UI-W05–UI-W07：capture / quick-capture 文本域恢复可见焦点；`article-sponsor` 折叠栏与 `post-history-panel` 版本选择改 `<button>` 或补 `role` / `tabindex` / 键盘事件；文章编辑器补 `100dvh` 回退。
+        - 验收: 键盘 Tab 可达、Enter/Space 行为正确、焦点可见；移动端底部工具栏不被浏览器 UI 裁切；a11y 快照与键盘轨迹留痕。
+        - 交付物: 模板 / 样式改动、键盘验证记录。
+        - 依赖: 无。
+    - [ ] **92.5.4 warning：首页 hydration mismatch（P1）**
+        - 目标: 修复 UI-W08：定位并修复 `/` 的 `Hydration completed but contains mismatches`；仅将既有 `[NUXT_E1001]` 作为批次外问题单独登记，W08 本身不保留「登记即可」的降级通道。
+        - 验收: 首页 light/dark 390/768/1440 控制台无 hydration mismatch；不保留 W08 的延期或仅登记出口。
+        - 交付物: 定位记录、修复提交。
+        - 依赖: 无。
+    - [ ] **92.5.5 回归验证与收口（P1）**
+        - 目标: 回归验证并把关闭摘要写入 `docs/reports/regression/current.md`（写入前先按 [规划规范 §4.2](../standards/planning.md) 滚动归档最旧窗口，避免撞 8 条上限）：`test:visual` / `test:visual:parity` / 定向 E2E；复查新增硬编码色与正文对比度。
+        - 验收: 上述门禁 Pass；`current.md` 记录 2 blocker + 8 warning 的关闭摘要与门禁结果；报告 UI-B01 / UI-B02 与 UI-W01–UI-W08 标记关闭；未覆盖边界登记。
+        - 交付物: 回归日志、`docs/reports/regression/current.md` 摘要、报告更新。
+        - 依赖: 92.5.1–92.5.4。
 
 ## 相关文档
 
