@@ -48,3 +48,15 @@
 
 - 本机 coverage 存在并发 flake（`virtual:intlify-i18n`、`pages/submit` 等），定向覆盖率只作模块内增量参考。
 - 最终是否达到 80.6% 以 CI 干净全量或本地「清缓存 + 串行」全量为准；未达按 92.3 kill-switch 保留 80.31% 并把剩余量退回 backlog #1。
+
+## 6. 全量复算（2026-12-05）
+
+- 干净全量：**700 文件 / 6,695 例通过（+1 跳过）EXIT 0**
+- branches **80.68%**（`22,622 / 28,036`）—— 达到 ≥80.6% 目标
+- functions **87.97%**（`8,284 / 9,416`）—— 未达 88.3%，按「二选一」不构成阻塞
+- statements **90.54%**（`36,889 / 40,743`）—— 高于 90.34% 底线
+- lines **90.68%**（`35,545 / 39,196`）
+
+本批新增用例：`canvas-nest-effect` 37/37 分支、`detail-metric` 5/5、`admin-list-shell` 4/4、`theme-color-field` 6/6（后者为全量快照后的额外余量），叠加 tts / 安全告警 / 用量告警的首批增量，分支覆盖由 80.31% 提升到 80.68%。
+
+> 说明：全量快照包含 `tts-metadata` / 安全告警 / 用量告警 / canvas-nest / detail-metric / admin-list-shell 的补测；`theme-color-field` 在快照启动后加入，属额外余量。
