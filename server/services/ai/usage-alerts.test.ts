@@ -23,10 +23,12 @@ describe('evaluateAIUsageAlerts', () => {
 
     const mockUserRepo = {
         find: vi.fn(),
+        findOne: vi.fn(),
     }
 
     beforeEach(() => {
         vi.clearAllMocks()
+        mockUserRepo.findOne.mockResolvedValue(null)
         vi.mocked(dataSource.getRepository).mockImplementation((entity: unknown) => {
             if (entity === AITask) {
                 return mockTaskRepo as never
@@ -192,5 +194,123 @@ describe('evaluateAIUsageAlerts', () => {
                 limitValue: 2,
             }),
         ])
+    })
+
+    it('falls back to defaults when threshold settings are invalid JSON', async () => {
+        vi.mocked(getSetting).mockImplementation((key: string, defaultValue?: unknown) => {
+            const settingKey = String(key)
+
+            if (settingKey === 'ai_alert_thresholds') {
+                return Promise.resolve('{invalid')
+            }
+
+            if (settingKey === 'ai_quota_enabled') {
+                return Promise.resolve('false')
+            }
+
+            if (settingKey === 'ai_quota_policies') {
+                return Promise.resolve('[]')
+            }
+
+            return Promise.resolve(typeof defaultValue === 'string' ? defaultValue : '')
+        })
+        mockTaskRepo.find.mockResolvedValue([])
+
+        const alerts = await evaluateAIUsageAlerts({
+            now: new Date('2026-03-08T10:00:00.000Z'),
+        })
+
+        expect(alerts).toEqual([])
+    })
+
+    it('treats invalid quota policy JSON as an empty policy set', async () => {
+        vi.mocked(getSetting).mockImplementation((key: string, defaultValue?: unknown) => {
+            const settingKey = String(key)
+
+            if (settingKey === 'ai_alert_thresholds') {
+                return Promise.resolve(JSON.stringify({
+                    quotaUsageRatios: [0.8],
+                    costUsageRatios: [0.8],
+                    failureBurst: { enabled: false },
+                }))
+            }
+
+            if (settingKey === 'ai_quota_enabled') {
+                return Promise.resolve('true')
+            }
+
+            if (settingKey === 'ai_quota_policies') {
+                return Promise.resolve('{invalid')
+            }
+
+            return Promise.resolve(typeof defaultValue === 'string' ? defaultValue : '')
+        })
+        mockTaskRepo.find.mockResolvedValue([])
+
+        const alerts = await evaluateAIUsageAlerts({
+            now: new Date('2026-03-08T10:00:00.000Z'),
+        })
+
+        expect(alerts).toEqual([])
+    })
+
+    it('ignores failure bursts outside the configured window', async () => {
+        vi.mocked(getSetting).mockImplementation((key: string, defaultValue?: unknown) => {
+            const settingKey = String(key)
+
+            if (settingKey === 'ai_alert_thresholds') {
+                return Promise.resolve(JSON.stringify({
+                    quotaUsageRatios: [0.8],
+                    costUsageRatios: [0.8],
+                    failureBurst: {
+                        enabled: true,
+                        windowMinutes: 5,
+                        maxFailures: 2,
+                        categories: ['image'],
+                    },
+                }))
+            }
+
+            if (settingKey === 'ai_quota_enabled') {
+                return Promise.resolve('false')
+            }
+
+            if (settingKey === 'ai_quota_policies') {
+                return Promise.resolve('[]')
+            }
+
+            return Promise.resolve(typeof defaultValue === 'string' ? defaultValue : '')
+        })
+        mockTaskRepo.find.mockResolvedValue([
+            {
+                userId: 'user-3',
+                category: 'image',
+                type: 'image_generation',
+                status: 'failed',
+                quotaUnits: 0,
+                estimatedQuotaUnits: 0,
+                actualCost: 0,
+                estimatedCost: 0,
+                createdAt: new Date('2026-03-08T09:40:00.000Z'),
+            },
+            {
+                userId: 'user-3',
+                category: 'image',
+                type: 'image_generation',
+                status: 'failed',
+                quotaUnits: 0,
+                estimatedQuotaUnits: 0,
+                actualCost: 0,
+                estimatedCost: 0,
+                createdAt: new Date('2026-03-08T09:42:00.000Z'),
+            },
+        ])
+        mockUserRepo.find.mockResolvedValue([])
+
+        const alerts = await evaluateAIUsageAlerts({
+            now: new Date('2026-03-08T10:00:00.000Z'),
+        })
+
+        expect(alerts).toEqual([])
     })
 })

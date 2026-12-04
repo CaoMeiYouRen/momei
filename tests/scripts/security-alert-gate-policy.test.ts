@@ -14,6 +14,14 @@ import {
     main as securityAlertMain,
     normalizeExceptionEntries,
 } from '@/scripts/security/check-github-security-alerts.mjs'
+import {
+    mapAuditRiskToDependabotAlert,
+    normalizeCodeScanningAlert as normalizeCodeScanningPolicyAlert,
+    normalizeDependabotAlert,
+    normalizeSeverity,
+    severityAtLeast,
+    toArray,
+} from '@/scripts/security/security-alert-gate-policy.mjs'
 
 beforeEach(() => {
     vi.restoreAllMocks()
@@ -469,5 +477,128 @@ describe('security alert dismissed / fail-closed policy', () => {
 
         expect(result.excepted).toHaveLength(0)
         expect(result.dismissedBlocking).toEqual([alert])
+    })
+})
+
+describe('security alert normalization edge cases', () => {
+    it('normalizes severities and rejects unsupported values', () => {
+        expect(normalizeSeverity(' HIGH ')).toBe('high')
+        expect(() => normalizeSeverity('unknown')).toThrow(/Unsupported severity/)
+        expect(severityAtLeast('critical', 'high')).toBe(true)
+        expect(severityAtLeast('moderate', 'high')).toBe(false)
+        expect(toArray('not-array')).toEqual([])
+        expect(toArray([1, 2])).toEqual([1, 2])
+    })
+
+    it('normalizes dependabot alerts with patched versions and fallback summaries', () => {
+        const alert = normalizeDependabotAlert({
+            number: 7,
+            dependency: { package: { ecosystem: 'pip', name: 'requests' }, manifest_path: 'requirements.txt' },
+            security_advisory: {
+                ghsa_id: 'GHSA-test',
+                severity: 'critical',
+                description: 'fallback description',
+                vulnerabilities: [{ first_patched_version: { identifier: '2.32.0' } }],
+            },
+            security_vulnerability: { package: { ecosystem: 'pip', name: 'requests' } },
+            state: 'OPEN',
+            html_url: 'https://example.com/7',
+        })
+
+        expect(alert).toMatchObject({
+            advisoryId: 'GHSA-test',
+            alertNumber: '7',
+            ecosystem: 'pip',
+            packageName: 'requests',
+            patchedVersion: '2.32.0',
+            severity: 'critical',
+            state: 'open',
+            summary: 'fallback description',
+        })
+
+        const minimal = normalizeDependabotAlert({})
+        expect(minimal).toMatchObject({
+            alertNumber: 'unknown',
+            ecosystem: 'npm',
+            packageName: 'unknown-package',
+            severity: 'medium',
+            state: 'open',
+        })
+        expect(minimal.summary).toContain('security alert')
+    })
+
+    it('normalizes code scanning alerts with severity mapping and defaults', () => {
+        const mapped = normalizeCodeScanningPolicyAlert({
+            number: 3,
+            rule: { id: 'rule-1', severity: 'error', description: 'rule description' },
+            tool: { name: 'CodeQL' },
+            most_recent_instance: { location: { path: 'src/a.ts' }, classifications: ['test'] },
+        })
+        expect(mapped).toMatchObject({
+            alertNumber: '3',
+            locationPath: 'src/a.ts',
+            ruleId: 'rule-1',
+            ruleSeverity: 'error',
+            severity: 'high',
+            toolName: 'CodeQL',
+            summary: 'rule description',
+            classifications: ['test'],
+        })
+
+        const fallback = normalizeCodeScanningPolicyAlert({})
+        expect(fallback).toMatchObject({
+            alertNumber: 'unknown',
+            ruleId: 'unknown-rule',
+            severity: 'medium',
+            toolName: 'unknown-tool',
+            summary: 'Code scanning alert',
+        })
+    })
+
+    it('maps audit risks and treats unpatched sentinels as no patch', () => {
+        const mapped = mapAuditRiskToDependabotAlert({
+            advisoryId: 'GHSA-audit',
+            packageName: 'lodash',
+            patchedVersions: '>=4.17.21',
+            source: 'pnpm audit',
+            severity: 'high',
+            title: 'audit title',
+        })
+        expect(mapped).toMatchObject({
+            advisoryId: 'GHSA-audit',
+            alertNumber: 'audit:lodash:GHSA-audit',
+            packageName: 'lodash',
+            patchedVersion: '>=4.17.21',
+            patchAvailable: true,
+            severity: 'high',
+            summary: 'audit title',
+        })
+
+        const unpatched = mapAuditRiskToDependabotAlert({
+            packageName: 'left-pad',
+            patchedVersions: '<0.0.0',
+            severity: 'moderate',
+        })
+        expect(unpatched.patchedVersion).toBeNull()
+        expect(unpatched.patchAvailable).toBe(false)
+    })
+
+    it('rejects malformed exception ledgers and entries', () => {
+        expect(() => normalizeExceptionEntries({ version: 3 })).toThrow(/Unsupported security alert exception ledger version/)
+        expect(() => normalizeExceptionEntries({
+            entries: [{ source: 'dependabot', id: '1', reason: 'r', review: 'yes' }],
+        })).toThrow(/severity must be high/)
+        expect(() => normalizeExceptionEntries({
+            entries: [{ source: 'dependabot', id: '1', reason: 'r', review: 'yes', severity: 'high' }],
+        })).toThrow(/unsupported category/)
+        expect(() => normalizeExceptionEntries({
+            entries: [{ source: 'dependabot', id: '1', reason: 'r', review: 'yes', severity: 'high', category: 'no-fix' }],
+        })).toThrow(/missing target/)
+        expect(() => normalizeExceptionEntries({
+            entries: [{ source: 'dependabot', id: '1', reason: 'r', review: 'yes', severity: 'high', category: 'no-fix', target: 'lodash' }],
+        })).toThrow(/missing tracking/)
+        expect(() => normalizeExceptionEntries({
+            entries: [{ source: 'dependabot', id: '1', reason: 'r', review: 'yes', severity: 'high', category: 'no-fix', target: 'lodash', tracking: 'issue' }],
+        })).toThrow(/missing expiresAt/)
     })
 })

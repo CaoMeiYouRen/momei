@@ -74,6 +74,20 @@ describe('PUT /api/posts/[id]/tts-metadata', () => {
             user: { id: 'author-1', role: 'author' },
         } as any)
         vi.mocked(TTSService.estimateCost).mockResolvedValue(0.42)
+        post.metadata = {
+            audio: {
+                url: 'https://old.example.com/audio.mp3',
+            },
+            tts: {
+                provider: 'volcengine',
+                voice: 'old-voice',
+            },
+        }
+        post.metaVersion = 1
+        postRepo.findOneBy.mockReset()
+        postRepo.findOneBy.mockResolvedValue(post)
+        taskRepo.findOneBy.mockReset()
+        taskRepo.findOneBy.mockResolvedValue(null)
         vi.mocked(dataSource.getRepository).mockImplementation((entity) => {
             let entityName: string | undefined
 
@@ -352,6 +366,189 @@ describe('PUT /api/posts/[id]/tts-metadata', () => {
         } as any)).rejects.toMatchObject({
             statusCode: 400,
             statusMessage: 'Only frontend-direct TTS tasks can be settled via this endpoint',
+        })
+    })
+
+    it('rejects a request without a post id', async () => {
+        h3Mocks.getRouterParam.mockReturnValue(undefined)
+
+        await expect(handler({ body: {} } as any)).rejects.toMatchObject({
+            statusCode: 400,
+            statusMessage: 'Post ID is required',
+        })
+    })
+
+    it('rejects a missing post', async () => {
+        postRepo.findOneBy.mockResolvedValueOnce(null as never)
+
+        await expect(handler({ body: {} } as any)).rejects.toMatchObject({
+            statusCode: 404,
+            statusMessage: 'Post not found',
+        })
+    })
+
+    it('rejects a user who is neither the author nor an admin', async () => {
+        vi.mocked(requireAdminOrAuthor).mockResolvedValueOnce({
+            user: { id: 'other-user', role: 'author' },
+        } as any)
+
+        await expect(handler({ body: {} } as any)).rejects.toMatchObject({
+            statusCode: 403,
+            statusMessage: 'Forbidden',
+        })
+    })
+
+    it('rejects an unknown direct task id', async () => {
+        taskRepo.findOneBy.mockResolvedValueOnce(null as never)
+
+        await expect(handler({
+            body: { taskId: 'missing-task', status: 'completed', audioUrl: 'https://cdn.example.com/a.mp3' },
+        } as any)).rejects.toMatchObject({
+            statusCode: 404,
+            statusMessage: 'Task not found',
+        })
+    })
+
+    it('rejects a task owned by another user', async () => {
+        taskRepo.findOneBy.mockResolvedValueOnce({
+            id: 'task-other-user',
+            userId: 'other-user',
+            postId: 'post-1',
+            type: 'tts_direct',
+            payload: JSON.stringify({ postId: 'post-1', strategy: 'frontend-direct' }),
+        } as never)
+
+        await expect(handler({
+            body: { taskId: 'task-other-user', status: 'completed', audioUrl: 'https://cdn.example.com/a.mp3' },
+        } as any)).rejects.toMatchObject({
+            statusCode: 403,
+            statusMessage: 'Forbidden',
+        })
+    })
+
+    it('rejects a failed settlement without a task id', async () => {
+        await expect(handler({
+            body: { status: 'failed', error: 'boom' },
+        } as any)).rejects.toMatchObject({
+            statusCode: 400,
+            statusMessage: 'Direct taskId is required for failed settlements',
+        })
+    })
+
+    it('rejects a completed settlement without an audio url', async () => {
+        await expect(handler({
+            body: { status: 'completed', textLength: 12 },
+        } as any)).rejects.toMatchObject({
+            statusCode: 400,
+            statusMessage: 'audioUrl is required when settling a completed direct task',
+        })
+    })
+
+    it('falls back safely when existing task payload is invalid JSON', async () => {
+        taskRepo.findOneBy.mockResolvedValueOnce({
+            id: 'task-invalid-json',
+            userId: 'author-1',
+            postId: 'post-1',
+            type: 'tts_direct',
+            status: 'completed',
+            payload: '{invalid',
+            result: '{invalid',
+        } as never)
+
+        await expect(handler({
+            body: { taskId: 'task-invalid-json', status: 'failed', error: 'stale' },
+        } as any)).rejects.toMatchObject({
+            statusCode: 400,
+            statusMessage: 'Only frontend-direct TTS tasks can be settled via this endpoint',
+        })
+    })
+
+    it('falls back safely when an existing task result is invalid JSON', async () => {
+        taskRepo.findOneBy.mockResolvedValueOnce({
+            id: 'task-invalid-result',
+            userId: 'author-1',
+            postId: 'post-1',
+            type: 'tts_direct',
+            status: 'completed',
+            payload: JSON.stringify({ postId: 'post-1', strategy: 'frontend-direct' }),
+            result: '{invalid',
+        } as never)
+
+        const result = await handler({
+            body: { taskId: 'task-invalid-result', status: 'failed', error: 'stale' },
+        } as any)
+
+        expect(result).toEqual({ success: true, audioUrl: null })
+        expect(taskRepo.save).not.toHaveBeenCalled()
+    })
+
+    it('uses payload postId fallback and ignores a non-string result audio url', async () => {
+        taskRepo.findOneBy.mockResolvedValueOnce({
+            id: 'task-fallback',
+            userId: 'author-1',
+            postId: null,
+            type: 'tts_direct',
+            status: 'completed',
+            payload: JSON.stringify({ postId: 'post-1', strategy: 'frontend-direct' }),
+            result: JSON.stringify({ audioUrl: 123 }),
+        } as never)
+
+        const result = await handler({
+            body: { taskId: 'task-fallback', status: 'failed', error: 'stale' },
+        } as any)
+
+        expect(result).toEqual({ success: true, audioUrl: null })
+        expect(taskRepo.save).not.toHaveBeenCalled()
+    })
+
+    it('settles an invalid provider usage as estimated and skips task creation without text', async () => {
+        const result = await handler({
+            body: {
+                status: 'completed',
+                audioUrl: 'https://cdn.example.com/posts/post-1/audio/tts/voice.mp3',
+                providerUsage: { totalTokens: 'not-a-number' },
+                textLength: 0,
+            },
+        } as any)
+
+        expect(result).toEqual({
+            success: true,
+            audioUrl: 'https://cdn.example.com/posts/post-1/audio/tts/voice.mp3',
+        })
+        expect(postRepo.save).toHaveBeenCalledTimes(1)
+        expect(taskRepo.create).not.toHaveBeenCalled()
+        expect(TTSService.estimateCost).not.toHaveBeenCalled()
+    })
+
+    it('preserves existing task options in the rewritten payload', async () => {
+        const existingTask = {
+            id: 'task-options',
+            userId: 'author-1',
+            postId: 'post-1',
+            type: 'tts_direct',
+            status: 'pending',
+            createdAt: new Date('2026-12-05T00:00:00.000Z'),
+            startedAt: new Date('2026-12-05T00:00:00.000Z'),
+            payload: JSON.stringify({
+                postId: 'post-1',
+                strategy: 'frontend-direct',
+                options: { format: 'mp3' },
+            }),
+        }
+        taskRepo.findOneBy.mockResolvedValueOnce(existingTask as never)
+
+        await handler({
+            body: {
+                taskId: 'task-options',
+                status: 'completed',
+                audioUrl: 'https://cdn.example.com/posts/post-1/audio/tts/voice.mp3',
+                textLength: 10,
+            },
+        } as any)
+
+        expect(JSON.parse(existingTask.payload)).toMatchObject({
+            options: { format: 'mp3' },
+            strategy: 'frontend-direct',
         })
     })
 })
