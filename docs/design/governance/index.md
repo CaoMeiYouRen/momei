@@ -52,6 +52,7 @@
 - **[国际化扩展与多语言 SEO 统一设计](./i18n-seo-unification)**: `i18n.md` 的专项扩展，聚焦 Locale Registry、语言就绪度与 SEO 契约统一。
 - **[国际化字段治理与共享文案边界收敛](./i18n-field-governance)**: `i18n.md` 的执行态治理补充，聚焦 missing blocker、运行时加载边界、共享 key 准入标准与第三十阶段关闭口径。
 - **[国际化状态文案去重与静态映射](./2026-12-04-i18n-status-deduplication)**：第九十二阶段 92.4.1 的事实源；状态类重复组 56 → 48、跨模块 25 → 17，记录 common 状态键、8 处动态拼接静态映射与 allowlist 收敛。
+- **[分支覆盖率第三十批基线与模块选择](./2026-12-05-coverage-branch-batch)**：第九十二阶段 92.3 的事实源；记录 80.31% / 5,503 未覆盖分支基线、6 个候选模块与首批 +37 分支进度，最终以 CI 干净全量为裁决。
 - **[请求级 i18n 上下文（ALS）缺陷评估与处置决策](./2026-11-24-i18n-als-locale-resolution)**: `server/middleware/i18n.ts` 的 ALS 注入失效缺陷三案比较（框架级 asyncContext / 显式传参 / 保持现状），本批按 kill-switch 采用「保持运行时行为 + 修正事实陈述」，实施前置与跟踪条件见 backlog #5。
 - **[CLI / MCP 自动化能力扩展设计](./cli-mcp-automation)**: 自动化工具链专项文档，聚焦 CLI、MCP 与脚本化协作边界。
 - **[OpenCode + GitHub Codespaces 提供商收敛集成方案](./opencode-codespaces-provider-integration-plan)**: 聚焦 Hermes 编排下的 Codespaces 执行链路，并将模型提供商收敛为 opencode-go / deepseek。
