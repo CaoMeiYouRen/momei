@@ -26,9 +26,9 @@
 | 92.1 文章详情页按需 hydration | 2/2 | 已闭环 | 待提交 | Pass | 5-7 → — |
 | 92.2 静态规则债第十批首批 | 0/3 | 未开始 | 待提交 | — | 6-8 → — |
 | 92.3 测试有效性分支覆盖 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
-| 92.4 国际化重复组第二轮 | 1/2 | 进行中 | 待提交 | Pass | 4-5 → — |
+| 92.4 国际化重复组第二轮 | 2/2 | 已闭环 | 待提交 | Pass | 4-5 → — |
 
-- [ ] **92.1 文章详情页按需 hydration（P1）**
+- [x] **92.1 文章详情页按需 hydration（P1）**
     - [x] **92.1.1 hydration 评估与基线（P1）**
         - 目标: 产出 `docs/design/governance/` 评估，记录文章详情页组件 / chunk / 首屏执行归因，列出至少 2 个非关键组件（TOC / 评论 / 阅读控件 / 相关推荐）及延迟 hydration 方案；采当前包体与 CWV 基线。
         - 验收: 评估文档落盘；明确目标组件、预期收益、回滚方式与 LCP / CLS 风险；不改代码。
@@ -69,18 +69,19 @@
         - 验收: 目标覆盖率达成；干净全量 `pnpm test:coverage` EXIT 0；无低价值铺量。
         - 交付物: 测试提交、coverage 产物、收口说明。
         - 依赖: 92.3.1。
-- [ ] **92.4 国际化重复组第二轮（P2）**
+- [x] **92.4 国际化重复组第二轮（P2）**
     - [x] **92.4.1 动态 key 映射与合并（P2）**
         - 目标: 对 56 组 / 131 keys（25 组跨模块）优先把状态枚举动态拼接改为显式静态映射，再合并语义一致字段；目标重复组下降 ≥8 或跨模块组下降 ≥6；同步五语。
         - 验收: 目标组数下降；allowlist 每条有理由；状态标签行为不变。
         - 交付物: 静态映射改造、locale 资源、allowlist、复核记录。
         - 依赖: 91.4 收口基线。
         - 完成: 重复组 56 → 48、跨模块 25 → 17；8 处动态拼接改为静态映射，新增 `common.status.completed/failed/active`；allowlist 删除 8 条、summary 同步；五语与三类门禁通过，见 `docs/design/governance/2026-12-04-i18n-status-deduplication.md`。
-    - [ ] **92.4.2 门禁与 runtime 验证（P2）**
+    - [x] **92.4.2 门禁与 runtime 验证（P2）**
         - 目标: 跑 `i18n:audit:duplicates:gate` / `i18n:audit:missing` / `i18n:check-sync`，抽检公开页与后台状态页无 raw key；更新 backlog #5。
         - 验收: 三项门禁通过；runtime 抽检无 raw key；backlog 已回写。
         - 交付物: 门禁日志、runtime 审计记录、backlog 更新。
         - 依赖: 92.4.1。
+        - 完成: `i18n:audit:duplicates:gate`（48 组）、`i18n:audit:missing`、`i18n:check-sync` 通过；`.output` 预览下抽检 15 条公开 / 后台路由（含友链、投稿、评论、治理、推送、AI、设置），无旧 key 与 raw key；backlog #5 基线更新为 48 组 / 107 keys / 17 组跨模块。
 
 ## 相关文档
 
