@@ -351,6 +351,10 @@
         /* 次级文本：与 use-theme 的 text-muted 语义同公式 */
         --m-text-muted-color: color-mix(in srgb, var(--m-text-color), var(--m-surface) 40%);
 
+        /* 强调色文字：accent 基色向文本色偏移，保证浅色下正文对比度 ≥4.5；
+         * 暗色档在下方 html:root.dark 覆盖为向白色偏移。 */
+        --m-accent-text: color-mix(in srgb, var(--m-accent-color, #f43f5e) 70%, var(--m-text-color, #0f172a) 30%);
+
         /* 状态色板（Aura primitive 原值冻结） */
         --m-blue-50: #eff6ff;
         --m-blue-300: #93c5fd;
@@ -548,6 +552,9 @@ html:root.dark {
     --caomei-color-danger-text: var(--m-red-400);
     --caomei-color-success-text: var(--m-green-400);
     --caomei-color-warning-text: var(--m-orange-400);
+
+    /* 暗色下的强调色文字：accent 向白色偏移，避免浅色 accent 在暗底上偏暗。 */
+    --m-accent-text: color-mix(in srgb, var(--m-accent-color, #fb7185) 72%, white 28%);
 
     /* `neutral-text` 无需暗色覆盖：其取值是「文本色 → 卡片色」的派生，暗色下随文本色自动变浅。 */
 }

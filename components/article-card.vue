@@ -155,7 +155,7 @@ const postPath = computed(() => localePath(`/posts/${props.post.slug || props.po
         &:hover,
         &:focus-visible {
             .article-card__title {
-                color: var(--m-accent-color);
+                color: var(--m-accent-text);
             }
         }
     }
@@ -274,7 +274,7 @@ const postPath = computed(() => localePath(`/posts/${props.post.slug || props.po
         transition: color $transition-fast;
 
         &:hover {
-            color: var(--m-accent-color);
+            color: var(--m-accent-text);
         }
     }
 
@@ -282,7 +282,7 @@ const postPath = computed(() => localePath(`/posts/${props.post.slug || props.po
         display: inline-flex;
         align-items: center;
         gap: $spacing-xs;
-        color: var(--m-accent-color);
+        color: var(--m-accent-text);
         font-size: var(--m-font-size-sm);
         font-weight: 600;
         text-decoration: none;

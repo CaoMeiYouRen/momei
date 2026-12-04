@@ -232,7 +232,7 @@ withDefaults(defineProps<{
 
         &:hover,
         &:focus-visible {
-            color: var(--m-accent-color);
+            color: var(--m-accent-text);
         }
     }
 
