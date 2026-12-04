@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:item-close:ui-audit:2026-12-05 -->
+## 2026-12-05 92.5 UI 审计修复（人工回填）
+
+- 执行入口: `pnpm lint` / `pnpm typecheck` / `pnpm build` / 全量 `pnpm test` / 定向 `npx vitest run`（article-card、article-content、admin index/posts、article-sponsor、post-history、pages/index）；Playwright 探针（hydration 矩阵、暗色 hero、阅读宽度、空态、表格标题）
+- 证据 artifact: `artifacts/ui-audit/REPORT.md`、`fix1-*` / `fix2-*` 截图、`check-hydration-matrix.mjs` 输出
+- 结果摘要: **Pass（代码与功能验证）**。2 blocker + 8 warning 全部修复：暗色 hero headline 18.41:1 / eyebrow 8.91:1、浅色强调色文本约 6.17:1、正文 636px（约 72 西文 / 36 中文字符）、热门标签 / 分类空态显示「暂无数据」、390 标题省略、折叠 / 版本选择改 button、编辑器 `100dvh`；首页 light/dark × 390/768/1440 无 hydration mismatch；`pnpm typecheck` 0；`pnpm lint` 0 error（既有 warning 不变）；`pnpm build` EXIT 0；全量 696 文件 / 6,653 例通过（+1 跳过）
+- 视觉回归: 本机 `test:visual` 在未改动页面（agreements / comments / external-links / marketing 等）同样全量失败，判定为环境级字体 / 浏览器基线漂移；按项目口径以 CI 为最终裁决，未重采基线
+- Review Gate: 92.5.1–92.5.4 逐条修复；阶段文档 R1 Reject → R2 Pass
+- 未覆盖边界: `test:visual:parity` 未在本机复跑（同上环境漂移）；CI 需确认暗色 hero / 阅读宽度变更后的视觉基线与 parity allowlist
+
+<!-- regression-window:end:item-close:ui-audit:2026-12-05 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-04 -->
 ## 2026-12-04 第九十一阶段收口（人工回填）
 
@@ -97,18 +109,4 @@
 - 未覆盖边界: 86.1.3 认证页共享骨架按用户决定取消（duplicate 0.30%）；86.2.2 merge queue 转 Dependabot 触发观察；CWV 为 TEST_MODE + Chromium 本机基线；MDI 子集不覆盖文章正文 / 后台注入的任意 `mdi-*`
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
-
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-26 -->
-## 2026-11-26 第八十五阶段收口（人工回填）
-
-- 执行入口: 分项执行 `pnpm lint` / `typecheck` / `lint:css` / `lint-md` / `test:visual` / `test:visual:parity` / 移动视觉 `test:visual:mobile` / 移动 E2E（5 个 spec × chromium/firefox/webkit, workers=1）与 `docs:check:{planning-docs,line-count,links,i18n}`
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-25-phase85-item{1..9}-*.md`、`../../../artifacts/review-gate/2026-11-25-phase85-shell-forms/touch-targets.json`
-- 结果摘要: **Pass**。lint 0 error（10 root + 3 cli 既有 warning）/ typecheck EXIT 0 / lint:css 0 error / lint-md 通过；移动视觉 **26/26**（24 路由 + 2 空态基线）、桌面视觉 **32/32**、parity **82/83**（`user-settings-dark` 3,199px / 0.247% 既有头像数据态，CI 裁决）；移动 E2E **42 passed**（14 用例 × 3 浏览器，workers=1）；`css-viewport-units` 守卫 4 passed（7 处 `dvh` 均有 `vh` 回退）；分页以 12 篇临时文章验证出现 / 44×44 / 点击切页 / URL 变化
-- 回归窗口: 7 个活动窗口 / 7 条记录（2026-11-18 ~ 2026-11-26），归档判定=窗口健康。
-- Review Gate: `Pass`（85.1–85.2 逐条 Gate；85.3/85.4/85.5 分区并行，R1 Reject → R2/R3 Pass；骨架屏基线登记 backlog 候选 #6）。
-- 未覆盖边界: 真机刘海 / 手势条、iOS 键盘遮挡与系统剪贴板未实测；骨架屏独立视觉基线转 backlog 候选 #6；本机 `user-settings-dark` parity 差异以 CI 为裁决。
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-26 -->
-
 
