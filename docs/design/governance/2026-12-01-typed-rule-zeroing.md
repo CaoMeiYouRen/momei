@@ -17,6 +17,9 @@
 | `no-unsafe-assignment` | 0 命中 | 第八十九阶段 89.1.2（74 → 0） | `pnpm governance:check:unsafe-assignment` | 是 |
 | `no-unnecessary-condition` | 0 命中 | 第九十阶段 90.4（328 → 0，19 批） | `pnpm governance:check:unnecessary-condition` | 是 |
 | `restrict-template-expressions` | 0 命中 | 第九十一阶段 91.2（显式关闭 `allowAny` / `allowNullish` 后 63 处修复） | `pnpm governance:check:restrict-template-expressions` | 是 |
+| `explicit-module-boundary-types` | `server/services` + `composables` 两目录 0 命中 | 第九十二阶段 92.2.1（3 切片，约 223 → 0；本批 `composables` 108 → 0） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
+
+> `explicit-module-boundary-types` 的断言面是 `server/services` + `composables`（92.2 首批），不是上面的 typed 五目录；全仓其余目录、`.vue` 与 `packages/*` 仍为未覆盖边界，inventory 2026-12-03 快照为 546 / 208 文件。
 
 ## 清零口径（`no-unsafe-assignment`）
 
@@ -31,12 +34,20 @@
 - 显式关闭 `allowAny` / `allowNullish` / `allowNever` 后暴露 **63** 处 nullish / any 插值，全部以显式 `String()` 序列化修复，未使用 `any` / `ts-ignore`；`logger` 等处去除多余模板。
 - 断言目标包含 `lib/` / `types/`，当前 0 命中；`.vue` 与 `packages/*` 仍为未覆盖边界。
 
+## 清零口径（`explicit-module-boundary-types`）
+
+- 只清 `server/services` + `composables` 两目录（约 223 / 546）；前者已由切片 1-2 清零，本批把 `composables` **108 → 0**。
+- 大型返回对象用模块级命名类型：`type UseXReturn = ReturnType<typeof createUseX>` + 非导出工厂，导出函数写 `: UseXReturn`；泛型 composable 定义显式泛型接口（`UseAdminListReturn<T, F>` 等），避免 `ReturnType` 擦除类型参数。
+- 未使用 `any` / `ts-ignore` / `eslint-disable`；断言脚本同时把「显式 disable 压制」计为失败。
+- 未覆盖边界：全仓其余目录（inventory 2026-12-03 快照 546 / 208 文件）、`.vue`、`packages/*`、`lib/` / `types/` 中未纳入两目录的部分。
+
 ## 复核
 
 ```bash
 pnpm governance:check:unsafe-member-access
 pnpm governance:check:unsafe-assignment
 pnpm governance:check:unnecessary-condition
+pnpm governance:check:explicit-module-boundary-types
 pnpm governance:check:restrict-template-expressions
-pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-restrict-template-expressions.test.ts
+pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
 ```

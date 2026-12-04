@@ -24,7 +24,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 92.1 文章详情页按需 hydration | 2/2 | 已闭环 | `94690ead` / `59e916fc` | Pass | 5-7 → 2 |
-| 92.2 静态规则债第十批首批 | 0/3 | 进行中 | `a37e1f39` / `dd8d7c1c`（切片 1-2） | — | 6-8 → — |
+| 92.2 静态规则债第十批首批 | 3/3 | 已闭环 | `28690e1a` / `45074798` | Pass | 6-8 → 3 |
 | 92.3 测试有效性分支覆盖 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
 | 92.4 国际化重复组第二轮 | 2/2 | 已闭环 | `91016b4a` / `186b2531` | Pass | 4-5 → 2 |
 | 92.5 UI 审计修复（B 类插队） | 0/5 | 未开始 | 待提交 | — | 8-10 → — |
@@ -42,23 +42,26 @@
         - 交付物: 组件改动、包体 / CWV / E2E 证据。
         - 依赖: 92.1.1。
         - 完成: `CommentList` / `ArticleShare` / `ArticleSponsor` 改 `Lazy` + `hydrate-on-visible`；路由 chunk 56,690 → 36,613 B，`coreEntryJs` 287.39KB（+0.08%），CWV gate / 预算 / 定向 E2E 通过；本机视觉两套环境级漂移，待 CI 裁决。
-- [ ] **92.2 静态规则债第十批 `explicit-module-boundary-types` 首批（P1）**
-    - [ ] **92.2.1 复算与分切片清零（P1）**
+- [x] **92.2 静态规则债第十批 `explicit-module-boundary-types` 首批（P1）**
+    - [x] **92.2.1 复算与分切片清零（P1）**
         - 目标: 开工重跑 inventory，按 `server/services` 115 + `composables` 108 分 3 个切片清零约 223 命中；优先补导出函数 / 公共方法签名。
         - 验收: 两目录单规则复算 0 命中 / 0 显式豁免；无 `any` / `ts-ignore` 逃逸；每切片 lint / typecheck / 定向测试通过。
         - 交付物: 分切片提交与复算记录。
         - 依赖: `governance:inventory:eslint-rules`。
         - 进度: 切片 1/3 `server/services`（不含 `ai/`）与切片 2/3 `server/services/ai` 已清零，复算 0 命中，`typecheck`、73 + 17 文件 / 1,025 + 245 例测试通过；inventory 复算剩 `composables` 108 处待切片 3；该切片需按模块定义命名返回类型，避免自动推导把 `Ref` / CSS 属性类型展开成超长内联注解。
-    - [ ] **92.2.2 限定目录断言与 weekly（P1）**
+        - 完成: 切片 3/3 `composables` 108 → 0（59 文件，`28690e1a`）；大型返回对象用模块级命名 `ReturnType` + 非导出工厂，泛型 composable 用显式泛型接口；`typecheck` / eslint 0 error / composables 486 例通过。
+    - [x] **92.2.2 限定目录断言与 weekly（P1）**
         - 目标: 新增 `governance:check:explicit-module-boundary-types`（只扫 `server/services` + `composables`），补失败路径单测并接入 `regression:weekly`；主配置维持 `[0]`。
         - 验收: 负向 1 命中 → EXIT 1 → 还原 EXIT 0；weekly 必过步生效。
         - 交付物: 断言脚本、单测、回归入口更新。
         - 依赖: 92.2.1。
-    - [ ] **92.2.3 回写与收口（P1）**
+        - 完成: `scripts/governance/check-explicit-module-boundary-types.mjs` 只扫两目录，命中与显式 disable 均判失败；单测 7 例 + weekly 步骤断言更新；`45074798`。
+    - [x] **92.2.3 回写与收口（P1）**
         - 目标: 回写 issue #262 与 typed 规则清零进度；复跑 lint / typecheck / 测试；登记未覆盖边界（全仓 546 其余目录、`.vue`、`packages/*`）。
         - 验收: 两目录 0 命中；文档与 issue 已回写；全量质量门通过。
         - 交付物: issue 评论、治理文档更新、收口记录。
         - 依赖: 92.2.1 / 92.2.2。
+        - 完成: `explicit-module-boundary-types` 行已补入 [typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)；issue #262 已评论（comment 7419080231）；未覆盖边界登记为全仓 546 / 208 文件（2026-12-03 快照）、`.vue`、`packages/*` 与其余目录。
 - [ ] **92.3 测试有效性：branches 80.31% → ≥80.6%（P2）**
     - [ ] **92.3.1 基线复算与模块选择（P2）**
         - 目标: 以干净全量 coverage 复算 branches 80.31%（22,453 / 27,956）与 functions 87.80%；按未覆盖分支数选 4-6 个模块，写清风险与断言计划。
