@@ -55,7 +55,7 @@
     -   **CSS Layers (@layer)**: 项目定义了以下层级（PrimeVue 的 `primevue` 层已随卸载移除）：
         1. `momei-base`: 墨梅的基础全局样式（含 `--m-*` 调色板与全局盒模型 / `color-scheme` 基线）。
         2. `momei-overrides`: 用于覆盖组件样式的最高优先级层，动态生成的主题变量即注入此层。
-    -   **动态生成**: 通过 `useTheme` Composable 监听配置变化，动态向 `<style id="momei-custom-theme">` 注入各模式下的 CSS 变量。
+    -   **动态生成**: 通过 `useTheme` Composable 监听配置变化，动态向 `<style id="momei-theme-custom">` 注入各模式下的 CSS 变量。
 -   **体验**:
     -   切换时应有平滑的过渡动画 (Transition)。
     -   避免页面加载时的闪烁 (FOUC)。
