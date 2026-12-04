@@ -1,3 +1,4 @@
+import type { SelectQueryBuilder } from 'typeorm'
 import { dataSource } from '@/server/database'
 import { AITask } from '@/server/entities/ai-task'
 import { User } from '@/server/entities/user'
@@ -34,11 +35,11 @@ function createAIAdminTaskBaseReadModelQuery() {
         .addSelect('user.image', 'user_image')
 }
 
-export function createAIAdminTaskListReadModelQuery() {
+export function createAIAdminTaskListReadModelQuery(): SelectQueryBuilder<AITask> {
     return createAIAdminTaskBaseReadModelQuery()
 }
 
-export function createAIAdminTaskDetailReadModelQuery() {
+export function createAIAdminTaskDetailReadModelQuery(): SelectQueryBuilder<AITask> {
     return createAIAdminTaskBaseReadModelQuery()
         .addSelect('task.usageSnapshot', 'usageSnapshot')
         .addSelect('task.payload', 'payload')
@@ -91,7 +92,7 @@ export function normalizeAIAdminTaskDetailItem(item: Record<string, unknown>): A
     }
 }
 
-export async function getAITaskDetail(taskId: string, userId: string, options: { isAdmin?: boolean } = {}) {
+export async function getAITaskDetail(taskId: string, userId: string, options: { isAdmin?: boolean } = {}): Promise<AIAdminTaskDetailItem> {
     const queryBuilder = createAIAdminTaskDetailReadModelQuery()
         .where('task.id = :taskId', { taskId })
 

@@ -24,7 +24,7 @@ function assertChatProvider(provider: Awaited<ReturnType<typeof getAIProvider>>)
     return provider.chat.bind(provider)
 }
 
-export async function summarizeTextContent(content: string, maxLength: number, language: string, userId?: string) {
+export async function summarizeTextContent(content: string, maxLength: number, language: string, userId?: string): Promise<{ provider: AIProvider, response: AIChatResponse, summary: string }> {
     if (content.length > AI_MAX_CONTENT_LENGTH) {
         throw createError({
             statusCode: 413,
@@ -103,7 +103,7 @@ export async function summarizeTextContent(content: string, maxLength: number, l
     }
 }
 
-export async function translateNamesContent(names: string[], to: string, userId?: string) {
+export async function translateNamesContent(names: string[], to: string, userId?: string): Promise<{ provider: null, response: null, translatedNames: string[] } | { provider: AIProvider, response: AIChatResponse, translatedNames: string[] }> {
     const normalizedNames = normalizeStringList(names)
     if (normalizedNames.length === 0) {
         return {
@@ -148,7 +148,7 @@ export async function translateNamesContent(names: string[], to: string, userId?
     }
 }
 
-export async function suggestSlugFromNameContent(name: string, userId?: string) {
+export async function suggestSlugFromNameContent(name: string, userId?: string): Promise<{ provider: AIProvider, response: AIChatResponse, slug: string }> {
     const provider = await getAIProviderWithFallback('text')
     const chat = assertChatProvider(provider)
     const prompt = formatPrompt(AI_PROMPTS.SUGGEST_SLUG_FROM_NAME, { name })
@@ -169,7 +169,7 @@ export async function suggestSlugFromNameContent(name: string, userId?: string) 
     }
 }
 
-export async function recommendTagsContent(content: string, existingTags: string[], language: string, userId?: string) {
+export async function recommendTagsContent(content: string, existingTags: string[], language: string, userId?: string): Promise<{ provider: AIProvider, response: AIChatResponse, tags: string[] }> {
     const provider = await getAIProviderWithFallback('text')
     const chat = assertChatProvider(provider)
     const prompt = formatPrompt(AI_PROMPTS.RECOMMEND_TAGS, {
@@ -203,7 +203,7 @@ export async function recommendTagsContent(content: string, existingTags: string
     }
 }
 
-export async function recommendCategoriesContent(options: RecommendCategoriesRequestOptions, userId?: string) {
+export async function recommendCategoriesContent(options: RecommendCategoriesRequestOptions, userId?: string): Promise<{ provider: null, response: null, categories: string[] } | { provider: AIProvider, response: AIChatResponse, categories: string[] }> {
     const normalizedCategories = normalizeStringList(options.categories, {
         dedupe: true,
         limit: 80,

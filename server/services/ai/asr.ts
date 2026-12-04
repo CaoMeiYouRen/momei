@@ -43,7 +43,7 @@ export class ASRService extends AIBaseService {
     /**
      * 转录音频为文本
      */
-    static async transcribe(audio: Buffer | Blob, options: Partial<TranscribeOptions> = {}, userId?: string) {
+    static async transcribe(audio: Buffer | Blob, options: Partial<TranscribeOptions> = {}, userId?: string): Promise<TranscribeResponse> {
         const audioSize = resolveAudioSize(audio)
         const fileName = options.fileName || 'audio.webm'
         const mimeType = options.mimeType || 'audio/webm'
@@ -327,7 +327,7 @@ export class ASRService extends AIBaseService {
     /**
      * 获取 ASR 任务状态
      */
-    static async getASRTaskStatus(taskId: string, userId: string) {
+    static async getASRTaskStatus(taskId: string, userId: string): Promise<{ id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date } | { result: unknown, audioUrl: string | null, id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date }> {
         return super.getTaskStatus(taskId, userId)
     }
 }

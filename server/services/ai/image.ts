@@ -273,7 +273,7 @@ export class ImageService extends AIBaseService {
     static async generateImage(
         options: AIImageOptions,
         userId: string,
-    ) {
+    ): Promise<AITask> {
         await this.assertQuotaAllowance({
             userId,
             category: 'image',
@@ -319,7 +319,7 @@ export class ImageService extends AIBaseService {
         await this.continueTask(task, options)
     }
 
-    static async compensateStaleTask(taskId: string) {
+    static async compensateStaleTask(taskId: string): Promise<'completed' | 'failed' | 'skipped'> {
         const taskRepo = dataSource.getRepository(AITask)
         const task = await taskRepo.findOneBy({ id: taskId })
 

@@ -210,7 +210,7 @@ export class TTSService extends AIBaseService {
         return voice
     }
 
-    static async generateSpeech(text: string, voice: string = TTS_DEFAULT_VOICE, options: TTSOptions = {}, userId?: string, providerName?: string) {
+    static async generateSpeech(text: string, voice: string = TTS_DEFAULT_VOICE, options: TTSOptions = {}, userId?: string, providerName?: string): Promise<ReadableStream<Uint8Array>> {
         const provider = await getAIProvider('tts', providerName ? { provider: providerName as AIProviderType } : undefined)
         const resolvedVoice = this.resolveVoice(voice)
 
@@ -267,7 +267,7 @@ export class TTSService extends AIBaseService {
     /**
      * 合并生成与上传
      */
-    static async generateAndUploadSpeech(text: string, voice: string = TTS_DEFAULT_VOICE, options: TTSOptions = {}, userId?: string, prefix = 'tts/') {
+    static async generateAndUploadSpeech(text: string, voice: string = TTS_DEFAULT_VOICE, options: TTSOptions = {}, userId?: string, prefix = 'tts/'): Promise<ReadableStream<Uint8Array>> {
         const stream = await this.generateSpeech(text, voice, options, userId)
 
         // 复制流以便同时用于返回和上传
@@ -338,7 +338,7 @@ export class TTSService extends AIBaseService {
         options: Pick<TTSOptions, 'mode'> & {
             quotaUnits?: number
         } = {},
-    ) {
+    ): Promise<{ quotaUnits: number, providerCost: number, providerCurrency: string, displayCost: number, costDisplay: { currencyCode: string, currencySymbol: string, quotaUnitPrice: number } }> {
         const provider = await getAIProvider('tts', providerName ? { provider: providerName as AIProviderType } : undefined)
         const resolvedVoice = this.resolveVoice(voice)
         const providerCost = await this.estimateProviderCost(text, resolvedVoice, providerName)
@@ -387,7 +387,7 @@ export class TTSService extends AIBaseService {
     /**
      * 获取可用提供商
      */
-    static async getAvailableProviders() {
+    static async getAvailableProviders(): Promise<string[]> {
         const settings = await getSettings([
             SettingKey.AI_API_KEY,
             SettingKey.TTS_API_KEY,
@@ -425,14 +425,14 @@ export class TTSService extends AIBaseService {
     /**
      * 获取指定提供商
      */
-    static async getProvider(name: string) {
+    static async getProvider(name: string): Promise<AIProvider> {
         return getAIProvider('tts', { provider: name as AIProviderType })
     }
 
     /**
      * 后台处理文章 TTS 任务
      */
-    static async processTask(taskId: string, existingTask?: AITask) {
+    static async processTask(taskId: string, existingTask?: AITask): Promise<void> {
         const taskRepo = dataSource.getRepository(AITask)
         const postRepo = dataSource.getRepository(Post)
 
@@ -686,7 +686,7 @@ export class TTSService extends AIBaseService {
         }
     }
 
-    static async compensateStaleTask(taskId: string) {
+    static async compensateStaleTask(taskId: string): Promise<'completed' | 'failed' | 'skipped' | 'resumed'> {
         const taskRepo = dataSource.getRepository(AITask)
         const task = await taskRepo.findOneBy({ id: taskId })
 

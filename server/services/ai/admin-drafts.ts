@@ -100,7 +100,7 @@ export async function generateLocalizedSettingDraft(options: {
     sourceLocale?: string | null
     value: LocalizedSettingValueV1 | string | null | undefined
     userId: string
-}) {
+}): Promise<{ key: SettingKey, targetLocale: AppLocaleCode, sourceLocale: AppLocaleCode | 'legacy', value: LocalizedSettingValueV1, generatedValue: LocalizedSettingScalar }> {
     const definition = getLocalizedSettingDefinition(options.key)
     if (!definition) {
         throw createError({
@@ -166,7 +166,7 @@ export async function generateAgreementTranslationDraft(options: {
     version?: string | null
     versionDescription?: string | null
     userId: string
-}) {
+}): Promise<AgreementContent> {
     const repo = dataSource.getRepository(AgreementContent)
     const sourceAgreement = await repo.findOne({ where: { id: options.sourceAgreementId, type: options.type } })
 

@@ -250,7 +250,7 @@ async function claimTranslateTaskChunk(taskRepo: Repository<AITask>, task: AITas
 }
 
 export class TextTranslationTaskService extends AIBaseService {
-    static async createTranslateTask(content: string, to: string, userId: string, options?: TranslateRequestOptions) {
+    static async createTranslateTask(content: string, to: string, userId: string, options?: TranslateRequestOptions): Promise<AITask> {
         if (content.length > AI_MAX_CONTENT_LENGTH) {
             throw createError({
                 statusCode: 413,
@@ -313,7 +313,7 @@ export class TextTranslationTaskService extends AIBaseService {
             isAdmin?: boolean
             allowFailedResume?: boolean
         } = {},
-    ) {
+    ): Promise<AITask | null | undefined> {
         const taskRepo = dataSource.getRepository(AITask)
         const task = options.isAdmin
             ? await taskRepo.findOneBy({ id: taskId })

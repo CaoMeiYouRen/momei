@@ -66,7 +66,7 @@ export async function requestTranslation(
     to: string,
     providerArg?: Awaited<ReturnType<typeof getAIProvider>>,
     options: TranslateRequestOptions = {},
-) {
+): Promise<{ provider: AIProvider, response: AIChatResponse, translatedContent: string }> {
     const provider = providerArg || await getAIProvider('text')
 
     if (!provider.chat) {
@@ -171,7 +171,7 @@ export async function* requestTranslationStream(
     }
 }
 
-export function shouldUseAsyncTranslateTask(content: string) {
+export function shouldUseAsyncTranslateTask(content: string): boolean {
     return content.length >= AI_TEXT_DIRECT_RETURN_MAX_CHARS
 }
 

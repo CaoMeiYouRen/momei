@@ -22,7 +22,7 @@ export async function getAICostFactors(): Promise<AICostFactors> {
     return normalizeAICostFactors(validation.data)
 }
 
-export async function getAICostDisplayConfig() {
+export async function getAICostDisplayConfig(): Promise<{ currencyCode: string, currencySymbol: string, quotaUnitPrice: number }> {
     const factors = await getAICostFactors()
 
     return {
@@ -41,7 +41,7 @@ export async function estimateAICostBreakdown(options: {
     provider?: string | null
     providerCost?: number | null
     providerCurrency?: string | null
-}) {
+}): Promise<{ providerCost: number, providerCurrency: string, displayCost: number, costDisplay: { currencyCode: string, currencySymbol: string, quotaUnitPrice: number } }> {
     const factors = await getAICostFactors()
     const providerCurrency = options.providerCurrency || resolveProviderCostCurrency(options.provider, factors)
     const displayCost = calculateDisplayCost({
@@ -71,7 +71,7 @@ export async function estimateAIDisplayCost(options: {
     provider?: string | null
     providerCost?: number | null
     providerCurrency?: string | null
-}) {
+}): Promise<number> {
     const estimate = await estimateAICostBreakdown(options)
     return estimate.displayCost
 }

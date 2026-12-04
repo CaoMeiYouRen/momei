@@ -163,7 +163,7 @@ async function getAlertThresholdSettings() {
 
 export async function evaluateAIUsageAlerts(options: {
     now?: Date
-} = {}) {
+} = {}): Promise<AIUsageAlert[]> {
     if (!dataSource.isInitialized) {
         return [] as AIUsageAlert[]
     }

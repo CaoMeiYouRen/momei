@@ -1,4 +1,5 @@
 /* eslint-disable max-lines */
+import type { AITask } from '@/server/entities/ai-task'
 import { AIBaseService } from './base'
 import {
     requestTranslation,
@@ -72,7 +73,7 @@ export class TextService extends AIBaseService {
         })
     }
 
-    static async suggestImagePrompt(options: SuggestImagePromptOptions, userId?: string) {
+    static async suggestImagePrompt(options: SuggestImagePromptOptions, userId?: string): Promise<AIVisualPromptSuggestion> {
         const {
             title = '',
             summary = '',
@@ -165,7 +166,7 @@ export class TextService extends AIBaseService {
         content: string,
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string[]> {
         await this.assertTextQuota({
             userId,
             type: 'suggest_titles',
@@ -220,7 +221,7 @@ export class TextService extends AIBaseService {
         }
     }
 
-    static async suggestSlug(title: string, content: string, userId?: string) {
+    static async suggestSlug(title: string, content: string, userId?: string): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'suggest_slug',
@@ -272,7 +273,7 @@ export class TextService extends AIBaseService {
         maxLength = 200,
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'summarize',
@@ -299,7 +300,7 @@ export class TextService extends AIBaseService {
         return summary
     }
 
-    static async refineVoice(content: string, language = 'zh-CN', userId?: string) {
+    static async refineVoice(content: string, language = 'zh-CN', userId?: string): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'refine_voice',
@@ -339,7 +340,7 @@ export class TextService extends AIBaseService {
         return response.content.trim()
     }
 
-    static async optimizeManuscript(content: string, language = 'zh-CN', userId?: string, mode: 'speech' | 'podcast' = 'speech') {
+    static async optimizeManuscript(content: string, language = 'zh-CN', userId?: string, mode: 'speech' | 'podcast' = 'speech'): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'optimize_manuscript',
@@ -384,7 +385,7 @@ export class TextService extends AIBaseService {
         return response.content.trim()
     }
 
-    static async generateScaffold(options: ScaffoldOptions, userId?: string) {
+    static async generateScaffold(options: ScaffoldOptions, userId?: string): Promise<string> {
         const {
             snippets = [], topic = '', template = 'blog', sectionCount = 5,
             audience = 'intermediate', includeIntroConclusion = true, language = 'zh-CN',
@@ -447,7 +448,7 @@ export class TextService extends AIBaseService {
         return response.content.trim()
     }
 
-    static async expandSection(options: ExpandSectionOptions, userId?: string) {
+    static async expandSection(options: ExpandSectionOptions, userId?: string): Promise<string> {
         const { topic, sectionTitle, sectionContent, expandType, language = 'zh-CN' } = options
 
         await this.assertTextQuota({
@@ -494,7 +495,7 @@ export class TextService extends AIBaseService {
         return response.content.trim()
     }
 
-    static shouldUseAsyncTranslateTask(content: string) {
+    static shouldUseAsyncTranslateTask(content: string): boolean {
         return shouldUseAsyncTranslateTask(content)
     }
 
@@ -506,7 +507,7 @@ export class TextService extends AIBaseService {
         return translateInChunks(content, to, options)
     }
 
-    static async createTranslateTask(content: string, to: string, userId: string, options?: TranslateRequestOptions) {
+    static async createTranslateTask(content: string, to: string, userId: string, options?: TranslateRequestOptions): Promise<AITask> {
         return TextTranslationTaskService.createTranslateTask(content, to, userId, options)
     }
 
@@ -518,7 +519,7 @@ export class TextService extends AIBaseService {
             includeRaw?: boolean
             resumeFailed?: boolean
         } = {},
-    ) {
+    ): Promise<{ id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date } | { result: unknown, audioUrl: string | null, id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date }> {
         await TextTranslationTaskService.continueTranslateTask(taskId, userId, {
             isAdmin: options.isAdmin,
             allowFailedResume: options.resumeFailed,
@@ -527,7 +528,7 @@ export class TextService extends AIBaseService {
         return super.getTaskStatus(taskId, userId, options)
     }
 
-    static async translate(content: string, to: string, userId?: string, options?: TranslateRequestOptions) {
+    static async translate(content: string, to: string, userId?: string, options?: TranslateRequestOptions): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'translate',
@@ -570,7 +571,7 @@ export class TextService extends AIBaseService {
         return translatedContent
     }
 
-    static async translateName(name: string, to: string, userId?: string) {
+    static async translateName(name: string, to: string, userId?: string): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'translate_name',
@@ -607,7 +608,7 @@ export class TextService extends AIBaseService {
         return response.content.trim()
     }
 
-    static async translateNames(names: string[], to: string, userId?: string) {
+    static async translateNames(names: string[], to: string, userId?: string): Promise<string[]> {
         const normalizedNames = names.map((name) => name.trim()).filter(Boolean)
         if (normalizedNames.length === 0) {
             return []
@@ -636,7 +637,7 @@ export class TextService extends AIBaseService {
         return translatedNames
     }
 
-    static async suggestSlugFromName(name: string, userId?: string) {
+    static async suggestSlugFromName(name: string, userId?: string): Promise<string> {
         await this.assertTextQuota({
             userId,
             type: 'suggest_slug',
@@ -659,7 +660,7 @@ export class TextService extends AIBaseService {
         return slug
     }
 
-    static async recommendTags(content: string, existingTags: string[] = [], language = 'zh-CN', userId?: string) {
+    static async recommendTags(content: string, existingTags: string[] = [], language = 'zh-CN', userId?: string): Promise<string[]> {
         await this.assertTextQuota({
             userId,
             type: 'recommend_tags',
@@ -691,7 +692,7 @@ export class TextService extends AIBaseService {
         return tags
     }
 
-    static async recommendCategories(options: RecommendCategoriesOptions, userId?: string) {
+    static async recommendCategories(options: RecommendCategoriesOptions, userId?: string): Promise<string[]> {
         const normalizedCategories = normalizeStringList(options.categories, {
             dedupe: true,
             limit: 80,
@@ -741,7 +742,7 @@ export class TextService extends AIBaseService {
         style = 'casual',
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string> {
         if (!content || content.trim().length === 0) {
             throw createError({ statusCode: 400, statusMessage: 'Content is required' })
         }
@@ -796,7 +797,7 @@ export class TextService extends AIBaseService {
         content: string,
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<{ type: 'grammar' | 'spelling' | 'logic' | 'style' | 'fact', severity: 'minor' | 'major' | 'critical', original: string, suggestion: string, replacement?: string }[]> {
         if (!content || content.trim().length === 0) {
             throw createError({ statusCode: 400, statusMessage: 'Content is required' })
         }
@@ -872,7 +873,7 @@ export class TextService extends AIBaseService {
         mode: 'editor' | 'reader',
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<{ mode: 'editor' | 'reader', type: string, severity: 'info' | 'minor' | 'major', original?: string, suggestion: string, reason: string }[]> {
         if (!content || content.trim().length === 0) {
             throw createError({ statusCode: 400, statusMessage: 'Content is required' })
         }
@@ -1032,7 +1033,7 @@ export class TextService extends AIBaseService {
         style = 'casual',
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string> {
         return this.runWritingTask({
             content,
             task: 'continue',
@@ -1049,7 +1050,7 @@ export class TextService extends AIBaseService {
         style = 'casual',
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string> {
         return this.runWritingTask({
             content,
             task: 'expand',
@@ -1066,7 +1067,7 @@ export class TextService extends AIBaseService {
         style = 'casual',
         language = 'zh-CN',
         userId?: string,
-    ) {
+    ): Promise<string> {
         return this.runWritingTask({
             content,
             task: 'condense',
@@ -1078,7 +1079,7 @@ export class TextService extends AIBaseService {
         })
     }
 
-    static async* translateStream(content: string, to: string, userId?: string, options?: TranslateRequestOptions) {
+    static async* translateStream(content: string, to: string, userId?: string, options?: TranslateRequestOptions): AsyncGenerator<{ delta: string | undefined, chunkIndex: number, totalChunks: number, isChunkComplete: boolean } | { chunkIndex: number, totalChunks: number, isChunkComplete: boolean, delta?: undefined }, void, unknown> {
         if (content.length > AI_MAX_CONTENT_LENGTH) {
             throw createError({ statusCode: 413, message: 'Content too long' })
         }

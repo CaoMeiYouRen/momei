@@ -82,24 +82,24 @@ export function createUsageAggregate(): TranslationUsageAggregate {
     }
 }
 
-export function normalizeScopes(scopes?: TranslationScopeField[]) {
+export function normalizeScopes(scopes?: TranslationScopeField[]): TranslationScopeField[] {
     const nextScopes = scopes?.filter((scope) => DEFAULT_TRANSLATION_SCOPES.includes(scope)) || DEFAULT_TRANSLATION_SCOPES
     return Array.from(new Set(nextScopes))
 }
 
-export function normalizeSlugStrategy(strategy?: 'source' | 'translate' | 'ai') {
+export function normalizeSlugStrategy(strategy?: 'source' | 'translate' | 'ai'): 'source' | 'translate' | 'ai' {
     return strategy || 'source'
 }
 
-export function normalizeCategoryStrategy(strategy?: 'cluster' | 'suggest') {
+export function normalizeCategoryStrategy(strategy?: 'cluster' | 'suggest'): 'cluster' | 'suggest' {
     return strategy || 'cluster'
 }
 
-export function normalizeConfirmationMode(mode?: 'auto' | 'require' | 'confirmed') {
+export function normalizeConfirmationMode(mode?: 'auto' | 'require' | 'confirmed'): 'auto' | 'require' | 'confirmed' {
     return mode || 'auto'
 }
 
-export function sanitizeSlug(value?: string | null) {
+export function sanitizeSlug(value?: string | null): string {
     const normalized = value
         ?.trim()
         .toLowerCase()
@@ -366,7 +366,7 @@ export async function resolveTagBindings(
     targetLanguage: string,
     aggregate: TranslationUsageAggregate,
     translateFieldContent: (content: string, targetLanguage: string, options: { sourceLanguage?: string, field?: TranslationTextField }, aggregate: TranslationUsageAggregate) => Promise<string>,
-) {
+): Promise<PostTagBindingInput[]> {
     if (!sourceTags?.length) {
         return []
     }
@@ -423,7 +423,7 @@ export async function findExistingTargetPost(
     sourcePost: PostTranslationSourceDetail,
     actor: { userId: string, isAdmin: boolean },
     getAccessiblePost: (postId: string, actor: { userId: string, isAdmin: boolean }) => Promise<Post & PostTranslationSourceDetail>,
-) {
+): Promise<(Post & PostTranslationSourceDetail) | null> {
     if (input.targetPostId) {
         return getAccessiblePost(input.targetPostId, actor)
     }
@@ -449,7 +449,7 @@ export async function findExistingTargetPost(
         throw createError({ statusCode: 403, statusMessage: 'Forbidden' })
     }
 
-    return targetPost as Post & PostTranslationSourceDetail
+    return targetPost
 }
 
 export async function resolvePostSlug(options: {
@@ -459,7 +459,7 @@ export async function resolvePostSlug(options: {
     strategy: 'source' | 'translate' | 'ai'
     actorUserId: string
     approvedSlug?: string | null
-}) {
+}): Promise<string> {
     if (options.approvedSlug) {
         return sanitizeSlug(options.approvedSlug)
     }

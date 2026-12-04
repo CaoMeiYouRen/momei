@@ -47,7 +47,7 @@
         - 验收: 两目录单规则复算 0 命中 / 0 显式豁免；无 `any` / `ts-ignore` 逃逸；每切片 lint / typecheck / 定向测试通过。
         - 交付物: 分切片提交与复算记录。
         - 依赖: `governance:inventory:eslint-rules`。
-        - 进度: 切片 1/3 `server/services`（不含 `ai/`）已清零，复算 0 命中，`typecheck` 与 73 文件 / 1,025 例测试通过；inventory 复算含 `server/services/ai` 73 处、`composables` 108 处待后续切片。
+        - 进度: 切片 1/3 `server/services`（不含 `ai/`）与切片 2/3 `server/services/ai` 已清零，复算 0 命中，`typecheck`、73 + 17 文件 / 1,025 + 245 例测试通过；inventory 复算剩 `composables` 108 处待切片 3。
     - [ ] **92.2.2 限定目录断言与 weekly（P1）**
         - 目标: 新增 `governance:check:explicit-module-boundary-types`（只扫 `server/services` + `composables`），补失败路径单测并接入 `regression:weekly`；主配置维持 `[0]`。
         - 验收: 负向 1 命中 → EXIT 1 → 还原 EXIT 0；weekly 必过步生效。

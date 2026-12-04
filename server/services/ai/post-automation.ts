@@ -72,7 +72,7 @@ type CreatePostBodyInput = CreatePostInput
 type UpdatePostBodyInput = UpdatePostInput
 
 export class PostAutomationService extends AIBaseService {
-    static async createTranslatePostTask(input: TranslatePostTaskInput, actor: { userId: string, isAdmin: boolean }) {
+    static async createTranslatePostTask(input: TranslatePostTaskInput, actor: { userId: string, isAdmin: boolean }): Promise<AITask> {
         const sourcePost = await this.getAccessiblePost(input.sourcePostId, actor)
         const sourceLanguage = input.sourceLanguage || sourcePost.language
         const scopes = normalizeScopes(input.scopes)
@@ -142,7 +142,7 @@ export class PostAutomationService extends AIBaseService {
             limit?: number
         },
         actor: { userId: string, isAdmin: boolean },
-    ) {
+    ): Promise<PostCategoryRecommendationResult> {
         const sourcePost = await this.getAccessiblePost(input.postId, actor)
         const sourceLanguage = input.sourceLanguage || sourcePost.language
         return this.buildCategoryRecommendation(sourcePost, input.targetLanguage, sourceLanguage, actor, {

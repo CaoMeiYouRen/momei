@@ -89,7 +89,7 @@ function matchesScope(scope: AIQuotaPolicy['scope'], category: AICategory, type:
     return scope === category
 }
 
-export function getPeriodStart(period: AIQuotaPolicy['period'], now = new Date()) {
+export function getPeriodStart(period: AIQuotaPolicy['period'], now = new Date()): Date {
     const start = new Date(now)
     start.setHours(0, 0, 0, 0)
 
@@ -224,7 +224,7 @@ export function summarizeAIQuotaUsage(
     scope: AIQuotaPolicy['scope'],
     period: AIQuotaPolicy['period'],
     now = new Date(),
-) {
+): { requests: number, quotaUnits: number, actualCost: number, concurrentHeavyTasks: number } {
     const relevantTasks = tasks.filter((task) => {
         if (task.createdAt < getPeriodStart(period, now)) {
             return false
@@ -287,7 +287,7 @@ function isResolvedQuotaPolicy(policy: ResolvedAIQuotaPolicy | null): policy is 
         || isFiniteNumber(policy.maxConcurrentHeavyTasks)
 }
 
-export async function resolveAllAIQuotaPolicies(options: Pick<AIQuotaCheckOptions, 'userId' | 'userRole'>) {
+export async function resolveAllAIQuotaPolicies(options: Pick<AIQuotaCheckOptions, 'userId' | 'userRole'>): Promise<{ enabled: boolean, policies: ResolvedAIQuotaPolicy[] }> {
     if (!options.userId) {
         return { enabled: false, policies: [] as ResolvedAIQuotaPolicy[] }
     }
@@ -328,7 +328,7 @@ export async function resolveAllAIQuotaPolicies(options: Pick<AIQuotaCheckOption
     }
 }
 
-export async function resolveAIQuotaPolicy(options: Pick<AIQuotaCheckOptions, 'userId' | 'userRole' | 'category' | 'type'>) {
+export async function resolveAIQuotaPolicy(options: Pick<AIQuotaCheckOptions, 'userId' | 'userRole' | 'category' | 'type'>): Promise<{ enabled: boolean, policies: ResolvedAIQuotaPolicy[] }> {
     if (!options.userId) {
         return { enabled: false, policies: [] as ResolvedAIQuotaPolicy[] }
     }
@@ -345,7 +345,7 @@ export async function resolveAIQuotaPolicy(options: Pick<AIQuotaCheckOptions, 'u
     }
 }
 
-export async function assertAIQuotaAllowance(options: AIQuotaCheckOptions) {
+export async function assertAIQuotaAllowance(options: AIQuotaCheckOptions): Promise<void> {
     if (!options.userId) {
         return
     }

@@ -119,7 +119,7 @@ export abstract class AIBaseService {
         payload?: unknown
         estimatedQuotaUnits?: number
         estimatedCost?: number
-    }) {
+    }): Promise<void> {
         await assertAIQuotaAllowance(options)
     }
 
@@ -131,7 +131,7 @@ export abstract class AIBaseService {
         options: {
             includeRaw?: boolean
         } = {},
-    ) {
+    ): { id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date } | { result: unknown, audioUrl: string | null, id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date } {
         const response = {
             id: task.id,
             status: task.status,
@@ -161,7 +161,7 @@ export abstract class AIBaseService {
             isAdmin?: boolean
             includeRaw?: boolean
         } = {},
-    ) {
+    ): Promise<{ id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date } | { result: unknown, audioUrl: string | null, id: string, status: 'pending' | 'processing' | 'completed' | 'failed', progress: number, error: string | null, updatedAt: Date }> {
         const repo = dataSource.getRepository(AITask)
         const task = options.isAdmin
             ? await repo.findOneBy({ id: taskId })
@@ -210,7 +210,7 @@ export abstract class AIBaseService {
         startedAt?: Date | null
         completedAt?: Date | null
         durationMs?: number
-    }) {
+    }): Promise<AITask | undefined> {
         const {
             id,
             userId,
@@ -360,7 +360,7 @@ export abstract class AIBaseService {
         task: string
         response: unknown
         userId?: string
-    }) {
+    }): void {
         const { task, response, userId } = options
         const responseRecord = response && typeof response === 'object'
             ? response as Record<string, unknown>
