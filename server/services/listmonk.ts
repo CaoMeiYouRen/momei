@@ -241,7 +241,7 @@ export async function getListmonkDispatchConfig(): Promise<ListmonkDispatchConfi
     }
 }
 
-export function resolveListmonkTargetListIds(campaign: MarketingCampaign, config: ListmonkDispatchConfig) {
+export function resolveListmonkTargetListIds(campaign: MarketingCampaign, config: ListmonkDispatchConfig): number[] {
     const categoryIds = Array.isArray(campaign.targetCriteria?.categoryIds) ? campaign.targetCriteria.categoryIds : []
     const tagIds = Array.isArray(campaign.targetCriteria?.tagIds) ? campaign.targetCriteria.tagIds : []
 

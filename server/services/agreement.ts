@@ -233,7 +233,7 @@ export const getAgreementContent = async (
     type: AgreementType,
     language: string,
     preferMainVersion = true,
-) => {
+): Promise<AgreementEntity | null> => {
     const { mainLanguage } = await getAgreementContext(type)
     const records = await getAgreementRecords(type)
     const localizedRecords = records.filter((record) => record.language === language).sort(compareAgreementSort)
@@ -359,7 +359,7 @@ export const createAgreementVersion = async (data: {
     versionDescription?: string | null
     sourceAgreementId?: string | null
     reviewStatus?: AgreementReviewStatus
-}) => {
+}): Promise<AgreementContent> => {
     const repo = dataSource.getRepository(AgreementContent)
     const { mainLanguage, activeAgreementId } = await getAgreementContext(data.type)
     const records = await getAgreementRecords(data.type)
@@ -395,7 +395,7 @@ export const createAgreementVersion = async (data: {
 export const updateAgreementContent = async (
     id: string,
     updates: Partial<Omit<AgreementContent, 'id' | 'createdAt'>>,
-) => {
+): Promise<AgreementContent> => {
     const repo = dataSource.getRepository(AgreementContent)
 
     const agreement = await repo.findOne({ where: { id } })
@@ -454,7 +454,7 @@ export const updateAgreementContent = async (
  * 删除协议版本
  * @param id 协议 ID
  */
-export const deleteAgreementVersion = async (id: string) => {
+export const deleteAgreementVersion = async (id: string): Promise<AgreementContent> => {
     const repo = dataSource.getRepository(AgreementContent)
 
     const agreement = await repo.findOne({ where: { id } })
@@ -488,7 +488,7 @@ export const deleteAgreementVersion = async (id: string) => {
 export const setActiveAgreement = async (
     type: AgreementType,
     agreementId: string,
-) => {
+): Promise<AgreementContent> => {
     const repo = dataSource.getRepository(AgreementContent)
     const settingRepo = dataSource.getRepository(Setting)
     const { mainLanguage } = await getAgreementContext(type)
@@ -531,7 +531,7 @@ export const setActiveAgreement = async (
 export const setAgreementReviewStatus = async (
     id: string,
     nextStatus: AgreementReviewStatus,
-) => {
+): Promise<AgreementContent> => {
     const repo = dataSource.getRepository(AgreementContent)
     const agreement = await repo.findOne({ where: { id } })
 
@@ -569,7 +569,7 @@ export const setAgreementReviewStatus = async (
     return repo.save(agreement)
 }
 
-export const markAgreementConsentForLocale = async (preferredLanguage?: string) => {
+export const markAgreementConsentForLocale = async (preferredLanguage?: string): Promise<void> => {
     const repo = dataSource.getRepository(AgreementContent)
     const ids = new Set<string>()
 

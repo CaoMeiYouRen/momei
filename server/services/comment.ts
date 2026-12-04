@@ -202,7 +202,7 @@ export const commentService = {
     /**
      * 获取指定文章的评论列表（嵌套结构）
      */
-    async getCommentsByPostId(postId: string, options: CommentViewerOptions = {}) {
+    async getCommentsByPostId(postId: string, options: CommentViewerOptions = {}): Promise<Comment[]> {
         const commentRepo = dataSource.getRepository(CommentEntity)
         const { context, postIds } = await resolveCommentReadContext(postId)
 
@@ -229,7 +229,7 @@ export const commentService = {
     /**
      * 获取单条评论并复用评论可见性规则。
      */
-    getCommentById(commentId: string, options: CommentViewerOptions = {}) {
+    getCommentById(commentId: string, options: CommentViewerOptions = {}): Promise<CommentEntity | null> {
         const commentRepo = dataSource.getRepository(CommentEntity)
         const qb = commentRepo.createQueryBuilder('comment')
             .leftJoinAndSelect('comment.author', 'author')
@@ -243,7 +243,7 @@ export const commentService = {
     /**
      * 创建评论
      */
-    async createComment(data: CreateCommentInput) {
+    async createComment(data: CreateCommentInput): Promise<CommentEntity> {
         const postRepo = dataSource.getRepository(Post)
         const commentRepo = dataSource.getRepository(CommentEntity)
 
@@ -359,7 +359,7 @@ export const commentService = {
     /**
      * 删除评论
      */
-    async deleteComment(id: string) {
+    async deleteComment(id: string): Promise<void> {
         const commentRepo = dataSource.getRepository(CommentEntity)
         await commentRepo.delete(id)
     },
@@ -367,7 +367,7 @@ export const commentService = {
     /**
      * 辅助方法：构建评论树
      */
-    async buildCommentTree(comments: CommentEntity[], isAdmin = false, context?: CommentReadContext) {
+    async buildCommentTree(comments: CommentEntity[], isAdmin = false, context?: CommentReadContext): Promise<Comment[]> {
         const map = new Map<string, Comment>()
         const tree: Comment[] = []
 

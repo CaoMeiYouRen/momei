@@ -65,7 +65,7 @@ function mapAuditLogItem(item: SettingAuditLog): SettingAuditItem {
     }
 }
 
-export function recordSettingAuditLogs(changes: SettingAuditChange[], context: SettingAuditContext = {}) {
+export function recordSettingAuditLogs(changes: SettingAuditChange[], context: SettingAuditContext = {}): never[] | Promise<SettingAuditLog[]> {
     if (!dataSource.isInitialized || changes.length === 0) {
         return []
     }
@@ -93,7 +93,7 @@ export async function getSettingAuditLogs(options: {
     page: number
     limit: number
     settingKey?: string
-}) {
+}): Promise<{ items: SettingAuditItem[], total: number, page: number, limit: number, totalPages: number }> {
     if (!dataSource.isInitialized) {
         return {
             items: [] as SettingAuditItem[],

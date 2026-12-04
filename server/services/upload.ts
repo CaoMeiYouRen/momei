@@ -5,7 +5,7 @@ import { getFileStorage, type FileStorageEnv } from '@/server/utils/storage/fact
 import { splitAndNormalizeStringList } from '@/utils/shared/string-list'
 import { normalizeDurationSeconds } from '@/utils/shared/duration'
 import { joinBaseUrlAndPath } from '@/utils/shared/url'
-import { resolveUploadSizeSetting } from '@/utils/shared/upload-size'
+import { resolveUploadSizeSetting, type UploadSizeSettingResolution } from '@/utils/shared/upload-size'
 import { safeFetchOutbound } from '@/server/utils/ssrf'
 import { limiterStorage } from '@/server/database/storage'
 import { getSettings } from '~/server/services/setting'
@@ -270,7 +270,7 @@ function getAssetObjectPrefix(settings: UploadSettings) {
  *   3. Vercel Blob：复用 ASSET_PUBLIC_BASE_URL
  *   4. 兜底：env.S3_BASE_URL
  */
-export function resolveUploadPublicBaseUrl(settings: UploadSettings, rawStorageType: string, env: FileStorageEnv) {
+export function resolveUploadPublicBaseUrl(settings: UploadSettings, rawStorageType: string, env: FileStorageEnv): string {
     const globalBaseUrl = getSettingValue(settings, SettingKey.ASSET_PUBLIC_BASE_URL)
     if (globalBaseUrl) {
         return globalBaseUrl
@@ -295,7 +295,7 @@ export function resolveUploadPublicBaseUrl(settings: UploadSettings, rawStorageT
     return env.S3_BASE_URL || ''
 }
 
-export function resolveUploadedFileUrl(objectKey: string, storageContext: Pick<UploadStorageContext, 'assetPublicBaseUrl' | 'driverBaseUrl'>) {
+export function resolveUploadedFileUrl(objectKey: string, storageContext: Pick<UploadStorageContext, 'assetPublicBaseUrl' | 'driverBaseUrl'>): string {
     // 先使用资产公共域名，其次回退到驱动域名；两者都缺失时返回 objectKey，
     // 便于上层在私有部署场景自行拼接访问地址。
     const candidateBaseUrl = storageContext.assetPublicBaseUrl || storageContext.driverBaseUrl
@@ -349,7 +349,7 @@ function buildS3CompatibleEnv(settings: UploadSettings, rawStorageType: string):
  * 特殊处理：vercel-blob → vercel_blob（Vercel 配置习惯用连字符，
  * 但内部驱动键统一用下划线，避免 URL 元字符问题）。
  */
-export function normalizeStorageType(storageType?: string | null) {
+export function normalizeStorageType(storageType?: string | null): string {
     const rawStorageType = (storageType || 'local').trim()
 
     switch (rawStorageType) {
@@ -365,7 +365,7 @@ export function normalizeStorageType(storageType?: string | null) {
     }
 }
 
-export function resolveUploadPrefix(type: UploadType, prefix?: string) {
+export function resolveUploadPrefix(type: UploadType, prefix?: string): string {
     const normalized = normalizePrefix(prefix)
     if (normalized) {
         return normalized
@@ -374,7 +374,7 @@ export function resolveUploadPrefix(type: UploadType, prefix?: string) {
     return `${UPLOAD_TYPE_DIRECTORIES[type] || UPLOAD_TYPE_DIRECTORIES[UploadType.FILE]}/`
 }
 
-export function buildAvatarUploadPrefix(userId: string) {
+export function buildAvatarUploadPrefix(userId: string): string {
     return normalizePrefix(`avatars/${userId}`)
 }
 
@@ -382,7 +382,7 @@ export function buildPostUploadPrefix(options: {
     postId?: string | null
     type: UploadType
     usage?: string
-}) {
+}): string {
     const typeDirectory = UPLOAD_TYPE_DIRECTORIES[options.type] || UPLOAD_TYPE_DIRECTORIES[UploadType.FILE]
     const usage = normalizePrefix(options.usage)
 
@@ -429,7 +429,7 @@ export function buildUploadStoredFilename(options: {
     originalFilename?: string
     extension?: string
     basename?: string
-}) {
+}): string {
     const timestamp = dayjs().format('YYYYMMDDHHmmssSSS')
     const random = Math.random().toString(36).slice(2, 9)
     const rawExtension = options.extension || path.extname(options.originalFilename || '')
@@ -444,7 +444,7 @@ export function buildUploadStoredFilename(options: {
         : `${timestamp}-${random}${extension}`
 }
 
-export function resolveUploadSizeLimit(type: UploadType, settings: UploadSettings) {
+export function resolveUploadSizeLimit(type: UploadType, settings: UploadSettings): UploadSizeSettingResolution {
     if (type === UploadType.AUDIO) {
         return resolveUploadSizeSetting(settings[SettingKey.MAX_AUDIO_UPLOAD_SIZE] ?? null, 20)
     }
@@ -530,7 +530,7 @@ export function validateUploadPayload(input: {
     contentType?: string
     filename?: string
     settings: UploadSettings
-}) {
+}): void {
     const { type, size, contentType, filename, settings } = input
     const { bytes, text } = resolveUploadSizeLimit(type, settings)
 
@@ -567,7 +567,7 @@ export function buildUploadObjectKey(options: {
     prefix: string
     originalFilename: string
     bucketPrefix?: string
-}) {
+}): string {
     const bucketPrefix = normalizePrefix(options.bucketPrefix)
     const prefix = normalizePrefix(options.prefix)
     const filename = buildUploadStoredFilename({
@@ -619,7 +619,7 @@ export async function getUploadStorageContext(): Promise<UploadStorageContext> {
  * 检查并增加上传次数限制
  * @param userId 用户 ID
  */
-export async function checkUploadLimits(userId: string) {
+export async function checkUploadLimits(userId: string): Promise<void> {
     const dbSettings = await getSettings([
         SettingKey.UPLOAD_LIMIT_WINDOW,
         SettingKey.UPLOAD_DAILY_LIMIT,

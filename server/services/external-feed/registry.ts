@@ -57,7 +57,7 @@ function parseExternalFeedSources(value: string | null | undefined) {
     }
 }
 
-export function resolveExternalFeedLocaleBucket(source: ExternalFeedSourceConfig, locale: AppLocaleCode) {
+export function resolveExternalFeedLocaleBucket(source: ExternalFeedSourceConfig, locale: AppLocaleCode): string {
     if (source.localeStrategy === 'all') {
         return 'all'
     }

@@ -158,7 +158,7 @@ async function isWebPushEnabledForUser(userId: string, type: NotificationType) {
 /**
  * 发送管理员站务通知
  */
-export async function notifyAdmins(event: AdminNotificationEvent, data: { title: string, content: string }) {
+export async function notifyAdmins(event: AdminNotificationEvent, data: { title: string, content: string }): Promise<void> {
     const settingsRepo = dataSource.getRepository(AdminNotificationSettings)
     const setting = await settingsRepo.findOne({ where: { event } })
 
@@ -236,7 +236,7 @@ export async function createCampaignFromPost(
     status: MarketingCampaignStatus = MarketingCampaignStatus.DRAFT,
     criteria?: { categoryIds?: string[], tagIds?: string[] },
     scheduledAt?: Date | null,
-) {
+): Promise<MarketingCampaign> {
     const postRepo = dataSource.getRepository(Post)
     const post = await postRepo.findOne({
         where: { id: postId },
@@ -306,7 +306,7 @@ export async function createCampaignFromPost(
 /**
  * 获取符合条件的订阅者
  */
-export async function getTargetSubscribers(criteria: { categoryIds?: string[], tagIds?: string[] }) {
+export async function getTargetSubscribers(criteria: { categoryIds?: string[], tagIds?: string[] }): Promise<Subscriber[]> {
     const repo = dataSource.getRepository(Subscriber)
     const query = repo.createQueryBuilder('subscriber')
         .where('subscriber.isActive = :isActive', { isActive: true })
@@ -346,7 +346,7 @@ export async function getTargetSubscribers(criteria: { categoryIds?: string[], t
 /**
  * 发送营销推送
  */
-export async function sendMarketingCampaign(campaignId: string) {
+export async function sendMarketingCampaign(campaignId: string): Promise<void> {
     const campaignRepo = dataSource.getRepository(MarketingCampaign)
     const campaign = await campaignRepo.findOne({ where: { id: campaignId } })
 
@@ -491,7 +491,7 @@ const connections = new Map<string, Set<NotificationStream>>()
 /**
  * 注册实时通知连接
  */
-export function registerNotificationConnection(userId: string, stream: NotificationStream) {
+export function registerNotificationConnection(userId: string, stream: NotificationStream): void {
     if (!connections.has(userId)) {
         connections.set(userId, new Set())
     }
@@ -501,7 +501,7 @@ export function registerNotificationConnection(userId: string, stream: Notificat
 /**
  * 移除实时通知连接
  */
-export function unregisterNotificationConnection(userId: string, stream: NotificationStream) {
+export function unregisterNotificationConnection(userId: string, stream: NotificationStream): void {
     const userConnections = connections.get(userId)
     if (userConnections) {
         userConnections.delete(stream)
@@ -521,7 +521,7 @@ export async function sendInAppNotification(data: {
     content: string
     link?: string | null
     recipient?: string | null
-}) {
+}): Promise<InAppNotification> {
     const notificationRepo = dataSource.getRepository(InAppNotification)
     const notification = notificationRepo.create({
         userId: data.userId,
@@ -690,7 +690,7 @@ export async function sendInAppNotification(data: {
 /**
  * 推送实时事件（不落库）
  */
-export function pushRealtimeEvent(userId: string, payload: Record<string, unknown>) {
+export function pushRealtimeEvent(userId: string, payload: Record<string, unknown>): void {
     const userConnections = connections.get(userId)
     if (!userConnections || userConnections.size === 0) {
         return

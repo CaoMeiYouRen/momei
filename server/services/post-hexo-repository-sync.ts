@@ -102,7 +102,7 @@ function buildFileName(post: Pick<Post, 'slug' | 'id'>) {
     return `${baseName || post.id}.md`
 }
 
-export function buildHexoRepositoryFilePath(post: Pick<Post, 'slug' | 'id' | 'language'>, postsDir: string) {
+export function buildHexoRepositoryFilePath(post: Pick<Post, 'slug' | 'id' | 'language'>, postsDir: string): string {
     const normalizedPostsDir = normalizeRepoPath(postsDir || 'source/_posts')
     const localeSegment = normalizeRepoPath(post.language || 'zh-CN')
     return `${normalizedPostsDir}/${localeSegment}/${buildFileName(post)}`

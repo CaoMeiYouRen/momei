@@ -255,7 +255,7 @@ export async function updateLinkClickCount(id: string): Promise<void> {
 /**
  * 获取外链统计信息
  */
-export async function getLinkStats(id: string) {
+export async function getLinkStats(id: string): Promise<{ id: string, shortCode: string, originalUrl: string, clickCount: number, status: LinkStatus, createdAt: Date } | null> {
     const link = await getLinkById(id)
     if (!link) {
         return null

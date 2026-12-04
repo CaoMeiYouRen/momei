@@ -427,7 +427,7 @@ function createResolvedSettingItem(
     }
 }
 
-export async function resolveSetting(key: SettingKey | string, defaultValue: unknown = null) {
+export async function resolveSetting(key: SettingKey | string, defaultValue: unknown = null): Promise<SettingResolvedItem> {
     if (!dataSource.isInitialized) {
         return createResolvedSettingItem(key, null, defaultValue)
     }
@@ -441,7 +441,7 @@ export async function resolveSetting(key: SettingKey | string, defaultValue: unk
     }
 }
 
-export const resolveSettings = async (keys: (SettingKey | string)[]) => {
+export const resolveSettings = async (keys: (SettingKey | string)[]): Promise<SettingResolvedItem[]> => {
     const result: SettingResolvedItem[] = []
 
     if (!dataSource.isInitialized) {
@@ -595,7 +595,7 @@ export const setSetting = async (
         maskType?: string
     },
     auditContext?: SettingAuditContext,
-) => {
+): Promise<void> => {
     await setSettings({
         [key]: {
             value,
@@ -610,7 +610,7 @@ export const setSetting = async (
  * 获取管理后台设置列表。
  * 返回值已经按 internal-only、level 与脱敏策略做过过滤，供 UI 直接消费。
  */
-export const getAllSettings = async (options?: { includeSecrets?: boolean, shouldMask?: boolean }) => {
+export const getAllSettings = async (options?: { includeSecrets?: boolean, shouldMask?: boolean }): Promise<Omit<SettingResolvedItem, 'defaultValue'>[]> => {
     const settingRepo = dataSource.getRepository(Setting)
     // 先读取全部数据库记录，再按归一化后的 level 过滤，避免旧数据在查询阶段被提前排除。
     const dbSettings: Setting[] = await settingRepo.createQueryBuilder('setting').getMany()
@@ -668,7 +668,7 @@ export const getAllSettings = async (options?: { includeSecrets?: boolean, shoul
 /**
  * 批量写入配置项，并统一处理 env 锁定、脱敏占位符保值、legacy alias 清理与审计日志。
  */
-export const setSettings = async (settings: Record<string, unknown>, auditContext?: SettingAuditContext) => {
+export const setSettings = async (settings: Record<string, unknown>, auditContext?: SettingAuditContext): Promise<void> => {
     const settingRepo = dataSource.getRepository(Setting)
     const entries = Object.entries(settings)
     const auditChanges: SettingAuditChange[] = []

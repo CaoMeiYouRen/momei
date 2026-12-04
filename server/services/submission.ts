@@ -16,7 +16,7 @@ export const submissionService = {
         page?: number
         limit?: number
         status?: SubmissionStatus
-    } = {}) {
+    } = {}): Promise<{ items: Submission[], total: number, page: number, limit: number, totalPages: number }> {
         const submissionRepo = dataSource.getRepository(Submission)
         const { page = 1, limit = 10, status } = options
 
@@ -44,7 +44,7 @@ export const submissionService = {
     /**
      * 获取单个投稿详情
      */
-    getSubmissionById(id: string) {
+    getSubmissionById(id: string): Promise<Submission | null> {
         const submissionRepo = dataSource.getRepository(Submission)
         return submissionRepo.findOne({
             where: { id },
@@ -64,7 +64,7 @@ export const submissionService = {
         authorId?: string | null
         ip?: string | null
         userAgent?: string | null
-    }) {
+    }): Promise<Submission> {
         const submissionRepo = dataSource.getRepository(Submission)
         const submission = new Submission()
 
@@ -109,7 +109,7 @@ export const submissionService = {
             language?: string
             publishImmediately?: boolean
         }
-    }, reviewerId: string) {
+    }, reviewerId: string): Promise<Submission> {
         const submissionRepo = dataSource.getRepository(Submission)
 
         const submission = await submissionRepo.findOne({ where: { id } })
@@ -145,7 +145,7 @@ export const submissionService = {
     /**
      * 删除投稿
      */
-    async deleteSubmission(id: number) {
+    async deleteSubmission(id: number): Promise<void> {
         const submissionRepo = dataSource.getRepository(Submission)
         const submission = await submissionRepo.findOne({ where: { id: id.toString() } })
         if (!submission) {

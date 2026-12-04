@@ -233,7 +233,7 @@ function mapRestoredPost(post: Post) {
     }
 }
 
-export async function recordPostVersionCommit(post: Post, authorId: string, options: RecordPostVersionOptions) {
+export async function recordPostVersionCommit(post: Post, authorId: string, options: RecordPostVersionOptions): Promise<{ created: boolean, version: PostVersion }> {
     const versionRepo = dataSource.getRepository(PostVersion)
     const latestVersion = await versionRepo.findOne({
         where: { postId: post.id },
@@ -403,7 +403,7 @@ export async function restorePostVersionService(
     }
 }
 
-export async function deletePostVersionService(postId: string, actor: PostVersionActor) {
+export async function deletePostVersionService(postId: string, actor: PostVersionActor): Promise<void> {
     await getPostWithAccess(postId, actor)
     throw createError({
         statusCode: 409,

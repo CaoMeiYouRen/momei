@@ -6,7 +6,7 @@ import { MarketingCampaignStatus } from '@/utils/shared/notification'
 /**
  * 执行文章发布的副作用（发送推送等）
  */
-export async function executePublishEffects(post: Post, intent: PublishIntent) {
+export async function executePublishEffects(post: Post, intent: PublishIntent): Promise<void> {
     if (!post.id) {
         return
     }

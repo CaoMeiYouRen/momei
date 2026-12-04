@@ -157,7 +157,7 @@ window.TencentGDT.push({
     /**
      * 获取广告单元配置
      */
-    getAdUnitConfig(placementId: string, width: number, height: number) {
+    getAdUnitConfig(placementId: string, width: number, height: number): { appId: string, placementId: string, width: number, height: number, adapterId: string } {
         return {
             appId: this.getTypedConfig().appId,
             placementId,

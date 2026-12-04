@@ -99,7 +99,7 @@ function resolveExportUrl(value: unknown, options: PostMarkdownExportOptions) {
     return buildAbsoluteUrl(options.siteUrl, normalizedValue)
 }
 
-export function absolutizeMarkdownMediaUrls(markdown: string, siteUrl?: string | null) {
+export function absolutizeMarkdownMediaUrls(markdown: string, siteUrl?: string | null): string {
     if (!markdown || !siteUrl) {
         return markdown
     }

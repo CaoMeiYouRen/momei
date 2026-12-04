@@ -309,11 +309,11 @@ async function probeFriendLink(url: string): Promise<FriendLinkHealthCheckResult
 }
 
 export const friendLinkService = {
-    async getMeta(locale?: string | null) {
+    async getMeta(locale?: string | null): Promise<FriendLinkMeta> {
         return resolveFriendLinkMeta(locale)
     },
 
-    getCategories(options: { enabledOnly?: boolean } = {}) {
+    getCategories(options: { enabledOnly?: boolean } = {}): Promise<FriendLinkCategory[]> {
         const categoryRepo = dataSource.getRepository(FriendLinkCategory)
         const where = options.enabledOnly ? { isEnabled: true } : {}
 
@@ -332,7 +332,7 @@ export const friendLinkService = {
         description?: string | null
         sortOrder?: number
         isEnabled?: boolean
-    }) {
+    }): Promise<FriendLinkCategory> {
         const categoryRepo = dataSource.getRepository(FriendLinkCategory)
         const category = new FriendLinkCategory()
 
@@ -351,7 +351,7 @@ export const friendLinkService = {
         description?: string | null
         sortOrder?: number
         isEnabled?: boolean
-    }) {
+    }): Promise<FriendLinkCategory> {
         const categoryRepo = dataSource.getRepository(FriendLinkCategory)
         const category = ensureFound(await categoryRepo.findOne({ where: { id } }), 'Friend link category')
 
@@ -374,7 +374,7 @@ export const friendLinkService = {
         return categoryRepo.save(category)
     },
 
-    async deleteCategory(id: string) {
+    async deleteCategory(id: string): Promise<void> {
         const categoryRepo = dataSource.getRepository(FriendLinkCategory)
         const category = ensureFound(await categoryRepo.findOne({ where: { id } }), 'Friend link category')
         await categoryRepo.remove(category)
@@ -387,7 +387,7 @@ export const friendLinkService = {
         categoryId?: string
         featured?: boolean
         keyword?: string
-    } = {}) {
+    } = {}): Promise<{ items: FriendLink[], total: number, page: number, limit: number, totalPages: number }> {
         const friendLinkRepo = dataSource.getRepository(FriendLink)
         const page = options.page ?? 1
         const limit = options.limit ?? 20
@@ -425,7 +425,7 @@ export const friendLinkService = {
         categoryId?: string
         featured?: boolean
         limit?: number
-    } = {}) {
+    } = {}): Promise<{ meta: FriendLinkMeta, items: FriendLink[], groups: { category: FriendLinkCategory | null, items: FriendLink[] }[] }> {
         const meta = await resolveFriendLinkMeta()
 
         if (!meta.enabled) {
@@ -500,7 +500,7 @@ export const friendLinkService = {
         sortOrder?: number
         applicationId?: string | null
         source?: 'manual' | 'application'
-    }, operatorId: string | null) {
+    }, operatorId: string | null): Promise<FriendLink> {
         if (!isHttpUrl(input.url)) {
             throw createError({ statusCode: 400, statusMessage: 'Invalid friend link URL' })
         }
@@ -532,7 +532,7 @@ export const friendLinkService = {
         isFeatured?: boolean
         showRssFeed?: boolean
         sortOrder?: number
-    }, operatorId: string | null) {
+    }, operatorId: string | null): Promise<FriendLink> {
         const friendLinkRepo = dataSource.getRepository(FriendLink)
         const entity = ensureFound(await friendLinkRepo.findOne({ where: { id } }), 'Friend link')
 
@@ -543,7 +543,7 @@ export const friendLinkService = {
         return saveFriendLinkEntity(entity, input, operatorId)
     },
 
-    async deleteFriendLink(id: string) {
+    async deleteFriendLink(id: string): Promise<void> {
         const friendLinkRepo = dataSource.getRepository(FriendLink)
         const entity = ensureFound(await friendLinkRepo.findOne({ where: { id } }), 'Friend link')
         await friendLinkRepo.remove(entity)
@@ -553,7 +553,7 @@ export const friendLinkService = {
         page?: number
         limit?: number
         status?: FriendLinkApplicationStatus
-    } = {}) {
+    } = {}): Promise<{ items: FriendLinkApplication[], total: number, page: number, limit: number, totalPages: number }> {
         const applicationRepo = dataSource.getRepository(FriendLinkApplication)
         const page = options.page ?? 1
         const limit = options.limit ?? 20
@@ -586,7 +586,7 @@ export const friendLinkService = {
         applicantId?: string | null
         submittedIp?: string | null
         submittedUserAgent?: string | null
-    }) {
+    }): Promise<FriendLinkApplication> {
         const meta = await resolveFriendLinkMeta()
 
         if (!meta.enabled || !meta.applicationEnabled) {
@@ -635,7 +635,7 @@ export const friendLinkService = {
         status: FriendLinkApplicationStatus
         reviewNote?: string | null
         linkData?: Partial<FriendLink>
-    }, reviewerId: string) {
+    }, reviewerId: string): Promise<{ application: FriendLinkApplication, friendLink: FriendLink | null }> {
         const applicationRepo = dataSource.getRepository(FriendLinkApplication)
         const friendLinkRepo = dataSource.getRepository(FriendLink)
         const application = ensureFound(await applicationRepo.findOne({ where: { id } }), 'Friend link application')
@@ -700,7 +700,7 @@ export const friendLinkService = {
         }
     },
 
-    async runHealthCheck(limit = getHealthCheckBatchSize()) {
+    async runHealthCheck(limit = getHealthCheckBatchSize()): Promise<number> {
         const meta = await resolveFriendLinkMeta()
 
         if (!meta.enabled) {

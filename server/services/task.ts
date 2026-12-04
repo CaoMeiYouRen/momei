@@ -2,7 +2,7 @@ import { LessThanOrEqual } from 'typeorm'
 import { executePublishEffects } from './post-publish'
 import { sendMarketingCampaign } from './notification'
 import { friendLinkService } from './friend-link'
-import { scanAndCompensateTimedOutMediaTasks } from './ai/media-task-monitor'
+import { scanAndCompensateTimedOutMediaTasks, type MediaTaskCompensationSummary } from './ai/media-task-monitor'
 import logger from '@/server/utils/logger'
 import { Post } from '@/server/entities/post'
 import { MarketingCampaign } from '@/server/entities/marketing-campaign'
@@ -18,7 +18,7 @@ const LOCK_TTL = 60000 // 1 minute
 /**
  * 扫描并执行所有定时任务
  */
-export const processScheduledTasks = async () => {
+export const processScheduledTasks = async (): Promise<void> => {
     // 1. 尝试获取分布式锁
     const hasLock = await acquireLock(LOCK_KEY, LOCK_TTL)
     if (!hasLock) {
@@ -43,7 +43,7 @@ export const processScheduledTasks = async () => {
  * 1. 文章发布 / 营销投递等统一调度任务
  * 2. 友链可用性巡检
  */
-export const runRoutineMaintenanceTasks = async () => {
+export const runRoutineMaintenanceTasks = async (): Promise<{ friendLinksChecked: number, aiMediaCompensation: MediaTaskCompensationSummary }> => {
     await processScheduledTasks()
     const friendLinksChecked = await friendLinkService.runHealthCheck()
     const aiMediaCompensation = await scanAndCompensateTimedOutMediaTasks()
@@ -57,7 +57,7 @@ export const runRoutineMaintenanceTasks = async () => {
 /**
  * 扫描并处理所有到达发布时间的定时文章
  */
-export const processScheduledPosts = async (now = new Date()) => {
+export const processScheduledPosts = async (now = new Date()): Promise<void> => {
     try {
         const postRepo = dataSource.getRepository(Post)
 
@@ -105,7 +105,7 @@ export const processScheduledPosts = async (now = new Date()) => {
 /**
  * 扫描并处理所有到达时间的定时营销推送
  */
-export const processScheduledCampaigns = async (now = new Date()) => {
+export const processScheduledCampaigns = async (now = new Date()): Promise<void> => {
     try {
         const campaignRepo = dataSource.getRepository(MarketingCampaign)
 

@@ -361,19 +361,19 @@ export function getLocalizedSettingDefinition(key: string): LocalizedSettingDefi
     return LOCALIZED_SETTING_DEFINITIONS[key as SettingKey] ?? null
 }
 
-export function isLocalizedSettingKey(key: string) {
+export function isLocalizedSettingKey(key: string): boolean {
     return getLocalizedSettingDefinition(key) !== null
 }
 
-export function getSettingLookupKeys(key: string) {
+export function getSettingLookupKeys(key: string): string[] {
     return uniqValues([key, ...(LEGACY_SETTING_KEY_ALIASES[key] ?? [])])
 }
 
-export function getSettingEnvKeys(key: string) {
+export function getSettingEnvKeys(key: string): string[] {
     return uniqValues([SETTING_ENV_MAP[key], ...(LEGACY_SETTING_ENV_ALIASES[key] ?? [])])
 }
 
-export function resolveSettingEnvEntry(key: string) {
+export function resolveSettingEnvEntry(key: string): { envKey: string, value: string } | { envKey: string | null, value: undefined } {
     const envKeys = getSettingEnvKeys(key)
 
     for (const envKey of envKeys) {
@@ -391,19 +391,19 @@ export function resolveSettingEnvEntry(key: string) {
     }
 }
 
-export function isInternalOnlySettingKey(key: string) {
+export function isInternalOnlySettingKey(key: string): boolean {
     return INTERNAL_ONLY_SETTING_KEY_SET.has(key)
 }
 
-export function isAdminSettingsExcludedKey(key: string) {
+export function isAdminSettingsExcludedKey(key: string): boolean {
     return ADMIN_SETTINGS_EXCLUDED_KEY_SET.has(key)
 }
 
-export function isLegacyOnlySettingKey(key: string) {
+export function isLegacyOnlySettingKey(key: string): boolean {
     return LEGACY_SETTING_KEY_SET.has(key)
 }
 
-export function isSettingEnvLocked(key: string) {
+export function isSettingEnvLocked(key: string): boolean {
     const { value } = resolveSettingEnvEntry(key)
     return isInternalOnlySettingKey(key)
         || value !== undefined
@@ -418,7 +418,7 @@ export function getSettingEffectiveSource(key: string): SettingEffectiveSource {
     return resolveSettingEnvEntry(key).value !== undefined ? 'env' : 'db'
 }
 
-export function getSettingDefaultValue(key: string) {
+export function getSettingDefaultValue(key: string): string | null {
     return SETTING_DEFAULT_MAP[key] ?? null
 }
 
@@ -438,6 +438,6 @@ export function getSettingLockReason(key: string): SettingLockReason | null {
     return null
 }
 
-export function doesSettingRequireRestart(key: string) {
+export function doesSettingRequireRestart(key: string): boolean {
     return RESTART_REQUIRED_KEYS.has(key)
 }

@@ -99,7 +99,7 @@ export class BaiduAdapter extends BaseAdAdapter {
     /**
      * 获取广告单元配置
      */
-    getAdUnitConfig(slotId: string, width: number, height: number) {
+    getAdUnitConfig(slotId: string, width: number, height: number): { slotId: string, width: number, height: number, adapterId: string } {
         return {
             slotId,
             width,

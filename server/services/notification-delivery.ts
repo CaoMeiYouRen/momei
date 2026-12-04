@@ -63,7 +63,7 @@ function mapNotificationDeliveryLogItem(
     }
 }
 
-export async function recordNotificationDeliveryLog(input: RecordNotificationDeliveryInput) {
+export async function recordNotificationDeliveryLog(input: RecordNotificationDeliveryInput): Promise<NotificationDeliveryLog | null> {
     if (!dataSource.isInitialized) {
         return null
     }

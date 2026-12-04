@@ -476,11 +476,11 @@ async function executeLinkGovernance(mode: LinkGovernanceMode, request: LinkGove
     return toLinkGovernanceReportData(saved)
 }
 
-export async function runLinkGovernanceDryRun(request: LinkGovernanceRequest, userId: string) {
+export async function runLinkGovernanceDryRun(request: LinkGovernanceRequest, userId: string): Promise<LinkGovernanceReportData> {
     return executeLinkGovernance('dry-run', request, userId)
 }
 
-export async function runLinkGovernanceApply(request: LinkGovernanceRequest, userId: string) {
+export async function runLinkGovernanceApply(request: LinkGovernanceRequest, userId: string): Promise<LinkGovernanceReportData> {
     const reviewedReport = await validateReviewedDryRunReport(request)
     if (reviewedReport.requestedByUserId !== userId) {
         throw createError({
@@ -516,7 +516,7 @@ export async function runLinkGovernanceApply(request: LinkGovernanceRequest, use
     return executeLinkGovernance('apply', request, userId)
 }
 
-export async function getLinkGovernanceReportById(reportId: string, actor: { userId: string, role?: string | null }) {
+export async function getLinkGovernanceReportById(reportId: string, actor: { userId: string, role?: string | null }): Promise<LinkGovernanceReportData> {
     const repo = dataSource.getRepository(LinkGovernanceReport)
     const report = await repo.findOneBy({ id: reportId })
 
@@ -536,7 +536,7 @@ export async function listLinkGovernanceReports(query: {
     limit?: number
     mode?: LinkGovernanceMode
     status?: 'completed' | 'failed'
-}) {
+}): Promise<{ items: LinkGovernanceReportListItem[], total: number, page: number, limit: number, totalPages: number }> {
     const page = Math.max(1, query.page || 1)
     const limit = Math.min(100, Math.max(1, query.limit || 10))
     const where = {
@@ -571,7 +571,7 @@ export async function listLinkGovernanceReports(query: {
     } satisfies LinkGovernanceReportListData
 }
 
-export async function buildDefaultLinkGovernanceSeeds() {
+export async function buildDefaultLinkGovernanceSeeds(): Promise<LinkGovernanceMappingSeed[]> {
     const runtime = await buildRuntimeContext()
     return runtime.defaultSeeds
 }

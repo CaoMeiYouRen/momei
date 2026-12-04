@@ -135,7 +135,7 @@ function resolveLocalizedSettingFromValue<T extends LocalizedSettingScalar>(
     return createEmptyLocalizedResolvedSetting<T>(key, requestedLocale, fallbackChain)
 }
 
-export async function getPublicSettings(keys: readonly (SettingKey | string)[]) {
+export async function getPublicSettings(keys: readonly (SettingKey | string)[]): Promise<Record<string, SettingValue> | null> {
     const dataSource = await initializeDatabaseConnection()
 
     if (!dataSource.isInitialized) {

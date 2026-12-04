@@ -16,7 +16,7 @@ function createExternalFeedFetchError(message: string, category: ExternalFeedFai
     return error
 }
 
-export async function fetchExternalFeedSource(source: ExternalFeedSourceConfig) {
+export async function fetchExternalFeedSource(source: ExternalFeedSourceConfig): Promise<string> {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => {
         controller.abort()

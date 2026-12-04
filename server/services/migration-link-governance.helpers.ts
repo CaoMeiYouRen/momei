@@ -5,7 +5,7 @@ import { LinkGovernanceReport } from '@/server/entities/link-governance-report'
 import { Post } from '@/server/entities/post'
 import { Tag } from '@/server/entities/tag'
 import { getSettings } from '@/server/services/setting'
-import { getUploadStorageContext, resolveUploadedFileUrl } from '@/server/services/upload'
+import { getUploadStorageContext, resolveUploadedFileUrl, type UploadStorageContext } from '@/server/services/upload'
 import { SettingKey } from '@/types/setting'
 import {
     LINK_GOVERNANCE_CONTENT_TYPES,
@@ -69,7 +69,7 @@ export interface CandidateResolution {
     domain?: string | null
 }
 
-export function normalizeContentTypes(contentTypes?: LinkGovernanceContentType[]) {
+export function normalizeContentTypes(contentTypes?: LinkGovernanceContentType[]): ('post' | 'category' | 'tag' | 'page' | 'asset-record')[] {
     if (!contentTypes || contentTypes.length === 0) {
         return ['post'] as LinkGovernanceContentType[]
     }
@@ -107,7 +107,7 @@ export function getSourceKind(value: string): LinkGovernanceSourceKind {
     return 'relative'
 }
 
-export function getCandidateDomain(value: string) {
+export function getCandidateDomain(value: string): string | null {
     if (!/^https?:\/\//i.test(value)) {
         return null
     }
@@ -119,7 +119,7 @@ export function getCandidateDomain(value: string) {
     }
 }
 
-export function getCandidatePath(value: string, sourceKind: LinkGovernanceSourceKind) {
+export function getCandidatePath(value: string, sourceKind: LinkGovernanceSourceKind): string {
     const normalizedValue = stripQueryAndHash(value)
 
     if (sourceKind === 'absolute') {
@@ -145,7 +145,7 @@ function trimTrailingSlash(pathname: string) {
     return pathname.replace(/\/+$/, '') || '/'
 }
 
-export function domainMatches(domain: string | null, filters?: LinkGovernanceRequestFilters, managedDomains: string[] = []) {
+export function domainMatches(domain: string | null, filters?: LinkGovernanceRequestFilters, managedDomains: string[] = []): boolean {
     if (!domain) {
         return true
     }
@@ -160,7 +160,7 @@ export function domainMatches(domain: string | null, filters?: LinkGovernanceReq
     return allowed.has(normalizeDomain(domain))
 }
 
-export function pathPrefixMatches(pathname: string, filters?: LinkGovernanceRequestFilters) {
+export function pathPrefixMatches(pathname: string, filters?: LinkGovernanceRequestFilters): boolean {
     if (!filters?.pathPrefixes || filters.pathPrefixes.length === 0) {
         return true
     }
@@ -190,7 +190,7 @@ export function buildIssue(code: LinkGovernanceIssue['code'], message: string): 
     return { code, message }
 }
 
-export function looksLikeManagedAssetPath(pathname: string) {
+export function looksLikeManagedAssetPath(pathname: string): boolean {
     const normalized = pathname.replace(/^\/+/, '')
     return normalized.startsWith('avatars/')
         || normalized.startsWith('uploads/')
@@ -225,7 +225,7 @@ export function deriveObjectKeyFromAssetUrl(params: {
     options: LinkGovernanceRequestOptions | undefined
     field: LinkCandidate['field']
     filters?: LinkGovernanceRequestFilters
-}) {
+}): string | null {
     const { value, sourceKind, runtime, options, field, filters } = params
     const candidatePath = getCandidatePath(value, sourceKind)
     const candidateDomain = getCandidateDomain(value)
@@ -484,7 +484,7 @@ function buildDefaultSeeds(entityMaps: GovernanceEntityMaps): LinkGovernanceMapp
     return seeds
 }
 
-export async function buildRuntimeContext() {
+export async function buildRuntimeContext(): Promise<{ entityMaps: GovernanceEntityMaps, defaultSeeds: LinkGovernanceMappingSeed[], siteUrl: string, managedDomains: string[], storageContext: UploadStorageContext, reportRepo: Repository<LinkGovernanceReport> }> {
     const postRepo = dataSource.getRepository(Post)
     const categoryRepo = dataSource.getRepository(Category)
     const tagRepo = dataSource.getRepository(Tag)
@@ -531,7 +531,7 @@ export async function buildRuntimeContext() {
     } satisfies GovernanceRuntimeContext
 }
 
-export function resolveTargetPath(targetType: LinkGovernanceMappingSeed['targetType'], targetRef: LinkGovernanceTargetRef, runtime: GovernanceRuntimeContext, fallbackSlug?: string | null) {
+export function resolveTargetPath(targetType: LinkGovernanceMappingSeed['targetType'], targetRef: LinkGovernanceTargetRef, runtime: GovernanceRuntimeContext, fallbackSlug?: string | null): string | null {
     const slugCandidate = fallbackSlug || targetRef.slug
 
     if (targetType === 'page') {
@@ -594,7 +594,7 @@ function matchSeed(seed: LinkGovernanceMappingSeed, candidateValue: string, sour
     return null
 }
 
-export function collectMatchingSeeds(candidate: LinkCandidate, runtime: GovernanceRuntimeContext, request: LinkGovernanceRequest) {
+export function collectMatchingSeeds(candidate: LinkCandidate, runtime: GovernanceRuntimeContext, request: LinkGovernanceRequest): { seed: LinkGovernanceMappingSeed, matched: { params: Record<string, string> } }[] {
     const seeds = [...(request.seeds || []), ...runtime.defaultSeeds].filter((seed) => request.scopes.includes(seed.scope))
     return seeds
         .map((seed) => ({ seed, matched: matchSeed(seed, candidate.value, candidate.sourceKind) }))
@@ -701,7 +701,7 @@ export function collectContentCandidates(content: string): LinkCandidate[] {
     }))
 }
 
-export function applyContentCandidateRewrite(input: string, sourceValue: string, targetValue: string) {
+export function applyContentCandidateRewrite(input: string, sourceValue: string, targetValue: string): string {
     if (!sourceValue || sourceValue === targetValue) {
         return input
     }

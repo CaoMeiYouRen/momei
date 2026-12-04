@@ -647,7 +647,7 @@ function classifyWechatSyncFailure(accounts: CompleteWechatSyncAccountResult[]):
     return 'unknown'
 }
 
-export async function getPostDistributionService(postId: string, actor: PostDistributionActor) {
+export async function getPostDistributionService(postId: string, actor: PostDistributionActor): Promise<PostDistributionSummary> {
     const post = await loadManagedPost(postId)
     ensureDistributionReadAccess(post, actor)
     return toDistributionSummary(post)
@@ -672,7 +672,7 @@ export async function completeWechatSyncDistributionService(
     postId: string,
     command: CompleteWechatSyncDistributionCommand,
     actor: PostDistributionActor,
-) {
+): Promise<PostDistributionSummary> {
     const post = await loadManagedPost(postId)
     ensureDistributionAccess(post, actor)
 

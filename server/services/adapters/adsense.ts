@@ -93,7 +93,7 @@ export class AdSenseAdapter extends BaseAdAdapter {
     /**
      * 获取广告单元配置
      */
-    getAdUnitConfig(slot: string) {
+    getAdUnitConfig(slot: string): { clientId: string, slot: string } {
         return {
             clientId: this.getTypedConfig().clientId,
             slot,

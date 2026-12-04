@@ -17,7 +17,7 @@ export const benefitWaitlistService = {
         locale?: string | null
         ip?: string | null
         userAgent?: string | null
-    }) {
+    }): Promise<BenefitWaitlist> {
         const repo = dataSource.getRepository(BenefitWaitlist)
 
         // 邮箱去重：若已存在则直接返回已有记录

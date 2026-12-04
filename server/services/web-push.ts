@@ -74,7 +74,7 @@ async function removeSubscriptionsByEndpoints(endpoints: string[]) {
     return result.affected || 0
 }
 
-export async function isWebPushEnabled() {
+export async function isWebPushEnabled(): Promise<boolean> {
     return Boolean(await ensureWebPushConfigured())
 }
 
@@ -84,7 +84,7 @@ export async function upsertWebPushSubscription(options: {
     permission?: string | null
     userAgent?: string | null
     locale?: string | null
-}) {
+}): Promise<WebPushSubscription | null> {
     if (!dataSource.isInitialized) {
         return null
     }
@@ -125,7 +125,7 @@ export async function upsertWebPushSubscription(options: {
 export async function removeWebPushSubscription(options: {
     userId: string
     endpoint?: string | null
-}) {
+}): Promise<number> {
     if (!dataSource.isInitialized || !options.endpoint) {
         return 0
     }
@@ -139,7 +139,7 @@ export async function removeWebPushSubscription(options: {
     return result.affected || 0
 }
 
-export async function sendWebPushToUser(userId: string, message: WebPushMessage) {
+export async function sendWebPushToUser(userId: string, message: WebPushMessage): Promise<{ attempted: number, sent: number, removed: number, skipped: boolean } | { attempted: number, sent: number, removed: number, skipped?: undefined }> {
     const config = await ensureWebPushConfigured()
     if (!config || !dataSource.isInitialized) {
         return {

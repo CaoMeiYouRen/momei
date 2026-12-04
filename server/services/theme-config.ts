@@ -8,7 +8,7 @@ import { SettingKey } from '@/types/setting'
 /**
  * 获取所有主题方案
  */
-export const getThemeConfigsService = async () => {
+export const getThemeConfigsService = async (): Promise<({ name: string, description: string | null, configData: string, previewImage: string | null, isSystem: boolean, id: string, createdAt: Date, updatedAt: Date } & { isActive: boolean })[]> => {
     const themeConfigRepo = dataSource.getRepository(ThemeConfig)
     const settingRepo = dataSource.getRepository(Setting)
 
@@ -31,7 +31,7 @@ export const getThemeConfigsService = async () => {
 /**
  * 创建新主题方案
  */
-export const createThemeConfigService = (body: ThemeConfigInput) => {
+export const createThemeConfigService = (body: ThemeConfigInput): Promise<ThemeConfig> => {
     const themeConfigRepo = dataSource.getRepository(ThemeConfig)
     const themeConfig = new ThemeConfig()
 
@@ -44,7 +44,7 @@ export const createThemeConfigService = (body: ThemeConfigInput) => {
 /**
  * 更新主题方案
  */
-export const updateThemeConfigService = async (id: string, body: ThemeConfigUpdateInput) => {
+export const updateThemeConfigService = async (id: string, body: ThemeConfigUpdateInput): Promise<ThemeConfig> => {
     const themeConfigRepo = dataSource.getRepository(ThemeConfig)
     const themeConfig = await themeConfigRepo.findOneBy({ id })
 
@@ -65,7 +65,7 @@ export const updateThemeConfigService = async (id: string, body: ThemeConfigUpda
 /**
  * 删除主题方案
  */
-export const deleteThemeConfigService = async (id: string) => {
+export const deleteThemeConfigService = async (id: string): Promise<ThemeConfig> => {
     const themeConfigRepo = dataSource.getRepository(ThemeConfig)
     const themeConfig = await themeConfigRepo.findOneBy({ id })
 
@@ -84,7 +84,7 @@ export const deleteThemeConfigService = async (id: string) => {
  * 应用主题方案
  * 将方案中的配置数据同步到 Setting 表
  */
-export const applyThemeConfigService = async (id: string) => {
+export const applyThemeConfigService = async (id: string): Promise<{ success: boolean }> => {
     const themeConfigRepo = dataSource.getRepository(ThemeConfig)
     const settingRepo = dataSource.getRepository(Setting)
 

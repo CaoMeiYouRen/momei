@@ -208,7 +208,7 @@ async function applyPostChanges(
     }
 }
 
-export const createPostService = async (body: CreatePostInput, authorId: string, options: CreatePostOptions) => {
+export const createPostService = async (body: CreatePostInput, authorId: string, options: CreatePostOptions): Promise<Post> => {
     const postRepo = dataSource.getRepository(Post)
 
     // Slug 处理
@@ -253,7 +253,7 @@ export const createPostService = async (body: CreatePostInput, authorId: string,
     return post
 }
 
-export const updatePostService = async (id: string, body: UpdatePostInput, options: UpdatePostOptions) => {
+export const updatePostService = async (id: string, body: UpdatePostInput, options: UpdatePostOptions): Promise<Post> => {
     const postRepo = dataSource.getRepository(Post)
     const post = await postRepo.findOne({ where: { id }, relations: { tags: true } })
 
@@ -309,9 +309,9 @@ export const updatePostService = async (id: string, body: UpdatePostInput, optio
     return post
 }
 
-export const getPostVersionsService = (postId: string, actor: PostVersionActor) => getPostVersionsServiceImpl(postId, actor)
+export const getPostVersionsService = (postId: string, actor: PostVersionActor): Promise<PostVersionListItem[]> => getPostVersionsServiceImpl(postId, actor)
 
-export const getPostVersionDetailService = (postId: string, versionId: string, actor: PostVersionActor) => getPostVersionDetailServiceImpl(postId, versionId, actor)
+export const getPostVersionDetailService = (postId: string, versionId: string, actor: PostVersionActor): Promise<PostVersionDetail> => getPostVersionDetailServiceImpl(postId, versionId, actor)
 
-export const deletePostVersionService = (postId: string, actor: PostVersionActor) => deletePostVersionServiceImpl(postId, actor)
+export const deletePostVersionService = (postId: string, actor: PostVersionActor): Promise<void> => deletePostVersionServiceImpl(postId, actor)
 

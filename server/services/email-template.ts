@@ -252,7 +252,7 @@ export async function resolveEmailTemplateRuntimeContent(options: {
     locale?: string | null
     config?: EmailTemplateSettingsFormValue
     params?: Record<string, string | number>
-}) {
+}): Promise<{ title: string, preheader: string, message: string, buttonText: string | undefined, reminderContent: string | undefined, securityTip: string | undefined, authorLabel: string | undefined, categoryLabel: string | undefined, dateLabel: string | undefined, headerIcon: string }> {
     const defaults = await loadDefaultRuntimeContent(options.templateId, options.locale)
     const storedConfig = options.config ?? await getStoredEmailTemplateConfig()
     const overridden = applyOverrides(defaults, options.templateId, storedConfig, options.locale)
@@ -388,7 +388,7 @@ export async function previewEmailTemplate(options: {
     }
 }
 
-export function getSupportedEmailTemplateIds() {
+export function getSupportedEmailTemplateIds(): ('verification' | 'passwordReset' | 'loginOTP' | 'emailVerificationOTP' | 'passwordResetOTP' | 'magicLink' | 'emailChangeVerification' | 'securityNotification' | 'subscriptionConfirmation' | 'marketingCampaign')[] {
     return [...EMAIL_TEMPLATE_IDS]
 }
 
