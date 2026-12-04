@@ -23,10 +23,10 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 92.1 文章详情页按需 hydration | 2/2 | 已闭环 | 待提交 | Pass | 5-7 → — |
-| 92.2 静态规则债第十批首批 | 0/3 | 未开始 | 待提交 | — | 6-8 → — |
+| 92.1 文章详情页按需 hydration | 2/2 | 已闭环 | `94690ead` / `59e916fc` | Pass | 5-7 → 2 |
+| 92.2 静态规则债第十批首批 | 0/3 | 进行中 | `a37e1f39` / `dd8d7c1c`（切片 1-2） | — | 6-8 → — |
 | 92.3 测试有效性分支覆盖 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
-| 92.4 国际化重复组第二轮 | 2/2 | 已闭环 | 待提交 | Pass | 4-5 → — |
+| 92.4 国际化重复组第二轮 | 2/2 | 已闭环 | `91016b4a` / `186b2531` | Pass | 4-5 → 2 |
 
 - [x] **92.1 文章详情页按需 hydration（P1）**
     - [x] **92.1.1 hydration 评估与基线（P1）**
@@ -47,7 +47,7 @@
         - 验收: 两目录单规则复算 0 命中 / 0 显式豁免；无 `any` / `ts-ignore` 逃逸；每切片 lint / typecheck / 定向测试通过。
         - 交付物: 分切片提交与复算记录。
         - 依赖: `governance:inventory:eslint-rules`。
-        - 进度: 切片 1/3 `server/services`（不含 `ai/`）与切片 2/3 `server/services/ai` 已清零，复算 0 命中，`typecheck`、73 + 17 文件 / 1,025 + 245 例测试通过；inventory 复算剩 `composables` 108 处待切片 3。
+        - 进度: 切片 1/3 `server/services`（不含 `ai/`）与切片 2/3 `server/services/ai` 已清零，复算 0 命中，`typecheck`、73 + 17 文件 / 1,025 + 245 例测试通过；inventory 复算剩 `composables` 108 处待切片 3；该切片需按模块定义命名返回类型，避免自动推导把 `Ref` / CSS 属性类型展开成超长内联注解。
     - [ ] **92.2.2 限定目录断言与 weekly（P1）**
         - 目标: 新增 `governance:check:explicit-module-boundary-types`（只扫 `server/services` + `composables`），补失败路径单测并接入 `regression:weekly`；主配置维持 `[0]`。
         - 验收: 负向 1 命中 → EXIT 1 → 还原 EXIT 0；weekly 必过步生效。
