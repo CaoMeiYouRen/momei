@@ -23,17 +23,18 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 92.1 文章详情页按需 hydration | 0/2 | 未开始 | 待提交 | — | 5-7 → — |
+| 92.1 文章详情页按需 hydration | 1/2 | 进行中 | 待提交 | Pass | 5-7 → — |
 | 92.2 静态规则债第十批首批 | 0/3 | 未开始 | 待提交 | — | 6-8 → — |
 | 92.3 测试有效性分支覆盖 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
 | 92.4 国际化重复组第二轮 | 0/2 | 未开始 | 待提交 | — | 4-5 → — |
 
 - [ ] **92.1 文章详情页按需 hydration（P1）**
-    - [ ] **92.1.1 hydration 评估与基线（P1）**
+    - [x] **92.1.1 hydration 评估与基线（P1）**
         - 目标: 产出 `docs/design/governance/` 评估，记录文章详情页组件 / chunk / 首屏执行归因，列出至少 2 个非关键组件（TOC / 评论 / 阅读控件 / 相关推荐）及延迟 hydration 方案；采当前包体与 CWV 基线。
         - 验收: 评估文档落盘；明确目标组件、预期收益、回滚方式与 LCP / CLS 风险；不改代码。
         - 交付物: hydration 评估文档、基线记录。
         - 依赖: 当前 `.output` 包体与 CWV 门禁。
+        - 完成: `docs/design/governance/2026-12-04-article-detail-hydration-assessment.md`；基线 `coreEntryJs` 287.17KB / `maxAsync` 94.49KB / `maxShared` 183.79KB / `keyCss` 10.91KB，article-detail LCP 7104ms / CLS 0；首批目标 `CommentList`、`ArticleShare`、`ArticleSponsor`。
     - [ ] **92.1.2 延迟 hydration 实现与验证（P1）**
         - 目标: 对至少 2 个非关键组件引入 `Lazy` + `hydrate-on-visible` 或等价方案；保持 `ArticleContent`、SEO 与结构化数据 SSR。
         - 验收: `coreEntryJs` 不高于 2026-12-04 基线 287.17KB（允许 ≤1% 构建噪声且不越 310KB 预算）、`maxAsync` ≤100KB、`maxShared` ≤192KB；LCP 回归 ≤10%，CLS 在 `test:perf:cwv:gate` 相对回归阈值内；`test:perf:budget:strict` / `test:perf:cwv:gate` / E2E / 视觉回归通过。
