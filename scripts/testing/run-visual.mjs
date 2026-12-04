@@ -1,5 +1,5 @@
 import { getCliArgs, isDirectExecution } from '../shared/cli.mjs'
-import { ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
+import { chromiumOnlyPlaywrightBrowsers, ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
 
 /**
  * 视觉回归（截图识别层）运行入口。
@@ -25,7 +25,9 @@ export async function main(options = {}) {
     const playwrightArgs = getCliArgsFn()
 
     await ensureBuildOutputFn()
-    await ensurePlaywrightBrowsersFn()
+    /* 视觉层配置（playwright.visual*.config.ts）全部固定 chromium；只按 chromium
+     * 清单判断可避免在 CI 中重复触发全量 `playwright install --with-deps`。 */
+    await ensurePlaywrightBrowsersFn({ browsers: chromiumOnlyPlaywrightBrowsers })
     await runFn(
         'pnpm',
         ['exec', 'playwright', 'test', '--config=playwright.visual.config.ts', ...playwrightArgs],

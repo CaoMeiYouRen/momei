@@ -1,5 +1,5 @@
 import { getCliArgs, isDirectExecution } from '../shared/cli.mjs'
-import { ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
+import { chromiumOnlyPlaywrightBrowsers, ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
 
 /**
  * 移动端视觉回归（390×844 / DPR 3）运行入口。
@@ -26,7 +26,8 @@ export async function main(options = {}) {
     const playwrightArgs = getCliArgsFn().filter((arg) => arg !== '--')
 
     await ensureBuildOutputFn()
-    await ensurePlaywrightBrowsersFn()
+    /* 移动门禁在 playwright.visual-mobile.config.ts 中显式固定为 chromium。 */
+    await ensurePlaywrightBrowsersFn({ browsers: chromiumOnlyPlaywrightBrowsers })
     await runFn(
         'pnpm',
         ['exec', 'playwright', 'test', '--config=playwright.visual-mobile.config.ts', ...playwrightArgs],

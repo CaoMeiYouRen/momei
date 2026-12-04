@@ -40,6 +40,32 @@ const requiredPlaywrightBrowsers = [
     },
 ]
 
+/* 视觉层（tests/visual 及其 visual / visual-parity / visual-mobile 配置、
+ * 以及 Refresh Visual Reference 采集）全部固定 chromium，不需要 firefox / webkit。
+ * CI 的视觉 job 只安装 chromium，若这里仍按全量清单判断，会重复执行一次
+ * `playwright install --with-deps`；该步骤在 apt / CDN 抖动时会静默挂起并吃满
+ * job 超时（actions/runs/47263989317 的 Visual Regression 两次因此被 cancel）。 */
+export const chromiumOnlyPlaywrightBrowsers = requiredPlaywrightBrowsers.filter(
+    ({ name }) => name === 'chromium' || name === 'chromium-headless-shell',
+)
+
+/* Playwright 的 install 目标名：chromium-headless-shell 随 chromium 一起安装，
+ * 不能作为独立目标传给 CLI。 */
+const playwrightInstallTargetNames = {
+    chromium: 'chromium',
+    'chromium-headless-shell': 'chromium',
+    firefox: 'firefox',
+    webkit: 'webkit',
+}
+
+export function getPlaywrightInstallTargets(missingBrowsers) {
+    const targets = missingBrowsers
+        .map((name) => playwrightInstallTargetNames[name])
+        .filter(Boolean)
+
+    return [...new Set(targets)]
+}
+
 export function getPlaywrightInstallAttempts({ env = process.env, platform = process.platform } = {}) {
     const installDeps = env.PLAYWRIGHT_INSTALL_DEPS
 
@@ -138,7 +164,9 @@ export function run(command, args, env = process.env) {
     })
 }
 
-export function runAndCapture(command, args, env = process.env) {
+export function runAndCapture(command, args, env = process.env, options = {}) {
+    const timeoutMs = options.timeoutMs ?? 0
+
     return new Promise((resolve, reject) => {
         const spawnCommand = process.platform === 'win32' ? 'cmd.exe' : command
         const spawnArgs = process.platform === 'win32'
@@ -153,6 +181,8 @@ export function runAndCapture(command, args, env = process.env) {
 
         let stdout = ''
         let stderr = ''
+        let timer = null
+        let timedOut = false
 
         child.stdout.on('data', (chunk) => {
             stdout += chunk.toString()
@@ -162,20 +192,37 @@ export function runAndCapture(command, args, env = process.env) {
             stderr += chunk.toString()
         })
 
-        child.on('error', reject)
+        if (timeoutMs > 0) {
+            timer = setTimeout(() => {
+                timedOut = true
+                child.kill()
+            }, timeoutMs)
+        }
+
+        child.on('error', (error) => {
+            if (timer) {
+                clearTimeout(timer)
+            }
+            reject(error)
+        })
         child.on('exit', (code, signal) => {
+            if (timer) {
+                clearTimeout(timer)
+            }
+
             if (code === 0) {
                 resolve({ stderr, stdout })
                 return
             }
 
-            reject(new Error(`Command failed: ${command} ${args.join(' ')} (code: ${code ?? 'null'}, signal: ${signal ?? 'none'})\n${stderr || stdout}`))
+            const timeoutDetail = timedOut ? `, timed out after ${timeoutMs}ms` : ''
+            reject(new Error(`Command failed: ${command} ${args.join(' ')} (code: ${code ?? 'null'}, signal: ${signal ?? 'none'}${timeoutDetail})\n${stderr || stdout}`))
         })
     })
 }
 
-export function getMissingPlaywrightBrowsers(installedDirs) {
-    return requiredPlaywrightBrowsers
+export function getMissingPlaywrightBrowsers(installedDirs, browsers = requiredPlaywrightBrowsers) {
+    return browsers
         .filter(({ dirPrefix }) => !installedDirs.some((dir) => dir.startsWith(dirPrefix)))
         .map(({ name }) => name)
 }
@@ -186,6 +233,10 @@ export async function ensurePlaywrightBrowsers(options = {}) {
     const runAndCaptureFn = options.runAndCaptureFn ?? runAndCapture
     const getPlaywrightInstallAttemptsFn = options.getPlaywrightInstallAttemptsFn ?? getPlaywrightInstallAttempts
     const isRecoverablePlaywrightDepsInstallErrorFn = options.isRecoverablePlaywrightDepsInstallErrorFn ?? isRecoverablePlaywrightDepsInstallError
+    const browsers = options.browsers ?? requiredPlaywrightBrowsers
+    /* 系统依赖安装（apt）在 CI 上偶发静默挂起，超时后走不带 --with-deps 的重试，
+     * 避免像 actions/runs/47263989317 那样把整个 job 预算耗尽。 */
+    const installTimeoutMs = options.installTimeoutMs ?? 10 * 60 * 1000
     const logger = options.logger ?? console
 
     let installedDirs
@@ -198,7 +249,7 @@ export async function ensurePlaywrightBrowsers(options = {}) {
         return
     }
 
-    const missingBrowsers = getMissingPlaywrightBrowsers(installedDirs)
+    const missingBrowsers = getMissingPlaywrightBrowsers(installedDirs, browsers)
     if (missingBrowsers.length === 0) {
         logger.info('[run-e2e] Reusing existing Playwright browsers')
         return
@@ -207,21 +258,27 @@ export async function ensurePlaywrightBrowsers(options = {}) {
     logger.info(`[run-e2e] Installing Playwright browsers: missing ${missingBrowsers.join(', ')}`)
 
     const attempts = getPlaywrightInstallAttemptsFn()
+    const installTargets = getPlaywrightInstallTargets(missingBrowsers)
     let lastError = null
 
     for (const installArgs of attempts) {
         try {
-            logger.info(`[run-e2e] playwright ${installArgs.join(' ')}`)
-            await runAndCaptureFn('pnpm', ['exec', 'playwright', ...installArgs])
+            logger.info(`[run-e2e] playwright ${[...installArgs, ...installTargets].join(' ')}`)
+            await runAndCaptureFn('pnpm', ['exec', 'playwright', ...installArgs, ...installTargets], process.env, {
+                timeoutMs: installArgs.includes('--with-deps') ? installTimeoutMs : 0,
+            })
             return
         } catch (error) {
             lastError = error
+            const timedOut = error.message.includes('timed out')
             const shouldRetryWithoutDeps = installArgs.includes('--with-deps')
                 && attempts.length > 1
-                && isRecoverablePlaywrightDepsInstallErrorFn(error.message)
+                && (timedOut || isRecoverablePlaywrightDepsInstallErrorFn(error.message))
 
             if (shouldRetryWithoutDeps) {
-                logger.warn('[run-e2e] playwright install --with-deps failed due to system package setup, retrying without --with-deps')
+                logger.warn(timedOut
+                    ? '[run-e2e] playwright install --with-deps timed out, retrying without --with-deps'
+                    : '[run-e2e] playwright install --with-deps failed due to system package setup, retrying without --with-deps')
                 continue
             }
 

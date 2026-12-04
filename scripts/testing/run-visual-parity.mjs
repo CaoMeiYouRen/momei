@@ -1,5 +1,5 @@
 import { getCliArgs, isDirectExecution } from '../shared/cli.mjs'
-import { ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
+import { chromiumOnlyPlaywrightBrowsers, ensureBuildOutput, ensurePlaywrightBrowsers, run } from './run-e2e.mjs'
 
 /**
  * 视觉一致性门禁（visual parity gate）运行入口。
@@ -31,7 +31,8 @@ export async function main(options = {}) {
     const playwrightArgs = getCliArgsFn().filter((arg) => arg !== '--')
 
     await ensureBuildOutputFn()
-    await ensurePlaywrightBrowsersFn()
+    /* 门禁层同样只跑 chromium（playwright.visual-parity.config.ts）。 */
+    await ensurePlaywrightBrowsersFn({ browsers: chromiumOnlyPlaywrightBrowsers })
     await runFn(
         'pnpm',
         ['exec', 'playwright', 'test', '--config=playwright.visual-parity.config.ts', ...playwrightArgs],

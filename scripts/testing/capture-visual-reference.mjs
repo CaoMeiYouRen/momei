@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
-import { ensureBuildOutput, ensurePlaywrightBrowsers, quoteWindowsArg } from './run-e2e.mjs'
+import { chromiumOnlyPlaywrightBrowsers, ensureBuildOutput, ensurePlaywrightBrowsers, quoteWindowsArg } from './run-e2e.mjs'
 
 /**
  * 视觉一致性门禁「参考态基线」采集脚本。
@@ -349,7 +349,9 @@ export async function captureInPlace({
         console.warn('[visual-reference] ⚠️ --force-all 仅应通过 Refresh Visual Reference 工作流在 CI 执行；本地产物不得作为门禁基线提交。')
     }
     await ensureBuildOutputFn()
-    await ensurePlaywrightBrowsersFn()
+    /* 参考态采集同样只跑 chromium（playwright.visual-parity.config.ts），
+     * 按 chromium 清单判断可跳过重复的全量浏览器安装。 */
+    await ensurePlaywrightBrowsersFn({ browsers: chromiumOnlyPlaywrightBrowsers })
     const grepArgs = buildHeadCaptureGrepArgs(only, { forceAll, root })
     const startedAt = Date.now()
     await runFn(root, 'pnpm', [

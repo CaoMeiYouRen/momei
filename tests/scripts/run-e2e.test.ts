@@ -3,15 +3,18 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import {
+    chromiumOnlyPlaywrightBrowsers,
     defaultIgnoredEntries,
     ensureBuildOutput,
     ensurePlaywrightBrowsers,
     getLatestMtimeMs,
     getMissingPlaywrightBrowsers,
     getPlaywrightInstallAttempts,
+    getPlaywrightInstallTargets,
     isRecoverablePlaywrightDepsInstallError,
     main,
     quoteWindowsArg,
+    runAndCapture,
     shouldRebuildOutput,
 } from '@/scripts/testing/run-e2e.mjs'
 
@@ -42,6 +45,27 @@ describe('run-e2e', () => {
         expect(getMissingPlaywrightBrowsers([])).toEqual([
             'chromium',
             'chromium-headless-shell',
+            'firefox',
+            'webkit',
+        ])
+    })
+
+    it('only requires chromium for the visual layer browser list', () => {
+        expect(getMissingPlaywrightBrowsers([
+            'chromium-1208',
+            'chromium_headless_shell-1208',
+        ], chromiumOnlyPlaywrightBrowsers)).toEqual([])
+        expect(getMissingPlaywrightBrowsers(['webkit-2248'], chromiumOnlyPlaywrightBrowsers)).toEqual([
+            'chromium',
+            'chromium-headless-shell',
+        ])
+    })
+
+    it('maps missing browsers to playwright install targets without duplicates', () => {
+        expect(getPlaywrightInstallTargets([])).toEqual([])
+        expect(getPlaywrightInstallTargets(['chromium-headless-shell'])).toEqual(['chromium'])
+        expect(getPlaywrightInstallTargets(['chromium', 'chromium-headless-shell', 'firefox', 'webkit'])).toEqual([
+            'chromium',
             'firefox',
             'webkit',
         ])
@@ -264,9 +288,62 @@ describe('run-e2e', () => {
         })
 
         expect(runAndCaptureCalls).toEqual([
-            ['exec', 'playwright', 'install', '--with-deps'],
-            ['exec', 'playwright', 'install'],
+            ['exec', 'playwright', 'install', '--with-deps', 'chromium', 'firefox', 'webkit'],
+            ['exec', 'playwright', 'install', 'chromium', 'firefox', 'webkit'],
         ])
+    })
+
+    it('retries without system deps when --with-deps install times out', async () => {
+        const runAndCaptureCalls: string[][] = []
+        const runAndCaptureFn = (_command: string, args: string[]) => {
+            runAndCaptureCalls.push(args)
+            if (args.includes('--with-deps')) {
+                throw new Error('Command failed: pnpm exec playwright install --with-deps chromium (code: null, signal: SIGTERM, timed out after 100ms)')
+            }
+            return Promise.resolve({ stderr: '', stdout: '' })
+        }
+
+        await ensurePlaywrightBrowsers({
+            getInstalledBrowserDirsFn: () => Promise.resolve(['chromium-1208']),
+            getPlaywrightInstallAttemptsFn: () => [['install', '--with-deps'], ['install']],
+            runAndCaptureFn,
+            logger: {
+                info: vi.fn(),
+                warn: vi.fn(),
+                error: vi.fn(),
+            },
+        })
+
+        expect(runAndCaptureCalls).toEqual([
+            ['exec', 'playwright', 'install', '--with-deps', 'chromium', 'firefox', 'webkit'],
+            ['exec', 'playwright', 'install', 'chromium', 'firefox', 'webkit'],
+        ])
+    })
+
+    it('skips installation when only chromium is required and already cached', async () => {
+        const runAndCaptureFn = () => {
+            throw new Error('should not install chromium-only layer when cache is complete')
+        }
+
+        await expect(ensurePlaywrightBrowsers({
+            browsers: chromiumOnlyPlaywrightBrowsers,
+            getInstalledBrowserDirsFn: () => Promise.resolve([
+                'chromium-1208',
+                'chromium_headless_shell-1208',
+            ]),
+            runAndCaptureFn,
+            logger: {
+                info: vi.fn(),
+                warn: vi.fn(),
+                error: vi.fn(),
+            },
+        })).resolves.toBeUndefined()
+    })
+
+    it('kills a hanging install command once the timeout elapses', async () => {
+        await expect(runAndCapture(process.execPath, ['-e', 'setTimeout(() => {}, 10000)'], process.env, {
+            timeoutMs: 100,
+        })).rejects.toThrow(/timed out after 100ms/)
     })
 
     it('rethrows browser installation errors when they are not recoverable', async () => {
@@ -449,8 +526,6 @@ describe('run / runAndCapture 进程封装', () => {
     })
 
     it('runAndCapture 捕获 stdout 与 stderr', async () => {
-        const { runAndCapture } = await import('@/scripts/testing/run-e2e.mjs')
-
         const ok = await runAndCapture(process.execPath, ['-e', 'console.log("hello-out")'])
         expect(ok.stdout).toContain('hello-out')
 
