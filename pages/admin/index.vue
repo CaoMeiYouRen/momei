@@ -122,7 +122,7 @@
                                 <template #title>
                                     {{ $t('pages.admin.dashboard.rankings.posts') }}
                                 </template>
-                                <ol class="admin-dashboard__ranking-list">
+                                <ol v-if="(dashboard?.rankings.posts || []).length > 0" class="admin-dashboard__ranking-list">
                                     <li
                                         v-for="post in dashboard?.rankings.posts || []"
                                         :key="post.id"
@@ -155,13 +155,16 @@
                                         </div>
                                     </li>
                                 </ol>
+                                <p v-else class="admin-dashboard__ranking-empty">
+                                    {{ $t('common.no_data') }}
+                                </p>
                             </CaomeiCard>
 
                             <CaomeiCard class="admin-dashboard__ranking-card">
                                 <template #title>
                                     {{ $t('pages.admin.dashboard.rankings.tags') }}
                                 </template>
-                                <ol class="admin-dashboard__ranking-list admin-dashboard__ranking-list--compact">
+                                <ol v-if="(dashboard?.rankings.tags || []).length > 0" class="admin-dashboard__ranking-list admin-dashboard__ranking-list--compact">
                                     <li
                                         v-for="tag in dashboard?.rankings.tags || []"
                                         :key="tag.clusterId"
@@ -183,13 +186,16 @@
                                         </div>
                                     </li>
                                 </ol>
+                                <p v-else class="admin-dashboard__ranking-empty">
+                                    {{ $t('common.no_data') }}
+                                </p>
                             </CaomeiCard>
 
                             <CaomeiCard class="admin-dashboard__ranking-card">
                                 <template #title>
                                     {{ $t('pages.admin.dashboard.rankings.categories') }}
                                 </template>
-                                <ol class="admin-dashboard__ranking-list admin-dashboard__ranking-list--compact">
+                                <ol v-if="(dashboard?.rankings.categories || []).length > 0" class="admin-dashboard__ranking-list admin-dashboard__ranking-list--compact">
                                     <li
                                         v-for="category in dashboard?.rankings.categories || []"
                                         :key="category.clusterId"
@@ -211,6 +217,9 @@
                                         </div>
                                     </li>
                                 </ol>
+                                <p v-else class="admin-dashboard__ranking-empty">
+                                    {{ $t('common.no_data') }}
+                                </p>
                             </CaomeiCard>
                         </div>
 

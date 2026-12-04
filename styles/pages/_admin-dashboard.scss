@@ -143,6 +143,13 @@
         }
     }
 
+    &__ranking-empty {
+        margin: 0;
+        padding: $spacing-md 0;
+        color: var(--caomei-color-text-muted);
+        font-size: var(--m-font-size-sm);
+    }
+
     &__ranking-item {
         display: flex;
         justify-content: space-between;

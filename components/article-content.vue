@@ -100,6 +100,7 @@ watch(() => props.content, () => {
         font-weight: 700;
         line-height: 1.3;
         color: var(--caomei-color-text);
+        text-wrap: balance;
     }
 
     h1 { font-size: 2.25em; }
@@ -115,6 +116,7 @@ watch(() => props.content, () => {
     p {
         margin-bottom: 1.5em;
         color: inherit;
+        text-wrap: pretty;
     }
 
     ul, ol {

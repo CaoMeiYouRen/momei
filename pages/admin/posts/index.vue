@@ -407,6 +407,7 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             header: t('common.title'),
             sortable: true,
             headerStyle: { minWidth: '15rem' },
+            bodyClass: 'admin-posts__title-cell',
         },
         {
             key: 'author',
@@ -738,6 +739,14 @@ async function handleReAudit() {
     // （根元素默认 `overflow-x: auto`，冻结列吸边由 `frozen` 提供），故以 scoped 深度选择器保持同一声明。
     :deep(.caomei-data-table__table) {
         min-width: 80rem;
+    }
+
+    // 标题列：单行省略并保留 tooltip 全文；避免窄屏下末字符被直接裁掉。
+    :deep(.admin-posts__title-cell .caomei-data-table__text) {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }
 
