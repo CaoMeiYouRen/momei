@@ -75,7 +75,9 @@ function normalizeVolcengineProviderUsage(rawUsage: unknown): TTSDirectProviderU
 // ---- Composable ----
 
 // eslint-disable-next-line max-lines-per-function
-export function useTTSVolcengineDirect() {
+type UseTTSVolcengineDirectReturn = ReturnType<typeof createUseTTSVolcengineDirect>
+
+function createUseTTSVolcengineDirect() {
     const { t } = useI18n()
     const toast = useToast()
 
@@ -709,3 +711,8 @@ export function useTTSVolcengineDirect() {
         generateAndUpload,
     }
 }
+
+export function useTTSVolcengineDirect(...args: Parameters<typeof createUseTTSVolcengineDirect>): UseTTSVolcengineDirectReturn {
+    return createUseTTSVolcengineDirect(...args)
+}
+

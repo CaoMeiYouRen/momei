@@ -25,7 +25,9 @@ interface UseTaxonomyPostPageOptions {
  *
  * 调用方仍需自行处理 taxonomy 实体自身的 fetch 与 SEO。
  */
-export async function useTaxonomyPostPage(options: UseTaxonomyPostPageOptions) {
+type UseTaxonomyPostPageReturn = ReturnType<typeof createUseTaxonomyPostPage>
+
+async function createUseTaxonomyPostPage(options: UseTaxonomyPostPageOptions) {
     const { filterKey, slug, entityData } = options
     const route = useRoute()
     const router = useRouter()
@@ -73,3 +75,8 @@ export async function useTaxonomyPostPage(options: UseTaxonomyPostPageOptions) {
 
     return { page, limit, first, posts, total, totalPages, postsPending, postsError, refreshPosts, onPageChange }
 }
+
+export function useTaxonomyPostPage(...args: Parameters<typeof createUseTaxonomyPostPage>): UseTaxonomyPostPageReturn {
+    return createUseTaxonomyPostPage(...args)
+}
+

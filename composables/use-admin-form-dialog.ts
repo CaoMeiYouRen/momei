@@ -1,10 +1,22 @@
+import type { Ref } from 'vue'
+
 interface UseAdminFormDialogOptions<TItem, TForm extends object> {
     formData: TForm
     createEmptyForm: () => TForm
     assignItemToForm: (item: TItem, formData: TForm) => void
 }
 
-export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>) {
+interface UseAdminFormDialogReturn<TItem, TForm extends object> {
+    dialogVisible: Ref<boolean>
+    editingItem: Ref<TItem | null>
+    errors: Record<string, string>
+    resetErrors: () => void
+    resetForm: () => void
+    openDialog: (item?: TItem | null) => void
+    closeDialog: () => void
+}
+
+function createUseAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem, TForm> {
     const dialogVisible = ref(false)
     const editingItem = ref<TItem | null>(null)
     const errors = reactive<Record<string, string>>({})
@@ -38,7 +50,7 @@ export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdmi
 
     return {
         dialogVisible,
-        editingItem,
+        editingItem: editingItem as Ref<TItem | null>,
         errors,
         resetErrors,
         resetForm,
@@ -46,3 +58,8 @@ export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdmi
         closeDialog,
     }
 }
+
+export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem, TForm> {
+    return createUseAdminFormDialog(options)
+}
+

@@ -78,7 +78,9 @@ export interface ASRTaskState {
  * 1. SSE 实时推送 (优先)
  * 2. 轮询降级 (SSE 不可用时)
  */
-export function useASRTask(
+type UseASRTaskReturn = ReturnType<typeof createUseASRTask>
+
+function createUseASRTask(
     taskIdRef: Ref<string | null>,
     options: ASRTaskOptions = {},
 ) {
@@ -259,6 +261,11 @@ export function useASRTask(
         reset,
     }
 }
+
+export function useASRTask(...args: Parameters<typeof createUseASRTask>): UseASRTaskReturn {
+    return createUseASRTask(...args)
+}
+
 
 /**
  * 创建 ASR 异步任务

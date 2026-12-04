@@ -1,6 +1,8 @@
 import type { CreatorStatsResponse } from '@/types/creator-stats'
 
-export function useCreatorStatsPage() {
+type UseCreatorStatsPageReturn = ReturnType<typeof createUseCreatorStatsPage>
+
+function createUseCreatorStatsPage() {
     const { $appFetch } = useAppApi()
     const stats = ref<CreatorStatsResponse | null>(null)
     const loading = ref(false)
@@ -40,3 +42,8 @@ export function useCreatorStatsPage() {
         refresh: fetchStats,
     }
 }
+
+export function useCreatorStatsPage(...args: Parameters<typeof createUseCreatorStatsPage>): UseCreatorStatsPageReturn {
+    return createUseCreatorStatsPage(...args)
+}
+

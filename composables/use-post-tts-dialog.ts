@@ -31,7 +31,9 @@ interface TTSDialogConfig {
  *   - 由服务端 `/api/ai/tts/task` 返回的 `strategy` 决定
  *   - 当前主要用于 volcengine 的直连链路，具体支持模式以服务端策略为准
  */
-export function usePostTtsDialog(options: {
+type UsePostTtsDialogReturn = ReturnType<typeof createUsePostTtsDialog>
+
+function createUsePostTtsDialog(options: {
     postId: Ref<string | undefined>
     content: Ref<string>
     language: Ref<string | undefined>
@@ -316,3 +318,8 @@ export function usePostTtsDialog(options: {
         startGenerate,
     }
 }
+
+export function usePostTtsDialog(...args: Parameters<typeof createUsePostTtsDialog>): UsePostTtsDialogReturn {
+    return createUsePostTtsDialog(...args)
+}
+

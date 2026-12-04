@@ -16,7 +16,9 @@ interface MarkdownEditorRef {
  * 副作用：会直接回写文章内容、标签、分类和音频元数据，并在各类失败回退上给出 toast。
  * 回退约束：front matter 解析失败时仍保留正文导入，避免单个坏 YAML 阻断整篇内容恢复。
  */
-export function usePostEditorIO(
+type UsePostEditorIOReturn = ReturnType<typeof createUsePostEditorIO>
+
+function createUsePostEditorIO(
     post: Ref<PostEditorData>,
     selectedTags: Ref<string[]>,
     categories: Ref<CategoryOption[]>,
@@ -293,3 +295,8 @@ export function usePostEditorIO(
         uploadFile,
     }
 }
+
+export function usePostEditorIO(...args: Parameters<typeof createUsePostEditorIO>): UsePostEditorIOReturn {
+    return createUsePostEditorIO(...args)
+}
+

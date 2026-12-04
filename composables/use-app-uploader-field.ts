@@ -19,7 +19,9 @@ export interface UseAppUploaderFieldOptions {
  *
  * 职责边界：只负责字段交互与上传调用，不负责渲染；错误提示由 `useUpload` 内部统一处理。
  */
-export function useAppUploaderField(options: UseAppUploaderFieldOptions) {
+type UseAppUploaderFieldReturn = ReturnType<typeof createUseAppUploaderField>
+
+function createUseAppUploaderField(options: UseAppUploaderFieldOptions) {
     const fileInput = ref<HTMLInputElement | null>(null)
     const isDragging = ref(false)
 
@@ -96,3 +98,8 @@ export function useAppUploaderField(options: UseAppUploaderFieldOptions) {
         onDrop,
     }
 }
+
+export function useAppUploaderField(...args: Parameters<typeof createUseAppUploaderField>): UseAppUploaderFieldReturn {
+    return createUseAppUploaderField(...args)
+}
+

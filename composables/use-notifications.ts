@@ -8,7 +8,9 @@ type BrowserPushPermission = NotificationPermission | 'unsupported'
 
 export type Notification = UserNotificationHistoryItem
 
-export function useNotifications() {
+type UseNotificationsReturn = ReturnType<typeof createUseNotifications>
+
+function createUseNotifications() {
     const notifications = ref<Notification[]>([])
     const unreadCount = ref(0)
     const isConnected = ref(false)
@@ -328,3 +330,8 @@ export function useNotifications() {
         enableBrowserPush,
     }
 }
+
+export function useNotifications(...args: Parameters<typeof createUseNotifications>): UseNotificationsReturn {
+    return createUseNotifications(...args)
+}
+

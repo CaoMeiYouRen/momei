@@ -122,7 +122,9 @@ function openPostPreview(
     handlePreviewOpen(isNew, post, localePath)
 }
 
-export function usePostEditorPage() {
+type UsePostEditorPageReturn = ReturnType<typeof createUsePostEditorPage>
+
+function createUsePostEditorPage() {
     const { t, locale, locales } = useI18n()
     const localePath = useLocalePath()
     const config = useRuntimeConfig()
@@ -659,3 +661,8 @@ export function usePostEditorPage() {
         hasUnsavedNewDraftContent,
     }
 }
+
+export function usePostEditorPage(...args: Parameters<typeof createUsePostEditorPage>): UsePostEditorPageReturn {
+    return createUsePostEditorPage(...args)
+}
+

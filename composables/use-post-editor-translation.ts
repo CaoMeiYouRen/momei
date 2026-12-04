@@ -301,7 +301,9 @@ function applyAudioState(post: Ref<PostEditorData>, state: TranslationAudioState
     syncLegacyAudioState(post.value, state.metadataAudio)
 }
 
-export function usePostEditorTranslation(options: UsePostEditorTranslationOptions) {
+type UsePostEditorTranslationReturn = ReturnType<typeof createUsePostEditorTranslation>
+
+function createUsePostEditorTranslation(options: UsePostEditorTranslationOptions) {
     const translations = ref<PostTranslationSourceOption[]>([])
     const sourcePostSnapshot = ref<PostTranslationSourceDetail | null>(null)
     const translationDialogVisible = ref(false)
@@ -760,3 +762,8 @@ export function usePostEditorTranslation(options: UsePostEditorTranslationOption
         resolveTranslatedTagBindings,
     }
 }
+
+export function usePostEditorTranslation(...args: Parameters<typeof createUsePostEditorTranslation>): UsePostEditorTranslationReturn {
+    return createUsePostEditorTranslation(...args)
+}
+

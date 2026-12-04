@@ -47,7 +47,9 @@ function createLegalAgreementPageCopy(t: ReturnType<typeof useI18n>['t'], agreem
     }
 }
 
-export async function useLegalAgreementPage(options: UseLegalAgreementPageOptions) {
+type UseLegalAgreementPageReturn = ReturnType<typeof createUseLegalAgreementPage>
+
+async function createUseLegalAgreementPage(options: UseLegalAgreementPageOptions) {
     const { agreementType, defaultContent, endpoint } = options
     const { t, locale } = useI18n()
 
@@ -115,3 +117,8 @@ export async function useLegalAgreementPage(options: UseLegalAgreementPageOption
         formatDate,
     }
 }
+
+export function useLegalAgreementPage(...args: Parameters<typeof createUseLegalAgreementPage>): UseLegalAgreementPageReturn {
+    return createUseLegalAgreementPage(...args)
+}
+

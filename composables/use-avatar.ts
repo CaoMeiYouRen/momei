@@ -5,7 +5,9 @@ import { getGravatarUrl } from '@/utils/shared/avatar'
 /**
  * 头像处理 Hook
  */
-export function useAvatar(
+type UseAvatarReturn = ReturnType<typeof createUseAvatar>
+
+function createUseAvatar(
     email?: MaybeRefOrGetter<string | null | undefined>,
     name?: MaybeRefOrGetter<string | null | undefined>,
     emailHash?: MaybeRefOrGetter<string | null | undefined>,
@@ -46,3 +48,8 @@ export function useAvatar(
         avatarUrl,
     }
 }
+
+export function useAvatar(...args: Parameters<typeof createUseAvatar>): UseAvatarReturn {
+    return createUseAvatar(...args)
+}
+

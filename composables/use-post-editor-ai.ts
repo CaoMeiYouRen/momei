@@ -58,7 +58,9 @@ interface ReviewResponse {
  * 契约：统一暴露标题、摘要、标签、slug 和翻译入口，并把 AI 结果直接回写到当前文章草稿。
  * 副作用：会发起 AI 请求、轮询异步任务状态，并通过 toast 向编辑器反馈成功或失败结果。
  */
-export function usePostEditorAI(
+type UsePostEditorAIReturn = ReturnType<typeof createUsePostEditorAI>
+
+function createUsePostEditorAI(
     post: Ref<PostEditorData>,
     allTags: Ref<string[]>,
     selectedTags: Ref<string[]>,
@@ -1098,3 +1100,8 @@ export function usePostEditorAI(
         condenseContent,
     }
 }
+
+export function usePostEditorAI(...args: Parameters<typeof createUsePostEditorAI>): UsePostEditorAIReturn {
+    return createUsePostEditorAI(...args)
+}
+

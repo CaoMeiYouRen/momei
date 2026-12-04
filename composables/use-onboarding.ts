@@ -49,7 +49,9 @@ function isDemoTourStage(value: string | null): value is DemoTourStage {
     return value === 'public' || value === 'login' || value === 'editor'
 }
 
-export const useOnboarding = () => {
+type UseOnboardingReturn = ReturnType<typeof createUseOnboarding>
+
+const createUseOnboarding = () => {
     const { t } = useI18n()
     const route = useRoute()
     const config = useRuntimeConfig()
@@ -293,3 +295,6 @@ export const useOnboarding = () => {
 
     return { startTour, maybeAutoStartTour }
 }
+
+export const useOnboarding = (...args: Parameters<typeof createUseOnboarding>): UseOnboardingReturn => createUseOnboarding(...args)
+

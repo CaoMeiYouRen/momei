@@ -161,9 +161,16 @@ async function fetchRouteSession() {
     return setRouteSessionState(data.value ?? null, routeSessionState, authSessionValidationState)
 }
 
-export function useAuthSession() {
+type UseAuthSessionReturn = ReturnType<typeof createUseAuthSession>
+
+function createUseAuthSession() {
     return authClient.useSession()
 }
+
+export function useAuthSession(...args: Parameters<typeof createUseAuthSession>): UseAuthSessionReturn {
+    return createUseAuthSession(...args)
+}
+
 
 /**
  * 会话的 SSR/CSR 同源快照。
@@ -174,7 +181,9 @@ export function useAuthSession() {
  * 需要「会话变更后立即重渲染」的最小粒度页面优先使用本入口；仍依赖原子 pending 语义的分支
  * （例如页头加载占位）继续使用 `useAuthSession()`。
  */
-export function useAuthRouteSession() {
+type UseAuthRouteSessionReturn = ReturnType<typeof createUseAuthRouteSession>
+
+function createUseAuthRouteSession() {
     const state = useRouteSessionState()
 
     return computed(() => ({
@@ -183,7 +192,14 @@ export function useAuthRouteSession() {
     }))
 }
 
-export function primeHydratedAuthSession() {
+export function useAuthRouteSession(...args: Parameters<typeof createUseAuthRouteSession>): UseAuthRouteSessionReturn {
+    return createUseAuthRouteSession(...args)
+}
+
+
+type PrimeHydratedAuthSessionReturn = ReturnType<typeof createPrimeHydratedAuthSession>
+
+function createPrimeHydratedAuthSession() {
     if (!import.meta.client) {
         return
     }
@@ -200,7 +216,14 @@ export function primeHydratedAuthSession() {
     seedSessionAtom(state.data.value)
 }
 
-export function invalidateAuthSessionState(options?: { broadcast?: boolean }) {
+export function primeHydratedAuthSession(...args: Parameters<typeof createPrimeHydratedAuthSession>): PrimeHydratedAuthSessionReturn {
+    createPrimeHydratedAuthSession(...args)
+}
+
+
+type InvalidateAuthSessionStateReturn = ReturnType<typeof createInvalidateAuthSessionState>
+
+function createInvalidateAuthSessionState(options?: { broadcast?: boolean }) {
     const state = useRouteSessionState()
     const lastValidatedAt = useAuthSessionValidationState()
 
@@ -212,7 +235,14 @@ export function invalidateAuthSessionState(options?: { broadcast?: boolean }) {
     invalidateAuthSessionRequestCache(options)
 }
 
-export async function refreshAuthSession() {
+export function invalidateAuthSessionState(...args: Parameters<typeof createInvalidateAuthSessionState>): InvalidateAuthSessionStateReturn {
+    createInvalidateAuthSessionState(...args)
+}
+
+
+type RefreshAuthSessionReturn = ReturnType<typeof createRefreshAuthSession>
+
+async function createRefreshAuthSession() {
     const session = useAuthSession()
 
     invalidateAuthSessionRequestCache({ broadcast: false })
@@ -221,7 +251,14 @@ export async function refreshAuthSession() {
     return setRouteSessionState(session.value.data ?? null)
 }
 
-export async function resolveRouteAuthSession(options?: { force?: boolean, maxAgeMs?: number }) {
+export function refreshAuthSession(...args: Parameters<typeof createRefreshAuthSession>): RefreshAuthSessionReturn {
+    return createRefreshAuthSession(...args)
+}
+
+
+type ResolveRouteAuthSessionReturn = ReturnType<typeof createResolveRouteAuthSession>
+
+async function createResolveRouteAuthSession(options?: { force?: boolean, maxAgeMs?: number }) {
     const maxAgeMs = options?.maxAgeMs ?? ROUTE_SESSION_CACHE_WINDOW_MS
 
     if (!options?.force && hasFreshRouteSession(maxAgeMs)) {
@@ -242,7 +279,14 @@ export async function resolveRouteAuthSession(options?: { force?: boolean, maxAg
     return clientRouteSessionPromise
 }
 
-export function setupAuthSessionLifecycle(session = useAuthSession()) {
+export function resolveRouteAuthSession(...args: Parameters<typeof createResolveRouteAuthSession>): ResolveRouteAuthSessionReturn {
+    return createResolveRouteAuthSession(...args)
+}
+
+
+type SetupAuthSessionLifecycleReturn = ReturnType<typeof createSetupAuthSessionLifecycle>
+
+function createSetupAuthSessionLifecycle(session = useAuthSession()) {
     watch(() => [session.value.data, session.value.isPending] as const, ([data, isPending]) => {
         if (isPending) {
             return
@@ -283,3 +327,8 @@ export function setupAuthSessionLifecycle(session = useAuthSession()) {
         document.removeEventListener('visibilitychange', refreshIfStale)
     })
 }
+
+export function setupAuthSessionLifecycle(...args: Parameters<typeof createSetupAuthSessionLifecycle>): SetupAuthSessionLifecycleReturn {
+    createSetupAuthSessionLifecycle(...args)
+}
+

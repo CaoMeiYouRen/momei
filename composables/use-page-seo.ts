@@ -100,7 +100,9 @@ function buildDefaultStructuredData(
     })
 }
 
-export function buildCanonicalPageUrl(siteUrl: string, canonicalPath: string) {
+type BuildCanonicalPageUrlReturn = ReturnType<typeof createBuildCanonicalPageUrl>
+
+function createBuildCanonicalPageUrl(siteUrl: string, canonicalPath: string) {
     if (canonicalPath === '/' || canonicalPath === '') {
         return siteUrl.replace(/\/+$/u, '')
     }
@@ -108,7 +110,14 @@ export function buildCanonicalPageUrl(siteUrl: string, canonicalPath: string) {
     return buildAbsoluteUrl(siteUrl, canonicalPath)
 }
 
-export function usePageSeo(options: UsePageSeoOptions) {
+export function buildCanonicalPageUrl(...args: Parameters<typeof createBuildCanonicalPageUrl>): BuildCanonicalPageUrlReturn {
+    return createBuildCanonicalPageUrl(...args)
+}
+
+
+type UsePageSeoReturn = ReturnType<typeof createUsePageSeo>
+
+function createUsePageSeo(options: UsePageSeoOptions) {
     const route = useRoute()
     const runtimeConfig = useRuntimeConfig()
     const { locale, t } = useI18n()
@@ -225,3 +234,8 @@ export function usePageSeo(options: UsePageSeoOptions) {
         shouldNoIndex,
     }
 }
+
+export function usePageSeo(...args: Parameters<typeof createUsePageSeo>): UsePageSeoReturn {
+    return createUsePageSeo(...args)
+}
+

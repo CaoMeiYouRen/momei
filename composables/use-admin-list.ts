@@ -1,4 +1,4 @@
-import { ref, onMounted, computed, watch, type Ref } from 'vue'
+import { ref, onMounted, computed, watch, type Ref, type ComputedRef } from 'vue'
 import { useAdminI18n } from './use-admin-i18n'
 import type { ApiResponse } from '@/types/api'
 
@@ -86,7 +86,21 @@ function hasAggregateFilter(filters: AdminListFilters) {
     return filters.aggregate === true
 }
 
-export function useAdminList<T = unknown, F extends AdminListFilters = AdminListFilters>(options: UseAdminListOptions<T, F>) {
+interface UseAdminListReturn<T = unknown, F extends AdminListFilters = AdminListFilters> {
+    items: Ref<T[]>
+    loading: Ref<boolean>
+    error: Ref<AdminListError>
+    filters: Ref<F>
+    sort: Ref<{ field: string, order: 'asc' | 'desc' }>
+    pagination: ComputedRef<{ page: number, limit: number, total: number }>
+    refresh: () => Promise<void>
+    onPage: (event: AdminPageEvent) => void
+    onSort: (event: AdminSortEvent) => void
+    onFilterChange: () => void
+    resetFilters: () => void
+}
+
+function createUseAdminList<T = unknown, F extends AdminListFilters = AdminListFilters>(options: UseAdminListOptions<T, F>): UseAdminListReturn<T, F> {
     const { url, fetchFn, initialFilters, initialSort, initialPage = 1, initialLimit = 10, pageIndexBase = 0 } = options
     const { contentLanguage } = useAdminI18n()
     const { locale } = useI18n()
@@ -210,7 +224,7 @@ export function useAdminList<T = unknown, F extends AdminListFilters = AdminList
     })
 
     return {
-        items,
+        items: items as Ref<T[]>,
         loading,
         error,
         filters,
@@ -223,3 +237,8 @@ export function useAdminList<T = unknown, F extends AdminListFilters = AdminList
         resetFilters,
     }
 }
+
+export function useAdminList<T = unknown, F extends AdminListFilters = AdminListFilters>(options: UseAdminListOptions<T, F>): UseAdminListReturn<T, F> {
+    return createUseAdminList(options)
+}
+

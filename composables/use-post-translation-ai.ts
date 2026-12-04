@@ -48,7 +48,9 @@ import type {
 
 type AuxiliaryTranslationField = Exclude<TranslationProgressField, TranslationTextField>
 
-export function usePostTranslationAI(post: Ref<PostEditorData>) {
+type UsePostTranslationAIReturn = ReturnType<typeof createUsePostTranslationAI>
+
+function createUsePostTranslationAI(post: Ref<PostEditorData>) {
     const toast = useToast()
     const { t } = useI18n()
     const fieldRuntimes = new Map<TranslationTextField, TranslationFieldRuntime>()
@@ -356,3 +358,8 @@ export function usePostTranslationAI(post: Ref<PostEditorData>) {
         translationProgress,
     }
 }
+
+export function usePostTranslationAI(...args: Parameters<typeof createUsePostTranslationAI>): UsePostTranslationAIReturn {
+    return createUsePostTranslationAI(...args)
+}
+

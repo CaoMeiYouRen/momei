@@ -4,7 +4,9 @@ interface UseFeedbackEntryOptions {
     includeAdmin?: boolean
 }
 
-export function useFeedbackEntry(options: UseFeedbackEntryOptions = {}) {
+type UseFeedbackEntryReturn = ReturnType<typeof createUseFeedbackEntry>
+
+function createUseFeedbackEntry(options: UseFeedbackEntryOptions = {}) {
     const route = useRoute()
     const localePath = useLocalePath()
     const { availableLocales } = useI18n()
@@ -40,3 +42,8 @@ export function useFeedbackEntry(options: UseFeedbackEntryOptions = {}) {
         shouldShowFeedbackEntry,
     }
 }
+
+export function useFeedbackEntry(...args: Parameters<typeof createUseFeedbackEntry>): UseFeedbackEntryReturn {
+    return createUseFeedbackEntry(...args)
+}
+

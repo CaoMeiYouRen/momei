@@ -305,7 +305,9 @@ async function transcribeVoiceBatch(context: {
     }
 }
 
-export function usePostEditorVoice(options: UsePostEditorVoiceOptions = {}) {
+type UsePostEditorVoiceReturn = ReturnType<typeof createUsePostEditorVoice>
+
+function createUsePostEditorVoice(options: UsePostEditorVoiceOptions = {}) {
     const { directMode = false } = options
 
     const isListening = ref(false)
@@ -794,4 +796,9 @@ export function usePostEditorVoice(options: UsePostEditorVoiceOptions = {}) {
         reset,
     }
 }
+
+export function usePostEditorVoice(...args: Parameters<typeof createUsePostEditorVoice>): UsePostEditorVoiceReturn {
+    return createUsePostEditorVoice(...args)
+}
+
 

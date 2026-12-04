@@ -2,7 +2,9 @@ interface UseAdminEntityListOptions<TItem> {
     loadItems: () => Promise<TItem[]>
 }
 
-export function useAdminEntityList<TItem>(options: UseAdminEntityListOptions<TItem>) {
+type UseAdminEntityListReturn<TItem> = ReturnType<typeof createUseAdminEntityList<TItem>>
+
+function createUseAdminEntityList<TItem>(options: UseAdminEntityListOptions<TItem>) {
     const items = ref<TItem[]>([])
     const loading = ref(true)
 
@@ -27,3 +29,8 @@ export function useAdminEntityList<TItem>(options: UseAdminEntityListOptions<TIt
         refresh,
     }
 }
+
+export function useAdminEntityList<TItem>(...args: Parameters<typeof createUseAdminEntityList<TItem>>): UseAdminEntityListReturn<TItem> {
+    return createUseAdminEntityList<TItem>(...args)
+}
+

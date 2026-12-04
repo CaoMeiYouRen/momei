@@ -8,7 +8,9 @@ import type { AdLocation } from '@/types/ad'
  * @author Claude Code
  * @date 2026-03-03
  */
-export function useAdInjection() {
+type UseAdInjectionReturn = ReturnType<typeof createUseAdInjection>
+
+function createUseAdInjection() {
     const { locale } = useI18n()
 
     /**
@@ -134,3 +136,8 @@ export function useAdInjection() {
         getPlacementsByLocation,
     }
 }
+
+export function useAdInjection(...args: Parameters<typeof createUseAdInjection>): UseAdInjectionReturn {
+    return createUseAdInjection(...args)
+}
+

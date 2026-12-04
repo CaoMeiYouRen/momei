@@ -96,7 +96,9 @@ export function mergeDistributionSourcePost(livePost: DistributionSourcePost | n
     }
 }
 
-export function createExpandedPreviewController(options: {
+type CreateExpandedPreviewControllerReturn = ReturnType<typeof createCreateExpandedPreviewController>
+
+function createCreateExpandedPreviewController(options: {
     expandedPreview: Ref<ExpandedDistributionPreview | null>
     expandedPreviewVisible: Ref<boolean>
     memosPreview: ComputedRef<MemosDistributionPreview | null>
@@ -225,3 +227,8 @@ export function createExpandedPreviewController(options: {
         renderPreviewValue,
     }
 }
+
+export function createExpandedPreviewController(...args: Parameters<typeof createCreateExpandedPreviewController>): CreateExpandedPreviewControllerReturn {
+    return createCreateExpandedPreviewController(...args)
+}
+

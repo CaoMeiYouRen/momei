@@ -9,7 +9,9 @@
 export const LOCALE_PREFERENCE_COOKIE_KEY = 'i18n_redirected'
 export const LOCALE_PREFERENCE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365
 
-export const useLocalePreference = () => {
+type UseLocalePreferenceReturn = ReturnType<typeof createUseLocalePreference>
+
+const createUseLocalePreference = () => {
     const preference = useCookie<string | null>(LOCALE_PREFERENCE_COOKIE_KEY, {
         maxAge: LOCALE_PREFERENCE_MAX_AGE_SECONDS,
         path: '/',
@@ -27,3 +29,6 @@ export const useLocalePreference = () => {
 
     return { clear, preference, remember }
 }
+
+export const useLocalePreference = (...args: Parameters<typeof createUseLocalePreference>): UseLocalePreferenceReturn => createUseLocalePreference(...args)
+

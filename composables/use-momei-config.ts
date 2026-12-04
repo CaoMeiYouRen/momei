@@ -106,7 +106,9 @@ const createDefaultSiteConfig = (): MomeiPublicConfig => ({
     i18n: undefined,
 })
 
-export const useMomeiConfig = () => {
+type UseMomeiConfigReturn = ReturnType<typeof createUseMomeiConfig>
+
+const createUseMomeiConfig = () => {
     const siteConfig = useState<MomeiPublicConfig>('siteConfig', createDefaultSiteConfig)
     const loadedLocale = useState<string | null>('site-config-loaded-locale', () => null)
 
@@ -160,3 +162,6 @@ export const useMomeiConfig = () => {
         siteFavicon,
     }
 }
+
+export const useMomeiConfig = (...args: Parameters<typeof createUseMomeiConfig>): UseMomeiConfigReturn => createUseMomeiConfig(...args)
+

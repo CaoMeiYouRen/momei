@@ -64,7 +64,9 @@ function resolveTaskErrorMessage(error: unknown) {
 /**
  * TTS 任务状态追踪 Composable
  */
-export function useTTSTask(taskIdRef: Ref<string | null>) {
+type UseTTSTaskReturn = ReturnType<typeof createUseTTSTask>
+
+function createUseTTSTask(taskIdRef: Ref<string | null>) {
     const status = ref<'pending' | 'processing' | 'completed' | 'failed' | null>(null)
     const progress = ref(0)
     const audioUrl = ref<string | null>(null)
@@ -122,3 +124,8 @@ export function useTTSTask(taskIdRef: Ref<string | null>) {
         stopPolling: pause,
     }
 }
+
+export function useTTSTask(...args: Parameters<typeof createUseTTSTask>): UseTTSTaskReturn {
+    return createUseTTSTask(...args)
+}
+

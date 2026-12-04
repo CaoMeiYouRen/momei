@@ -3,7 +3,7 @@ import type { RouteLocationNormalizedLoaded } from 'vue-router'
 import type { Composer } from 'vue-i18n'
 import type { ConfirmApi } from 'caomei-ui'
 import type { ApiResponse } from '@/types/api'
-import { PostStatus, PostVisibility } from '@/types/post'
+import { PostStatus, PostVisibility, type PublishIntent } from '@/types/post'
 import type { PostEditorData } from '@/types/post-editor'
 import type {
     PostTagBindingInput,
@@ -26,7 +26,28 @@ export interface PublishPushDialogExpose {
     }) => void
 }
 
-export function buildComparablePostEditorState(post: PostEditorData) {
+type ComparablePostEditorState = Pick<
+    PostEditorData,
+    | 'title'
+    | 'content'
+    | 'slug'
+    | 'status'
+    | 'visibility'
+    | 'password'
+    | 'summary'
+    | 'coverImage'
+    | 'metadata'
+    | 'categoryId'
+    | 'copyright'
+    | 'tags'
+    | 'isPinned'
+    | 'language'
+    | 'translationId'
+    | 'publishedAt'
+    | 'metaVersion'
+>
+
+export function buildComparablePostEditorState(post: PostEditorData): ComparablePostEditorState {
     return {
         title: post.title,
         content: post.content,
@@ -92,7 +113,7 @@ export function setTranslationWorkflowState(options: {
     translationWorkflowDefaults: Ref<TranslationWorkflowState>
     translationDialogVisible: Ref<boolean>
     parseTranslationScopes: (value: string | string[] | undefined) => string[]
-}) {
+}): void {
     if (options.route.query.autoTranslate !== 'true') {
         return
     }
@@ -105,7 +126,7 @@ export function setTranslationWorkflowState(options: {
     options.translationDialogVisible.value = true
 }
 
-export function promptDraftRecovery(options: Pick<LoadPostOptions, 'hasRecoverableDraft' | 'confirm' | 't' | 'recoverDraft' | 'showSuccessToast'>) {
+export function promptDraftRecovery(options: Pick<LoadPostOptions, 'hasRecoverableDraft' | 'confirm' | 't' | 'recoverDraft' | 'showSuccessToast'>): void {
     if (!options.hasRecoverableDraft()) {
         return
     }
@@ -130,7 +151,7 @@ export function promptDraftRecovery(options: Pick<LoadPostOptions, 'hasRecoverab
     })
 }
 
-export async function preloadSourcePost(options: LoadPostOptions) {
+export async function preloadSourcePost(options: LoadPostOptions): Promise<void> {
     const sourceId = options.route.query.sourceId as string
     const shouldPrefillFromSource = options.route.query.autoTranslate !== 'true'
 
@@ -179,7 +200,7 @@ export async function preloadSourcePost(options: LoadPostOptions) {
     setTranslationWorkflowState(options)
 }
 
-export async function loadExistingPostDetail(options: LoadPostOptions) {
+export async function loadExistingPostDetail(options: LoadPostOptions): Promise<void> {
     try {
         const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${String(options.route.params.id)}`)
         // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
@@ -234,13 +255,19 @@ export async function loadExistingPostDetail(options: LoadPostOptions) {
     promptDraftRecovery(options)
 }
 
+interface BuildSavePayloadResult {
+    isFuture: boolean
+    payload: Record<string, unknown>
+    publishIntent: PublishIntent
+}
+
 export function buildSavePayload(options: {
     post: PostEditorData
     tagBindings: PostTagBindingInput[]
     publish: boolean
     pushOption: 'none' | 'draft' | 'now'
     pushCriteria?: { categoryIds?: string[], tagIds?: string[] }
-}) {
+}): BuildSavePayloadResult {
     const publishedAt = options.post.publishedAt
     const isFuture = typeof publishedAt === 'string' || publishedAt instanceof Date
         ? isFutureDate(publishedAt)
@@ -271,7 +298,7 @@ export function buildSavePayload(options: {
     return { isFuture, payload, publishIntent }
 }
 
-export async function persistPost(options: SavePostOptions, publish: boolean, payload: Record<string, unknown>, isFuture: boolean) {
+export async function persistPost(options: SavePostOptions, publish: boolean, payload: Record<string, unknown>, isFuture: boolean): Promise<void> {
     if (options.isNew) {
         const response = await $fetch<{ code: number, data: { id?: string, status?: PostStatus } }>('/api/posts', {
             method: 'POST',
@@ -305,7 +332,7 @@ export async function persistPost(options: SavePostOptions, publish: boolean, pa
     options.showSuccessToast('common.save_success')
 }
 
-export function handlePreviewOpen(isNew: boolean, post: Ref<PostEditorData>, localePath: (path: string) => string) {
+export function handlePreviewOpen(isNew: boolean, post: Ref<PostEditorData>, localePath: (path: string) => string): void {
     if (isNew && !post.value.id) {
         return
     }
@@ -326,7 +353,7 @@ export function restorePostFromHistory(post: Ref<PostEditorData>, clearLocalDraf
     metaVersion: number
     metadata: PostEditorData['metadata']
     tags: string[]
-}) {
+}): void {
     post.value.title = data.title
     post.value.content = data.content
     post.value.summary = data.summary
@@ -340,7 +367,7 @@ export function restorePostFromHistory(post: Ref<PostEditorData>, clearLocalDraf
     clearLocalDraft()
 }
 
-export function getPostStatusLabel(t: Composer['t'], status: string) {
+export function getPostStatusLabel(t: Composer['t'], status: string): string {
     const map: Record<string, string> = {
         published: t('common.status.published'),
         scheduled: t('common.status.scheduled'),
@@ -352,7 +379,7 @@ export function getPostStatusLabel(t: Composer['t'], status: string) {
     return map[status] || status
 }
 
-export function getPostStatusSeverity(status: string) {
+export function getPostStatusSeverity(status: string): string {
     const map: Record<string, string | undefined> = {
         published: 'success',
         scheduled: 'info',

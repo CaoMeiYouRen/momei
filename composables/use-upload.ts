@@ -40,7 +40,9 @@ function resolveUploadErrorMessage(error: unknown, fallback: string) {
     return fallback
 }
 
-export function useUpload(options: UseUploadOptions = {}) {
+type UseUploadReturn = ReturnType<typeof createUseUpload>
+
+function createUseUpload(options: UseUploadOptions = {}) {
     const { t } = useI18n()
     const toast = useToast()
     const uploading = ref(false)
@@ -156,3 +158,8 @@ export function useUpload(options: UseUploadOptions = {}) {
         uploadFile,
     }
 }
+
+export function useUpload(...args: Parameters<typeof createUseUpload>): UseUploadReturn {
+    return createUseUpload(...args)
+}
+

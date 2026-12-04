@@ -2,7 +2,9 @@ import { useDark } from '@vueuse/core'
 
 export const THEME_STORAGE_KEY = 'theme'
 
-export function useThemeMode() {
+type UseThemeModeReturn = ReturnType<typeof createUseThemeMode>
+
+function createUseThemeMode() {
     return useDark({
         selector: 'html',
         attribute: 'class',
@@ -11,3 +13,8 @@ export function useThemeMode() {
         storageKey: THEME_STORAGE_KEY,
     })
 }
+
+export function useThemeMode(...args: Parameters<typeof createUseThemeMode>): UseThemeModeReturn {
+    return createUseThemeMode(...args)
+}
+

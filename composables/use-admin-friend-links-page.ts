@@ -60,7 +60,9 @@ interface ListResponse<T> {
     data?: T[]
 }
 
-export function useAdminFriendLinksPage() {
+type UseAdminFriendLinksPageReturn = ReturnType<typeof createUseAdminFriendLinksPage>
+
+function createUseAdminFriendLinksPage() {
     const { t } = useI18n()
     const { formatDateTime } = useI18nDate()
     const { showErrorToast, showSuccessToast } = useRequestFeedback()
@@ -479,3 +481,8 @@ export function useAdminFriendLinksPage() {
         confirmReviewOrDisable,
     }
 }
+
+export function useAdminFriendLinksPage(...args: Parameters<typeof createUseAdminFriendLinksPage>): UseAdminFriendLinksPageReturn {
+    return createUseAdminFriendLinksPage(...args)
+}
+

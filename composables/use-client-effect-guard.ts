@@ -10,7 +10,9 @@ interface ClientEffectGuardOptions {
 
 const SLOW_NETWORK_TYPES = new Set(['slow-2g', '2g', '3g'])
 
-export const useClientEffectGuard = () => {
+type UseClientEffectGuardReturn = ReturnType<typeof createUseClientEffectGuard>
+
+const createUseClientEffectGuard = () => {
     const network = useNetwork()
 
     const canLoadEffect = (options: ClientEffectGuardOptions): boolean => {
@@ -72,3 +74,6 @@ export const useClientEffectGuard = () => {
         runWhenIdle,
     }
 }
+
+export const useClientEffectGuard = (...args: Parameters<typeof createUseClientEffectGuard>): UseClientEffectGuardReturn => createUseClientEffectGuard(...args)
+

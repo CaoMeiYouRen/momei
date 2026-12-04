@@ -50,7 +50,9 @@ const textDecoder = new TextDecoder()
  *
  * 支持前端直连 AI 厂商进行语音识别，绕过后端转发
  */
-export function useASRDirect(options: ASRDirectOptions) {
+type UseASRDirectReturn = ReturnType<typeof createUseASRDirect>
+
+function createUseASRDirect(options: ASRDirectOptions) {
     const isConnecting = ref(false)
     const isConnected = ref(false)
     const isProcessing = ref(false)
@@ -492,6 +494,11 @@ export function useASRDirect(options: ASRDirectOptions) {
     }
 }
 
+export function useASRDirect(...args: Parameters<typeof createUseASRDirect>): UseASRDirectReturn {
+    return createUseASRDirect(...args)
+}
+
+
 function buildFullUrl(url: string, query: Record<string, string>): string {
     const fullUrl = new URL(url)
 
@@ -518,7 +525,9 @@ export function toError(value: unknown): Error {
     return new Error(typeof value === 'string' ? value : 'unknown_error')
 }
 
-export function isCredentialFailure(message: string | undefined) {
+type IsCredentialFailureReturn = ReturnType<typeof createIsCredentialFailure>
+
+function createIsCredentialFailure(message: string | undefined) {
     if (!message) {
         return false
     }
@@ -526,7 +535,14 @@ export function isCredentialFailure(message: string | undefined) {
     return /expire|credential|token|auth/i.test(message)
 }
 
-export function shouldRetryCredentialRequest(error: unknown) {
+export function isCredentialFailure(...args: Parameters<typeof createIsCredentialFailure>): IsCredentialFailureReturn {
+    return createIsCredentialFailure(...args)
+}
+
+
+type ShouldRetryCredentialRequestReturn = ReturnType<typeof createShouldRetryCredentialRequest>
+
+function createShouldRetryCredentialRequest(error: unknown) {
     if (!error || typeof error !== 'object') {
         return false
     }
@@ -548,6 +564,11 @@ export function shouldRetryCredentialRequest(error: unknown) {
 
     return isCredentialFailure(maybeError.data?.error?.message || maybeError.data?.message)
 }
+
+export function shouldRetryCredentialRequest(...args: Parameters<typeof createShouldRetryCredentialRequest>): ShouldRetryCredentialRequestReturn {
+    return createShouldRetryCredentialRequest(...args)
+}
+
 
 function buildVolcengineStartFrame(options: {
     sequence: number

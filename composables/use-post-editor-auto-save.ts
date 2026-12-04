@@ -22,7 +22,9 @@ interface PostEditorLocalDraft {
  * 3. 支持恢复本地草稿。
  * 4. 在成功保存至服务器后清除本地草稿。
  */
-export function usePostEditorAutoSave(
+type UsePostEditorAutoSaveReturn = ReturnType<typeof createUsePostEditorAutoSave>
+
+function createUsePostEditorAutoSave(
     post: Ref<PostEditorData>,
     isNew: Ref<boolean>,
 ) {
@@ -132,3 +134,8 @@ export function usePostEditorAutoSave(
         clearLocalDraft,
     }
 }
+
+export function usePostEditorAutoSave(...args: Parameters<typeof createUsePostEditorAutoSave>): UsePostEditorAutoSaveReturn {
+    return createUsePostEditorAutoSave(...args)
+}
+

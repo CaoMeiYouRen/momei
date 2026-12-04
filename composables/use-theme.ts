@@ -103,7 +103,9 @@ export function resolveThemePresetDefinition(preset: string | null | undefined):
         : PRESETS.default
 }
 
-export const useTheme = () => {
+type UseThemeReturn = ReturnType<typeof createUseTheme>
+
+const createUseTheme = () => {
     // 虽然 isDark 在 CSS 变量生成中不再直接使用（因为我们同时生成了亮暗两套变量），
     // 但 useDark 仍然需要保留以管理 html 端的 class 状态。
     useThemeMode()
@@ -335,3 +337,6 @@ export const useTheme = () => {
         customStyles,
     }
 }
+
+export const useTheme = (...args: Parameters<typeof createUseTheme>): UseThemeReturn => createUseTheme(...args)
+

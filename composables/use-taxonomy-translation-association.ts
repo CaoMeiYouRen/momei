@@ -1,5 +1,5 @@
 import { ref, watch, type Ref } from 'vue'
-import { resolveTaxonomyAssociationState, type TaxonomyAssociationCandidate } from '@/utils/shared/taxonomy-association'
+import { resolveTaxonomyAssociationState, type TaxonomyAssociationCandidate, type TaxonomyAssociationState } from '@/utils/shared/taxonomy-association'
 import { resolveTranslationClusterId } from '@/utils/shared/translation-cluster'
 
 interface TaxonomyAssociationFormState {
@@ -8,12 +8,17 @@ interface TaxonomyAssociationFormState {
     slug?: string | null
 }
 
-export function useTaxonomyTranslationAssociation<T extends TaxonomyAssociationCandidate>(options: {
+interface UseTaxonomyTranslationAssociationReturn<T extends TaxonomyAssociationCandidate> {
+    getAssociationState: (lang: string) => TaxonomyAssociationState<T>
+    resetAssociationCandidates: () => void
+}
+
+function createUseTaxonomyTranslationAssociation<T extends TaxonomyAssociationCandidate>(options: {
     endpoint: string
     dialogVisible: Ref<boolean>
     locales: Ref<{ code: string }[]>
     multiForm: Ref<Record<string, TaxonomyAssociationFormState>>
-}) {
+}): UseTaxonomyTranslationAssociationReturn<T> {
     const associationCandidatesMulti = ref<Record<string, T[]>>({})
 
     const ensureLocaleBuckets = () => {
@@ -109,3 +114,13 @@ export function useTaxonomyTranslationAssociation<T extends TaxonomyAssociationC
         resetAssociationCandidates,
     }
 }
+
+export function useTaxonomyTranslationAssociation<T extends TaxonomyAssociationCandidate>(options: {
+    endpoint: string
+    dialogVisible: Ref<boolean>
+    locales: Ref<{ code: string }[]>
+    multiForm: Ref<Record<string, TaxonomyAssociationFormState>>
+}): UseTaxonomyTranslationAssociationReturn<T> {
+    return createUseTaxonomyTranslationAssociation(options)
+}
+

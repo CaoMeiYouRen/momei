@@ -7,7 +7,9 @@ function resolveModules(modules: MaybeReactive<readonly LocaleMessageModule[]>) 
     return [...unref(modules)]
 }
 
-export function useLocaleMessageModules(options: {
+type UseLocaleMessageModulesReturn = ReturnType<typeof createUseLocaleMessageModules>
+
+function createUseLocaleMessageModules(options: {
     modules: MaybeReactive<readonly LocaleMessageModule[]>
     enabled?: MaybeReactive<boolean>
 }) {
@@ -48,3 +50,8 @@ export function useLocaleMessageModules(options: {
         localeModulesReady: computed(() => localeModulesReady.value),
     }
 }
+
+export function useLocaleMessageModules(...args: Parameters<typeof createUseLocaleMessageModules>): UseLocaleMessageModulesReturn {
+    return createUseLocaleMessageModules(...args)
+}
+

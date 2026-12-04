@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 
-export function useDeleteDialogState<T>() {
+type UseDeleteDialogStateReturn<T> = ReturnType<typeof createUseDeleteDialogState<T>>
+
+function createUseDeleteDialogState<T>() {
     const visible = ref(false)
     const item = ref<T | null>(null)
 
@@ -26,3 +28,8 @@ export function useDeleteDialogState<T>() {
         resetDeleteDialog,
     }
 }
+
+export function useDeleteDialogState<T>(...args: Parameters<typeof createUseDeleteDialogState<T>>): UseDeleteDialogStateReturn<T> {
+    return createUseDeleteDialogState<T>(...args)
+}
+

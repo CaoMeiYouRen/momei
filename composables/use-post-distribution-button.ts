@@ -213,7 +213,9 @@ function createDistributionContextController(options: {
     }
 }
 
-export function usePostDistributionButton({ post }: UsePostDistributionButtonOptions) {
+type UsePostDistributionButtonReturn = ReturnType<typeof createUsePostDistributionButton>
+
+function createUsePostDistributionButton({ post }: UsePostDistributionButtonOptions) {
     const runtimeConfig = useRuntimeConfig()
     const route = useRoute()
     const { t } = useI18n()
@@ -713,3 +715,8 @@ export function usePostDistributionButton({ post }: UsePostDistributionButtonOpt
         wechatSyncSubmitting,
     }
 }
+
+export function usePostDistributionButton(...args: Parameters<typeof createUsePostDistributionButton>): UsePostDistributionButtonReturn {
+    return createUsePostDistributionButton(...args)
+}
+

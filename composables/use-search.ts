@@ -1,4 +1,6 @@
-export const useSearch = () => {
+type UseSearchReturn = ReturnType<typeof createUseSearch>
+
+const createUseSearch = () => {
     const isSearchOpen = useState('isSearchOpen', () => false)
     const isSearchReady = useState('isSearchReady', () => false)
 
@@ -29,3 +31,6 @@ export const useSearch = () => {
         toggleSearch,
     }
 }
+
+export const useSearch = (...args: Parameters<typeof createUseSearch>): UseSearchReturn => createUseSearch(...args)
+

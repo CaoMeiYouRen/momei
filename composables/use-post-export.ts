@@ -1,7 +1,9 @@
 import { useToast } from 'caomei-ui'
 import { useI18n } from 'vue-i18n'
 
-export function usePostExport() {
+type UsePostExportReturn = ReturnType<typeof createUsePostExport>
+
+function createUsePostExport() {
     const { t } = useI18n()
     const toast = useToast()
     const exporting = ref(false)
@@ -86,3 +88,8 @@ export function usePostExport() {
         exportBatch,
     }
 }
+
+export function usePostExport(...args: Parameters<typeof createUsePostExport>): UsePostExportReturn {
+    return createUsePostExport(...args)
+}
+

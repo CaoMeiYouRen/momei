@@ -9,7 +9,9 @@ import { ref, type CSSProperties } from 'vue'
  *
  * 锚点 `pointer-events: none`，不拦截真实触发器的点击；开合完全由调用方控制。
  */
-export function useAnchoredPopover() {
+type UseAnchoredPopoverReturn = ReturnType<typeof createUseAnchoredPopover>
+
+function createUseAnchoredPopover() {
     const open = ref(false)
     const anchorStyle = ref<CSSProperties>({})
 
@@ -58,3 +60,8 @@ export function useAnchoredPopover() {
         toggle,
     }
 }
+
+export function useAnchoredPopover(...args: Parameters<typeof createUseAnchoredPopover>): UseAnchoredPopoverReturn {
+    return createUseAnchoredPopover(...args)
+}
+

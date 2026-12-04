@@ -92,7 +92,7 @@ export async function executeDirectTranslation(options: {
         overrides?: Partial<PostTranslationFieldProgress>,
         visibleChunkCount?: number,
     ) => void
-}) {
+}): Promise<void> {
     const response = await $fetch<ApiResponse<TranslateDirectResponseData>>('/api/ai/translate', {
         method: 'POST',
         body: {
@@ -129,7 +129,7 @@ export async function translateChunkViaStreamHelper(options: {
     signal: AbortSignal
     t: Composer['t']
     toErrorMessage: (error: unknown) => string
-}) {
+}): Promise<string> {
     const translatedChunks: string[] = []
 
     await readTranslationStream({
@@ -171,7 +171,7 @@ export async function executeChunkTranslation(options: {
     targetLanguage: string
     t: Composer['t']
     toErrorMessage: (error: unknown) => string
-}) {
+}): Promise<void> {
     const controller = options.createActiveController()
 
     try {
@@ -220,7 +220,7 @@ export async function executeStreamingTranslation(options: {
         overrides?: Partial<PostTranslationFieldProgress>,
         visibleChunkCount?: number,
     ) => void
-}) {
+}): Promise<void> {
     const controller = options.createActiveController()
 
     try {
@@ -274,7 +274,7 @@ export function finalizeTranslationField(options: {
     error?: string | null
     translationProgress: Ref<PostTranslationProgress>
     setFieldProgress: (field: TranslationTextField, patch: Partial<PostTranslationFieldProgress>) => void
-}) {
+}): void {
     options.setFieldProgress(options.field, {
         status: options.status,
         error: options.error || null,
@@ -289,7 +289,7 @@ export function markPendingTranslationFields(options: {
     startIndex: number
     translationProgress: Ref<PostTranslationProgress>
     setFieldProgress: (field: TranslationProgressField, patch: Partial<PostTranslationFieldProgress>) => void
-}) {
+}): void {
     options.fields.slice(options.startIndex).forEach((field) => {
         const current = options.translationProgress.value.fields[field]
         if (current.status !== 'completed') {
@@ -308,7 +308,7 @@ export function cancelActiveTranslation(options: {
     field?: TranslationTextField
     activeField: TranslationProgressField | null
     activeAbortController: AbortController | null
-}) {
+}): boolean {
     if (!options.activeField || (options.field && options.field !== options.activeField) || !options.activeAbortController) {
         return false
     }
@@ -322,7 +322,7 @@ export function canRetryTranslationField(options: {
     isTranslating: boolean
     runContext: Ref<TranslationRunContext | null>
     translationProgress: Ref<PostTranslationProgress>
-}) {
+}): number | null {
     const context = options.runContext.value
     if (!context || options.isTranslating) {
         return null
@@ -349,7 +349,7 @@ export function initializeTranslationRun(options: {
     translationProgress: Ref<PostTranslationProgress>
     setFieldProgress: (field: TranslationProgressField, patch: Partial<PostTranslationFieldProgress>) => void
     resetTranslationProgress: () => void
-}) {
+}): boolean {
     const progressScopes = TRANSLATION_PIPELINE_SCOPE_ORDER.filter((scope) => options.runOptions.scopes.includes(scope))
 
     if (progressScopes.length === 0) {

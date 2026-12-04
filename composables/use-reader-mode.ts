@@ -21,7 +21,9 @@ const settings = useStorage<ReaderSettings>('momei-reader-settings', {
     theme: 'default',
 })
 
-export const useReaderMode = () => {
+type UseReaderModeReturn = ReturnType<typeof createUseReaderMode>
+
+const createUseReaderMode = () => {
     const isDark = useThemeMode()
 
     const toggleReaderMode = (val?: boolean) => {
@@ -134,3 +136,6 @@ export const useReaderMode = () => {
         updateCSSVariables,
     }
 }
+
+export const useReaderMode = (...args: Parameters<typeof createUseReaderMode>): UseReaderModeReturn => createUseReaderMode(...args)
+

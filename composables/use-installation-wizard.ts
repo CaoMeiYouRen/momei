@@ -55,7 +55,9 @@ type InstallationStepActivator = (step: number) => void
  * 契约：统一封装数据库初始化、站点配置、管理员创建、扩展配置和最终收口动作。
  * 副作用：会直接回写向导表单、触发安装 API，并在已安装场景下执行路由跳转或整页回退。
  */
-export function useInstallationWizard() {
+type UseInstallationWizardReturn = ReturnType<typeof createUseInstallationWizard>
+
+function createUseInstallationWizard() {
     const { t } = useI18n()
     const config = useRuntimeConfig()
     const localePath = useLocalePath()
@@ -328,3 +330,8 @@ export function useInstallationWizard() {
         openAdminSettings,
     }
 }
+
+export function useInstallationWizard(...args: Parameters<typeof createUseInstallationWizard>): UseInstallationWizardReturn {
+    return createUseInstallationWizard(...args)
+}
+

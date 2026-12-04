@@ -16,7 +16,9 @@ const resolveBrowserTimeZone = () => {
     }
 }
 
-export function useAdminContentInsightsPage() {
+type UseAdminContentInsightsPageReturn = ReturnType<typeof createUseAdminContentInsightsPage>
+
+function createUseAdminContentInsightsPage() {
     const { t, locale } = useI18n()
     const { $appFetch } = useAppApi()
     const { contentLanguage } = useAdminI18n()
@@ -85,3 +87,8 @@ export function useAdminContentInsightsPage() {
         refresh: load,
     }
 }
+
+export function useAdminContentInsightsPage(...args: Parameters<typeof createUseAdminContentInsightsPage>): UseAdminContentInsightsPageReturn {
+    return createUseAdminContentInsightsPage(...args)
+}
+

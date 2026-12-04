@@ -44,7 +44,9 @@ function nav(localePath: (path: string) => string, path: string) {
     void navigateTo(localePath(path))
 }
 
-export function useAdminMenuItems({ t, localePath, userRole, isAdmin }: UseAdminMenuItemsInput) {
+type UseAdminMenuItemsReturn = ReturnType<typeof createUseAdminMenuItems>
+
+function createUseAdminMenuItems({ t, localePath, userRole, isAdmin }: UseAdminMenuItemsInput) {
     const goToAdminPosts = () => {
         nav(localePath, '/admin/posts')
     }
@@ -94,3 +96,8 @@ export function useAdminMenuItems({ t, localePath, userRole, isAdmin }: UseAdmin
 
     return { adminMenuItems, goToAdminPosts }
 }
+
+export function useAdminMenuItems(...args: Parameters<typeof createUseAdminMenuItems>): UseAdminMenuItemsReturn {
+    return createUseAdminMenuItems(...args)
+}
+

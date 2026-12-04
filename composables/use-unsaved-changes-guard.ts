@@ -8,7 +8,9 @@ interface UseUnsavedChangesGuardOptions {
     enabled?: MaybeRefOrGetter<boolean>
 }
 
-export function useUnsavedChangesGuard(options: UseUnsavedChangesGuardOptions) {
+type UseUnsavedChangesGuardReturn = ReturnType<typeof createUseUnsavedChangesGuard>
+
+function createUseUnsavedChangesGuard(options: UseUnsavedChangesGuardOptions) {
     const confirm = useConfirm()
 
     const isGuardActive = () => {
@@ -60,3 +62,8 @@ export function useUnsavedChangesGuard(options: UseUnsavedChangesGuardOptions) {
         confirmIfDirty,
     }
 }
+
+export function useUnsavedChangesGuard(...args: Parameters<typeof createUseUnsavedChangesGuard>): UseUnsavedChangesGuardReturn {
+    return createUseUnsavedChangesGuard(...args)
+}
+

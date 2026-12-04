@@ -14,7 +14,9 @@ export const dateLocaleMap: Record<string, string> = {
     'ja-JP': 'ja',
 }
 
-export function useI18nDate() {
+type UseI18nDateReturn = ReturnType<typeof createUseI18nDate>
+
+function createUseI18nDate() {
     const { locale } = useI18n()
     const session = authClient.useSession()
 
@@ -70,3 +72,8 @@ export function useI18nDate() {
         d: formatDateTime, // Alias for template usage
     }
 }
+
+export function useI18nDate(...args: Parameters<typeof createUseI18nDate>): UseI18nDateReturn {
+    return createUseI18nDate(...args)
+}
+

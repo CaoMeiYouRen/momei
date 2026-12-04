@@ -5,7 +5,9 @@ interface ToastFeedbackOptions extends RequestFeedbackOptions {
     life?: number
 }
 
-export function useRequestFeedback() {
+type UseRequestFeedbackReturn = ReturnType<typeof createUseRequestFeedback>
+
+function createUseRequestFeedback() {
     const { t } = useI18n()
     const toast = useToast()
 
@@ -38,3 +40,8 @@ export function useRequestFeedback() {
         showSuccessToast,
     }
 }
+
+export function useRequestFeedback(...args: Parameters<typeof createUseRequestFeedback>): UseRequestFeedbackReturn {
+    return createUseRequestFeedback(...args)
+}
+

@@ -27,7 +27,9 @@ function isLocaleOption(value: unknown): value is LocaleOption {
         && typeof (value as LocaleOption).code === 'string'
 }
 
-export const useAdminAI = (multiForm: Ref<Record<string, AdminAiFormEntry>>, activeTab: Ref<string>) => {
+type UseAdminAIReturn = ReturnType<typeof createUseAdminAI>
+
+const createUseAdminAI = (multiForm: Ref<Record<string, AdminAiFormEntry>>, activeTab: Ref<string>) => {
     const { t, locales } = useI18n()
     const toast = useToast()
     const localeEntries = (Array.isArray(locales.value) ? locales.value : []).filter(isLocaleOption)
@@ -167,3 +169,6 @@ export const useAdminAI = (multiForm: Ref<Record<string, AdminAiFormEntry>>, act
         syncAIAllLanguages,
     }
 }
+
+export const useAdminAI = (...args: Parameters<typeof createUseAdminAI>): UseAdminAIReturn => createUseAdminAI(...args)
+

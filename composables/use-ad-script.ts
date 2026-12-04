@@ -12,7 +12,9 @@ const loadedScripts = new Set<string>()
  * @author Claude Code
  * @date 2026-03-03
  */
-export function useAdScript() {
+type UseAdScriptReturn = ReturnType<typeof createUseAdScript>
+
+function createUseAdScript() {
     const isLoading = ref(false)
     const loadError = ref<string | null>(null)
 
@@ -153,3 +155,8 @@ export function useAdScript() {
         autoLoad,
     }
 }
+
+export function useAdScript(...args: Parameters<typeof createUseAdScript>): UseAdScriptReturn {
+    return createUseAdScript(...args)
+}
+

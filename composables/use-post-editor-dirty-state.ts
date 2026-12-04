@@ -10,7 +10,9 @@ interface UsePostEditorDirtyStateOptions {
     leaveMessage: Ref<string>
 }
 
-export function usePostEditorDirtyState(options: UsePostEditorDirtyStateOptions) {
+type UsePostEditorDirtyStateReturn = ReturnType<typeof createUsePostEditorDirtyState>
+
+function createUsePostEditorDirtyState(options: UsePostEditorDirtyStateOptions) {
     const initialPostSnapshot = ref(stableSerialize(buildComparablePostEditorState(options.post.value)))
 
     const syncSavedSnapshot = () => {
@@ -30,3 +32,8 @@ export function usePostEditorDirtyState(options: UsePostEditorDirtyStateOptions)
         syncSavedSnapshot,
     }
 }
+
+export function usePostEditorDirtyState(...args: Parameters<typeof createUsePostEditorDirtyState>): UsePostEditorDirtyStateReturn {
+    return createUsePostEditorDirtyState(...args)
+}
+

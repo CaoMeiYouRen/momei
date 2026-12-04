@@ -31,7 +31,9 @@ export interface PublishPushConfirmPayload {
  *
  * 职责边界：不持有 `visible`（由各版组件以 `defineModel` 持有，因为 `open()` 需要同时置位可见性）。
  */
-export function usePublishPushDialog() {
+type UsePublishPushDialogReturn = ReturnType<typeof createUsePublishPushDialog>
+
+function createUsePublishPushDialog() {
     const pushOption = ref<PublishPushOption>('none')
     const publishedAt = ref<Date | null>(null)
     const targetType = ref<PublishPushTargetType>('criteria')
@@ -78,3 +80,8 @@ export function usePublishPushDialog() {
         buildConfirmPayload,
     }
 }
+
+export function usePublishPushDialog(...args: Parameters<typeof createUsePublishPushDialog>): UsePublishPushDialogReturn {
+    return createUsePublishPushDialog(...args)
+}
+

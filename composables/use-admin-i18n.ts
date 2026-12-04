@@ -9,7 +9,9 @@ function isLocaleOption(value: unknown): value is LocaleOption {
         && typeof (value as LocaleOption).code === 'string'
 }
 
-export function useAdminI18n() {
+type UseAdminI18nReturn = ReturnType<typeof createUseAdminI18n>
+
+function createUseAdminI18n() {
     const { locales, t } = useI18n()
 
     const setContentLanguage = (lang: string | null) => {
@@ -30,3 +32,8 @@ export function useAdminI18n() {
         availableLocales,
     }
 }
+
+export function useAdminI18n(...args: Parameters<typeof createUseAdminI18n>): UseAdminI18nReturn {
+    return createUseAdminI18n(...args)
+}
+

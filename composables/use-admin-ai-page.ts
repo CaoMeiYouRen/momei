@@ -28,7 +28,9 @@ interface UseAdminAiPageOptions {
     pageIndexBase?: 0 | 1
 }
 
-export function useAdminAiPage(options: UseAdminAiPageOptions = {}) {
+type UseAdminAiPageReturn = ReturnType<typeof createUseAdminAiPage>
+
+function createUseAdminAiPage(options: UseAdminAiPageOptions = {}) {
     const { pageIndexBase = 0 } = options
 
     const { t } = useI18n()
@@ -266,3 +268,8 @@ export function useAdminAiPage(options: UseAdminAiPageOptions = {}) {
         confirmBulkDelete,
     }
 }
+
+export function useAdminAiPage(...args: Parameters<typeof createUseAdminAiPage>): UseAdminAiPageReturn {
+    return createUseAdminAiPage(...args)
+}
+

@@ -71,7 +71,9 @@ export function normalizeTranslationStreamChunk(payload: unknown): TranslationSt
     return {}
 }
 
-export function resolveTranslationChunkContent(currentContent: string, chunk: TranslationStreamChunk) {
+type ResolveTranslationChunkContentReturn = ReturnType<typeof createResolveTranslationChunkContent>
+
+function createResolveTranslationChunkContent(currentContent: string, chunk: TranslationStreamChunk) {
     if (typeof chunk.content === 'string' && chunk.content.length > 0) {
         return chunk.content
     }
@@ -87,7 +89,14 @@ export function resolveTranslationChunkContent(currentContent: string, chunk: Tr
     return currentContent
 }
 
-export async function parseTranslationSSEBlock(
+export function resolveTranslationChunkContent(...args: Parameters<typeof createResolveTranslationChunkContent>): ResolveTranslationChunkContentReturn {
+    return createResolveTranslationChunkContent(...args)
+}
+
+
+type ParseTranslationSSEBlockReturn = ReturnType<typeof createParseTranslationSSEBlock>
+
+async function createParseTranslationSSEBlock(
     block: string,
     onChunk: (chunk: TranslationStreamChunk) => Promise<void> | void,
     toErrorMessage: (payload: unknown) => string,
@@ -139,7 +148,14 @@ export async function parseTranslationSSEBlock(
     return false
 }
 
-export async function readTranslationStream(
+export function parseTranslationSSEBlock(...args: Parameters<typeof createParseTranslationSSEBlock>): ParseTranslationSSEBlockReturn {
+    return createParseTranslationSSEBlock(...args)
+}
+
+
+type ReadTranslationStreamReturn = ReturnType<typeof createReadTranslationStream>
+
+async function createReadTranslationStream(
     payload: {
         content: string
         targetLanguage: string
@@ -208,3 +224,8 @@ export async function readTranslationStream(
         await parseTranslationSSEBlock(buffer, onChunk, options.toErrorMessage)
     }
 }
+
+export function readTranslationStream(...args: Parameters<typeof createReadTranslationStream>): ReadTranslationStreamReturn {
+    return createReadTranslationStream(...args)
+}
+

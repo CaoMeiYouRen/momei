@@ -1,5 +1,5 @@
 import { computed, unref } from 'vue'
-import { type UseFetchOptions } from '#app'
+import { type UseFetchOptions, type AsyncData, type NuxtError } from '#app'
 import type { ApiResponse } from '@/types/api'
 import type { MaybeReactive } from '@/types/utils'
 
@@ -36,10 +36,14 @@ function resolveQueryRecord(query?: MaybeReactive<AppQueryRecord | undefined>) {
  * A wrapper around useFetch that automatically appends the current language to the query.
  * This ensures that the data fetched matches the current UI locale.
  */
-export function useAppFetch<T = ApiResponse<unknown>>(
+type AppFetchReturnData<T> = AppFetchResponse<T> extends void ? unknown : AppFetchResponse<T>
+
+type UseAppFetchReturn<T> = AsyncData<AppFetchReturnData<T> | undefined, NuxtError<unknown> | undefined>
+
+function createUseAppFetch<T = ApiResponse<unknown>>(
     url: string | (() => string),
     options: AppFetchOptions<T> = {},
-) {
+): UseAppFetchReturn<T> {
     const { locale } = useI18n()
 
     const baseOptions = options as Omit<UseFetchOptions<AppFetchResponse<T>>, 'query'>
@@ -59,11 +63,21 @@ export function useAppFetch<T = ApiResponse<unknown>>(
     return useFetch<AppFetchResponse<T>>(url, mergedOptions as never)
 }
 
+export function useAppFetch<T = ApiResponse<unknown>>(
+    url: string | (() => string),
+    options: AppFetchOptions<T> = {},
+): UseAppFetchReturn<T> {
+    return createUseAppFetch(url, options)
+}
+
+
 /**
  * A wrapper around $fetch that automatically appends the current language to the query.
  * Useful for imperative calls.
  */
-export function useAppApi() {
+type UseAppApiReturn = ReturnType<typeof createUseAppApi>
+
+function createUseAppApi() {
     const { locale } = useI18n()
 
     const $appFetch = <T = ApiResponse<unknown>>(url: string, options: AppApiFetchOptions = {}) => {
@@ -83,3 +97,8 @@ export function useAppApi() {
         $appFetch,
     }
 }
+
+export function useAppApi(...args: Parameters<typeof createUseAppApi>): UseAppApiReturn {
+    return createUseAppApi(...args)
+}
+

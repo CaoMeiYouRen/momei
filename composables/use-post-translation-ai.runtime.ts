@@ -35,7 +35,7 @@ export interface TranslationControllerState {
 export function notifyTranslationSuccessToast(
     toast: ReturnType<typeof useToast>,
     t: Composer['t'],
-) {
+): void {
     toast.show({
         tone: 'success',
         title: t('common.success'),
@@ -44,7 +44,7 @@ export function notifyTranslationSuccessToast(
     })
 }
 
-export function toTranslationErrorMessage(t: Composer['t'], error: unknown) {
+export function toTranslationErrorMessage(t: Composer['t'], error: unknown): string {
     if ((error as { name?: string } | null)?.name === 'AbortError') {
         return t('pages.admin.posts.translation_workflow.cancelled')
     }
@@ -56,7 +56,7 @@ export function toTranslationErrorMessage(t: Composer['t'], error: unknown) {
     return t('pages.admin.posts.ai_error')
 }
 
-export function getTranslationFieldSourceValue(source: PostTranslationSourceDetail, field: TranslationTextField) {
+export function getTranslationFieldSourceValue(source: PostTranslationSourceDetail, field: TranslationTextField): string {
     if (field === 'title') {
         return source.title || ''
     }
@@ -68,7 +68,7 @@ export function getTranslationFieldSourceValue(source: PostTranslationSourceDeta
     return source.content || ''
 }
 
-export function setTranslationFieldTargetValue(post: Ref<PostEditorData>, field: TranslationTextField, value: string) {
+export function setTranslationFieldTargetValue(post: Ref<PostEditorData>, field: TranslationTextField, value: string): void {
     if (field === 'title') {
         post.value.title = value
         return
@@ -103,7 +103,7 @@ export function getOrCreateFieldRuntime(
     fieldRuntimes: Map<TranslationTextField, TranslationFieldRuntime>,
     field: TranslationTextField,
     sourceValue: string,
-) {
+): TranslationFieldRuntime {
     const cachedRuntime = fieldRuntimes.get(field)
     if (cachedRuntime?.sourceValue === sourceValue) {
         return cachedRuntime
@@ -127,7 +127,7 @@ export function getOrCreateFieldRuntime(
 export function updateOverallTranslationProgress(
     runContext: Ref<TranslationRunContext | null>,
     translationProgress: Ref<PostTranslationProgress>,
-) {
+): void {
     const fields = runContext.value?.progressFields || []
 
     if (fields.length === 0) {
@@ -173,7 +173,7 @@ export function patchTranslationProgressField(
     translationProgress: Ref<PostTranslationProgress>,
     field: TranslationProgressField,
     patch: Partial<PostTranslationFieldProgress>,
-) {
+): void {
     translationProgress.value = {
         ...translationProgress.value,
         fields: {
@@ -197,7 +197,7 @@ export function beginAuxiliaryProgressState(
         totalChunks?: number
         mode?: PostTranslationMode | null
     } = {},
-) {
+): void {
     patchTranslationProgressField(runContext, translationProgress, field, {
         status: 'processing',
         progress: 0,
@@ -221,7 +221,7 @@ export function completeAuxiliaryProgressState(
         completedChunks?: number
         mode?: PostTranslationMode | null
     } = {},
-) {
+): void {
     patchTranslationProgressField(runContext, translationProgress, field, {
         status: 'completed',
         progress: 100,
@@ -246,7 +246,7 @@ export function failAuxiliaryProgressState(
         completedChunks?: number
         mode?: PostTranslationMode | null
     },
-) {
+): void {
     patchTranslationProgressField(runContext, translationProgress, field, {
         status: 'failed',
         progress: translationProgress.value.fields[field].progress,
@@ -268,7 +268,7 @@ export function syncTranslationFieldContent(options: {
     runtime: TranslationFieldRuntime
     overrides?: Partial<PostTranslationFieldProgress>
     visibleChunkCount?: number
-}) {
+}): void {
     const content = options.runtime.translatedChunks
         .slice(0, Math.max(options.visibleChunkCount ?? options.runtime.nextChunkIndex, options.runtime.nextChunkIndex))
         .filter(Boolean)
@@ -286,13 +286,14 @@ export function syncTranslationFieldContent(options: {
     })
 }
 
-export function resetActiveTranslationController(controllerState: TranslationControllerState) {
+export function resetActiveTranslationController(controllerState: TranslationControllerState): void {
     controllerState.activeAbortController = null
 }
 
-export function createActiveTranslationController(controllerState: TranslationControllerState) {
-    controllerState.activeAbortController = new AbortController()
-    return controllerState.activeAbortController
+export function createActiveTranslationController(controllerState: TranslationControllerState): AbortController {
+    const controller = new AbortController()
+    controllerState.activeAbortController = controller
+    return controller
 }
 
 async function delayWithAbort(timeoutMs: number, signal: AbortSignal) {
@@ -326,7 +327,7 @@ export async function pollTranslationTaskStatus(options: {
     runContext: Ref<TranslationRunContext | null>
     translationProgress: Ref<PostTranslationProgress>
     t: Composer['t']
-}) {
+}): Promise<string> {
     for (;;) {
         const response = await $fetch<ApiResponse<{
             status: 'pending' | 'processing' | 'completed' | 'failed'
@@ -396,7 +397,7 @@ export async function requestTaskOrDirectTranslation(options: {
     runContext: Ref<TranslationRunContext | null>
     translationProgress: Ref<PostTranslationProgress>
     t: Composer['t']
-}) {
+}): Promise<void> {
     const response = await $fetch<ApiResponse<{
         mode: 'direct' | 'task'
         content?: string
@@ -470,7 +471,7 @@ export async function executeTaskModeTranslation(options: {
     runContext: Ref<TranslationRunContext | null>
     translationProgress: Ref<PostTranslationProgress>
     t: Composer['t']
-}) {
+}): Promise<void> {
     const controller = createActiveTranslationController(options.controllerState)
     const existingTaskId = options.translationProgress.value.taskId
     const existingFieldState = options.translationProgress.value.fields[options.field]
@@ -520,7 +521,7 @@ export async function runTranslationPipelineFromIndex(options: {
     executeField: (field: TranslationProgressField, translateOptions: TranslateFieldOptions) => Promise<void>
     t: Composer['t']
     toast: ReturnType<typeof useToast>
-}) {
+}): Promise<boolean> {
     const context = options.runContext.value
     if (!context) {
         return false
@@ -592,7 +593,7 @@ export function resetTranslationProgressState(
     runContext: Ref<TranslationRunContext | null>,
     translationProgress: Ref<PostTranslationProgress>,
     fieldRuntimes: Map<TranslationTextField, TranslationFieldRuntime>,
-) {
+): void {
     controllerState.activeRunId += 1
     controllerState.activeAbortController?.abort()
     resetActiveTranslationController(controllerState)
@@ -608,7 +609,7 @@ export function resetTranslationProgressState(
     }
 }
 
-export async function requestTranslatedTaxonomyName(name: string, targetLanguage: string) {
+export async function requestTranslatedTaxonomyName(name: string, targetLanguage: string): Promise<string> {
     const response = await $fetch<ApiResponse<string>>('/api/ai/translate-name', {
         method: 'POST',
         body: {
@@ -620,7 +621,7 @@ export async function requestTranslatedTaxonomyName(name: string, targetLanguage
     return response.data || ''
 }
 
-export async function requestTranslatedTaxonomyNames(names: string[], targetLanguage: string) {
+export async function requestTranslatedTaxonomyNames(names: string[], targetLanguage: string): Promise<string[]> {
     if (names.length === 0) {
         return []
     }
