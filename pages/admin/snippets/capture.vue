@@ -281,9 +281,8 @@ definePageMeta({
             background: transparent;
             color: var(--text-color);
 
-            &:focus {
-                box-shadow: none;
-                outline: none;
+            &:focus-visible {
+                box-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 45%, transparent);
             }
         }
     }

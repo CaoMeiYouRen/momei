@@ -235,8 +235,8 @@ const saveSnippet = async () => {
                     font-size: var(--m-font-size-lg);
                     box-shadow: none;
 
-                    &:focus {
-                        outline: none;
+                    &:focus-visible {
+                        box-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 45%, transparent);
                     }
                 }
             }

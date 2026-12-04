@@ -23,7 +23,12 @@
                 class="history-item"
                 :class="{'history-item--selected': selectedVersion?.id === version.id}"
             >
-                <div class="history-item__main" @click="selectVersion(version)">
+                <button
+                    type="button"
+                    class="history-item__main"
+                    :aria-pressed="selectedVersion?.id === version.id"
+                    @click="selectVersion(version)"
+                >
                     <div class="history-item__header">
                         <div class="history-item__meta">
                             <span class="history-item__sequence">#{{ version.sequence }}</span>
@@ -50,7 +55,7 @@
                             <span class="author-name">{{ version.author?.name }}</span>
                         </div>
                     </div>
-                </div>
+                </button>
             </div>
         </div>
 
@@ -552,8 +557,19 @@ watch(compareTarget, () => {
 
     &__main {
         flex: 1;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font: inherit;
+        color: inherit;
         padding: 0.85rem 1.25rem;
         cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--caomei-color-primary);
+            outline-offset: -2px;
+        }
     }
 
     &__header {

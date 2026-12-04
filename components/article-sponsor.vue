@@ -1,6 +1,11 @@
 <template>
     <div v-if="hasContent" class="article-sponsor">
-        <div class="article-sponsor__header" @click="isCollapsed = !isCollapsed">
+        <button
+            type="button"
+            class="article-sponsor__header"
+            :aria-expanded="!isCollapsed"
+            @click="isCollapsed = !isCollapsed"
+        >
             <div class="article-sponsor__title">
                 <Heart class="article-sponsor__icon" :size="16" />
                 {{ $t('components.post.sponsor.title') }}
@@ -10,7 +15,7 @@
                 class="article-sponsor__toggle"
                 :size="13"
             />
-        </div>
+        </button>
 
         <div v-show="!isCollapsed" class="article-sponsor__body">
             <!-- Social Links -->
@@ -236,6 +241,11 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
   }
 
   &__header {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
     padding: $spacing-md $spacing-lg;
     display: flex;
     justify-content: space-between;
@@ -246,6 +256,11 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
 
     &:hover {
       background-color: var(--m-surface-100);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--caomei-color-primary);
+      outline-offset: -2px;
     }
   }
 

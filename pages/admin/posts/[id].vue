@@ -427,6 +427,7 @@ onMounted(() => {
 <style lang="scss" scoped>
 .editor-layout {
     height: 100vh;
+    height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: var(--m-surface-ground);
