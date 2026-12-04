@@ -32,7 +32,10 @@
             "draft": "草稿",
             "pending": "待審核",
             "rejected": "已退回",
-            "hidden": "已隱藏"
+            "hidden": "已隱藏",
+            "completed": "已完成",
+            "failed": "失敗",
+            "active": "啟用"
         },
         "title": "標題",
         "category": "分類",

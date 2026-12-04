@@ -1,7 +1,7 @@
 {
     "reviewedAt": "2026-12-03",
     "reviewDueAt": "2027-06-03",
-    "summary": "入口收敛后剩余 56 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason（2026-12-03 复核：收敛 8 组跨模块同义文案到 common / legal，移除对应 allowlist 条目）。",
+    "summary": "入口收敛后剩余 48 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason（2026-12-04 第九十二阶段复核：把 draft / pending / completed / failed / published / success / active / rejected 8 组状态文案收敛到 common.status.* / common.success，移除对应 allowlist 条目）。",
     "groups": [
         {
             "id": "g-00673deca495",
@@ -21,18 +21,6 @@
             ],
             "referenceValue": "文本生成",
             "reason": "类型标签通过动态 key 拼接渲染（如 types.${type}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-0a2e585d3895",
-            "keys": [
-                "pages.admin.link_governance.statuses.failed",
-                "pages.admin.link_governance.summary.failed",
-                "pages.admin.notifications.delivery_logs.statuses.failed",
-                "pages.admin.posts.translation_workflow.field_statuses.failed"
-            ],
-            "referenceValue": "失败",
-            "reason": "状态枚举通过动态 key 拼接渲染（如 statuses.${status}），合并会破坏运行时查找；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -66,26 +54,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-134fe76b3d0e",
-            "keys": [
-                "pages.admin.external_links.statuses.active",
-                "pages.admin.friend_links.statuses.active"
-            ],
-            "referenceValue": "启用",
-            "reason": "状态枚举通过动态 key 拼接渲染（如 statuses.${status}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-152695bae25f",
-            "keys": [
-                "common.success",
-                "pages.admin.notifications.delivery_logs.statuses.success"
-            ],
-            "referenceValue": "成功",
-            "reason": "状态枚举通过动态 key 拼接渲染（如 statuses.${status}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-1afff35feb19",
             "keys": [
                 "pages.admin.ai.alerts.details.cost_usage",
@@ -93,30 +61,6 @@
             ],
             "referenceValue": "已用 {used} / 上限 {limit}",
             "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-1cfd2702bac1",
-            "keys": [
-                "pages.admin.ai.statuses.completed",
-                "pages.admin.link_governance.statuses.completed",
-                "pages.admin.marketing.status.completed",
-                "pages.admin.posts.translation_workflow.field_statuses.completed"
-            ],
-            "referenceValue": "已完成",
-            "reason": "状态枚举通过动态 key 拼接渲染（如 statuses.${status}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-1f0ecc274d94",
-            "keys": [
-                "common.status.draft",
-                "pages.admin.ad.campaigns.statuses.draft",
-                "pages.admin.friend_links.statuses.draft",
-                "pages.admin.marketing.status.draft"
-            ],
-            "referenceValue": "草稿",
-            "reason": "状态枚举通过动态 key 拼接渲染（如 statuses.${status}），合并会破坏运行时查找；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -172,16 +116,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-2e5f47f960c0",
-            "keys": [
-                "common.status.published",
-                "pages.admin.comments.status_published"
-            ],
-            "referenceValue": "已发布",
-            "reason": "comments 页按 `comments.status_${status}` 动态查表，与 common.status.published（文章通用状态）跨模块语境不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-2f431a81b863",
             "keys": [
                 "pages.admin.users.active",
@@ -219,18 +153,6 @@
             ],
             "referenceValue": "封面图",
             "reason": "表单/审计字段标签通过动态 key 拼接渲染（如 fields.${field}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-40f73db52bee",
-            "keys": [
-                "common.status.pending",
-                "pages.admin.comments.status_pending",
-                "pages.admin.friend_links.application_statuses.pending",
-                "pages.admin.submissions.status_pending"
-            ],
-            "referenceValue": "待审核",
-            "reason": "comments / submissions 按 `status_${status}` 动态查表，friend_links.application_statuses 为显式映射；四者业务对象不同（跨模块），保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -388,16 +310,6 @@
             ],
             "referenceValue": "摘要",
             "reason": "表单/审计字段标签通过动态 key 拼接渲染（如 fields.${field}），合并会破坏运行时查找；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-b25677c24eb8",
-            "keys": [
-                "pages.admin.friend_links.application_statuses.rejected",
-                "pages.admin.submissions.status_rejected"
-            ],
-            "referenceValue": "已拒绝",
-            "reason": "submissions 按 `status_${status}` 动态查表，friend_links.application_statuses 为显式映射；两条审核流程业务对象不同（跨模块），保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {

@@ -6,9 +6,7 @@
                 "application_status": "Application Status",
                 "application_statuses": {
                     "approved": "Approved",
-                    "archived": "Archived",
-                    "pending": "Pending",
-                    "rejected": "Rejected"
+                    "archived": "Archived"
                 },
                 "applications": "Applications",
                 "approve": "Approve & Publish",
@@ -69,8 +67,6 @@
                 "show_rss_feed": "Show RSS Feed",
                 "sort_order": "Sort Order",
                 "statuses": {
-                    "active": "Active",
-                    "draft": "Draft",
                     "inactive": "Inactive"
                 },
                 "submitted_ip": "Source IP",

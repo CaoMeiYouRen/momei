@@ -43,8 +43,6 @@
                     "total_subscribers": "総購読者数"
                 },
                 "status": {
-                    "completed": "完了",
-                    "draft": "下書き",
                     "failed": "送信失敗",
                     "scheduled": "予定済み",
                     "sending": "送信中"

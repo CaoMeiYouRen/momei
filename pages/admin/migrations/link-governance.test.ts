@@ -352,7 +352,7 @@ describe('AdminLinkGovernance page', () => {
 
         // 模式 / 状态文案经 i18n key 翻译（测试内 `t` 原样返回 key）。
         expect(rows[0]!.find('[data-key="mode"]').text()).toBe('pages.admin.link_governance.modes.dry-run')
-        expect(rows[1]!.find('[data-key="status"]').text()).toBe('pages.admin.link_governance.statuses.failed')
+        expect(rows[1]!.find('[data-key="status"]').text()).toBe('common.status.failed')
 
         // 发起人：name → email → userId 的回退链。
         expect(rows[0]!.find('[data-key="requestedBy"]').text()).toContain('Ada')
@@ -363,7 +363,7 @@ describe('AdminLinkGovernance page', () => {
         // 摘要单元格：total / failed / needs_confirmation 三行。
         const summaryText = rows[0]!.find('[data-key="summary"]').text()
         expect(summaryText).toContain('pages.admin.link_governance.summary.total: 10')
-        expect(summaryText).toContain('pages.admin.link_governance.summary.failed: 1')
+        expect(summaryText).toContain('common.status.failed: 1')
         expect(summaryText).toContain('pages.admin.link_governance.summary.needs_confirmation: 2')
 
         // Redirect Seeds 列取 `redirectSeedCount`。

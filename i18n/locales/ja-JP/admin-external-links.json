@@ -22,7 +22,6 @@
                 "show_redirect_page": "リダイレクトページを表示",
                 "stats": "統計情報",
                 "statuses": {
-                    "active": "有効",
                     "blocked": "ブロック済み",
                     "expired": "期限切れ"
                 },

@@ -43,8 +43,6 @@
                     "total_subscribers": "總訂閱人數"
                 },
                 "status": {
-                    "completed": "已完成",
-                    "draft": "草稿",
                     "failed": "發送失敗",
                     "scheduled": "排程中",
                     "sending": "發送中"

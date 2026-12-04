@@ -358,8 +358,6 @@
                     "current_field": "Current field: {field}",
                     "field_statuses": {
                         "cancelled": "Cancelled",
-                        "completed": "Completed",
-                        "failed": "Failed",
                         "idle": "Not Started",
                         "pending": "Pending",
                         "processing": "Translating"

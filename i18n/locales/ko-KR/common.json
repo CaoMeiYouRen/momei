@@ -32,7 +32,10 @@
             "draft": "초안",
             "pending": "검토 대기",
             "rejected": "반려됨",
-            "hidden": "숨김"
+            "hidden": "숨김",
+            "completed": "완료",
+            "failed": "실패",
+            "active": "활성"
         },
         "title": "제목",
         "category": "카테고리",

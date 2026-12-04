@@ -20,7 +20,6 @@
                     "start_date": "Start Date",
                     "statuses": {
                         "active": "Active",
-                        "draft": "Draft",
                         "ended": "Ended",
                         "paused": "Paused"
                     },

@@ -129,11 +129,12 @@ describe('AdminAiTaskList', () => {
 
     it('状态标签：severity → tone 逐档转换（completed→success / failed→danger）；可见文案落默认插槽', async () => {
         const { wrapper } = await mountList()
+        const { $t } = wrapper.vm as unknown as { $t: (key: string) => string }
         const tags = wrapper.findAll('.stub-td[data-key="status"] .caomei-tag')
 
         expect(tags.map((tag) => tag.attributes('data-tone'))).toEqual(['success', 'danger'])
         expect(tags.map((tag) => tag.text())).toEqual([
-            'pages.admin.ai.statuses.completed',
+            $t('common.status.completed'),
             'pages.admin.ai.statuses.failed',
         ])
     })

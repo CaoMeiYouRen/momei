@@ -116,9 +116,9 @@ describe('MarketingCampaignList', () => {
         const texts = wrapper.findAll('.stub-td[data-key="status"] .caomei-tag').map((tag) => tag.text())
 
         expect(texts).toEqual([
-            $t('pages.admin.marketing.status.draft'),
+            $t('common.status.draft'),
             $t('pages.admin.marketing.status.scheduled'),
-            $t('pages.admin.marketing.status.completed'),
+            $t('common.status.completed'),
             $t('pages.admin.marketing.status.sending'),
         ])
     })

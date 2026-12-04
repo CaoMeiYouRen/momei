@@ -176,7 +176,7 @@ const overviewMetrics = computed(() => [
         compact: false,
     },
     {
-        label: t('pages.admin.ai.statuses.completed'),
+        label: t('common.status.completed'),
         value: getStatusCount('completed'),
         icon: CheckCircle2,
         tone: 'completed' as const,

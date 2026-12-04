@@ -261,7 +261,7 @@
                 <template #cell-summary="{row}">
                     <div class="admin-link-governance__summary-cell">
                         <span>{{ $t('pages.admin.link_governance.summary.total') }}: {{ row.summary.total }}</span>
-                        <span>{{ $t('pages.admin.link_governance.summary.failed') }}: {{ row.summary.failed }}</span>
+                        <span>{{ $t('common.status.failed') }}: {{ row.summary.failed }}</span>
                         <span>{{ $t('pages.admin.link_governance.summary.needs_confirmation') }}: {{ row.summary.needsConfirmation }}</span>
                     </div>
                 </template>
@@ -345,7 +345,7 @@
                         <span>{{ selectedReport.summary.rewritten }}</span>
                     </div>
                     <div class="admin-link-governance__summary-item">
-                        <strong>{{ $t('pages.admin.link_governance.summary.failed') }}</strong>
+                        <strong>{{ $t('common.status.failed') }}</strong>
                         <span>{{ selectedReport.summary.failed }}</span>
                     </div>
                     <div class="admin-link-governance__summary-item">
@@ -568,8 +568,13 @@ function translateMode(mode: LinkGovernanceMode) {
     return t(`pages.admin.link_governance.modes.${mode}`)
 }
 
+const linkGovernanceStatusLabelKeyMap: Record<LinkGovernanceReportStatus, string> = {
+    completed: 'common.status.completed',
+    failed: 'common.status.failed',
+}
+
 function translateStatus(status: LinkGovernanceReportStatus) {
-    return t(`pages.admin.link_governance.statuses.${status}`)
+    return t(linkGovernanceStatusLabelKeyMap[status])
 }
 
 // caomei Tag 无 `severity`，改用 `tone`（迁移方案 §6.2 / §6.3 有意差异）：

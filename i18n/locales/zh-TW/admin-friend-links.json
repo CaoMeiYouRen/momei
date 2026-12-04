@@ -6,9 +6,7 @@
                 "application_status": "申請狀態",
                 "application_statuses": {
                     "approved": "已通過",
-                    "archived": "已歸檔",
-                    "pending": "待審核",
-                    "rejected": "已拒絕"
+                    "archived": "已歸檔"
                 },
                 "applications": "申請審核",
                 "approve": "通過並上線",
@@ -69,8 +67,6 @@
                 "show_rss_feed": "展示 RSS 動態",
                 "sort_order": "排序值",
                 "statuses": {
-                    "active": "啟用",
-                    "draft": "草稿",
                     "inactive": "停用"
                 },
                 "submitted_ip": "來源 IP",

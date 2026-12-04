@@ -32,7 +32,10 @@
             "draft": "Draft",
             "pending": "Pending",
             "rejected": "Rejected",
-            "hidden": "Hidden"
+            "hidden": "Hidden",
+            "failed": "Failed",
+            "active": "Active",
+            "completed": "Completed"
         },
         "title": "Title",
         "category": "Category",

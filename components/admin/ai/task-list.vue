@@ -138,7 +138,7 @@
 
             <template #cell-status="{row}">
                 <CaomeiTag v-if="row.status" :tone="getStatusTone(row.status)">
-                    {{ $t(`pages.admin.ai.statuses.${row.status}`) }}
+                    {{ $t(getAiTaskStatusLabelKey(row.status)) }}
                 </CaomeiTag>
                 <span v-else>-</span>
             </template>
@@ -241,7 +241,7 @@ const taskTypes = computed(() => [
 ])
 
 const taskStatuses = computed(() => [
-    { label: t('pages.admin.ai.statuses.completed'), value: 'completed' },
+    { label: t('common.status.completed'), value: 'completed' },
     { label: t('pages.admin.ai.statuses.processing'), value: 'processing' },
     { label: t('pages.admin.ai.statuses.pending'), value: 'pending' },
     { label: t('pages.admin.ai.statuses.failed'), value: 'failed' },
@@ -267,6 +267,15 @@ const getStatusTone = (status: AIAdminTaskListItem['status']) => {
             return 'neutral'
     }
 }
+
+const aiTaskStatusLabelKeyMap: Record<string, string> = {
+    completed: 'common.status.completed',
+    processing: 'pages.admin.ai.statuses.processing',
+    pending: 'pages.admin.ai.statuses.pending',
+    failed: 'pages.admin.ai.statuses.failed',
+}
+
+const getAiTaskStatusLabelKey = (status: string) => aiTaskStatusLabelKeyMap[status] || status
 
 const getChargeStatusTone = (status: AIAdminTaskListItem['chargeStatus']) => {
     switch (getAIChargeStatusSeverity(status)) {

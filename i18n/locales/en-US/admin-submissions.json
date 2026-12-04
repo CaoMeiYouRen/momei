@@ -20,7 +20,6 @@
                 "search_placeholder": "Search title or content...",
                 "status": "Status",
                 "status_accepted": "Accepted",
-                "status_pending": "Pending",
                 "status_rejected": "Rejected"
             }
         }

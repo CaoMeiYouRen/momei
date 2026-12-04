@@ -6,9 +6,7 @@
                 "application_status": "신청 상태",
                 "application_statuses": {
                     "approved": "승인됨",
-                    "archived": "보관됨",
-                    "pending": "검토 대기",
-                    "rejected": "거절됨"
+                    "archived": "보관됨"
                 },
                 "applications": "신청 목록",
                 "approve": "승인 후 공개",
@@ -69,8 +67,6 @@
                 "show_rss_feed": "Show RSS Feed",
                 "sort_order": "정렬 순서",
                 "statuses": {
-                    "active": "활성",
-                    "draft": "초안",
                     "inactive": "비활성"
                 },
                 "submitted_ip": "제출 IP",

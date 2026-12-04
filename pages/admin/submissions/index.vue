@@ -41,7 +41,7 @@
             >
                 <template #cell-status="{row}">
                     <CaomeiTag :tone="getSubmissionStatusTone(row.status)">
-                        {{ $t(`pages.admin.submissions.status_${row.status}`) }}
+                        {{ $t(getSubmissionStatusLabelKey(row.status)) }}
                     </CaomeiTag>
                 </template>
 
@@ -234,7 +234,7 @@ const filters = ref({
 })
 
 const statusOptions = [
-    { label: t('pages.admin.submissions.status_pending'), value: SubmissionStatus.PENDING },
+    { label: t('common.status.pending'), value: SubmissionStatus.PENDING },
     { label: t('pages.admin.submissions.status_accepted'), value: SubmissionStatus.ACCEPTED },
     { label: t('pages.admin.submissions.status_rejected'), value: SubmissionStatus.REJECTED },
 ]
@@ -278,6 +278,14 @@ const getSubmissionStatusTone = (status: SubmissionStatus) => {
         default: return 'neutral'
     }
 }
+
+const submissionStatusLabelKeyMap: Record<SubmissionStatus, string> = {
+    [SubmissionStatus.PENDING]: 'common.status.pending',
+    [SubmissionStatus.ACCEPTED]: 'pages.admin.submissions.status_accepted',
+    [SubmissionStatus.REJECTED]: 'pages.admin.submissions.status_rejected',
+}
+
+const getSubmissionStatusLabelKey = (status: SubmissionStatus) => submissionStatusLabelKeyMap[status] || status
 
 const handleStatusChange = (value: string | number | null | undefined) => {
     filters.value.status = (value ?? null) as SubmissionStatus | null

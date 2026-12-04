@@ -6,9 +6,7 @@
                 "application_status": "申請状態",
                 "application_statuses": {
                     "approved": "承認済み",
-                    "archived": "アーカイブ済み",
-                    "pending": "審査待ち",
-                    "rejected": "却下済み"
+                    "archived": "アーカイブ済み"
                 },
                 "applications": "申請レビュー",
                 "approve": "承認して公開",
@@ -69,8 +67,6 @@
                 "show_rss_feed": "RSS フィードを表示",
                 "sort_order": "並び順",
                 "statuses": {
-                    "active": "有効",
-                    "draft": "下書き",
                     "inactive": "無効"
                 },
                 "submitted_ip": "送信元 IP",

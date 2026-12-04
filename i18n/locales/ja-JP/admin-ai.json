@@ -72,7 +72,6 @@
                 "result": "結果データ",
                 "stats": "利用統計",
                 "statuses": {
-                    "completed": "完了",
                     "failed": "失敗",
                     "pending": "待機中",
                     "processing": "処理中"

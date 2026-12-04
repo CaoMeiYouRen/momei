@@ -32,7 +32,10 @@
             "draft": "下書き",
             "pending": "審査待ち",
             "rejected": "差し戻し",
-            "hidden": "非表示"
+            "hidden": "非表示",
+            "completed": "完了",
+            "failed": "失敗",
+            "active": "有効"
         },
         "title": "タイトル",
         "category": "カテゴリ",

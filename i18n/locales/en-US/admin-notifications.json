@@ -38,9 +38,7 @@
                         "user_id": "User ID"
                     },
                     "statuses": {
-                        "failed": "Failed",
-                        "skipped": "Skipped",
-                        "success": "Success"
+                        "skipped": "Skipped"
                     },
                     "title": "Notification delivery audit",
                     "value_states": {

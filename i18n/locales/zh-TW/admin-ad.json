@@ -20,7 +20,6 @@
                     "start_date": "開始日期",
                     "statuses": {
                         "active": "進行中",
-                        "draft": "草稿",
                         "ended": "已結束",
                         "paused": "已暫停"
                     },

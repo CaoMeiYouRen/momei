@@ -43,8 +43,6 @@
                     "total_subscribers": "전체 구독자 수"
                 },
                 "status": {
-                    "completed": "완료",
-                    "draft": "초안",
                     "failed": "실패",
                     "scheduled": "예약됨",
                     "sending": "발송 중"

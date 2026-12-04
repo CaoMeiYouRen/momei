@@ -38,9 +38,7 @@
                         "user_id": "ユーザー ID"
                     },
                     "statuses": {
-                        "failed": "失敗",
-                        "skipped": "スキップ",
-                        "success": "成功"
+                        "skipped": "スキップ"
                     },
                     "title": "通知配信監査",
                     "value_states": {

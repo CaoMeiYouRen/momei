@@ -220,7 +220,7 @@ const {
 })
 
 const statusOptions = computed(() => [
-    { label: t('pages.admin.ad.campaigns.statuses.draft'), value: CampaignStatus.DRAFT },
+    { label: t('common.status.draft'), value: CampaignStatus.DRAFT },
     { label: t('pages.admin.ad.campaigns.statuses.active'), value: CampaignStatus.ACTIVE },
     { label: t('pages.admin.ad.campaigns.statuses.paused'), value: CampaignStatus.PAUSED },
     { label: t('pages.admin.ad.campaigns.statuses.ended'), value: CampaignStatus.ENDED },

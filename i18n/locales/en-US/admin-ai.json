@@ -72,7 +72,6 @@
                 "result": "Result Data",
                 "stats": "Usage Stats",
                 "statuses": {
-                    "completed": "Completed",
                     "failed": "Failed",
                     "pending": "Pending",
                     "processing": "Processing"

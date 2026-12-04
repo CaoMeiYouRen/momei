@@ -247,9 +247,15 @@ function translateChannel(channel: string) {
     return translated === key ? channel : translated
 }
 
+const deliveryStatusLabelKeyMap: Record<string, string> = {
+    success: 'common.success',
+    failed: 'common.status.failed',
+    skipped: 'pages.admin.notifications.delivery_logs.statuses.skipped',
+}
+
 function translateStatus(status: string) {
-    const key = `pages.admin.notifications.delivery_logs.statuses.${status.toLowerCase()}`
-    const translated = t(key)
+    const key = deliveryStatusLabelKeyMap[status.toLowerCase()]
+    const translated = key ? t(key) : status
     return translated === key ? status : translated
 }
 

@@ -82,12 +82,8 @@
                     "post-link": "記事リンク",
                     "tag-link": "タグリンク"
                 },
-                "statuses": {
-                    "completed": "完了",
-                    "failed": "失敗"
-                },
+                "statuses": {},
                 "summary": {
-                    "failed": "失敗",
                     "needs_confirmation": "確認待ち",
                     "resolved": "適用済み",
                     "rewritten": "書き換え候補",

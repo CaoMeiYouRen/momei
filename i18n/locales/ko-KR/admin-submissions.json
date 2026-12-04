@@ -20,7 +20,6 @@
                 "search_placeholder": "제목 또는 내용을 검색하세요...",
                 "status": "원고 상태",
                 "status_accepted": "채택됨",
-                "status_pending": "검토 대기",
                 "status_rejected": "거절됨"
             }
         }

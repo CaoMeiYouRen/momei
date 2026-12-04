@@ -38,9 +38,7 @@
                         "user_id": "用户 ID"
                     },
                     "statuses": {
-                        "failed": "失败",
-                        "skipped": "已跳过",
-                        "success": "成功"
+                        "skipped": "已跳过"
                     },
                     "title": "通知投递审计",
                     "value_states": {

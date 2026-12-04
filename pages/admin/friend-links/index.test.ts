@@ -268,11 +268,11 @@ describe('AdminFriendLinks page', () => {
         // tone 与**可见文案**（caomei `Tag` 无 `value` prop，文案只来自默认插槽）
         const statusTag1 = rows[0]!.find('[data-key="status"] .caomei-tag')
         expect(statusTag1.attributes('data-tone')).toBe('success')
-        expect(statusTag1.text()).toBe('pages.admin.friend_links.statuses.active')
+        expect(statusTag1.text()).toBe('common.status.active')
 
         const statusTag2 = rows[1]!.find('[data-key="status"] .caomei-tag')
         expect(statusTag2.attributes('data-tone')).toBe('primary')
-        expect(statusTag2.text()).toBe('pages.admin.friend_links.statuses.draft')
+        expect(statusTag2.text()).toBe('common.status.draft')
 
         const healthTag = rows[1]!.find('[data-key="healthStatus"] .caomei-tag')
         expect(healthTag.attributes('data-tone')).toBe('danger')
@@ -298,7 +298,7 @@ describe('AdminFriendLinks page', () => {
         expect(applicationRow.find('[data-key="createdAt"]').text()).toBe('dt:2026-03-02T00:00:00.000Z')
         const applicationTag = applicationRow.find('[data-key="status"] .caomei-tag')
         expect(applicationTag.attributes('data-tone')).toBe('primary')
-        expect(applicationTag.text()).toBe('pages.admin.friend_links.application_statuses.pending')
+        expect(applicationTag.text()).toBe('common.status.pending')
     })
 
     it('友链动作列：条件性的「建议复核」按钮 + 编辑 / 删除 icon-only 按钮', async () => {

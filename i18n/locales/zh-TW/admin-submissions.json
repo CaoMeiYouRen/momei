@@ -20,7 +20,6 @@
                 "search_placeholder": "搜尋標題或內容...",
                 "status": "稿件狀態",
                 "status_accepted": "已採納",
-                "status_pending": "待審核",
                 "status_rejected": "已拒絕"
             }
         }

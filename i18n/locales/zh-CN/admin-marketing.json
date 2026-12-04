@@ -43,8 +43,6 @@
                     "total_subscribers": "总订阅人数"
                 },
                 "status": {
-                    "completed": "已完成",
-                    "draft": "草稿",
                     "failed": "发送失败",
                     "scheduled": "计划中",
                     "sending": "发送中"

@@ -38,7 +38,7 @@
             <template #cell-status="{row}">
                 <div class="marketing-campaign-list__status">
                     <CaomeiTag v-if="row.status === 'COMPLETED'" tone="success">
-                        {{ $t('pages.admin.marketing.status.completed') }}
+                        {{ $t('common.status.completed') }}
                     </CaomeiTag>
                     <CaomeiTag v-else-if="row.status === 'SENDING'" tone="primary">
                         <LoaderCircle :size="14" class="marketing-campaign-list__status-icon marketing-campaign-list__status-icon--spin" />
@@ -49,7 +49,7 @@
                         {{ $t('pages.admin.marketing.status.scheduled') }}
                     </CaomeiTag>
                     <CaomeiTag v-else :tone="getCampaignStatusTone(row.status)">
-                        {{ $t(`pages.admin.marketing.status.${row.status?.toLowerCase()}`) }}
+                        {{ $t(getCampaignStatusLabelKey(row.status)) }}
                     </CaomeiTag>
                 </div>
             </template>
@@ -142,6 +142,7 @@ import type { DataTableColumn } from 'caomei-ui'
 import type { MarketingCampaign, PaginatedData } from '@/types/marketing'
 import type { ApiResponse } from '@/types/api'
 import { useConfirm } from 'caomei-ui'
+import { MarketingCampaignStatus } from '@/utils/shared/notification'
 
 const { t } = useI18n()
 const toast = useToast()
@@ -229,6 +230,19 @@ const getCampaignStatusTone = (status: string) => {
         case 'DRAFT': return 'neutral'
         default: return 'neutral'
     }
+}
+
+const campaignStatusLabelKeyMap: Record<MarketingCampaignStatus, string> = {
+    [MarketingCampaignStatus.DRAFT]: 'common.status.draft',
+    [MarketingCampaignStatus.SCHEDULED]: 'pages.admin.marketing.status.scheduled',
+    [MarketingCampaignStatus.SENDING]: 'pages.admin.marketing.status.sending',
+    [MarketingCampaignStatus.COMPLETED]: 'common.status.completed',
+    [MarketingCampaignStatus.FAILED]: 'pages.admin.marketing.status.failed',
+}
+
+const getCampaignStatusLabelKey = (status: string): string => {
+    const key = campaignStatusLabelKeyMap[status as MarketingCampaignStatus]
+    return key || 'pages.admin.marketing.status.failed'
 }
 
 const handleSend = async (id: string) => {

@@ -151,7 +151,7 @@ describe('useAdminFriendLinksPage', () => {
         expect(exposed.getApplicationStatusTone(FriendLinkApplicationStatus.ARCHIVED)).toBe('neutral')
         expect(exposed.formatDateTime('2025-01-01T00:00:00.000Z')).toBe('formatted:2025-01-01T00:00:00.000Z')
         expect(exposed.shouldSuggestReviewOrDisable(exposed.links.value[0]!)).toBe(true)
-        expect(exposed.tt('pages.admin.friend_links.statuses.active')).toBe('pages.admin.friend_links.statuses.active')
+        expect(exposed.tt('common.status.active')).toBe('common.status.active')
     })
 
     it('handles initial load failure with error toast and empty state', async () => {

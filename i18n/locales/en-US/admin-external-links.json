@@ -22,7 +22,6 @@
                 "show_redirect_page": "Show Redirect Page",
                 "stats": "Statistics",
                 "statuses": {
-                    "active": "Active",
                     "blocked": "Blocked",
                     "expired": "Expired"
                 },

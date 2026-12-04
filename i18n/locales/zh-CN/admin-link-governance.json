@@ -82,12 +82,8 @@
                     "post-link": "文章链接",
                     "tag-link": "标签链接"
                 },
-                "statuses": {
-                    "completed": "已完成",
-                    "failed": "失败"
-                },
+                "statuses": {},
                 "summary": {
-                    "failed": "失败",
                     "needs_confirmation": "待确认",
                     "resolved": "已落盘",
                     "rewritten": "待改写",

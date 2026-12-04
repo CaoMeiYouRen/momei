@@ -41,7 +41,7 @@
             >
                 <template #cell-status="{row}">
                     <CaomeiTag :tone="getCommentStatusTone(row.status)">
-                        {{ $t(`pages.admin.comments.status_${row.status}`) }}
+                        {{ $t(getCommentStatusLabelKey(row.status)) }}
                     </CaomeiTag>
                 </template>
 
@@ -192,8 +192,8 @@ const statusModelValue = computed(() => filters.value.status ?? ALL_STATUS_SENTI
 
 const statusOptions = computed(() => [
     { label: t('common.all'), value: ALL_STATUS_SENTINEL },
-    { label: t('pages.admin.comments.status_pending'), value: CommentStatus.PENDING },
-    { label: t('pages.admin.comments.status_published'), value: CommentStatus.PUBLISHED },
+    { label: t('common.status.pending'), value: CommentStatus.PENDING },
+    { label: t('common.status.published'), value: CommentStatus.PUBLISHED },
     { label: t('pages.admin.comments.status_spam'), value: CommentStatus.SPAM },
 ])
 
@@ -256,6 +256,14 @@ const getCommentStatusTone = (status: CommentStatus) => {
         default: return 'neutral'
     }
 }
+
+const commentStatusLabelKeyMap: Record<CommentStatus, string> = {
+    [CommentStatus.PENDING]: 'common.status.pending',
+    [CommentStatus.PUBLISHED]: 'common.status.published',
+    [CommentStatus.SPAM]: 'pages.admin.comments.status_spam',
+}
+
+const getCommentStatusLabelKey = (status: CommentStatus) => commentStatusLabelKeyMap[status] || status
 
 const updateStatus = async (item: Comment, status: CommentStatus) => {
     try {

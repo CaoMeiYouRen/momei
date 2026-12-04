@@ -72,7 +72,6 @@
                 "result": "结果数据",
                 "stats": "使用统计",
                 "statuses": {
-                    "completed": "已完成",
                     "failed": "已失败",
                     "pending": "排队中",
                     "processing": "处理中"

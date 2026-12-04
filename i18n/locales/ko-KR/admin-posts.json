@@ -358,8 +358,6 @@
                     "current_field": "현재 필드: {field}",
                     "field_statuses": {
                         "cancelled": "취소됨",
-                        "completed": "완료",
-                        "failed": "실패",
                         "idle": "대기",
                         "pending": "준비됨",
                         "processing": "번역 중"

@@ -82,12 +82,8 @@
                     "post-link": "게시글 링크",
                     "tag-link": "태그 링크"
                 },
-                "statuses": {
-                    "completed": "완료",
-                    "failed": "실패"
-                },
+                "statuses": {},
                 "summary": {
-                    "failed": "실패",
                     "needs_confirmation": "확인 필요",
                     "resolved": "적용 완료",
                     "rewritten": "재작성 예정",

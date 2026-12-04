@@ -72,7 +72,6 @@
                 "result": "결과 데이터",
                 "stats": "사용 통계",
                 "statuses": {
-                    "completed": "완료",
                     "failed": "실패",
                     "pending": "대기 중",
                     "processing": "처리 중"

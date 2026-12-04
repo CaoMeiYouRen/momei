@@ -369,7 +369,16 @@ const cancelFieldLabel = computed(() => tt('pages.admin.posts.translation_workfl
 
 const getActionLabel = (action: PostTranslationWorkflowAction) => tt(`pages.admin.posts.translation_workflow.actions.${action}`)
 const getTargetStateLabel = (state: PostTranslationTargetState) => tt(`pages.admin.posts.translation_workflow.target_states.${state}`)
-const getFieldStatusLabel = (status: PostTranslationFieldProgress['status']) => tt(`pages.admin.posts.translation_workflow.field_statuses.${status}`)
+const fieldStatusLabelKeyMap: Record<PostTranslationFieldProgress['status'], string> = {
+    idle: 'pages.admin.posts.translation_workflow.field_statuses.idle',
+    pending: 'pages.admin.posts.translation_workflow.field_statuses.pending',
+    processing: 'pages.admin.posts.translation_workflow.field_statuses.processing',
+    completed: 'common.status.completed',
+    failed: 'common.status.failed',
+    cancelled: 'pages.admin.posts.translation_workflow.field_statuses.cancelled',
+}
+
+const getFieldStatusLabel = (status: PostTranslationFieldProgress['status']) => tt(fieldStatusLabelKeyMap[status])
 const getFieldModeLabel = (mode: NonNullable<PostTranslationFieldProgress['mode']>) => tt(`pages.admin.posts.translation_workflow.modes.${mode}`)
 const isRetryableTextField = (field: TranslationProgressField): field is TranslationTextField => ['title', 'summary', 'content'].includes(field)
 

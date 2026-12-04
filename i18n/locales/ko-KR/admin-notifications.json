@@ -38,9 +38,7 @@
                         "user_id": "사용자 ID"
                     },
                     "statuses": {
-                        "failed": "실패",
-                        "skipped": "건너뜀",
-                        "success": "성공"
+                        "skipped": "건너뜀"
                     },
                     "title": "알림 전달 감사",
                     "value_states": {

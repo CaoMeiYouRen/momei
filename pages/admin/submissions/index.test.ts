@@ -322,7 +322,7 @@ describe('AdminSubmissions page', () => {
         const rows = wrapper.findAll('.stub-row')
         expect(rows).toHaveLength(4)
 
-        expect(rows[0]!.find('[data-key="status"]').text()).toContain('pages.admin.submissions.status_pending')
+        expect(rows[0]!.find('[data-key="status"]').text()).toContain('common.status.pending')
         expect(rows[0]!.find('[data-key="contributor"]').text()).toContain('甲')
         expect(rows[0]!.find('[data-key="contributor"]').text()).toContain('a@example.com')
         expect(rows[0]!.find('[data-key="createdAt"]').text()).toContain('date:2026-02-01T00:00:00.000Z')

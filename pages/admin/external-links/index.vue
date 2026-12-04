@@ -276,7 +276,7 @@ const formData = reactive<{
 const errors = reactive<Record<string, string>>({})
 
 const statusOptions = computed(() => [
-    { label: t('pages.admin.external_links.statuses.active'), value: LinkStatus.ACTIVE },
+    { label: t('common.status.active'), value: LinkStatus.ACTIVE },
     { label: t('pages.admin.external_links.statuses.blocked'), value: LinkStatus.BLOCKED },
     { label: t('pages.admin.external_links.statuses.expired'), value: LinkStatus.EXPIRED },
 ])

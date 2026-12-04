@@ -43,8 +43,6 @@
                     "total_subscribers": "Total Subscribers"
                 },
                 "status": {
-                    "completed": "Completed",
-                    "draft": "Draft",
                     "failed": "Failed",
                     "scheduled": "Scheduled",
                     "sending": "Sending"

@@ -20,7 +20,6 @@
                 "search_placeholder": "タイトルまたは内容を検索...",
                 "status": "原稿状態",
                 "status_accepted": "採用済み",
-                "status_pending": "審査待ち",
                 "status_rejected": "却下済み"
             }
         }

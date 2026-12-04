@@ -38,9 +38,7 @@
                         "user_id": "使用者 ID"
                     },
                     "statuses": {
-                        "failed": "失敗",
-                        "skipped": "已略過",
-                        "success": "成功"
+                        "skipped": "已略過"
                     },
                     "title": "通知投遞稽核",
                     "value_states": {

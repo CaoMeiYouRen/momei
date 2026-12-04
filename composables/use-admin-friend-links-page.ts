@@ -121,8 +121,8 @@ export function useAdminFriendLinksPage() {
     })
 
     const linkStatusOptions = computed(() => [
-        { label: tt('pages.admin.friend_links.statuses.draft'), value: FriendLinkStatus.DRAFT },
-        { label: tt('pages.admin.friend_links.statuses.active'), value: FriendLinkStatus.ACTIVE },
+        { label: tt('common.status.draft'), value: FriendLinkStatus.DRAFT },
+        { label: tt('common.status.active'), value: FriendLinkStatus.ACTIVE },
         { label: tt('pages.admin.friend_links.statuses.inactive'), value: FriendLinkStatus.INACTIVE },
     ])
 

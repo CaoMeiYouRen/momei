@@ -20,7 +20,6 @@
                     "start_date": "시작일",
                     "statuses": {
                         "active": "진행 중",
-                        "draft": "초안",
                         "ended": "종료됨",
                         "paused": "일시 중지"
                     },

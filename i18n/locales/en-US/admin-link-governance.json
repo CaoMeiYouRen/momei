@@ -82,12 +82,8 @@
                     "post-link": "Post Links",
                     "tag-link": "Tag Links"
                 },
-                "statuses": {
-                    "completed": "Completed",
-                    "failed": "Failed"
-                },
+                "statuses": {},
                 "summary": {
-                    "failed": "Failed",
                     "needs_confirmation": "Pending",
                     "resolved": "Resolved",
                     "rewritten": "Pending Rewrite",

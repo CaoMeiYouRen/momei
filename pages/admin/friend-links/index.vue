@@ -57,7 +57,7 @@
 
                 <template #cell-status="{row}">
                     <CaomeiTag :tone="getLinkStatusTone(row.status)">
-                        {{ tt(`pages.admin.friend_links.statuses.${row.status}`) }}
+                        {{ tt(getFriendLinkStatusLabelKey(row.status)) }}
                     </CaomeiTag>
                 </template>
 
@@ -540,11 +540,21 @@ const friendLinkHealthStatusLabelKeyMap: Record<FriendLinkHealthStatus, 'pages.a
     [FriendLinkHealthStatus.UNREACHABLE]: 'pages.admin.friend_links.health_statuses.unreachable',
 }
 
-const friendLinkApplicationStatusLabelKeyMap: Record<FriendLinkApplicationStatus, 'pages.admin.friend_links.application_statuses.approved' | 'pages.admin.friend_links.application_statuses.archived' | 'pages.admin.friend_links.application_statuses.pending' | 'pages.admin.friend_links.application_statuses.rejected'> = {
+const friendLinkStatusLabelKeyMap: Record<FriendLinkStatus, string> = {
+    [FriendLinkStatus.DRAFT]: 'common.status.draft',
+    [FriendLinkStatus.ACTIVE]: 'common.status.active',
+    [FriendLinkStatus.INACTIVE]: 'pages.admin.friend_links.statuses.inactive',
+}
+
+const friendLinkApplicationStatusLabelKeyMap: Record<FriendLinkApplicationStatus, 'pages.admin.friend_links.application_statuses.approved' | 'pages.admin.friend_links.application_statuses.archived' | 'common.status.pending' | 'pages.admin.submissions.status_rejected'> = {
     [FriendLinkApplicationStatus.APPROVED]: 'pages.admin.friend_links.application_statuses.approved',
     [FriendLinkApplicationStatus.ARCHIVED]: 'pages.admin.friend_links.application_statuses.archived',
-    [FriendLinkApplicationStatus.PENDING]: 'pages.admin.friend_links.application_statuses.pending',
-    [FriendLinkApplicationStatus.REJECTED]: 'pages.admin.friend_links.application_statuses.rejected',
+    [FriendLinkApplicationStatus.PENDING]: 'common.status.pending',
+    [FriendLinkApplicationStatus.REJECTED]: 'pages.admin.submissions.status_rejected',
+}
+
+function getFriendLinkStatusLabelKey(status: string | null | undefined): string {
+    return friendLinkStatusLabelKeyMap[(status as FriendLinkStatus) || FriendLinkStatus.DRAFT]
 }
 
 function getFriendLinkHealthStatusLabelKey(status: string | null | undefined) {

@@ -358,8 +358,6 @@
                     "current_field": "現在のフィールド: {field}",
                     "field_statuses": {
                         "cancelled": "キャンセル済み",
-                        "completed": "完了",
-                        "failed": "失敗",
                         "idle": "未開始",
                         "pending": "待機中",
                         "processing": "翻訳中"
