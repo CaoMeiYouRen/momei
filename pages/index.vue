@@ -34,7 +34,13 @@
                     </NuxtLink>
                 </div>
 
-                <div v-if="latestPending" class="posts-grid">
+                <div
+                    v-if="!isHydrated"
+                    class="posts-grid"
+                    aria-hidden="true"
+                />
+
+                <div v-else-if="latestPending" class="posts-grid">
                     <div
                         v-for="i in 3"
                         :key="i"
@@ -212,6 +218,7 @@ const config = useRuntimeConfig()
 const { runWhenIdle } = useClientEffectGuard()
 const secondarySectionsTrigger = useTemplateRef<HTMLElement>('secondarySectionsTrigger')
 const shouldHydrateSecondarySections = ref(import.meta.test || import.meta.env.MODE === 'test')
+const isHydrated = ref(false)
 let secondarySectionsObserver: IntersectionObserver | null = null
 
 const revealSecondarySections = () => {
@@ -284,6 +291,8 @@ watch(shouldHydrateSecondarySections, (ready) => {
 }, { immediate: true })
 
 onMounted(() => {
+    isHydrated.value = true
+
     if (shouldHydrateSecondarySections.value) {
         return
     }
