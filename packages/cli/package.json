@@ -45,7 +45,7 @@
     "@momei-blog/api-client": "workspace:*",
     "cac": "^7.1.1",
     "chalk": "^6.0.1",
-    "glob": "^14.0.7",
+    "glob": "^15.0.0",
     "fast-xml-parser": "^5.12.1",
     "gray-matter": "^4.0.3",
     "js-yaml": "^5.5.0",
