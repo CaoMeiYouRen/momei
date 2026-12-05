@@ -127,7 +127,7 @@ AI 代理在处理需要外部信息、排查未知问题或验证假设时，**
 - **audit-depth 声明**：`@full-stack-master` 发起审计时，审计 prompt 必须显式声明 `audit-depth`（`quick` / `standard` / `deep` + 理由）、变更文件清单、已验证证据摘要（lint/typecheck/test 结果 + 关键断言行号）与复审问题编号。未声明 depth 时默认按 `deep` 防御执行。审计结论必须回填实际用时与是否超时间盒。
 - **复审只审修复点**：第 2+ 轮审计只移交上轮问题编号对应的修复 diff，不重发全量 diff；审计者不得重读全量。
 - **并发审计**：diff 文件数 > 8 或涉及 ≥ 2 个独立模块（如 `server/` + 前端 `components/`/`pages/` + `packages/*` 子包 + docs）时，按模块分区并行发起多个 `@code-auditor` 审计任务，主审汇总合并去重、取最严结论；小改动不得并发（token 成本近似线性，仅大改动值得）。
-- **技能引用路径**：审计相关 skill（`code-quality-auditor`、`security-guardian` 等）一律以项目内 `.github/skills/` 版本为准，agent 定义中写明相对路径链接，禁止裸名引用导致解析到全局同名 skill。
+- **技能引用路径**：`security-guardian`、`ui-validator` 等 canonical 技能以全局安装版本为准，项目只保留 `.ai/overrides/skills/<name>.md` 的项目差异；agent / skill 定义不得再链接项目内同名副本，也不得禁止引用全局技能。项目特有审计规则见 [审计执行规范](./audit.md)。
 
 ### V (Validate) - UI 验证
 - **视觉审计**：对 UI 改动进行浏览器验证。若自动化工具失效，应向用户展示截图或请求人工验证。

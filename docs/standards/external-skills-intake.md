@@ -21,6 +21,8 @@
 | `vitest` | Vitest 定向运行、mock、coverage、fixture 与 Jest 兼容 API | `%USERPROFILE%/.copilot/skills/vitest/SKILL.md` | `%USERPROFILE%/.copilot/skills/vitest/` | 每月一次，或 Vitest 重大版本变更后复核 | 若外部 skill 的运行方式与本项目测试预算、目录规范冲突，则以测试规范和现有 test-engineer 为准。 | 当需要反复补充本项目的测试预算、目录约束和回归模板时，沉淀到内部 test-engineer references。 |
 | `vitepress` | VitePress 站点配置、导航 / 侧边栏维护、Markdown 页面生成 | `%USERPROFILE%/.copilot/skills/vitepress/SKILL.md` | `%USERPROFILE%/.copilot/skills/vitepress/` | 每两个月一次，或文档站目录 / 主题配置出现结构性调整后复核 | 若外部 skill 未覆盖本项目 docs/i18n 重写规则或 sidebar 约束，则只作为补充参考。 | 当文档站改造频繁复用该 skill 且需要长期维护本项目 rewrites / sidebar 规则时，转为内部文档治理能力。 |
 | `pnpm` | pnpm workspace、catalog / overrides、冻结安装、依赖管理与 lockfile 治理 | `%USERPROFILE%/.copilot/skills/pnpm/SKILL.md` | `%USERPROFILE%/.copilot/skills/pnpm/` | 每两个月一次，或 lockfile / workspace / overrides 策略调整后复核 | 若外部 skill 建议与本项目既有依赖审计、冻结安装或 workspace 约束不一致，则以项目脚本与安全规范为准。 | 当依赖治理、workspace 约束与发版前校验出现稳定复用需求时，沉淀到内部 devops-specialist 或治理脚本。 |
+| `security-guardian` | 鉴权、权限、输入校验、密钥、依赖与发布前安全告警门禁 | `%USERPROFILE%/.copilot/skills/security-guardian/SKILL.md` | `%USERPROFILE%/.copilot/skills/security-guardian/` | 每月一次，或上游 cmyr-skills-agents 发布治理变更后复核 | 缺失时由 setup:ai 提示安装，不阻断 CI；不回退到项目本地同名副本。 | 当项目差异超出 override 承载能力且连续 3 次需要修改核心正文时，评估转内部技能或并入项目规范。 |
+| `ui-validator` | UI 设计审查、响应式 / 主题 / i18n 视觉验证与证据闭环 | `%USERPROFILE%/.copilot/skills/ui-validator/SKILL.md` | `%USERPROFILE%/.copilot/skills/ui-validator/` | 每月一次，或上游 cmyr-skills-agents 发布治理变更后复核 | 缺失时由 setup:ai 提示安装，不阻断 CI；不回退到项目本地同名副本。 | 当项目差异超出 override 承载能力且连续 3 次需要修改核心正文时，评估转内部技能或并入项目规范。 |
 
 ## 3. 维护动作
 

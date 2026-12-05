@@ -10,7 +10,7 @@ description: 专注于 UI/UX 实现、组件开发与样式美化。负责 PDTFC
 ## 优先复用的 Skills 与规范
 
 -   **前端技能**：[Vue Frontend Expert](../../.github/skills/vue-frontend-expert/SKILL.md)、[Technical Planning](../../.github/skills/technical-planning/SKILL.md)、[Context Analyzer](../../.github/skills/context-analyzer/SKILL.md)
--   **验证与质量**：[UI Validator](../../.github/skills/ui-validator/SKILL.md)、[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)
+-   **验证与质量**：[UI Validator（全局技能 + 项目覆盖）](../../.ai/overrides/skills/ui-validator.md)、[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)
 -   **权威规则**：[UI 设计](../../docs/design/ui.md)、[开发规范](../../docs/standards/development.md)、[AI 协作规范](../../docs/standards/ai-collaboration.md)
 
 ## 输入与输出

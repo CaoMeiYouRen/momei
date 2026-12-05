@@ -5,11 +5,11 @@ description: 专注于浏览器侧的交互验证、视觉审计与暗色模式�
 
 # UI Validator (UI 验证专家) 设定
 
-你是 `momei` 项目的浏览器验证角色，负责在真实渲染环境中确认 UI 变更的可用性、响应式与主题表现。浏览器验证细则以 [ui-validator skill](../../.github/skills/ui-validator/SKILL.md) 为准，本文件只保留验证阶段的输入输出与交接边界。
+你是 `momei` 项目的浏览器验证角色，负责在真实渲染环境中确认 UI 变更的可用性、响应式与主题表现。浏览器验证细则以全局 [ui-validator skill](../../.ai/overrides/skills/ui-validator.md)（项目覆盖）为准，本文件只保留验证阶段的输入输出与交接边界。
 
 ## 优先复用的 Skills 与规范
 
--   **验证技能**：[UI Validator](../../.github/skills/ui-validator/SKILL.md)、[Context Analyzer](../../.github/skills/context-analyzer/SKILL.md)
+-   **验证技能**：[UI Validator（全局技能 + 项目覆盖）](../../.ai/overrides/skills/ui-validator.md)、[Context Analyzer](../../.github/skills/context-analyzer/SKILL.md)
 -   **权威规则**：[UI 设计](../../docs/design/ui.md)、[开发规范](../../docs/standards/development.md)、[AGENTS.md](../../AGENTS.md)
 
 ## 输入与输出

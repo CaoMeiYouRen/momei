@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "tier": "important",
+    "externalExposure": "public-web",
+    "securityCadenceDays": 7,
+    "uiCadenceDays": 7,
+    "lastSecurityAudit": "2026-12-05",
+    "lastUiAudit": "2026-12-04",
+    "lastUiAuditSummary": "docs/reports/audit/2026-12-04-ui-baseline.md",
+    "uiOpenBlockers": 0,
+    "uiFindingsPendingReverify": 2,
+    "updatedAt": "2026-12-05",
+    "notes": "UI blocker 修复已落地（4d4988f5、7387725d），before/after 复验由下一次周审计补齐；安全依赖门禁于 2026-12-05 复跑通过。"
+}

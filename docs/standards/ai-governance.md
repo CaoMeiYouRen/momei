@@ -47,6 +47,14 @@
 4.  首批允许引用的外部 skills 及其来源、同步地址、更新频率、失效处理与转内部化门槛，以 [外部 Skills 准入清单](./external-skills-intake.md) 与 `.github/external-skills-registry.json` 为准。
 5.  **先验来源核验（投毒面防御）**: 引入任何外部 skill / agent / MCP / 模板前，必须核对来源仓库 URL 与维护组织是否为可信主体，禁止仅凭"内容看起来有用"直接采纳——伪装成"有用文档 / 技能"诱导信任是已知投毒模式（TrustFall 教训）。来源不明的资产必须登记到准入清单并完成来源核验后才能引用，核验口径见 [安全规范 §5.2 供应链信任边界](./security.md#52-供应链信任边界-supply-chain-trust-boundary)。
 
+### 2.3 全局 canonical 技能与项目覆盖
+
+1.  `security-guardian`、`ui-validator` 等跨项目 canonical 技能只在 `CaoMeiYouRen/cmyr-skills-agents` 维护，项目**不 vendor 同名技能**，也不在 `.github/skills/`、`.claude/skills/`、`.opencode/skills/`、`.agents/skills/` 保留副本。
+2.  项目差异只写入 `.ai/overrides/skills/<name>.md`，只写差异、不抄核心；执行优先级为「会话 > 项目覆盖 > 核心默认」。
+3.  全局目录按平台为 `~/.copilot/skills`、`~/.claude/skills`、`~/.config/opencode/skills`；`pnpm setup:ai` 负责存在性检查与安装提示，缺失时不阻断 CI，也不把全局目录纳入仓库镜像校验。
+4.  引用方以全局技能名 + 项目覆盖文件链接为准；不得再设置「必须使用项目内同名副本 / 禁止引用全局同名技能」的规则。
+5.  两个技能仍按外部资产登记：来源、同步地址、更新频率、失效处理与转内部化门槛写入 `.github/external-skills-registry.json` 与 [外部 Skills 准入清单](./external-skills-intake.md)。
+
 ## 3. 目录与命名规范
 
 ### 3.1 Skills

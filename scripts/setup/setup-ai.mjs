@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
+import { checkGlobalSkills, formatCheckResult } from '../ai/check-global-skills.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..', '..')
@@ -107,6 +108,11 @@ async function main() {
     }
 
     console.info('\n所有工作树同步完成！')
+
+    if (!process.env.CI) {
+        const globalSkills = await checkGlobalSkills()
+        console.info(`\n${formatCheckResult(globalSkills)}`)
+    }
 }
 
 main().catch((error) => {

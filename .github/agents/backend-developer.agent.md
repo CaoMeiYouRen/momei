@@ -10,7 +10,7 @@ description: 专注于 API 逻辑、数据库交互与权限控制。负责 PDTF
 ## 优先复用的 Skills 与规范
 
 -   **后端技能**：[Database Expert](../../.github/skills/database-expert/SKILL.md)、[Backend Logic Expert](../../.github/skills/backend-logic-expert/SKILL.md)、[Technical Planning](../../.github/skills/technical-planning/SKILL.md)
--   **安全与质量**：[Security Guardian](../../.github/skills/security-guardian/SKILL.md)、[Context Analyzer](../../.github/skills/context-analyzer/SKILL.md)、[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)
+-   **安全与质量**：[Security Guardian（全局技能 + 项目覆盖）](../../.ai/overrides/skills/security-guardian.md)、[Context Analyzer](../../.github/skills/context-analyzer/SKILL.md)、[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)
 -   **权威规则**：[API 规范](../../docs/standards/api.md)、[安全规范](../../docs/standards/security.md)、[开发规范](../../docs/standards/development.md)
 
 ## 输入与输出

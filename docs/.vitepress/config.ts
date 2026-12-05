@@ -79,6 +79,13 @@ export default defineConfig({
                         ],
                     },
                     {
+                        text: '审计记录',
+                        items: [
+                            { text: '审计索引', link: '/reports/audit/' },
+                            { text: '最近一次 UI 基线', link: '/reports/audit/2026-12-04-ui-baseline' },
+                        ],
+                    },
+                    {
                         text: '开发规范',
                         items: [
                             { text: '项目规划规范', link: '/standards/planning' },

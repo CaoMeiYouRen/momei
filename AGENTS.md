@@ -115,6 +115,8 @@ AI 代理在遇到以下情况时，**必须优先使用搜索工具获取一手
 ### 6.3 主定义、镜像与 Skills 复用治理
 
 -   `.github/agents/` 与 `.github/skills/` 是项目内 agent / skill 的主定义目录，负责维护角色名、职责边界、引用关系与推荐路径。
+-   `security-guardian`、`ui-validator` 等 canonical 技能只在 `CaoMeiYouRen/cmyr-skills-agents` 维护，项目不 vendor 同名技能；项目差异只写入 `.ai/overrides/skills/<name>.md`，引用方以全局技能名 + 覆盖文件链接为准，不得再设置禁止引用全局同名技能的规则。
+-   全局技能目录按平台为 `~/.copilot/skills`、`~/.claude/skills`、`~/.config/opencode/skills`；`pnpm setup:ai` 只做存在性检查与安装提示，缺失时不阻断 CI。外部技能登记与失效策略以 `docs/standards/external-skills-intake.md` 与 `.github/external-skills-registry.json` 为准。
 -   `.claude/agents/` 与 `.claude/skills/` 是 Claude 发现入口的兼容镜像，`.opencode/agents/` 与 `.opencode/skills/` 是 OpenCode 发现入口的兼容镜像，`.agents/skills/` 是通用 Agent 入口的兼容镜像；所有平台镜像必须与 `.github/` 保持同名、同库存、同职责边界（本地以链接形式指向主定义，由 `scripts/setup/setup-ai.mjs` 维护），不得独立发明另一套角色体系。
 -   Agent 文件应优先引用既有 skills 与项目规范文档，只保留角色定位、输入输出、交接点和禁区；PDTFC+ 全流程、Lint/Typecheck/Test 门禁及专项规则应沉淀在 `AGENTS.md`、专项 skills 与规范文档中，不再在多个 agent 文件里重复抄写。
 -   任何 agent / skill 库存变更，都应同步更新 `AGENTS.md`、平台适配入口文档，以及受影响的 `.github/` / `.claude/` / `.opencode/` / `.agents/` 镜像文件，避免角色名、路径和 fallback 约定漂移。
@@ -174,6 +176,25 @@ AI 代理应具备"多分支意识"，根据任务属性在对应的工作树中
 
 完整口径见 [Git 工作流规范 §6–§7](./docs/standards/git.md)。
 
+### 7.7 审计策略 (Audit Cadence & Triggers)
+
+| 项 | 值 |
+| :--- | :--- |
+| tier | `important` |
+| externalExposure | `public-web` |
+| securityCadence | `weekly` |
+| uiCadence | `weekly + release` |
+| lastAudit | `2026-12-04`（最近一次全站 UI 审计；安全告警门禁每日运行） |
+| nextAudit | `2026-12-11` |
+| confirmedBy | `owner` |
+| confirmedAt | `2026-12-05` |
+| evidencePath | `docs/reports/audit/` |
+
+-   **周 / 月调度**：以 OpenChamber 定时任务为准（周审计每周五 21:00、月深审每月 1 日 10:00，Asia/Shanghai）；GitHub Actions 不接入 AI，只承担静态检查。
+-   **发版门禁**：安全沿用 `security:alerts` / `security:audit-deps`；UI 由 `audit:release:check` 检查摘要、周期与 `open` blocker。
+-   **触发与证据**：见 [审计执行规范](./docs/standards/audit.md) 与 `docs/reports/audit/audit-status.json`；`important` 降级必须由项目所有者书面确认并登记降级字段。
+-   **最近一次审计**：见 [审计记录索引](./docs/reports/audit/index.md)，不以对话记录代替证据。
+
 ## 8. 其他要求
 
 1.  **多语言响应**: 在与用户沟通时，应使用用户发送的语言进行回复（默认为中文）。如果可以，请优先使用用户发送的语言进行思考（think）
@@ -182,7 +203,7 @@ AI 代理应具备"多分支意识"，根据任务属性在对应的工作树中
 
 ## 9. 相关文档
 
--   **规划**: [项目路线图](./docs/plan/roadmap.md) | [待办事项](./docs/plan/todo.md)
--   **规范**: [开发规范](./docs/standards/development.md) | [Git 规范](./docs/standards/git.md) | [安全规范](./docs/standards/security.md) | [API 规范](./docs/standards/api.md) | [测试规范](./docs/standards/testing.md) | [AI 协作规范](./docs/standards/ai-collaboration.md) | [文档规范](./docs/standards/documentation.md) | [AI 资产治理规范](./docs/standards/ai-governance.md)
+-   **规划**: [项目路线图](./docs/plan/roadmap.md) | [待办事项](./docs/plan/todo.md) | [审计记录索引](./docs/reports/audit/index.md)
+-   **规范**: [开发规范](./docs/standards/development.md) | [Git 规范](./docs/standards/git.md) | [安全规范](./docs/standards/security.md) | [审计执行规范](./docs/standards/audit.md) | [API 规范](./docs/standards/api.md) | [测试规范](./docs/standards/testing.md) | [AI 协作规范](./docs/standards/ai-collaboration.md) | [文档规范](./docs/standards/documentation.md) | [AI 资产治理规范](./docs/standards/ai-governance.md)
 -   **设计**: [UI 设计](./docs/design/ui.md) | [API 设计](./docs/design/api.md) | [项目规划规范](./docs/standards/planning.md)
 -   **适配与入口**: [Claude 适配说明](./CLAUDE.md) | [AI 协同开发指南](./docs/guide/ai-development.md) | [项目主页入口](./README.md)

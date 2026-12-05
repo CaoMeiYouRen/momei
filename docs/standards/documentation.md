@@ -14,6 +14,7 @@
 -   `docs/guide/`: 用户手册、快速开始、部署指南、开发入门及 AI 协同指南。
 -   `docs/plan/`: 项目路线图 (`roadmap.md`)、长期积压 (`backlog.md`)、待办事项 (`todo.md`) 及规划侧摘要与迁移说明。
 -   `docs/reports/regression/`: 回归记录管理、活动回归窗口与按模块 / 日期归档。
+-   `docs/reports/audit/`: 安全 / UI 审计的精简摘要、状态文件与索引；原始截图与大 JSON 留在 gitignored 的 `artifacts/`。
 -   `docs/standards/`: 各类专项开发规范、安全规范、测试规范及本文档。
 -   `docs/i18n/<locale>/`: 翻译文档的物理存储目录，例如 `docs/i18n/en-US/`、`docs/i18n/zh-TW/`、`docs/i18n/ko-KR/`。
 

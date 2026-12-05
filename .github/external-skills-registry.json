@@ -64,5 +64,27 @@
         "failurePolicy": "若外部 skill 建议与本项目既有依赖审计、冻结安装或 workspace 约束不一致，则以项目脚本与安全规范为准。",
         "internalizationThreshold": "当依赖治理、workspace 约束与发版前校验出现稳定复用需求时，沉淀到内部 devops-specialist 或治理脚本。",
         "adoptedFor": "pnpm workspace、catalog / overrides、冻结安装、依赖管理与 lockfile 治理"
+    },
+    {
+        "id": "security-guardian",
+        "displayName": "security-guardian",
+        "sourceType": "global-canonical-skill",
+        "sourcePath": "%USERPROFILE%/.copilot/skills/security-guardian/SKILL.md",
+        "syncAddress": "%USERPROFILE%/.copilot/skills/security-guardian/",
+        "updateCadence": "每月一次，或上游 cmyr-skills-agents 发布治理变更后复核",
+        "failurePolicy": "缺失时由 setup:ai 提示安装，不阻断 CI；不回退到项目本地同名副本。",
+        "internalizationThreshold": "当项目差异超出 override 承载能力且连续 3 次需要修改核心正文时，评估转内部技能或并入项目规范。",
+        "adoptedFor": "鉴权、权限、输入校验、密钥、依赖与发布前安全告警门禁"
+    },
+    {
+        "id": "ui-validator",
+        "displayName": "ui-validator",
+        "sourceType": "global-canonical-skill",
+        "sourcePath": "%USERPROFILE%/.copilot/skills/ui-validator/SKILL.md",
+        "syncAddress": "%USERPROFILE%/.copilot/skills/ui-validator/",
+        "updateCadence": "每月一次，或上游 cmyr-skills-agents 发布治理变更后复核",
+        "failurePolicy": "缺失时由 setup:ai 提示安装，不阻断 CI；不回退到项目本地同名副本。",
+        "internalizationThreshold": "当项目差异超出 override 承载能力且连续 3 次需要修改核心正文时，评估转内部技能或并入项目规范。",
+        "adoptedFor": "UI 设计审查、响应式 / 主题 / i18n 视觉验证与证据闭环"
     }
 ]

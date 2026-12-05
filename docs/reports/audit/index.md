@@ -1,0 +1,36 @@
+# 审计记录
+
+本目录存放安全审计与 UI 审计的**精简摘要**，用于跨 session 复现最近一次审计、追踪 finding 状态与发版门禁。原始截图、大 JSON 与控制台日志留在 gitignored 的 `artifacts/`，不进入本目录。
+
+-   政策与参数：[AGENTS.md §7.7](../../../AGENTS.md) 与 [审计执行规范](../../standards/audit.md)
+-   机器可读状态：[audit-status.json](./audit-status.json)
+-   发版门禁：`pnpm audit:release:check`
+-   到期检查：`pnpm audit:cadence:check`
+
+## 1. 记录规范
+
+-   文件名：`<YYYY-MM-DD>-<类型>.md`，类型为 `weekly`、`monthly`、`release` 或 `baseline`。
+-   每份摘要必须包含：结论、audit-depth、覆盖矩阵、findings 与状态、证据路径、未覆盖边界、后续动作。
+-   finding 状态只有 `open` / `fixed` / `verified` / `deferred`；`fixed` 只表示代码已改，`verified` 必须有 before/after 证据；blocker 不得 `deferred`。
+-   审计完成后同步更新 `audit-status.json` 与本索引；未同步视为未闭环。
+
+## 2. 审计记录
+
+| 日期 | 类型 | 结论 | 摘要 | 备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-04 | UI baseline | Reject（审计时）→ blocker 已修复，待复验 | [2026-12-04-ui-baseline.md](./2026-12-04-ui-baseline.md) | 2 个 blocker 已由 `4d4988f5`、`7387725d` 修复；复验由下一次周审计补齐 |
+| 2026-12-05 | Security | Pass | 本页 §3 | `pnpm security:audit-deps`：relevant risks 0，review gate Pass |
+
+## 3. 最近一次安全记录
+
+-   日期：2026-12-05
+-   数据源：`pnpm audit`（release policy）
+-   结果：relevant risks 0，review gate Pass；allowlist 0 expired / 0 due soon / 6 scheduled / 0 missing
+-   未覆盖：Dependabot / Code Scanning 的完整告警源由 `pnpm security:alerts` 与每日 workflow 覆盖；本记录不替代该门禁。
+
+## 4. 调度
+
+-   周审计：OpenChamber 定时任务，每周五 21:00（Asia/Shanghai）。
+-   月深审：OpenChamber 定时任务，每月 1 日 10:00（Asia/Shanghai）。
+-   发版前：由 `release:check` / `release:check:full` 调用 `audit:release:check`。
+-   GitHub Actions 只运行静态检查，不调用 AI；定时任务缺席时以本目录的 `lastAudit` 与 `audit:cadence:check` 提示逾期。

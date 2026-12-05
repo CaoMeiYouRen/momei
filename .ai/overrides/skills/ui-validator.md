@@ -1,7 +1,7 @@
 # ui-validator 项目覆盖（momei）
 
-> 本文件覆盖 `ui-validator` 的默认规则；冲突时以本文件为准。技能默认值仍在 [.github/skills/ui-validator/SKILL.md](../../../.github/skills/ui-validator/SKILL.md) 与 `references/`。
-> 权威事实源：`docs/design/ui.md`（设计系统）、`docs/design/ui-review-checklist.md`（U1–U6 放行清单）。
+> 本文件覆盖全局 `ui-validator` 的默认规则；冲突时以本文件为准。技能正文与 references 由全局 canonical 版本（`cmyr-skills-agents/skills/ui-validator`）维护，本文件只写项目差异。
+> 权威事实源：[UI 设计](../../../docs/design/ui.md)（设计系统）、[界面自检清单](../../../docs/design/ui-review-checklist.md)（U1–U6 放行清单）与 [审计执行规范](../../../docs/standards/audit.md)。
 
 ## 1. 审查上下文（本项目固定）
 

@@ -176,6 +176,8 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 | 发版前 | `pnpm regression:pre-release` | `release:check:full`（内含 `i18n:audit:missing`） + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check` | `@full-stack-master` 执行；`@code-auditor` 决定放行；结果摘要继续沉淀到 `docs/reports/regression/current.md` | 任一 required 命令失败即 blocker |
 | 阶段收口前 | `pnpm regression:phase-close` | `test:coverage` + `release:check:full`（内含 `i18n:audit:missing`） + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check:strict` + `review-gate:generate:check` | `@full-stack-master` 执行并补齐 Review Gate；`@code-auditor` 给出 Pass / Reject；`@todo-manager` / `@documentation-specialist` 仅在通过后推进归档 | 任一 required 命令失败即 blocker；若 `docs/reports/regression/current.md` 超过 `700` 行或 `8` 条记录且尚未滚动归档，也直接视为 blocker |
 
+安全 / UI 审计不并入上述三条回归入口：按 [审计执行规范](./audit.md) 由 OpenChamber 定时任务执行，摘要写入 `docs/reports/audit/`；GitHub Actions 只运行静态到期检查与既有回归，不调用 AI。
+
 补充约束：
 
 1. 三条固定入口生成的 artifact 仅作为引用证据，正式结果摘要仍统一沉淀到 `docs/reports/regression/current.md`。

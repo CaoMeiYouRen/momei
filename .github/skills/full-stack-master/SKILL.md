@@ -91,8 +91,8 @@ metadata:
 - [vue-frontend-expert](../vue-frontend-expert/SKILL.md)
 - [nuxt-code-editor](../nuxt-code-editor/SKILL.md)
 - [code-quality-auditor](../code-quality-auditor/SKILL.md)
-- [security-guardian](../security-guardian/SKILL.md)
-- [ui-validator](../ui-validator/SKILL.md)
+- 全局 `security-guardian`（项目覆盖：[security-guardian](../../../.ai/overrides/skills/security-guardian.md)）
+- 全局 `ui-validator`（项目覆盖：[ui-validator](../../../.ai/overrides/skills/ui-validator.md)）
 - [test-engineer](../test-engineer/SKILL.md)
 - [documentation-specialist](../documentation-specialist/SKILL.md)
 - [conventional-committer](../conventional-committer/SKILL.md)

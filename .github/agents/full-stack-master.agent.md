@@ -20,7 +20,7 @@ description: 全局一体化开发与协作工作流技能，覆盖需求评估�
 -   **权威规则**：[AGENTS.md](../../AGENTS.md)、[AI 协作规范](../../docs/standards/ai-collaboration.md)、[项目规划规范](../../docs/standards/planning.md)
 -   **规划技能**：[Requirement Analyst](../../.github/skills/requirement-analyst/SKILL.md)、[Technical Planning](../../.github/skills/technical-planning/SKILL.md)、[Todo Manager](../../.github/skills/todo-manager/SKILL.md)
 -   **实现技能**：[Database Expert](../../.github/skills/database-expert/SKILL.md)、[Backend Logic Expert](../../.github/skills/backend-logic-expert/SKILL.md)、[Vue Frontend Expert](../../.github/skills/vue-frontend-expert/SKILL.md)、[DevOps Specialist](../../.github/skills/devops-specialist/SKILL.md)
--   **质量技能**：[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)、[Test Engineer](../../.github/skills/test-engineer/SKILL.md)、[UI Validator](../../.github/skills/ui-validator/SKILL.md)
+-   **质量技能**：[Code Quality Auditor](../../.github/skills/code-quality-auditor/SKILL.md)、[Test Engineer](../../.github/skills/test-engineer/SKILL.md)、[UI Validator（全局技能 + 项目覆盖）](../../.ai/overrides/skills/ui-validator.md)
 -   **交付技能**：[Documentation Specialist](../../.github/skills/documentation-specialist/SKILL.md)、[Conventional Committer](../../.github/skills/conventional-committer/SKILL.md)
 
 ## 专项智能体矩阵
