@@ -11,10 +11,10 @@
 
 ## 2. 当前基线（2026-12-05）
 
-- `roadmap.md`: `551` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十二阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-92.md`；第九十一阶段已于 2026-12-04 归档，第九十二阶段于 2026-12-04 立项、2026-12-05 归档；当前无进行中阶段）。
+- `roadmap.md`: `623` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十二阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-92.md`；第九十二阶段已于 2026-12-05 归档，第九十三阶段于 2026-12-05 立项、进行中）。
 - `todo-archive.md`: `449` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十一至第九十二阶段共 22 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 15 个 todo 分片；第六十五至第六十八阶段、第六十九阶段、第七十阶段分别迁入 `todo-archive-phases-65-68.md`、`todo-archive-phases-69.md`、`todo-archive-phases-70.md`）。
-- `backlog.md`: `258` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 短期候选 5 条 + 周期性回归验证层 + 跨主线待跟踪项；短期候选新增 caomei-ui `1.4.0 → 1.6.0` 升级，用户指定下阶段首项、不设观察冷却期；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，第九十一阶段立项回填到 #1 / #5 / #10，第九十二阶段立项与归档回填 #1 / #5 / #8 / #10 + UI 审计 suggest 回填 #11，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 statements **90.54%**（`36,889 / 40,743`）/ branches **80.68%**（`22,622 / 28,036`，92.3 收口）、#2 0.31%（37 clones / 537 行，91.2 后 strict Pass）、#10 `no-unsafe-member-access` typed 五目录 0 命中（inventory 余 4 / 2 文件，未纳入断言面）、`no-unsafe-assignment` typed 五目录 0 命中（inventory 余 5 / 2 文件，已接入断言脚本）、`restrict-template-expressions` typed 生产 TS 面 0 命中（含 `lib/` / `types/`，91.2 清零）、`explicit-module-boundary-types` 两目录 0 命中（92.2 清零）、#11 等值待替换 0）。
-- `todo.md`: `36` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前无进行中阶段（第九十二阶段已于 2026-12-05 归档；下一阶段须按规划规范 §4.5 Step 7 完成准入后再立项）。
+- `backlog.md`: `249` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 短期候选 4 条 + 周期性回归验证层 + 跨主线待跟踪项；caomei-ui `1.4.0 → 1.6.0` 升级已上收第九十三阶段 93.1 并迁入 `archive/backlog-resolved-candidates.md`；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，第九十一阶段立项回填到 #1 / #5 / #10，第九十二阶段立项与归档回填 #1 / #5 / #8 / #10 + UI 审计 suggest 回填 #11，第九十三阶段立项回填 #1 / #10 / #11，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 statements **90.54%**（`36,889 / 40,743`）/ branches **80.68%**（`22,622 / 28,036`，92.3 收口）、#2 0.31%（37 clones / 537 行，91.2 后 strict Pass）、#10 `no-unsafe-member-access` typed 五目录 0 命中（inventory 余 4 / 2 文件，未纳入断言面）、`no-unsafe-assignment` typed 五目录 0 命中（inventory 余 5 / 2 文件，已接入断言脚本）、`restrict-template-expressions` typed 生产 TS 面 0 命中（含 `lib/` / `types/`，91.2 清零）、`explicit-module-boundary-types` 两目录 0 命中（92.2 清零，93.2 继续三目录）、#11 等值待替换 0）。
+- `todo.md`: `94` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前为第九十三阶段进行中（2026-12-05 立项，4 大条目 / 10 小条目；93.1 组件库与依赖窗口、93.2 规则债、93.3 UI suggest、93.4 覆盖率）。
 - `docs/reports/regression/current.md`: `112` 行（`docs:check:line-count` 口径），**8 条阶段记录 + 固定说明节**（`entryCount = 8`，已达 `maxEntries = 8` 上限）——第八十七至第九十二阶段收口 6 条 + 2026-12-02 发版前回归 1 条 + 2026-12-05 92.5 UI 审计修复 1 条；更早窗口依次迁入 `archive/2026-11-27-phase86-close.md`、`archive/2026-11-26-phase85-close.md`、`archive/2026-11-26-workflow-precheck.md`、`archive/2026-11-25-phase84-close.md`、`archive/2026-11-24-phase83-close.md`、`archive/2026-11-23-phase82-pre-close.md`、`archive/2026-11-22-caomei-ui-1-4-0.md`、`archive/2026-11-18-to-2026-11-21.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
@@ -54,6 +54,8 @@
 - 主文档只保留摘要、索引与最近窗口，不再复制完整历史正文。
 
 ## 6. 本轮结论与下一步
+
+- 本轮（2026-12-05）完成第九十三阶段立项：用户选择「甲：A+C+B+D」，4 大条目 / 10 小条目写入 `roadmap.md` 与 `todo.md`（93.1 caomei-ui 1.6.0 与依赖窗口 → 93.3 UI suggest → 93.2 规则债 → 93.4 覆盖率）；`backlog.md` 将 caomei-ui 短期候选 #5 迁入 `archive/backlog-resolved-candidates.md`，并回填 #1 / #10 / #11 的上收阶段；四语 roadmap 摘要同步为进行中并抬 `last_sync: 2026-12-05`；候选评估与组合见 `phase-93-candidates.md`。
 
 - 本轮（2026-12-05）完成第九十二阶段归档收口：`roadmap.md` 迁出第九十二阶段正文至 `roadmap-phases-92.md`（主窗口保留摘要表 + 归档结论）；`todo-archive.md` 收录第九十二阶段 v1 归档块（22 个近线归档块）；`todo.md` 置为无进行中阶段；回归窗口把最旧 2026-11-27 第八十六阶段窗口迁入 `reports/regression/archive/2026-11-27-phase86-close.md` 并写入阶段收口记录（8 条）；四语 roadmap 摘要镜像改为归档态并抬 `last_sync: 2026-12-05`；`backlog.md` 回填 #1 / #5 / #8 / #10 的 92.x 完成结果；`docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}` 全绿。
 
