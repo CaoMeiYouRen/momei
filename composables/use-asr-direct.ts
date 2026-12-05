@@ -498,7 +498,6 @@ export function useASRDirect(...args: Parameters<typeof createUseASRDirect>): Us
     return createUseASRDirect(...args)
 }
 
-
 function buildFullUrl(url: string, query: Record<string, string>): string {
     const fullUrl = new URL(url)
 
@@ -539,7 +538,6 @@ export function isCredentialFailure(...args: Parameters<typeof createIsCredentia
     return createIsCredentialFailure(...args)
 }
 
-
 type ShouldRetryCredentialRequestReturn = ReturnType<typeof createShouldRetryCredentialRequest>
 
 function createShouldRetryCredentialRequest(error: unknown) {
@@ -568,7 +566,6 @@ function createShouldRetryCredentialRequest(error: unknown) {
 export function shouldRetryCredentialRequest(...args: Parameters<typeof createShouldRetryCredentialRequest>): ShouldRetryCredentialRequestReturn {
     return createShouldRetryCredentialRequest(...args)
 }
-
 
 function buildVolcengineStartFrame(options: {
     sequence: number

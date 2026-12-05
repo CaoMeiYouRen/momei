@@ -7,13 +7,11 @@ export interface UsePostEditorVoiceOptions {
     /** 是否启用直连模式 (默认 false，优先使用后端桥接) */
     directMode?: boolean
 }
-
 interface LegacyAudioProcessEvent {
     inputBuffer: {
         getChannelData: (channel: number) => Float32Array
     }
 }
-
 interface LegacyScriptProcessorNode {
     connect: (destinationNode: AudioNode) => void
     disconnect: () => void
@@ -800,4 +798,3 @@ function createUsePostEditorVoice(options: UsePostEditorVoiceOptions = {}) {
 export function usePostEditorVoice(...args: Parameters<typeof createUsePostEditorVoice>): UsePostEditorVoiceReturn {
     return createUsePostEditorVoice(...args)
 }
-
