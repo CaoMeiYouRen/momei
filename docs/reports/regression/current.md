@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-05 -->
+## 2026-12-05 第九十二阶段收口（人工回填）
+
+- 执行入口: 干净全量 `pnpm test:coverage` / `pnpm lint` / `pnpm typecheck` / `pnpm build` / `test:perf:budget:strict` / `i18n:audit:duplicates:gate` / `i18n:audit:missing` / `i18n:check-sync`；CI `Test` run `47482954275`（Visual Regression / parity / E2E ×4 全绿）
+- 证据 artifact: CI run `47482954275`；`artifacts/review-gate/2026-12-04-phase92-item1-assessment.md`、`...-item2-hydration.md`、`...-item2-slice1.md`、`...-item4-i18n.md`、`...-item4-runtime.md`；`artifacts/ui-audit/REPORT.md`
+- 结果摘要: **Pass**。全量 **700 文件 / 6,695 例（+1 跳过）EXIT 0**；branches **80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%、lines 90.68%；lint 0 error、typecheck 0、build EXIT 0；`test:perf:budget:strict` Pass（`coreEntryJs` 287.39 / 310KB、`maxAsync` ≤100KB、`maxShared` ≤192KB、`keyCss` 10.91 / 14KB）；i18n gate / missing / sync 通过（重复组 48 / 跨模块 17）；92.5 的 2 blocker + 8 warning 全部关闭
+- 回归窗口: 本条写入前把最旧 2026-11-27 第八十六阶段窗口迁入 `archive/2026-11-27-phase86-close.md`，维持 8 条上限
+- Review Gate: 92.1 R1 Pass；92.2 各切片 Pass；92.3 测试-only 未单独门禁；92.4 R1 Pass；92.5 修复点 Pass、阶段文档 R1 Reject → R2 Pass；归档文档 R1 Reject → R2 Pass
+- 未覆盖边界: `explicit-module-boundary-types` 断言面仍仅 `server/services` + `composables`（全仓 546 / 208 文件）；functions 88.3% 未达（87.97%）；i18n 仍有 48 组 allowlist（17 组跨模块）；`test:visual:parity` 本机未复跑，以 CI 为准；nuxt 4.7 构建内存回归未解决
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-05 -->
+
 <!-- regression-window:start:item-close:ui-audit:2026-12-05 -->
 ## 2026-12-05 92.5 UI 审计修复（人工回填）
 
@@ -18,7 +30,7 @@
 - 结果摘要: **Pass（代码与功能验证）**。2 blocker + 8 warning 全部修复：暗色 hero headline 18.41:1 / eyebrow 8.91:1、浅色强调色文本约 6.17:1、正文 636px（约 72 西文 / 36 中文字符）、热门标签 / 分类空态显示「暂无数据」、390 标题省略、折叠 / 版本选择改 button、编辑器 `100dvh`；首页 light/dark × 390/768/1440 无 hydration mismatch；`pnpm typecheck` 0；`pnpm lint` 0 error（既有 warning 不变）；`pnpm build` EXIT 0；全量 696 文件 / 6,653 例通过（+1 跳过）
 - 视觉回归: 本机 `test:visual` 在未改动页面（agreements / comments / external-links / marketing 等）同样全量失败，判定为环境级字体 / 浏览器基线漂移；按项目口径以 CI 为最终裁决，未重采基线
 - Review Gate: 92.5.1–92.5.4 逐条修复；阶段文档 R1 Reject → R2 Pass
-- 未覆盖边界: `test:visual:parity` 未在本机复跑（同上环境漂移）；CI 需确认暗色 hero / 阅读宽度变更后的视觉基线与 parity allowlist
+- 未覆盖边界: `test:visual:parity` 未在本机复跑（同上环境漂移）；CI run `47482954275` 的 Visual Regression 已确认暗色 hero / 阅读宽度变更后的视觉基线与 parity allowlist 全绿
 
 <!-- regression-window:end:item-close:ui-audit:2026-12-05 -->
 
@@ -97,16 +109,3 @@
 - 未覆盖边界: CWV 绝对值受本机外链可达性与共享主机负载主导，门禁只承诺相对回归拦截，CI weekly 为最终裁决；移动形态为 4G 模拟；INP 未采集；shared chunk 只约束最大一个；3 处死声明删除后若确需底色须另起视觉变更批次
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-27 -->
-## 2026-11-27 第八十六阶段收口（人工回填）
-
-- 执行入口: 分项执行 `pnpm lint` / `lint:css` / `typecheck` / `lint-md` / `test:perf:budget:strict` / 干净全量 `test:coverage`，以及 PR #1112 / #1113 的 Test、Unit、Coverage、E2E、Visual Regression（桌面基线 + parity + 移动）
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-2{6,7}-phase86-*`、`../../../artifacts/coverage/2026-11-26-phase86-item1/`
-- 结果摘要: **Pass**。lint 0 error（10 root + 3 cli 既有 warning）/ typecheck EXIT 0 / lint:css 0 error / lint-md 通过；干净全量 coverage EXIT 0（660 文件 / 6,262 tests + 1 skipped，同源 statements **88.59%**）；`test:perf:budget:strict` Pass（keyCss **10.92 / 62KiB**、coreEntryJs 294.43 / 335、maxAsync 93.18 / 130、prIncrement 13.80 / 20）；移动视觉 28/28、桌面视觉 32/32、parity 绿；E2E 三浏览器通过
-- 回归窗口: 活动窗口按 `regression-window` 统计，2026-11-27 收口记录已写入
-- Review Gate: `Pass`（86.1.1 R1→R2；86.1.2 三分区；86.1.4 R1→R2；86.2.1 R1→R2→R3；86.2.3；86.3.2 R1→R2→R3；86.3.3 R1→R2；86.4.1；86.4.2 R1→R2）
-- 未覆盖边界: 86.1.3 认证页共享骨架按用户决定取消（duplicate 0.30%）；86.2.2 merge queue 转 Dependabot 触发观察；CWV 为 TEST_MODE + Chromium 本机基线；MDI 子集不覆盖文章正文 / 后台注入的任意 `mdi-*`
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
-

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-04
+last_sync: 2026-12-05
 ---
 
 # Momei 프로젝트 로드맵
@@ -108,4 +108,4 @@ last_sync: 2026-12-04
 - **제90단계는 감사 완료 후 아카이브되었습니다(2026-12-03)**: 품질·의존성 윈도·에디터 업그레이드(5대 항목 중 4건 폐쇄, 의존성 윈도는 차단). 커버리지 29차에서 동일 소스 statements를 **89.53%**에서 **90.33%**(+322건, 36,701 / 40,629)로 끌어올리고 11개 모듈을 보충했다. `no-unnecessary-condition`은 typed 프로덕션 영역에서 19개 배치로 **328 → 0**, weekly `governance:check:unnecessary-condition` 단언을 추가하고 #262를 갱신했다. `nuxt` 4.7은 14.3GB 빌드 메모리 회귀로 되돌렸고 PR #1118 / #1136은 미처리. `mavon-editor`를 `CaomeiRichTextEditor`(`md-editor-v3@7`)로 교체하고 CI 에디터 기준 11건과 parity 참조를 갱신했다. lint / typecheck 0 error, 690 파일 / 6,605건 통과, CI `Test` `47053013019` 전부 녹색.
 - **제91단계는 감사 완료 후 아카이브되었습니다(2026-12-04)**: 의존성 적색 해소와 품질 유효성(4/4 항목 폐쇄). glob overrides를 `^14.0.6`으로 올리고 `@lint-md/cli>glob`을 보강해 `glob 14.0.4`를 제거했습니다. #1136은 master 커밋으로 대체하고, 14.3GB 빌드 메모리 회귀 증거와 재개 조건을 붙여 #1118을 닫았습니다. `restrict-template-expressions`는 allowAny/allowNullish를 명시적으로 끄고 nullish/any 63건을 수정해 typed 프로덕션 TS 영역(server/composables/utils/middleware/plugins/lib/types) 0건, weekly 단언을 추가했습니다. 커버리지는 branches **79.96% → 80.31%**(22,453 / 27,956), functions 87.80%, statements 90.34%, 전체 696 파일 / 6,648건(+1 스킵), CI `Test` `47144786258` 전부 녹색. i18n 중복은 64/149/33 → **56/131/25**입니다. 신규 기능 없음, nuxt 4.7 업그레이드 없음, 임계값 완화 없음.
 
-- **제92단계를 입안했습니다(2026-12-04)**: 읽기 성능과 품질 지속(A+B+C+D). 글 상세 페이지 온디맨드 hydration(설계 평가 선행, kill-switch 유지), `explicit-module-boundary-types`의 `server/services` + `composables` 약 223건을 범위 한정 weekly 단언으로 0건화, branches 80.31% → ≥80.6%(또는 functions ≥88.3%), i18n 중복 2차(56/131/25, 동적 key 정적 매핑 우선, ≥8그룹 / 교차 모듈 ≥6그룹). 에디터/차트 제외, 전체 저장소 규칙 제로화 없음, 임계값 완화 없음. 2026-12-04 사용자 지시로 B류 삽입 항목 92.5를 추가: UI 감사의 2 blocker + 8 warning(다크 hero/강조색 대비, 읽기 폭, 빈 상태, 포커스, 키보드 의미, 에디터 `100dvh`, 홈 hydration)을 모두 닫고, 3개 suggest는 backlog #11로 이관. 단계는 5개 대항목 / 14개 소항목.
+- **제92단계는 감사 완료 후 아카이브되었습니다(2026-12-05)**: 읽기 성능과 품질 지속(5개 대항목 / 14개 소항목 폐쇄). 글 상세 페이지 hydration을 먼저 평가한 뒤 `CommentList` / `ArticleShare` / `ArticleSponsor`를 `Lazy` + `hydrate-on-visible`로 전환(라우트 chunk 56,690 → 36,613 B, `coreEntryJs` 287.39KB, +0.08%). `explicit-module-boundary-types`는 `server/services` + `composables`의 약 223건을 0건화(composables 108 → 0, 59개 파일)하고 범위 한정 weekly 단언과 7개 단위 테스트를 추가했으며 #262를 갱신했습니다. branches **80.31% → 80.68%**(22,622 / 28,036), functions 87.97%, statements 90.54%, 전체 700개 파일 / 6,695건(+1 스킵). i18n 중복은 56/131/25 → **48/107/17**(상태 문구 8개와 동적 key 8곳을 정적 매핑으로 전환). 2026-12-04 UI 감사의 2 blocker + 8 warning도 모두 닫았습니다(다크 hero 18.41:1, eyebrow 8.91:1, 강조 텍스트 6.17:1, 본문 폭 636px, 홈 hydration 불일치 없음). CI `Test` `47482954275`는 Visual Regression / E2E ×4 포함 전부 녹색. 임계값 완화 없음.

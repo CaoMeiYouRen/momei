@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-04
+last_sync: 2026-12-05
 ---
 
 # ロードマップ要約
@@ -102,4 +102,4 @@ Momei は、AI 駆動・ネイティブ国際化対応の開発者向けブロ�
 - **第九十段階は監査完了でアーカイブ済みです（2026-12-03）**：品質・依存ウィンドウ・エディタ更新（5 大項目のうち 4 件が閉環、依存ウィンドウはブロック）。カバレッジ第 29 弾で同源 statements を **89.53%** から **90.33%**（+322 件、36,701 / 40,629）へ引き上げ、11 モジュールを補測。`no-unnecessary-condition` は typed 本番面で 19 バッチにより **328 → 0**、weekly `governance:check:unnecessary-condition` 断言を追加し #262 を更新。`nuxt` 4.7 は 14.3GB のビルドメモリ回帰で巻き戻し、PR #1118 / #1136 は未処理。`mavon-editor` を `CaomeiRichTextEditor`（`md-editor-v3@7`）へ置換し、CI 編集器基準 11 件と parity 参考態を更新。lint / typecheck 0 error、690 ファイル / 6,605 例通過、CI `Test` `47053013019` 全緑。
 - **第九十一段階は監査完了でアーカイブ済みです（2026-12-04）**: 依存赤の解消と品質有効性（4/4 項目閉環）。glob overrides を `^14.0.6` へ引き上げ、`@lint-md/cli>glob` を補い、`glob 14.0.4` をゼロ化。#1136 は master のコミットで代替し、14.3GB のビルドメモリ回帰証拠と再開条件を添えて #1118 を閉じました。`restrict-template-expressions` は allowAny/allowNullish を明示的に無効化し、63 件の nullish/any を修正、typed 本番 TS 面（server/composables/utils/middleware/plugins/lib/types）で 0 件、weekly 断言を追加。カバレッジは branches **79.96% → 80.31%**（22,453 / 27,956）、functions 87.80%、statements 90.34%、全量 696 ファイル / 6,648 例（+1 スキップ）、CI `Test` `47144786258` 全緑。i18n 重複は 64/149/33 → **56/131/25**。新機能なし、nuxt 4.7 への更新なし、しきい値の緩和なし。
 
-- **第九十二段階を立案しました（2026-12-04）**: 読書性能と品質の継続（A+B+C+D）。記事詳細ページのオンデマンド hydration（設計評価を先行し kill-switch を保持）、`explicit-module-boundary-types` の `server/services` + `composables` 約 223 件を限定 weekly 断言でゼロ化、branches 80.31% → ≥80.6%（または functions ≥88.3%）、i18n 重複第二弾（56/131/25、動的 key の静的マッピング優先、≥8 組 / クロスモジュール ≥6 組）。エディタ / チャートは対象外、全倉ルールゼロ化なし、しきい値緩和なし。2026-12-04 にユーザー指示で B 類の割り込み項目 92.5 を追加：UI 監査の 2 blocker + 8 warning（ダーク hero / アクセント対比、読書幅、空状態、フォーカス、キーボード意味論、エディタ `100dvh`、ホーム hydration）をすべて閉じ、3 件の suggest は backlog #11 へ。段階は 5 大項目 / 14 小項目。
+- **第九十二段階は監査完了でアーカイブ済みです（2026-12-05）**: 読書性能と品質の継続（5 大項目 / 14 小項目を閉環）。記事詳細ページの hydration を先に評価し、`CommentList` / `ArticleShare` / `ArticleSponsor` を `Lazy` + `hydrate-on-visible` へ移行（ルート chunk 56,690 → 36,613 B、`coreEntryJs` 287.39KB、+0.08%）。`explicit-module-boundary-types` は `server/services` + `composables` の約 223 件をゼロ化（composables 108 → 0、59 ファイル）し、限定 weekly 断言と 7 例の単体テストを追加、#262 を更新。branches **80.31% → 80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%、全量 700 ファイル / 6,695 例（+1 スキップ）。i18n 重複は 56/131/25 → **48/107/17**（8 組の状態文言と 8 処の動的 key を静的マッピング化）。2026-12-04 の UI 監査 2 blocker + 8 warning もすべて閉鎖（ダーク hero 18.41:1、eyebrow 8.91:1、アクセント文字 6.17:1、本文幅 636px、ホーム hydration 不整合なし）。CI `Test` `47482954275` は Visual Regression / E2E ×4 を含め全緑。しきい値緩和なし。

@@ -29,13 +29,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十一至第九十一阶段共 21 个近线归档块（约 `437` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十一至第九十二阶段共 22 个近线归档块（约 `449` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 15 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段、第六十九阶段与第七十阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)、[archive/todo-archive-phases-70.md](./archive/todo-archive-phases-70.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第九十二阶段：阅读性能与质量续航（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第九十二阶段 · 2026-12-04 ~ 2026-12-05
+-   **大条目清单与状态**: 1. 文章详情页按需 hydration（2/2，[x]）；2. 静态规则债第十批 `explicit-module-boundary-types` 首批（3/3，[x]）；3. 测试有效性 branches 80.31% → 80.68%（2/2，[x]）；4. 国际化重复组第二轮（2/2，[x]）；5. UI 审计修复（B 类插队）（5/5，[x]）
+-   **提交清单**: `94690ead` / `59e916fc`（92.1）；`28690e1a` / `45074798`（92.2）；`f0f6e4c6` / `a75d35dd` / `7fcb58d3`（92.3）；`91016b4a` / `186b2531`（92.4）；`4d4988f5` / `7387725d` / `a8b86828` / `026be6b3` / `8b55e95b`（92.5）
+-   **质量门结果**: 干净全量 `test:coverage` **700 文件 / 6,695 例通过（+1 跳过）EXIT 0**；branches **80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%、lines 90.68%；`pnpm lint` 0 error、`pnpm typecheck` 通过、`pnpm build` EXIT 0；`test:perf:budget:strict` Pass（`coreEntryJs` 287.39 / 310KB、`maxAsync` ≤100KB、`maxShared` ≤192KB、`keyCss` 10.91 / 14KB）；`i18n:audit:duplicates:gate`（48 组）/ `i18n:audit:missing` / `i18n:check-sync` 通过；CI `Test` `47482954275` 全绿（Visual Regression / E2E / parity 全 success）
+-   **Review Gate 结论与轮次**: 92.1 R1 Pass；92.2 各切片 Pass；92.3 测试-only 未单独门禁；92.4 R1 Pass；92.5 修复点 Pass、阶段文档 R1 Reject → R2 Pass；归档文档 R1 Reject → R2 Pass
+-   **未覆盖边界**: ① 断言面仍仅 `server/services` + `composables`，全仓 546 / 208 文件；② functions 88.3% 未达（87.97%）；③ i18n 48 组 allowlist（17 组跨模块）；④ `test:visual:parity` 本机未复跑，以 CI 为准；⑤ 92.5 suggest 3 条留 backlog #11；⑥ nuxt 4.7 构建内存回归未解决
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-92.md)
 
 ## 第九十一阶段：依赖清红与质量有效性（已审计归档）
 

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-04
+last_sync: 2026-12-05
 ---
 
 # 墨梅專案路線圖
@@ -122,4 +122,4 @@ last_sync: 2026-12-04
 - **第九十階段已審計歸檔（2026-12-03）**：品質、依賴視窗與編輯器升級（5 大條目中 4 條閉環，依賴視窗阻塞）。覆蓋率第二十九批把同源 statements 由 **89.53%** 提升到 **90.33%**（+322 條，36,701 / 40,629），補測 11 個模組；`no-unnecessary-condition` typed 生產面 19 批由 **328 清零到 0**，新增 weekly `governance:check:unnecessary-condition` 斷言並回寫 #262。`nuxt` 4.7 升級因 14.3GB 構建內存回歸回退，PR #1118 / #1136 仍未處置。`mavon-editor` 已替換為 `CaomeiRichTextEditor`（`md-editor-v3@7`），新增 11 項 CI 編輯器基線並刷新 parity 參考態。lint / typecheck 0 error，690 測試檔 / 6,605 例通過，CI `Test` `47053013019` 全綠。
 - **第九十一階段已審計歸檔（2026-12-04）**：依賴清紅與品質有效性（4/4 條目閉環）。glob overrides 抬到 `^14.0.6` 並補 `@lint-md/cli>glob`，`glob 14.0.4` 清零；#1136 由 master 提交替代，#1118 以 14.3GB 構建內存回歸證據與重開條件關閉。`restrict-template-expressions` 顯式關閉 allowAny/allowNullish，修復 63 處 nullish/any，typed 生產 TS 面（server/composables/utils/middleware/plugins/lib/types）0 命中並新增 weekly 斷言。覆蓋率 branches **79.96% → 80.31%**（22,453 / 27,956）、functions 87.80%、statements 90.34%，全量 696 檔案 / 6,648 例（+1 跳過），CI `Test` `47144786258` 全綠。i18n 重複 64/149/33 → **56/131/25**。不新增功能、不升級 nuxt 4.7、不放寬閾值。
 
-- **第九十二階段已立項（2026-12-04）**：閱讀效能與品質續航（A+B+C+D）。文章詳情頁按需 hydration（先設計評估並保留 kill-switch）、`explicit-module-boundary-types` 在 `server/services` + `composables` 約 223 命中以限定 weekly 斷言清零、branches 80.31% → ≥80.6%（或 functions ≥88.3%）、i18n 重複第二輪（56/131/25，動態 key 靜態映射優先，≥8 組 / 跨模組 ≥6 組）。不做編輯器 / 圖表，不清零全倉規則，不放寬閾值。2026-12-04 依使用者指示新增 B 類插隊 92.5：關閉 UI 審計 2 blocker + 8 warning（暗色 hero / 強調色對比度、閱讀寬度、空態、焦點、鍵盤語義、編輯器 `100dvh`、首頁 hydration），3 個 suggest 轉入 backlog #11；階段現為 5 大條目 / 14 小條目。
+- **第九十二階段已審計歸檔（2026-12-05）**：閱讀效能與品質續航（5 大條目 / 14 小條目閉環）。文章詳情頁 hydration 先行評估，`CommentList` / `ArticleShare` / `ArticleSponsor` 改 `Lazy` + `hydrate-on-visible`（路由 chunk 56,690 → 36,613 B，`coreEntryJs` 287.39KB，+0.08%）。`explicit-module-boundary-types` 在 `server/services` + `composables` 約 223 命中清零（composables 108 → 0，59 檔案），新增限定 weekly 斷言與 7 例單測並回寫 #262。branches **80.31% → 80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%，全量 700 檔案 / 6,695 例（+1 跳過）。i18n 重複 56/131/25 → **48/107/17**（8 組狀態文案與 8 處動態 key 靜態映射）。2026-12-04 UI 審計 2 blocker + 8 warning 全部關閉（暗色 hero 18.41:1、eyebrow 8.91:1、強調色文字 6.17:1、正文 636px、首頁 hydration 無不匹配）。CI `Test` `47482954275` 含 Visual Regression / E2E ×4 全綠。未放寬閾值。
