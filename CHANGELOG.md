@@ -1,5 +1,65 @@
 # momei
 
+# [1.33.0](https://github.com/CaoMeiYouRen/momei/compare/v1.32.0...v1.33.0) (2026-12-05)
+
+
+### ⚡ 性能优化
+
+* **post:** 对文章页评论与分享组件启用按需 hydration ([59e916f](https://github.com/CaoMeiYouRen/momei/commit/59e916f))
+
+
+### ✨ 新功能
+
+* **admin:** 管理端富文本编辑器切换为 CaomeiRichTextEditor（90.5 进行中） ([590e6ac](https://github.com/CaoMeiYouRen/momei/commit/590e6ac))
+* **admin:** 补齐编辑器 toolbar 映射与文章上传前缀 ([bd55279](https://github.com/CaoMeiYouRen/momei/commit/bd55279))
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 恢复焦点环并补齐折叠与版本选择的键盘语义 ([a8b8682](https://github.com/CaoMeiYouRen/momei/commit/a8b8682))
+* **deps:** 升级 vue-i18n 至 11.4.25 修复 GHSA-9qc3-h48f-7h96 ([d808034](https://github.com/CaoMeiYouRen/momei/commit/d808034))
+* **deps:** 扩展 glob 安全地板守卫并保持 rimraf 7.2.3 ([82b589d](https://github.com/CaoMeiYouRen/momei/commit/82b589d))
+* **deps:** 抬升 glob 定向 overrides 修复 GHSA-qxr8-q827-836c ([03507c3](https://github.com/CaoMeiYouRen/momei/commit/03507c3))
+* **governance:** 补齐 restrict-template 选项并清零 strict 命中 ([71890fb](https://github.com/CaoMeiYouRen/momei/commit/71890fb))
+* **home:** 消除首页首屏 hydration mismatch ([026be6b](https://github.com/CaoMeiYouRen/momei/commit/026be6b))
+* **lint:** 修正 useAppFetch 返回类型与 canvas 测试类型 ([259f704](https://github.com/CaoMeiYouRen/momei/commit/259f704))
+* **lint:** 收敛 92.2/92.3 改动后的 lint 警告 ([bb03bd6](https://github.com/CaoMeiYouRen/momei/commit/bb03bd6))
+* **scripts:** 收敛回归窗口判据并拦截 todo-to-issue 误报 ([3ef0ac4](https://github.com/CaoMeiYouRen/momei/commit/3ef0ac4)), closes [#1137](https://github.com/CaoMeiYouRen/momei/issues/1137)
+* **test:** 视觉层仅按 chromium 判断浏览器并限制 with-deps 安装超时 ([788f192](https://github.com/CaoMeiYouRen/momei/commit/788f192))
+* **ui:** 修复管理端暗色 hero 与强调色文本对比度 ([4d4988f](https://github.com/CaoMeiYouRen/momei/commit/4d4988f))
+* **ui:** 收敛阅读宽度并补空态与表格标题省略 ([7387725](https://github.com/CaoMeiYouRen/momei/commit/7387725))
+
+
+### 📦 代码重构
+
+* **api:** 清零 admin 路由 no-unnecessary-condition（第 10 批） ([ea132d3](https://github.com/CaoMeiYouRen/momei/commit/ea132d3))
+* **api:** 清零 posts 路由 no-unnecessary-condition（第 11 批） ([78f3e44](https://github.com/CaoMeiYouRen/momei/commit/78f3e44))
+* **api:** 清零其余路由 no-unnecessary-condition（第 12 批） ([64a3a6a](https://github.com/CaoMeiYouRen/momei/commit/64a3a6a))
+* **composables:** 按运行期契约恢复防御并清零 no-unnecessary-condition ([f21c5b3](https://github.com/CaoMeiYouRen/momei/commit/f21c5b3))
+* **composables:** 清零 explicit-module-boundary-types 切片 3 ([28690e1](https://github.com/CaoMeiYouRen/momei/commit/28690e1))
+* **composables:** 清零分类/主题/上传 no-unnecessary-condition（第 15 批） ([30e4839](https://github.com/CaoMeiYouRen/momei/commit/30e4839))
+* **composables:** 清零文章编辑器 no-unnecessary-condition（第 13 批） ([7be4515](https://github.com/CaoMeiYouRen/momei/commit/7be4515))
+* **composables:** 清零管理/分发 no-unnecessary-condition（第 14 批） ([219c637](https://github.com/CaoMeiYouRen/momei/commit/219c637))
+* **governance:** 清零 restrict-template-expressions 并接入 weekly 断言 ([f271af3](https://github.com/CaoMeiYouRen/momei/commit/f271af3))
+* **i18n:** 收敛 8 组跨模块重复文案 ([03c6e43](https://github.com/CaoMeiYouRen/momei/commit/03c6e43))
+* **i18n:** 收敛状态类重复文案并改为静态映射 ([91016b4](https://github.com/CaoMeiYouRen/momei/commit/91016b4))
+* **plugins:** 清零客户端插件 no-unnecessary-condition（第 18 批） ([2f21aca](https://github.com/CaoMeiYouRen/momei/commit/2f21aca))
+* **server:** 为运行时防御链保留可选访问并注明原因（第 9 批） ([f210257](https://github.com/CaoMeiYouRen/momei/commit/f210257))
+* **server:** 按运行期契约恢复防御分支并清零 no-unnecessary-condition（第 16 批） ([6ab6040](https://github.com/CaoMeiYouRen/momei/commit/6ab6040))
+* **server:** 按运行期契约恢复防御并清零 no-unnecessary-condition ([74711f0](https://github.com/CaoMeiYouRen/momei/commit/74711f0))
+* **server:** 收紧实体可空类型并清零 no-unnecessary-condition（第 1 批） ([5966be4](https://github.com/CaoMeiYouRen/momei/commit/5966be4))
+* **server:** 清零 AI provider 与协议层 no-unnecessary-condition（第 6 批） ([4e3f129](https://github.com/CaoMeiYouRen/momei/commit/4e3f129))
+* **server:** 清零 AI 服务 no-unnecessary-condition（第 2 批） ([be7ffec](https://github.com/CaoMeiYouRen/momei/commit/be7ffec))
+* **server:** 清零协议/外链/迁移治理 no-unnecessary-condition（第 3 批） ([42ee6f8](https://github.com/CaoMeiYouRen/momei/commit/42ee6f8))
+* **server:** 清零安装/发布/设置 no-unnecessary-condition（第 4 批） ([ba27fe8](https://github.com/CaoMeiYouRen/momei/commit/ba27fe8))
+* **server:** 清零数据库适配与中间件 no-unnecessary-condition（第 7 批） ([06a1eb9](https://github.com/CaoMeiYouRen/momei/commit/06a1eb9))
+* **server:** 清零路由与工具层 no-unnecessary-condition（第 5 批） ([5a98a78](https://github.com/CaoMeiYouRen/momei/commit/5a98a78))
+* **server:** 清零邮件/Feed/文章工具 no-unnecessary-condition（第 8 批） ([a774327](https://github.com/CaoMeiYouRen/momei/commit/a774327))
+* **server:** 移除 tts 任务的冗余类型断言 ([d8bfef3](https://github.com/CaoMeiYouRen/momei/commit/d8bfef3))
+* **types:** 补全 server/services 导出函数返回类型 ([a37e1f3](https://github.com/CaoMeiYouRen/momei/commit/a37e1f3))
+* **types:** 补全 server/services/ai 导出函数返回类型 ([dd8d7c1](https://github.com/CaoMeiYouRen/momei/commit/dd8d7c1))
+* **utils:** 清零 shared 工具 no-unnecessary-condition（第 17 批） ([13b6069](https://github.com/CaoMeiYouRen/momei/commit/13b6069))
+
 # [1.32.0](https://github.com/CaoMeiYouRen/momei/compare/v1.31.0...v1.32.0) (2026-12-02)
 
 
