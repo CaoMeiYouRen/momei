@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-12
+last_sync: 2026-12-05
 ---
 
 # AI Collaboration Standards

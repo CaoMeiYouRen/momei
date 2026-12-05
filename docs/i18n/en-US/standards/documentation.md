@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-01
+last_sync: 2026-12-05
 translation_tier: summary-sync
 source_origin: docs/standards/documentation.md
 ---
@@ -25,6 +25,7 @@ All documentation must live under `docs/` and follow these buckets:
 - `docs/guide/`: User manual, Quick Start, deployment, development, and AI collaboration guides.
 - `docs/plan/`: Roadmap, backlog, TODO, and planning-side summaries and migration notes.
 - `docs/reports/regression/`: Regression record management, the active regression window, and module/date archives.
+- `docs/reports/audit/`: Security/UI audit summaries, status file, and index; raw screenshots and large JSON stay in the gitignored `artifacts/`.
 - `docs/standards/`: Development, testing, security, planning, and documentation standards.
 - `docs/i18n/<locale>/`: Physical storage for translated docs (e.g. `docs/i18n/en-US/`).
 
