@@ -1,5 +1,4 @@
 /* eslint-disable max-lines */
-import type { AITask } from '@/server/entities/ai-task'
 import { AIBaseService } from './base'
 import {
     requestTranslation,
@@ -25,6 +24,7 @@ import {
     type ScaffoldOptions,
     type SuggestImagePromptOptions,
 } from './text.shared'
+import type { AITask } from '@/server/entities/ai-task'
 import { getAIProviderWithFallback } from '@/server/utils/ai'
 import type { AIChatResponse, AIProvider } from '@/types/ai'
 import { AI_PROMPTS, formatPrompt } from '@/server/utils/ai/prompt'
