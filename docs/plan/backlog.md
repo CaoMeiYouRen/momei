@@ -203,6 +203,7 @@
 | 2 | 播客与多媒体扩展 | 3 | 2 | 延后 | 已有播客 Feed / 播放等价路径；无关联 issue/PR（2026-11-26 快照） |
 | 3 | AI 视频生成与增强 | 2 | 1 | 延后 | 无关联 issue/PR；触发条件：用户提出文章转视频需求（2026-11-26 快照） |
 | 4 | 国际化语种扩展留档 | 2 | 1 | 延后 | 现行五语覆盖（2026-11-26 快照）；无关联 issue/PR；触发条件：新增语种需求出现 |
+| 5 | caomei-ui 升级至 1.6.0 | 4 | 4 | 下阶段首项 | 2026-12-05 评估：1.4.0 → 1.6.0 无 BREAKING，兼容 Node 26 / Vue 3.5.46 / Nuxt Kit 4.6；命中 DatePicker 宽度、边框对比度与浮层首击；不设观察冷却期，用户指定尽快上收 |
 
 1. **会员 / 付费订阅体系**
     - **背景**: Ghost 的核心差异化在会员付费闭环；墨梅已有订阅者管理、邮件推送与 Better-Auth 用户体系，差距在支付集成与内容付费墙。
@@ -216,6 +217,14 @@
 4. **国际化语种扩展留档（西语 / 葡语 / 法语 / 俄语 / 德语）**
     - **留档范围**: 记录未来可扩展语种候选（es / pt / fr / ru / de），仅用于前置评估，不代表承诺上线。
     - **当前结论**: 短期内不规划新增语种，继续优先保障现有语言链路稳定性、翻译质量与性能基线；若后续上收，需先补齐 locale 注册、路由策略、SEO 元信息、翻译资源拆分与回归预算评估。
+5. **caomei-ui 升级至 `^1.6.0`（2026-12-05 登记，用户指定尽快上收）**
+    - **背景**: 当前锁定 `caomei-ui@1.4.0`，跳过 `1.5.0`；`1.6.0` 于 2026-12-05 发布，两版均无 `BREAKING CHANGE`，exports / `theme.css` / Nuxt 模块语义不变；`engines.node >=22`、`vue ^3.5.22`、`@nuxt/kit ^4`、`md-editor-v3 ^7.1.0` 与本仓现状兼容。`1.5.0` + `1.6.0` 合计新增 31 个组件（本仓均未使用），实际收益集中在必需面边框对比度、Button 文本裁字、非模态浮层首击、DatePicker 宽度档位与可访问名收口。
+    - **最小范围**: `package.json` 升 `^1.6.0` 并更新锁文件；按升级纪律读 `1.5.0` / `1.6.0` 发布说明；复核并处理 `DatePicker` 默认宽度（`pages/admin/ad/campaigns.vue`、`components/admin/settings/notification-delivery-log-list.vue`）与边框对比度视觉差异；复核 `styles/main.scss` 的 `.caomei-tooltip-text { vertical-align: top }`（`DataTable` 行高已由库侧修复，全局规则仍服务非表格标签，默认保留）；定向测试 `DatePicker` / `DataTable` / `MultiSelect` / `AutoComplete` / `Password`；跑包体预算、视觉回归与 parity。
+    - **非目标**: 不接入新组件（`VirtualList` / `Combobox` / `Carousel` 等）；不改为精确锁定；不与功能阶段条目混在同一提交；不做全站字号归一或暗色 tint 重构。
+    - **验收**: `typecheck` / `lint` / `build` / 全量测试通过；`coreEntryJs` / `maxAsync` / `maxShared` / `keyCss` 不越线；`test:visual` / `test:visual:parity` 通过，差异逐条归因并在必要时按 CI 重采；两处 `DatePicker` 宽度变化有明暗截图证据；`docs/design/ui.md` 的 `^1.4.0` 版本陈述与 DataTable workaround 说明同步；回归记录按升级纪律留痕。
+    - **风险与回滚**: `reka-ui 2.11.0 → 2.12.0` 为全局传递升级，首日版本存在未知行为差异；视觉基线可能因边框对比度漂移。回滚为恢复 `1.4.0` 与锁文件，并重采受影响参考态。
+    - **工作量**: 1-2 commits / 0.5-1 天（含 CI 视觉复核）。
+    - **上收约束**: 不设观察冷却期；下一阶段准入后作为首个维护条目写入 `todo.md`。若准入前发布 `1.6.1` 且包含相关修复，按同一条目升到最新补丁版后复测，不另立候选。
 ## 待跟踪与上游反馈登记（跨主线）
 
 > 本区收录不属于任何单一阶段、也无法直接上收的事项：上游组件库缺口、门禁口径边界与既有缺陷的长期观察。已消解或已过期的跟踪项迁入 [短期候选解决归档](./archive/backlog-resolved-candidates.md)。
