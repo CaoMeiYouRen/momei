@@ -153,15 +153,15 @@ describe('CanvasNestEffect', () => {
     })
 
     it('skips initialization when the container is already gone and avoids double init', async () => {
-        let scheduled: (() => void) | null = null
+        const scheduledCallbacks: (() => void)[] = []
         mockRunWhenIdle.mockImplementation((callback: () => void) => {
-            scheduled = callback
+            scheduledCallbacks.push(callback)
         })
 
         wrapper = await mountSuspended(CanvasNestEffect)
         wrapper.unmount()
         wrapper = null
-        scheduled?.()
+        scheduledCallbacks[0]?.()
         await flushPromises()
 
         expect(canvasNestState.instances).toHaveLength(0)
@@ -181,15 +181,15 @@ describe('CanvasNestEffect', () => {
     })
 
     it('does not initialize twice when the idle callback fires repeatedly', async () => {
-        let scheduled: (() => void) | null = null
+        const scheduledCallbacks: (() => void)[] = []
         mockRunWhenIdle.mockImplementation((callback: () => void) => {
-            scheduled = callback
+            scheduledCallbacks.push(callback)
         })
 
         wrapper = await mountSuspended(CanvasNestEffect)
-        scheduled?.()
+        scheduledCallbacks[0]?.()
         await flushPromises()
-        scheduled?.()
+        scheduledCallbacks[0]?.()
         await flushPromises()
 
         expect(canvasNestState.instances).toHaveLength(1)

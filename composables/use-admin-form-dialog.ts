@@ -6,7 +6,7 @@ interface UseAdminFormDialogOptions<TItem, TForm extends object> {
     assignItemToForm: (item: TItem, formData: TForm) => void
 }
 
-interface UseAdminFormDialogReturn<TItem, TForm extends object> {
+interface UseAdminFormDialogReturn<TItem> {
     dialogVisible: Ref<boolean>
     editingItem: Ref<TItem | null>
     errors: Record<string, string>
@@ -16,7 +16,7 @@ interface UseAdminFormDialogReturn<TItem, TForm extends object> {
     closeDialog: () => void
 }
 
-function createUseAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem, TForm> {
+function createUseAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem> {
     const dialogVisible = ref(false)
     const editingItem = ref<TItem | null>(null)
     const errors = reactive<Record<string, string>>({})
@@ -59,7 +59,7 @@ function createUseAdminFormDialog<TItem, TForm extends object>(options: UseAdmin
     }
 }
 
-export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem, TForm> {
+export function useAdminFormDialog<TItem, TForm extends object>(options: UseAdminFormDialogOptions<TItem, TForm>): UseAdminFormDialogReturn<TItem> {
     return createUseAdminFormDialog(options)
 }
 

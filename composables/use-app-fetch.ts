@@ -36,9 +36,7 @@ function resolveQueryRecord(query?: MaybeReactive<AppQueryRecord | undefined>) {
  * A wrapper around useFetch that automatically appends the current language to the query.
  * This ensures that the data fetched matches the current UI locale.
  */
-type AppFetchReturnData<T> = AppFetchResponse<T> extends void ? unknown : AppFetchResponse<T>
-
-type UseAppFetchReturn<T> = AsyncData<AppFetchReturnData<T> | undefined, NuxtError<unknown> | undefined>
+type UseAppFetchReturn<T> = AsyncData<AppFetchResponse<T> | undefined, NuxtError<unknown> | undefined>
 
 function createUseAppFetch<T = ApiResponse<unknown>>(
     url: string | (() => string),
@@ -60,7 +58,7 @@ function createUseAppFetch<T = ApiResponse<unknown>>(
         }),
     }
 
-    return useFetch<AppFetchResponse<T>>(url, mergedOptions as never)
+    return useFetch<AppFetchResponse<T>>(url, mergedOptions as never) as UseAppFetchReturn<T>
 }
 
 export function useAppFetch<T = ApiResponse<unknown>>(
