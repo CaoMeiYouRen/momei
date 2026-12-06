@@ -71,7 +71,7 @@
     cursor: pointer;
     min-width: 2rem;
     text-align: center;
-    transition: all 0.2s;
+    transition: opacity 0.2s, transform 0.2s;
     font-size: 0.7rem;
     padding: 2px 4px;
 
