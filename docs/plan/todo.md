@@ -66,7 +66,7 @@
         - 验收: 首批减少 ≥40 且 `governance:inventory:font-sizes` 基线同步；按现值不批量替换非等值字号；明暗与 390/768/1440 截图回填。
         - 交付物: 样式改动、inventory 前后对比、截图。
         - 依赖: 93.3.1（同批视觉复核）。
-        - 阻塞: `governance:inventory:font-sizes` 复算「可等价替换 0」，剩余 off-scale 取值需先确认字阶扩展方案；见 [字号字阶缺口](./governance/2026-12-06-phase93-type-scale-gap.md)。
+        - 阻塞: `governance:inventory:font-sizes` 复算「可等价替换 0」，剩余 off-scale 取值需先确认字阶扩展方案；见 [字号字阶缺口](../design/governance/2026-12-06-phase93-type-scale-gap.md)。
     - [x] **93.3.3 邮件模板预览底色判定（P2）**
         - 目标: 判定 `components/admin/settings/email-template-settings-panel.vue` 的 `#f8fafc`：若用于模拟邮件客户端则保留并注释原因，否则改语义 token。
         - 验收: 判定结论落盘；暗色下预览对比度可读；改动有截图；不新增硬编码浅色。
