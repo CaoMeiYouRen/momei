@@ -13,7 +13,7 @@ interface ApplyPostOrderingOptions {
 export function applyPostOrdering(
     qb: SelectQueryBuilder<Post>,
     options: ApplyPostOrderingOptions = {},
-) {
+): void {
     const alias = options.alias || 'post'
     const orderBy = options.orderBy || 'publishedAt'
     const order = options.order || 'DESC'

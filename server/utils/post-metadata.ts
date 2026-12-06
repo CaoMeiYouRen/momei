@@ -25,7 +25,7 @@ function isLegacyPostReadModelCarrier(value: unknown): value is LegacyPostReadMo
     return Boolean(value) && typeof value === 'object'
 }
 
-export function applyPostReadModelFromMetadata(post?: unknown) {
+export function applyPostReadModelFromMetadata(post?: unknown): void {
     if (!isLegacyPostReadModelCarrier(post)) {
         return
     }
@@ -59,7 +59,7 @@ export function applyPostReadModelFromMetadata(post?: unknown) {
     }
 }
 
-export function applyPostsReadModelFromMetadata(posts?: unknown[]) {
+export function applyPostsReadModelFromMetadata(posts?: unknown[]): void {
     if (!Array.isArray(posts)) {
         return
     }
@@ -77,7 +77,7 @@ export function resolvePostPublishIntent(post: PostIntentCarrier): PublishIntent
     return {}
 }
 
-export function applyPostMetadataPatch(post: Post, input: PostMetadataInput) {
+export function applyPostMetadataPatch(post: Post, input: PostMetadataInput): void {
     if (input.metadata !== undefined) {
         post.metadata = input.metadata ? cloneJsonValue(input.metadata) : null
         if (post.metadata && !post.metaVersion) {

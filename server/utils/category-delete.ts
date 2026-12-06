@@ -7,7 +7,7 @@ import { ensureFound } from '@/server/utils/response'
  * 安全删除分类，包含关联文章和子分类的检查
  * 供内部和外部 API 复用
  */
-export async function safeDeleteCategory(id: string) {
+export async function safeDeleteCategory(id: string): Promise<Category> {
     const categoryRepo = dataSource.getRepository(Category)
     const postRepo = dataSource.getRepository(Post)
 

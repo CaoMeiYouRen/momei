@@ -320,7 +320,7 @@ export function setLocaleCookie(
         secure?: boolean
         sameSite?: 'strict' | 'lax' | 'none'
     } = {},
-) {
+): void {
     try {
         const cookieOptions = {
             httpOnly: false, // 允许客户端访问，用于前端语言切换

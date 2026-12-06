@@ -25,7 +25,7 @@ if (REDIS_URL) {
     }
 }
 
-export const getRedis = () => redis
+export const getRedis = (): typeof redis => redis
 
 /**
  * 简单的分布式锁实现

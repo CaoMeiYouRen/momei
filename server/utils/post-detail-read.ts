@@ -38,7 +38,7 @@ function applyLookup(queryBuilder: ReturnType<typeof createPostDetailQuery>['que
     }
 }
 
-export async function readPostDetail(event: H3Event, lookup: PostDetailLookup) {
+async function readPostDetailInternal(event: H3Event, lookup: PostDetailLookup) {
     const session = event.context.auth
     const isUserAdmin = session?.user && isAdmin(session.user.role)
     const { postRepo, queryBuilder } = createPostDetailQuery()
@@ -88,4 +88,8 @@ export async function readPostDetail(event: H3Event, lookup: PostDetailLookup) {
         relatedPosts,
         locked: false,
     }))
+}
+
+export function readPostDetail(event: H3Event, lookup: PostDetailLookup): ReturnType<typeof readPostDetailInternal> {
+    return readPostDetailInternal(event, lookup)
 }

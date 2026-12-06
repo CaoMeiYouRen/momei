@@ -166,7 +166,7 @@ export async function loadEmailShellMessages(locale?: string | null): Promise<Em
 export async function resolvePreferredEmailLocale(options: {
     email?: string | null
     language?: string | null
-}) {
+}): Promise<string | undefined> {
     const normalizedLanguage = typeof options.language === 'string'
         ? options.language.trim()
         : ''

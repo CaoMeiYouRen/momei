@@ -85,7 +85,7 @@ export interface VolcengineFullClientRequestPayload {
     }
 }
 
-export function resolveVolcengineAudioConfig(mimeType = '') {
+export function resolveVolcengineAudioConfig(mimeType = ''): { format: string, codec: 'raw' | 'opus' } {
     const normalized = mimeType.toLowerCase()
 
     if (normalized.includes('pcm')) {
@@ -107,7 +107,7 @@ export function resolveVolcengineAudioConfig(mimeType = '') {
     return { format: 'ogg', codec: 'opus' as const }
 }
 
-export function buildVolcengineFullClientRequestFrame(payloadObject: Record<string, any>, sequence = 1) {
+export function buildVolcengineFullClientRequestFrame(payloadObject: Record<string, any>, sequence = 1): Buffer {
     const payloadRaw = Buffer.from(JSON.stringify(payloadObject), 'utf-8')
     const seqBuffer = Buffer.alloc(4)
     seqBuffer.writeInt32BE(sequence, 0)
@@ -122,7 +122,7 @@ export function buildVolcengineFullClientRequestFrame(payloadObject: Record<stri
     })
 }
 
-export function buildVolcengineAudioRequestFrame(audioBuffer: Buffer, sequence: number, isFinal = false) {
+export function buildVolcengineAudioRequestFrame(audioBuffer: Buffer, sequence: number, isFinal = false): Buffer {
     const seqBuffer = Buffer.alloc(4)
     seqBuffer.writeInt32BE(isFinal ? -Math.abs(sequence) : sequence, 0)
 
@@ -205,7 +205,7 @@ export function parseVolcengineServerPacket(data: Buffer): VolcengineServerPacke
     }
 }
 
-export function extractVolcengineTranscript(payload: VolcengineResponseData | null | undefined) {
+export function extractVolcengineTranscript(payload: VolcengineResponseData | null | undefined): string {
     if (!payload) {
         return ''
     }
@@ -240,7 +240,7 @@ export class VolcengineASRProvider implements Partial<AIProvider> {
         }
     }
 
-    get model() {
+    get model(): string {
         return this.config.resourceId || this.config.cluster || DEFAULT_VOLCENGINE_RESOURCE_ID
     }
 

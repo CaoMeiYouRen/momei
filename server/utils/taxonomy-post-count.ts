@@ -29,13 +29,13 @@ function buildTaxonomyPostCountSubquery(
     return qb
 }
 
-export function buildCategoryPostCountSubquery(publishedStatus: string) {
+export function buildCategoryPostCountSubquery(publishedStatus: string): ReturnType<typeof buildTaxonomyPostCountSubquery> {
     return buildTaxonomyPostCountSubquery(publishedStatus, 'postCategory', (qb) =>
         qb.innerJoin(Category, 'postCategory', 'postCategory.id = p.categoryId'),
     )
 }
 
-export function buildTagPostCountSubquery(publishedStatus: string) {
+export function buildTagPostCountSubquery(publishedStatus: string): ReturnType<typeof buildTaxonomyPostCountSubquery> {
     return buildTaxonomyPostCountSubquery(publishedStatus, 'pt', (qb) =>
         qb.innerJoin('p.tags', 'pt'),
     )

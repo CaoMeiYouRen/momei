@@ -49,7 +49,7 @@ export function injectEmailDeps(deps: {
     createMailer?: MailerFactory
     limiter?: LimiterStorage
     logger?: EmailLogger
-} = {}) {
+} = {}): void {
     if (deps.createMailer) {
         mailerFactory = deps.createMailer
         cachedTransporter = null
@@ -63,7 +63,7 @@ export function injectEmailDeps(deps: {
     }
 }
 
-export function resetEmailDeps() {
+export function resetEmailDeps(): void {
     mailerFactory = createDefaultMailer
     limiter = limiterStorage
     emailLogger = logger
@@ -162,7 +162,7 @@ async function ensureWithinLimit(options: EmailOptions) {
     }
 }
 
-export async function sendEmail(options: EmailOptions) {
+export async function sendEmail(options: EmailOptions): Promise<unknown> {
     try {
         await ensureWithinLimit(options)
 

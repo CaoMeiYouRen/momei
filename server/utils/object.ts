@@ -8,7 +8,7 @@ export function assignDefined<T extends object, S extends object>(
     target: T,
     source: S,
     keys: (keyof S & keyof T)[],
-) {
+): void {
     const targetRecord = target as Record<keyof S & keyof T, unknown>
 
     for (const key of keys) {

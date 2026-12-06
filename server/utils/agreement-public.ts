@@ -33,7 +33,7 @@ function createDefaultAgreementPayload(
     }
 }
 
-export function createAgreementPublicHandler(options: AgreementPublicHandlerOptions) {
+function buildAgreementPublicHandler(options: AgreementPublicHandlerOptions) {
     return defineEventHandler(async (event) => {
         try {
             const query = getQuery(event)
@@ -57,4 +57,8 @@ export function createAgreementPublicHandler(options: AgreementPublicHandlerOpti
             })
         }
     })
+}
+
+export function createAgreementPublicHandler(options: AgreementPublicHandlerOptions): ReturnType<typeof buildAgreementPublicHandler> {
+    return buildAgreementPublicHandler(options)
 }

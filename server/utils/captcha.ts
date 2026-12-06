@@ -2,7 +2,7 @@
  * 验证验证码
  * 支持多种提供者：cloudflare-turnstile, google-recaptcha, hcaptcha, captchafox
  */
-export async function verifyCaptcha(token?: string, remoteip?: string) {
+export async function verifyCaptcha(token?: string, remoteip?: string): Promise<boolean> {
     const config = useRuntimeConfig()
     /* 运行期回退：`authCaptchaSecretKey` 不再在 nuxt.config 里按构建期环境变量初始化
      * （否则生产容器里设置的 AUTH_CAPTCHA_SECRET_KEY 永远不会生效），见 nuxt.config 的注释。 */

@@ -2,7 +2,7 @@
  * 检测是否为无服务器环境 (Vercel, Netlify, AWS Lambda, Cloudflare Workers 等)
  * @returns boolean
  */
-export const isServerlessEnvironment = () => {
+export const isServerlessEnvironment = (): boolean => {
     // Vercel
     if (process.env.VERCEL || process.env.VERCEL_ENV) {
         return true

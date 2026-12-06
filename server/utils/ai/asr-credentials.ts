@@ -16,7 +16,7 @@ export const DEFAULT_ASR_CREDENTIAL_TTL_SECONDS = 600
 export const MIN_ASR_CREDENTIAL_TTL_SECONDS = VOLCENGINE_MIN_TOKEN_DURATION_SECONDS
 export const MAX_ASR_CREDENTIAL_TTL_SECONDS = 3600
 
-export function resolveASRCredentialTtlMilliseconds(value: string | number | null | undefined) {
+export function resolveASRCredentialTtlMilliseconds(value: string | number | null | undefined): number {
     return normalizeDurationSeconds(value, DEFAULT_ASR_CREDENTIAL_TTL_SECONDS, {
         min: MIN_ASR_CREDENTIAL_TTL_SECONDS,
         max: MAX_ASR_CREDENTIAL_TTL_SECONDS,

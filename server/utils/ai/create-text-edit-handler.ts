@@ -19,7 +19,7 @@ export type TextEditRunner = (body: TextEditRequest, userId: string) => Promise<
  * 四个端点只在具体 `TextService` 方法上不同，其余请求校验与响应壳层保持一致；
  * 统一在此实现，避免校验口径与响应结构在四个文件间漂移。
  */
-export function createTextEditHandler(run: TextEditRunner) {
+function buildTextEditHandler(run: TextEditRunner) {
     return defineEventHandler(async (event) => {
         const session = await requireAdminOrAuthor(event)
 
@@ -30,4 +30,8 @@ export function createTextEditHandler(run: TextEditRunner) {
             data: await run(body, session.user.id),
         }
     })
+}
+
+export function createTextEditHandler(run: TextEditRunner): ReturnType<typeof buildTextEditHandler> {
+    return buildTextEditHandler(run)
 }

@@ -61,7 +61,7 @@ export function getDemoModeRestriction(path: string, method: string): DemoModeRe
         : null
 }
 
-export function assertDemoModeRequestAllowed(path: string, method: string) {
+export function assertDemoModeRequestAllowed(path: string, method: string): void {
     const restriction = getDemoModeRestriction(path, method)
 
     if (restriction) {

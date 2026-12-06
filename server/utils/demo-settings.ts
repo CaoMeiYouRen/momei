@@ -11,6 +11,16 @@ import { SettingKey, type SettingAuditItem, type SettingItem, type SettingSource
 import { type DonationLink, type SocialLink } from '@/utils/shared/commercial'
 import { AdminNotificationEvent, NotificationDeliveryChannel, NotificationDeliveryStatus, NotificationType } from '@/utils/shared/notification'
 
+interface DemoSettingPreviewValue {
+    value: string
+    source: string
+    isLocked: boolean
+    envKey: string
+    defaultUsed: boolean
+    lockReason: null
+    requiresRestart: boolean
+}
+
 const demoSettingValues: Partial<Record<string, string>> = {
     [SettingKey.SITE_NAME]: '墨梅 Demo',
     [SettingKey.SITE_TITLE]: '墨梅 Demo 博客',
@@ -231,7 +241,7 @@ export function getDemoSettingsPreview(): SettingItem[] {
         })
 }
 
-export function getDemoCommercialSettingsPreview() {
+export function getDemoCommercialSettingsPreview(): { enabled: boolean, socialLinks: SocialLink[], donationLinks: DonationLink[], demoPreview: boolean } {
     const socialLinks: SocialLink[] = [
         {
             platform: 'github',
@@ -256,7 +266,7 @@ export function getDemoCommercialSettingsPreview() {
     }
 }
 
-export function getDemoAdminNotificationSettingsPreview() {
+export function getDemoAdminNotificationSettingsPreview(): { items: { event: AdminNotificationEvent, isEmailEnabled: boolean, isBrowserEnabled: boolean }[], webPush: { subject: DemoSettingPreviewValue, publicKey: DemoSettingPreviewValue, privateKeyConfigured: boolean, isConfigured: boolean }, demoPreview: boolean } {
     return {
         items: Object.values(AdminNotificationEvent).map((event, index) => ({
             event,
@@ -352,7 +362,7 @@ const demoAuditLogSeed: SettingAuditItem[] = [
     },
 ]
 
-export function getDemoSettingAuditLogsPreview(page: number, limit: number) {
+export function getDemoSettingAuditLogsPreview(page: number, limit: number): { items: SettingAuditItem[], total: number, page: number, limit: number, totalPages: number, demoPreview: boolean } {
     const startIndex = (page - 1) * limit
     const items = demoAuditLogSeed.slice(startIndex, startIndex + limit)
 
@@ -425,7 +435,7 @@ const demoNotificationDeliveryLogSeed: NotificationDeliveryLogItem[] = [
     },
 ]
 
-export function getDemoNotificationDeliveryLogsPreview(page: number, limit: number) {
+export function getDemoNotificationDeliveryLogsPreview(page: number, limit: number): { items: NotificationDeliveryLogItem[], total: number, page: number, limit: number, totalPages: number, demoPreview: boolean } {
     const startIndex = (page - 1) * limit
     const items = demoNotificationDeliveryLogSeed.slice(startIndex, startIndex + limit)
 

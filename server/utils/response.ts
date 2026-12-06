@@ -96,7 +96,7 @@ export function ensureFound<T>(entity: T | null | undefined, name: string): T {
  * @param page 当前页码
  * @param limit 每页数量
  */
-export function paginate<T>(items: T[], total: number, page: number, limit: number) {
+export function paginate<T>(items: T[], total: number, page: number, limit: number): { items: T[], total: number, page: number, limit: number, totalPages: number } {
     return {
         items,
         total,

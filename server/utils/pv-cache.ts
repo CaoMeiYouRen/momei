@@ -17,15 +17,15 @@ export interface PVHourlyBucketUpdate {
 
 const PV_BUCKET_KEY_SEPARATOR = '|'
 
-export function resolvePVBucketHourUtc(viewedAt?: string | Date) {
+export function resolvePVBucketHourUtc(viewedAt?: string | Date): string {
     return dayjs(viewedAt || new Date()).utc().startOf('hour').toISOString()
 }
 
-export function buildPVHourlyBucketKey(postId: string, bucketHourUtc: string) {
+export function buildPVHourlyBucketKey(postId: string, bucketHourUtc: string): string {
     return `${bucketHourUtc}${PV_BUCKET_KEY_SEPARATOR}${postId}`
 }
 
-export function parsePVHourlyBucketKey(bucketKey: string) {
+export function parsePVHourlyBucketKey(bucketKey: string): { bucketHourUtc: string, postId: string } | null {
     const separatorIndex = bucketKey.lastIndexOf(PV_BUCKET_KEY_SEPARATOR)
     if (separatorIndex <= 0 || separatorIndex >= bucketKey.length - 1) {
         return null
