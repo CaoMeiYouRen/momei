@@ -453,6 +453,12 @@ onMounted(() => {
         gap: $spacing-sm;
         margin-bottom: $spacing-md;
 
+        // caomei-ui 1.5.0 起 `DatePicker` 触发器默认宽度收敛为内容档位（日期 12rem），
+        // 筛选网格内需与同列 `Select` 对齐，故恢复随网格列全宽。
+        :deep(.caomei-date-picker) {
+            --caomei-date-picker-max-width: 100%;
+        }
+
         @media (width <= 960px) {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }

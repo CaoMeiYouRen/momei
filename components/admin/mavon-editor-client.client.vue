@@ -8,6 +8,7 @@
         <CaomeiRichTextEditor
             v-model="model"
             class="admin-markdown-editor__instance"
+            :kernel="editorKernel"
             :placeholder="placeholder"
             :disabled="disabled"
             :readonly="readonly"
@@ -21,6 +22,8 @@
 
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
+import { config, MdEditor } from 'md-editor-v3'
+import 'md-editor-v3/lib/style.css'
 import { useUpload, UploadType } from '@/composables/use-upload'
 
 /**
@@ -30,6 +33,10 @@ import { useUpload, UploadType } from '@/composables/use-upload'
  * 组件名与 `v-model` 契约保持不变；回滚需恢复本文件、`utils/web/admin-markdown-editor.ts`（含测试）
  * 与 `mavon-editor` 依赖，或整体 revert 本批提交。
  * `@img-add` 旧契约不再触发（上传由 `uploader` 直接回填 Markdown），`@save` 仍由 Ctrl/Cmd+S 触发。
+ *
+ * caomei-ui 1.6.0 起编辑器内核改为可选 peer 注入：浏览器构建必须显式传入 `kernel`
+ * （`MdEditor` + `config`）并引入 `md-editor-v3/lib/style.css`，否则运行期说明符无法解析，
+ * 组件会落到「内核不可用」占位。
  */
 const props = withDefaults(defineProps<{
     language?: string
@@ -65,6 +72,9 @@ const props = withDefaults(defineProps<{
 
 const model = defineModel<string>({ default: '' })
 const attrs = useAttrs()
+
+/** caomei-ui 1.6.0 起的可选 peer 内核注入（浏览器构建必需）。 */
+const editorKernel = { MdEditor, config }
 const { uploadFile } = useUpload({ type: UploadType.IMAGE, postId: () => props.postId })
 
 const TOOLBAR_ALIASES: Record<string, string> = {
