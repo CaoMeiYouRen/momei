@@ -226,7 +226,7 @@ export function appendPostCopyrightNotice(
     content: string | null | undefined,
     options: PostCopyrightNoticeOptions,
     format: NoticeFormat = 'text',
-) {
+): string {
     const notice = buildPostCopyrightNotice(options)
     const trimmedContent = content?.trim() || ''
     let suffix = notice.text

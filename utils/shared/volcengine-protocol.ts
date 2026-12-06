@@ -69,7 +69,7 @@ export function buildVolcengineHeader(options: {
     messageTypeFlags: number
     serialization: number
     compression: number
-}) {
+}): Uint8Array {
     const header = new Uint8Array(4)
     header[0] = (VOLCENGINE_PROTOCOL_VERSION << 4) | VOLCENGINE_HEADER_SIZE_UNITS
     header[1] = (options.messageType << 4) | options.messageTypeFlags
@@ -110,7 +110,7 @@ export function buildVolcengineBinaryFrame(options: {
     compression: number
     prefixChunks?: Uint8Array[]
     payload: Uint8Array
-}) {
+}): Uint8Array {
     const header = buildVolcengineHeader({
         messageType: options.messageType,
         messageTypeFlags: options.messageTypeFlags,
@@ -133,7 +133,7 @@ export function buildVolcengineEventClientRequestFrame(options: {
     compression?: number
     messageType?: number
     messageTypeFlags?: number
-}) {
+}): Uint8Array {
     const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload))
     const sessionBuffer = textEncoder.encode(options.sessionId)
 
@@ -157,7 +157,7 @@ export function buildVolcengineConnectionClientRequestFrame(options: {
     compression?: number
     messageType?: number
     messageTypeFlags?: number
-}) {
+}): Uint8Array {
     const payloadBuffer = textEncoder.encode(JSON.stringify(options.payload))
 
     return buildVolcengineBinaryFrame({

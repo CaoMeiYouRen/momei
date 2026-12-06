@@ -107,7 +107,7 @@ function normalizeWechatSyncToken(value: unknown) {
     return normalizedValue || null
 }
 
-export function resolveWechatSyncAccountKey(account: Pick<WechatSyncRawAccount, 'id' | 'type' | 'title'>) {
+export function resolveWechatSyncAccountKey(account: Pick<WechatSyncRawAccount, 'id' | 'type' | 'title'>): string {
     return normalizeWechatSyncToken(account.id)
         || normalizeWechatSyncToken(account.type)
         || account.title?.trim()
@@ -142,7 +142,7 @@ export function normalizeWechatSyncAccount(account: WechatSyncRawAccount, checke
 export function normalizeWechatSyncAccounts(
     accounts: readonly WechatSyncRawAccount[],
     previousAccounts: readonly WechatSyncAccount[] = [],
-) {
+): WechatSyncAccount[] {
     const checkedTypes = new Set(
         previousAccounts
             .filter((account) => account.checked)
@@ -174,7 +174,7 @@ function findMatchingWechatSyncAccount(
 export function mapWechatSyncTaskAccountsForCompletion(
     taskAccounts: readonly WechatSyncTaskAccount[],
     selectedAccounts: readonly WechatSyncAccount[],
-) {
+): WechatSyncCompletionAccount[] {
     return taskAccounts.map<WechatSyncCompletionAccount>((taskAccount) => {
         const matchedAccount = findMatchingWechatSyncAccount(taskAccount, selectedAccounts)
 
@@ -196,7 +196,7 @@ export function mapWechatSyncTaskAccountsForCompletion(
 export function buildWechatSyncFailureResults(
     selectedAccounts: readonly WechatSyncAccount[],
     errorMessage: string,
-) {
+): WechatSyncCompletionAccount[] {
     const normalizedErrorMessage = errorMessage.trim() || 'WechatSync task failed to start'
 
     return selectedAccounts.map<WechatSyncCompletionAccount>((account) => ({

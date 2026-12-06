@@ -1,14 +1,14 @@
 import { normalizeOptionalString } from './coerce'
 
-export function isAbsoluteHttpUrl(value: string) {
+export function isAbsoluteHttpUrl(value: string): boolean {
     return /^https?:\/\//iu.test(value)
 }
 
-export function stripTrailingSlash(value: string) {
+export function stripTrailingSlash(value: string): string {
     return value.replace(/\/+$/, '')
 }
 
-export function ensureTrailingSlash(value: string) {
+export function ensureTrailingSlash(value: string): string {
     return value.endsWith('/') ? value : `${value}/`
 }
 
@@ -21,12 +21,12 @@ export function normalizeBaseUrl(value: unknown): string | null {
     return ensureTrailingSlash(normalized)
 }
 
-export function buildAbsoluteUrl(baseUrl: string, path = '/') {
+export function buildAbsoluteUrl(baseUrl: string, path = '/'): string {
     const normalizedPath = path.startsWith('/') ? path.slice(1) : path
     return new URL(normalizedPath, ensureTrailingSlash(baseUrl)).toString()
 }
 
-export function joinBaseUrlAndPath(baseUrl: string, path: string) {
+export function joinBaseUrlAndPath(baseUrl: string, path: string): string {
     if (isAbsoluteHttpUrl(baseUrl)) {
         return buildAbsoluteUrl(baseUrl, path)
     }

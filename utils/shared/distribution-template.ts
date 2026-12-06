@@ -527,7 +527,7 @@ export function buildWechatSyncPostFromMaterialBundle(
         renderMode: DistributionTagRenderMode
         contentProfile?: WechatSyncContentProfile
     },
-) {
+): WechatSyncDispatchPost & { markdown: string } {
     const tagLine = renderDistributionTags(materialBundle.canonical.tags, options.renderMode)
     const contentProfile = options.contentProfile || 'default'
     const usesWeiboCompatibility = contentProfile === 'weibo'

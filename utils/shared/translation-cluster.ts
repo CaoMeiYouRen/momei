@@ -13,14 +13,14 @@ export const resolveTranslationClusterId = (
     translationId?: string | null,
     slug?: string | null,
     fallbackId?: string | null,
-) => normalizeClusterValue(translationId)
+): string | null => normalizeClusterValue(translationId)
     || normalizeClusterValue(slug)
     || normalizeClusterValue(fallbackId)
 
 export const getTranslationClusterCandidates = (
     item?: TranslationClusterLike | null,
     options?: { includeId?: boolean },
-) => {
+): string[] => {
     if (!item) {
         return []
     }
@@ -41,7 +41,7 @@ export const hasSharedTranslationCluster = (
         includeSourceId?: boolean
         includeTargetId?: boolean
     },
-) => {
+): boolean => {
     const sourceCandidates = getTranslationClusterCandidates(source, { includeId: options?.includeSourceId })
     const targetCandidates = new Set(getTranslationClusterCandidates(target, { includeId: options?.includeTargetId }))
 

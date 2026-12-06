@@ -4,7 +4,7 @@
  * 该模块独立于 Markdown 渲染器，避免编辑器仅调用格式化功能时
  * 仍把 markdown-it、KaTeX、highlight.js 等重依赖打进同一个异步块。
  */
-export async function formatMarkdown(content: string) {
+export async function formatMarkdown(content: string): Promise<string> {
     if (!content) {
         return ''
     }

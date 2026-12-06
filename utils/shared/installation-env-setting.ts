@@ -12,7 +12,7 @@ export function resolveInstallationEnvLockMessage(
     t: (key: string, params?: Record<string, string>) => string,
     fieldKey: string,
     envSetting?: InstallationEnvSetting | null,
-) {
+): string {
     if (!envSetting?.isLocked) {
         return ''
     }

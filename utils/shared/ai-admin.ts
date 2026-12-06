@@ -18,7 +18,7 @@ export function getAITaskTypeIcon(type: AIAdminTaskType): Component {
     return AI_TASK_TYPE_ICONS[type] ?? DEFAULT_AI_TASK_ICON
 }
 
-export function getAITaskStatusSeverity(status: AITaskStatus) {
+export function getAITaskStatusSeverity(status: AITaskStatus): 'success' | 'info' | 'danger' | 'secondary' {
     switch (status) {
         case 'completed':
             return 'success'
@@ -31,7 +31,7 @@ export function getAITaskStatusSeverity(status: AITaskStatus) {
     }
 }
 
-export function getAIChargeStatusSeverity(status: AIChargeStatus | null) {
+export function getAIChargeStatusSeverity(status: AIChargeStatus | null): 'success' | 'warning' | 'secondary' | 'contrast' {
     switch (status) {
         case 'actual':
             return 'success'
@@ -44,7 +44,7 @@ export function getAIChargeStatusSeverity(status: AIChargeStatus | null) {
     }
 }
 
-export function formatAIAdminJson(data: AIAdminTaskDataValue) {
+export function formatAIAdminJson(data: AIAdminTaskDataValue): string {
     if (!data) {
         return ''
     }

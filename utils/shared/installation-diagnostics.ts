@@ -56,7 +56,7 @@ export interface InstallationDiagnosticsInput {
     }
 }
 
-export function isInstallationRuntimeServerless(runtime: InstallationRuntime) {
+export function isInstallationRuntimeServerless(runtime: InstallationRuntime): boolean {
     return ['vercel', 'netlify', 'cloudflare', 'aws-lambda', 'zeabur'].includes(runtime)
 }
 

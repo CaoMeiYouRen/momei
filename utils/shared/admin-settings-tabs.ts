@@ -21,10 +21,12 @@ export function resolveAdminSettingsTab(tab: unknown): AdminSettingsTab {
     return ADMIN_SETTINGS_TABS.includes(value as AdminSettingsTab) ? value as AdminSettingsTab : 'general'
 }
 
+type AdminSettingsQueryValue = string | number | null
+
 export function buildAdminSettingsTabLocation(
-    route: { path?: string, query?: Record<string, unknown> },
+    route: { path?: string, query?: Record<string, AdminSettingsQueryValue | AdminSettingsQueryValue[]> },
     tab: AdminSettingsTab,
-) {
+): { path?: string, query: Record<string, AdminSettingsQueryValue | AdminSettingsQueryValue[]> } {
     return {
         path: route.path,
         query: {

@@ -45,7 +45,7 @@ export async function initializeSentryClient(
     nuxtApp: SentryNuxtApp,
     config: SentryPublicConfig,
     router: Router,
-) {
+): Promise<void> {
     const pendingErrors: PendingSentryError[] = []
     let captureError: ((error: unknown, context?: SentryErrorContext) => void) | null = null
 

@@ -4,7 +4,7 @@
  * @param size 分辨率
  * @param defaultImage 默认头像类型 (mp, identicon, monsterid, wavatar, retro, robohash, blank)
  */
-export function getGravatarUrl(identifier: string, size = 120, defaultImage = 'mp') {
+export function getGravatarUrl(identifier: string, size = 120, defaultImage = 'mp'): string {
     const baseUrl = 'https://0.gravatar.com/avatar/'
     // 如果 identifier 是邮箱，通常需要先哈希。但由于 hashing 是异步的，
     // 这里建议传入已经哈希好的字符串，或者在外部处理。
