@@ -24,7 +24,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 2/2 | 已闭环 | 635beeba + 本批 | Pass（视觉待 CI） | 2-4 → 2 |
-| 93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录 | 2/3 | 进行中 | 本批提交 | 待审计 | 6-8 → — |
+| 93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录 | 3/3 | 已闭环 | 本批提交 | 已审计 | 6-8 → 3 |
 | 93.3 UI 审计 suggest 收口（backlog #11） | 2/3 | 已阻塞 | 本批提交 | 待审计 | 3-5 → — |
 | 93.4 测试有效性：functions 87.97% → ≥88.3% | 0/2 | 未开始 | 待提交 | 待审计 | 4-5 → — |
 
@@ -39,7 +39,7 @@
         - 验收: 每条 Dependabot / Code Scanning 告警有修复、allowlist 理由或关闭结论；`pnpm security:alerts` / `security:audit-deps` 重跑并留痕；PR #1142 状态与结论明确。
         - 交付物: 依赖窗口结论、PR 状态、安全检查日志。
         - 依赖: 93.1.1（同批依赖面）。
-- [ ] **93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录（P1）**
+- [x] **93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录（P1）**
     - [x] **93.2.1 `utils/shared` 切片清零（P1）**
         - 目标: 复算并清零 `utils/shared` 约 84 命中；优先补导出函数 / 公共方法签名。
         - 验收: 该目录单规则 0 命中 / 0 显式豁免；`typecheck` / 定向测试通过；无 `any` / `ts-ignore`。
@@ -50,7 +50,7 @@
         - 验收: 该目录单规则 0 命中 / 0 显式豁免；`typecheck` / 定向测试通过。
         - 交付物: 切片提交与复算记录。
         - 依赖: 93.2.1。
-    - [ ] **93.2.3 `server/services/ai` 切片清零与断言扩面（P1）**
+    - [x] **93.2.3 `server/services/ai` 切片清零与断言扩面（P1）**
         - 目标: 清零 `server/services/ai` 约 73 命中；把 `governance:check:explicit-module-boundary-types` 目标扩到新增三目录并补负向验证；回写 #262。
         - 验收: 三目录合计 0 命中；断言脚本负向 1 → EXIT 1 → 还原 EXIT 0；全仓剩余命中登记为未覆盖边界。
         - 交付物: 断言脚本与单测、#262 回写、收口记录。

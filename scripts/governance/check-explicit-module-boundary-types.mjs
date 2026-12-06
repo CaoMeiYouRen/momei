@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * `@typescript-eslint/explicit-module-boundary-types` 两目录断言。
+ * `@typescript-eslint/explicit-module-boundary-types` 四目录断言。
  *
  * 背景：该规则在主配置中保持 `[0]`（静态规则债批次推进中的显式决定），
  * 因此 `pnpm lint` 不会暴露新命中；若只靠文档写「0 命中」，结论无法被复算。
- * 本脚本以 ESLint Node API 临时把规则提到 `error`，只对 `server/services` 与
- * `composables` 求值，任一命中或对规则的显式 `eslint-disable` 豁免即非零退出。
+ * 本脚本以 ESLint Node API 临时把规则提到 `error`，只对 `server/services`、
+ * `server/utils`、`utils/shared` 与 `composables` 求值，任一命中或对规则的显式
+ * `eslint-disable` 豁免即非零退出。
  *
- * 边界：只覆盖 92.2 首批两目录（约 223 / 546 命中）；`.vue`、`packages/*` 与其余
- * `server/` / `lib/` / `types/` 目录不在本脚本断言面内，属未覆盖面而非已覆盖。
+ * 边界：覆盖 92.2 首批两目录与本批新增 `server/utils`、`utils/shared`；`.vue`、
+ * `packages/*` 与其余 `server/` / `lib/` / `types/` 目录不在断言面内，属未覆盖面而非已覆盖。
  */
 
 import process from 'node:process'
@@ -16,7 +17,7 @@ import { ESLint } from 'eslint'
 import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 
 export const RULE_ID = '@typescript-eslint/explicit-module-boundary-types'
-export const DEFAULT_TARGETS = ['server/services', 'composables']
+export const DEFAULT_TARGETS = ['server/services', 'server/utils', 'utils/shared', 'composables']
 const TEST_FILE_PATTERN = /\.(test|spec)\.[cm]?[jt]sx?$/
 
 /** 退出码决策：命中或显式豁免且 mode=error 才失败；warn 模式始终 0。 */

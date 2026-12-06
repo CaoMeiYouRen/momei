@@ -79,7 +79,7 @@ describe('check-explicit-module-boundary-types', () => {
         expect(() => parseArgs(['--mode=panic'])).toThrow(/Unsupported mode/)
     })
 
-    it('断言面固定为 server/services 与 composables', () => {
-        expect(DEFAULT_TARGETS).toEqual(['server/services', 'composables'])
+    it('断言面固定为 server/services、server/utils、utils/shared 与 composables', () => {
+        expect(DEFAULT_TARGETS).toEqual(['server/services', 'server/utils', 'utils/shared', 'composables'])
     })
 })
