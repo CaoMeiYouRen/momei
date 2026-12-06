@@ -34,7 +34,7 @@ function flushPromises() {
 }
 
 async function mountComposable() {
-    let composable: Record<string, any> | null = null
+    let composable: any = null
     const { useNotifications } = await import('@/composables/use-notifications')
     const TestComponent = defineComponent({
         setup() {

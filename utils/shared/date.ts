@@ -124,7 +124,7 @@ export const addSecondsToDate = (date: string | Date | number, seconds: number):
 
 export const addMillisecondsToDate = (date: string | Date | number, milliseconds: number): Date => dayjs(date).add(milliseconds, 'millisecond').toDate()
 
-export const getUtcDateParts = (date: string | Date | number | null | undefined): { year: string; month: string; day: string } | null => {
+export const getUtcDateParts = (date: string | Date | number | null | undefined): { year: string, month: string, day: string } | null => {
     if (!date) {
         return null
     }

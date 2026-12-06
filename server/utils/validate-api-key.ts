@@ -48,6 +48,4 @@ const validateApiKeyRequestInternal = async (event: H3Event) => {
     return { user, apiKey: matchedKey }
 }
 
-export const validateApiKeyRequest = (event: H3Event): ReturnType<typeof validateApiKeyRequestInternal> => {
-    return validateApiKeyRequestInternal(event)
-}
+export const validateApiKeyRequest = (event: H3Event): ReturnType<typeof validateApiKeyRequestInternal> => validateApiKeyRequestInternal(event)

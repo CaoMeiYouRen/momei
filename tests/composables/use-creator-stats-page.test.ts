@@ -15,7 +15,7 @@ async function flushPromises() {
 }
 
 async function mountComposable() {
-    let composable: ReturnType<typeof import('@/composables/use-creator-stats-page')['useCreatorStatsPage']> | null = null
+    let composable: any = null
     const { useCreatorStatsPage } = await import('@/composables/use-creator-stats-page')
 
     const TestComponent = defineComponent({

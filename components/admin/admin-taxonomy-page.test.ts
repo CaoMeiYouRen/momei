@@ -433,7 +433,7 @@ describe('AdminTaxonomyPage 交互与保存/删除路径', () => {
     })
 
     it('openDraftDialog 使用草稿语言并加载父级选项', async () => {
-        fetchMock.mockImplementation(() => Promise.resolve({ data: { items: [{ id: 'p1', name: 'Parent' }] } }))
+        fetchMock.mockImplementation(() => Promise.resolve({ data: { items: [{ id: 'p1', name: 'Parent' }] } }) as any)
         const wrapper = await mountPage()
         const vm = vmOf(wrapper)
 
@@ -482,12 +482,12 @@ describe('AdminTaxonomyPage 交互与保存/删除路径', () => {
 
         vm.multiForm['zh-CN'] = { id: null, name: 'Tech', slug: 'tech', description: '', parentId: null, language: 'zh-CN', translationId: null }
         vm.syncToAllLanguages = false
-        fetchMock.mockImplementation((url: string, options: any) => {
+        fetchMock.mockImplementation(((url: string, options: any) => {
             if (options?.method === 'POST') {
                 return Promise.resolve({ data: { translationId: 'tech-group' } })
             }
             return Promise.resolve({ data: {} })
-        })
+        }) as any)
 
         await vm.saveItemMulti()
         await flushPromises()

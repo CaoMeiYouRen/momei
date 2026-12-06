@@ -21,7 +21,7 @@ async function flushPromises() {
 }
 
 async function mountComposable() {
-    let composable: Record<string, any> | null = null
+    let composable: any = null
     const { useInstallationWizard } = await import('@/composables/use-installation-wizard')
 
     const TestComponent = defineComponent({
