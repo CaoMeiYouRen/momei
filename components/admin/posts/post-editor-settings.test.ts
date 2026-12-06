@@ -22,17 +22,22 @@ vi.mock('vue-i18n', async (importOriginal) => {
     }
 })
 
+const { confirmMock, exportPostMock } = vi.hoisted(() => ({
+    confirmMock: vi.fn(),
+    exportPostMock: vi.fn(),
+}))
+
 vi.mock('caomei-ui', async (importOriginal) => {
     const actual = await importOriginal<typeof import('caomei-ui')>()
 
     return {
         ...actual,
-        useConfirm: () => ({ confirm: vi.fn() }),
+        useConfirm: () => ({ confirm: confirmMock }),
     }
 })
 
 vi.mock('@/composables/use-post-export', () => ({
-    usePostExport: () => ({ exporting: { value: false }, exportPost: vi.fn() }),
+    usePostExport: () => ({ exporting: { value: false }, exportPost: exportPostMock }),
 }))
 
 const CaomeiTagsInputStub = defineComponent({
@@ -128,6 +133,12 @@ const mountSettings = (post: PostEditorData) => mountSuspended(PostEditorSetting
 })
 
 describe('post-editor-settings 迁移契约', () => {
+    beforeEach(() => {
+        confirmMock.mockReset()
+        confirmMock.mockResolvedValue(false)
+        exportPostMock.mockReset()
+    })
+
     it('标签字段使用 TagsInput 并支持追加自由文本（新建标签）', async () => {
         const post = createPost({ tags: ['vue'] })
         const wrapper = await mountSettings(post)
@@ -149,5 +160,53 @@ describe('post-editor-settings 迁移契约', () => {
 
         await autoComplete.trigger('click')
         expect(post.translationId).toBeNull()
+    })
+
+    it('标签、翻译簇与可见性回调按契约归一', async () => {
+        const post = createPost({ tags: [], translationId: 'g1' })
+        const wrapper = await mountSettings(post)
+        const vm = wrapper.vm as unknown as Record<string, any>
+
+        vm.onTagModelUpdate(undefined)
+        expect(post.tags).toEqual([])
+        vm.onTagModelUpdate(['a', 'b'])
+        expect(post.tags).toEqual(['a', 'b'])
+
+        vm.onTranslationIdChange('   ')
+        expect(post.translationId).toBeNull()
+        vm.onTranslationIdChange(' group ')
+        expect(post.translationId).toBe('group')
+        vm.onTranslationIdChange(['group', 'x'])
+        expect(post.translationId).toBeNull()
+
+        vm.onVisibilityChange('private')
+        expect(post.visibility).toBe('private')
+        vm.onVisibilityChange(3)
+        expect(post.visibility).toBe('private')
+    })
+
+    it('导出仅在已有 id 时触发，清空标签需先确认', async () => {
+        const draft = createPost({ tags: ['vue'], id: '' })
+        const wrapper = await mountSettings(draft)
+        const vm = wrapper.vm as unknown as Record<string, any>
+
+        vm.handleExport()
+        expect(exportPostMock).not.toHaveBeenCalled()
+
+        draft.id = 'post-1'
+        vm.handleExport()
+        expect(exportPostMock).toHaveBeenCalledWith('post-1', { slug: draft.slug })
+
+        confirmMock.mockResolvedValueOnce(true)
+        vm.confirmClearTags()
+        await Promise.resolve()
+        await Promise.resolve()
+        expect(confirmMock).toHaveBeenCalled()
+        expect(draft.tags).toEqual([])
+
+        draft.tags = []
+        confirmMock.mockClear()
+        vm.confirmClearTags()
+        expect(confirmMock).not.toHaveBeenCalled()
     })
 })
