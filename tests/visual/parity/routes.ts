@@ -199,8 +199,10 @@ export const MIGRATED_ROUTES: ParityRoute[] = [
          * 打开弹窗再截图——表单承载本批的在册族迁移面。
          * 不声明 `readyResponse`：弹窗内表单的 `/api/categories` 与 `/api/tags` 请求只在**点击之后**发出，
          * 而就绪等待发生在激活之前（注册即等满超时后被吞），语义与成本都不成立；
-         * 就绪由 `activate.expect`（`[role="dialog"]`）与激活后的稳定等待承担。 */
-        activate: { role: 'button', name: '创建推送', expect: '[role="dialog"]' },
+         * 就绪由 `activate.expect`（`.admin-marketing__dialog`）与激活后的稳定等待承担。
+         * 只匹配营销弹窗本身：编辑器内核注入后，md-editor 的裁剪弹窗也会以 role="dialog" 常驻，
+         * 宽泛的 `[role="dialog"]` 会命中 2 个元素并触发 strict mode。 */
+        activate: { role: 'button', name: '创建推送', expect: '.admin-marketing__dialog' },
     },
     {
         /* 安装向导整路由迁移（Stepper / Accordion 族首次生产迁移）；参考态保持迁移前 HEAD 采集。
