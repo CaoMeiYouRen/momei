@@ -73,6 +73,7 @@
 -   **`DatePicker` 默认宽度（1.5.0 起）**：触发器默认宽度收敛为内容档位（日期 `12rem` / 含时间 `15rem` / 区间 `18rem`）。需要与表单字段或筛选网格对齐时，用 `:deep(.caomei-date-picker) { --caomei-date-picker-max-width: 100% }` 恢复随容器宽度；当前广告活动弹窗与通知投递日志筛选已按此处理。
 -   **`CaomeiRichTextEditor` 内核注入（1.6.0 起）**：`md-editor-v3` 改为可选 peer 的显式注入，浏览器构建必须传 `:kernel="{ MdEditor, config }"` 并引入 `md-editor-v3/lib/style.css`，否则会落到「内核不可用」占位；适配层见 `components/admin/mavon-editor-client.client.vue`。
 -   **控件边框对比度（1.6.0 起）**：`AutoComplete` / `MultiSelect` / `DatePicker` / `Transfer` 等必需面由装饰边框 `--caomei-color-border` 切到 `--caomei-color-control-border`（3:1）；本项目继续不桥接 control-border，保持上游默认的高对比边框。
+-   **邮件模板预览画布**：`email-template-settings-panel.vue` 的预览区固定使用 `#f8fafc` 浅色底，语义为「邮件客户端画布」——邮件 HTML 自带浅色配色，浅底用于区分预览边界并保持与真实收件端一致的对比度；暗色管理端下也保留，不随主题切换，禁止改为随主题变化的 token。
 
 -   **Buttons (`CaomeiButton`)**:
     -   `variant="primary"`：墨色实底 + 白字，用于每屏唯一主操作。

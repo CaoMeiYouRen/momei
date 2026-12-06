@@ -482,6 +482,10 @@ async function loadPreview() {
         overflow: auto;
         padding: 0.5rem;
         border-radius: 0.75rem;
+
+        /* 邮件模板预览按邮件客户端默认浅色画布呈现：邮件 HTML 自带配色，浅色底用于区分
+         * 预览边界并保持与真实收件端一致的对比度；暗色后台下也保留，避免透明邮件正文与
+         * 深色面板混色。属语义化「邮件画布」，不随管理端主题切换。 */
         background: #f8fafc;
     }
 
