@@ -484,7 +484,7 @@ const handleDatabaseNext = () => {
             padding: 1.25rem;
             border: 1px solid var(--caomei-color-border);
             background-color: var(--m-surface-0);
-            transition: all 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 
             &:hover {
                 border-color: var(--caomei-color-primary);
