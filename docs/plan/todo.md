@@ -23,18 +23,18 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 1/2 | 进行中 | 本批提交 | 待审计 | 2-4 → — |
+| 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 2/2 | 已闭环 | 635beeba + 本批 | Pass（视觉待 CI） | 2-4 → 2 |
 | 93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录 | 0/3 | 未开始 | 待提交 | 待审计 | 6-8 → — |
 | 93.3 UI 审计 suggest 收口（backlog #11） | 0/3 | 未开始 | 待提交 | 待审计 | 3-5 → — |
 | 93.4 测试有效性：functions 87.97% → ≥88.3% | 0/2 | 未开始 | 待提交 | 待审计 | 4-5 → — |
 
-- [ ] **93.1 caomei-ui 1.6.0 升级与依赖窗口清理（P1）**
+- [x] **93.1 caomei-ui 1.6.0 升级与依赖窗口清理（P1）**
     - [x] **93.1.1 caomei-ui `1.4.0 → ^1.6.0` 升级与视觉复核（P1）**
         - 目标: 按升级纪律读 `1.5.0` / `1.6.0` 发布说明；升级 `package.json` 与锁文件；处理 `DatePicker` 默认宽度（`pages/admin/ad/campaigns.vue`、`components/admin/settings/notification-delivery-log-list.vue`）、边框对比度与 `reka-ui 2.11 → 2.12`；复核 `styles/main.scss` 的 `.caomei-tooltip-text` 规则；同步 `docs/design/ui.md` 版本陈述。
         - 验收: `typecheck` / `lint` / `build` / 全量测试通过；`coreEntryJs` / `maxAsync` / `maxShared` / `keyCss` 不越线；`test:visual` / `test:visual:parity` 通过或差异逐条归因并在必要时经 CI 重采；两处 `DatePicker` 宽度变化有明暗截图；文档版本陈述同步。
         - 交付物: 依赖与锁文件、视觉 / 包体证据、`docs/design/ui.md` 更新。
         - 依赖: 当前 `1.4.0` 基线；`visual-reference-refresh.yml`。
-    - [ ] **93.1.2 依赖窗口与安全告警处置（P1）**
+    - [x] **93.1.2 依赖窗口与安全告警处置（P1）**
         - 目标: 复核 issue #1139 是否已由 `d8080342` 的 vue-i18n 修复消除；评估 PR #1142（glob 15）与父链（commitizen / rimraf）兼容性并给出处置；登记 terser（medium）/ node-forge（low）结论。
         - 验收: 每条 Dependabot / Code Scanning 告警有修复、allowlist 理由或关闭结论；`pnpm security:alerts` / `security:audit-deps` 重跑并留痕；PR #1142 状态与结论明确。
         - 交付物: 依赖窗口结论、PR 状态、安全检查日志。

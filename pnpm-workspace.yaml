@@ -91,8 +91,12 @@ overrides:
   html-minifier: "npm:html-minifier-terser@^7.2.0"
   handlebars: "^4.7.10"
   # node-forge 1.4.1 / 1.4.2 已发布，GHSA-86w9-cpqp-85rv 等 high 告警随之下线，
-  # 原先登记的临时例外已从 dependency-risk-allowlist.json 移除；此处下限抬到 1.4.2 防止回退。
-  node-forge: "^1.4.2"
+  # 原先登记的临时例外已从 dependency-risk-allowlist.json 移除；GHSA-w73w-hhm4-q25p（low）
+  # 的补丁在 1.4.4，此处下限继续抬到 1.4.4 防止回退。
+  node-forge: "^1.4.4"
+  # GHSA-6jpm-p5cq-9q44（medium）：terser < 5.51.3 的 sourcemap sourcesContent 泄漏；
+  # 仅构建期（html-minifier-terser / @rollup/plugin-terser）触达，按补丁位抬到 5.51.3。
+  terser: "^5.51.3"
   js-yaml: "^5.5.0"
   # gray-matter v4 在模块加载期读取 js-yaml 的 CJS 默认导出（safeLoad 桩函数），
   # js-yaml 5 仅提供具名导出会导致 `undefined.bind` 崩溃；此处限定其继续使用 v4。
