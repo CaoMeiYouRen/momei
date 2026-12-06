@@ -371,7 +371,7 @@ const mourningModeRef = computed({
         justify-content: center;
         color: var(--caomei-color-text-muted);
         border-bottom: 2px solid transparent;
-        transition: all 0.2s;
+        transition: color 0.2s, border-bottom-color 0.2s, background-color 0.2s;
 
         &[data-state='active'] {
             color: var(--caomei-color-primary);

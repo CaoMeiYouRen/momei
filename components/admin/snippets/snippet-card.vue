@@ -132,7 +132,7 @@ const sourceIcon = computed<Component>(() => {
   background: var(--m-surface-0);
   border: 1px solid var(--caomei-color-border);
   padding: 1rem;
-  transition: all 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   position: relative;
 
   &:hover {

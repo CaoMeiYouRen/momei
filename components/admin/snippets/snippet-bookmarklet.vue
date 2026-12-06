@@ -94,7 +94,7 @@ const copyBookmarklet = async () => {
                 font-weight: 600;
                 font-size: var(--m-font-size-sm);
                 box-shadow: 0 4px 12px var(--m-primary-200);
-                transition: all 0.2s;
+                transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
                 cursor: move;
 
                 &:hover {
