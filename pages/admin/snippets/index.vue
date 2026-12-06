@@ -342,7 +342,7 @@ definePageMeta({
 .snippet-list-move,
 .snippet-list-enter-active,
 .snippet-list-leave-active {
-    transition: all 0.5s ease;
+    transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
 .snippet-list-enter-from,

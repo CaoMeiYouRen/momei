@@ -244,7 +244,7 @@ watch(() => props.modelValue, (val) => {
     border: 1px solid var(--caomei-color-border);
     border-radius: 12px;
     overflow: hidden;
-    transition: all 0.2s ease-in-out;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, border-color 0.2s ease-in-out, background-color 0.2s ease-in-out;
     background-color: var(--m-surface-0);
 }
 

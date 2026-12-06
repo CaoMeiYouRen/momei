@@ -364,7 +364,7 @@ const confirmClearTags = () => {
     display: flex;
     flex-direction: column;
     z-index: 100;
-    transition: all 0.3s ease;
+    transition: right 0.3s ease;
     box-shadow: -2px 0 8px rgb(0 0 0 / 0.05);
 
     &--visible {

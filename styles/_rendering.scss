@@ -67,7 +67,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.2s;
+        transition: background-color 0.2s, border-color 0.2s;
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z'/%3E%3C/svg%3E");
         mask-repeat: no-repeat;
         mask-position: center;
@@ -253,7 +253,7 @@
         color: var(--caomei-color-text-muted);
         font-weight: 500;
         font-size: 0.9em;
-        transition: all 0.2s;
+        transition: color 0.2s, border-bottom-color 0.2s;
         border-bottom: 2px solid transparent;
 
         &.active {

@@ -34,6 +34,7 @@ const { openFeedbackEntry, shouldShowFeedbackEntry } = useFeedbackEntry()
         box-shadow: 0 18px 36px rgb(15 23 42 / 0.12);
         backdrop-filter: blur(12px);
         border-width: 1px;
+        min-width: 2.75rem;
         min-height: 2.75rem;
     }
 }

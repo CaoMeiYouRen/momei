@@ -297,7 +297,7 @@ useHead(() => ({
         width: 2rem;
         height: 2rem;
         border-radius: 0.5rem;
-        transition: all 0.2s;
+        transition: transform 0.2s, background-color 0.2s, color 0.2s;
         flex-shrink: 0;
 
         &:hover {

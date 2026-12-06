@@ -261,7 +261,7 @@ function getPlatformName(key: string) {
         background-color: var(--m-surface-0);
         border: 1px solid var(--m-surface-200);
         border-radius: $border-radius-md;
-        transition: all 0.3s ease;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
 
         .dark & {
             background-color: var(--m-surface-900);

@@ -62,14 +62,18 @@
 
 ## 3. 组件库与规范 (Component Library)
 
-使用 **caomei-ui** 作为唯一基础组件库（`^1.4.0`，迁移期结束后按常规依赖随 Dependabot 更新），配合 **SCSS** 进行布局和微调；PrimeVue 已于 2026-11-09 卸载。
+使用 **caomei-ui** 作为唯一基础组件库（`^1.6.0`，迁移期结束后按常规依赖随 Dependabot 更新），配合 **SCSS** 进行布局和微调；PrimeVue 已于 2026-11-09 卸载。
 
 ### 3.1 核心组件配置
 
 组件一律来自 `caomei-ui`；样式定制只走两条通道：**语义 token（`--caomei-*` / `--m-*`）** 或 **未分层覆盖**。caomei-ui 的组件样式未分层，写在 `@layer momei-base` 里的同名声明会被压制——需要改几何或品牌色时，改用上游文档化钩子（如 `--caomei-dialog-width`、`--caomei-badge-*`）或把规则移出 `@layer`。
 
 -   **`CaomeiButton` 的 scoped 定制（1.4.0 起）**：组件根为 fragment（`CaomeiPassthrough`），父组件的 scoped 属性不会落到 `<button>`。**禁止**用父级 scoped class 选择器定制按钮自身（如 `.submit-btn { … }`），否则规则静默失效；统一写 `:deep(.submit-btn)`。父级作用于后代的规则（`.parent :deep(.caomei-button)`）不受影响。
--   **`CaomeiTooltipText` 行盒**：1.4.0 起表头 / 逐格 / 标签文本经该包装渲染，默认 `inline-block` 基线对齐会抬高行盒；`styles/main.scss` 已统一 `vertical-align: top`，保留溢出提示能力并维持 1.3.0 行高，新增覆盖时勿撤销。
+-   **`CaomeiTooltipText` 行盒（1.6.0 起）**：上游已把表头 / 表格单元格文本盒的 `vertical-align: top` 收回组件内（`.caomei-data-table__th` / `__td` 后代选择器），项目侧的全局 `.caomei-tooltip-text { vertical-align: top }` 抵消写法已于第九十三阶段移除；表格外文本恢复上游默认基线对齐，新增覆盖时不要再加全局规则。
+-   **`DatePicker` 默认宽度（1.5.0 起）**：触发器默认宽度收敛为内容档位（日期 `12rem` / 含时间 `15rem` / 区间 `18rem`）。需要与表单字段或筛选网格对齐时，用 `:deep(.caomei-date-picker) { --caomei-date-picker-max-width: 100% }` 恢复随容器宽度；当前广告活动弹窗与通知投递日志筛选已按此处理。
+-   **`CaomeiRichTextEditor` 内核注入（1.6.0 起）**：`md-editor-v3` 改为可选 peer 的显式注入，浏览器构建必须传 `:kernel="{ MdEditor, config }"` 并引入 `md-editor-v3/lib/style.css`，否则会落到「内核不可用」占位；适配层见 `components/admin/mavon-editor-client.client.vue`。
+-   **控件边框对比度（1.6.0 起）**：`AutoComplete` / `MultiSelect` / `DatePicker` / `Transfer` 等必需面由装饰边框 `--caomei-color-border` 切到 `--caomei-color-control-border`（3:1）；本项目继续不桥接 control-border，保持上游默认的高对比边框。
+-   **邮件模板预览画布**：`email-template-settings-panel.vue` 的预览区固定使用 `#f8fafc` 浅色底，语义为「邮件客户端画布」——邮件 HTML 自带浅色配色，浅底用于区分预览边界并保持与真实收件端一致的对比度；暗色管理端下也保留，不随主题切换，禁止改为随主题变化的 token。
 
 -   **Buttons (`CaomeiButton`)**:
     -   `variant="primary"`：墨色实底 + 白字，用于每屏唯一主操作。

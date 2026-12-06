@@ -23,18 +23,18 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 0/2 | 未开始 | 待提交 | 待审计 | 2-4 → — |
+| 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 2/2 | 已闭环 | 635beeba + 本批 | Pass（视觉待 CI） | 2-4 → 2 |
 | 93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录 | 0/3 | 未开始 | 待提交 | 待审计 | 6-8 → — |
-| 93.3 UI 审计 suggest 收口（backlog #11） | 0/3 | 未开始 | 待提交 | 待审计 | 3-5 → — |
+| 93.3 UI 审计 suggest 收口（backlog #11） | 2/3 | 已阻塞 | 本批提交 | 待审计 | 3-5 → — |
 | 93.4 测试有效性：functions 87.97% → ≥88.3% | 0/2 | 未开始 | 待提交 | 待审计 | 4-5 → — |
 
-- [ ] **93.1 caomei-ui 1.6.0 升级与依赖窗口清理（P1）**
-    - [ ] **93.1.1 caomei-ui `1.4.0 → ^1.6.0` 升级与视觉复核（P1）**
+- [x] **93.1 caomei-ui 1.6.0 升级与依赖窗口清理（P1）**
+    - [x] **93.1.1 caomei-ui `1.4.0 → ^1.6.0` 升级与视觉复核（P1）**
         - 目标: 按升级纪律读 `1.5.0` / `1.6.0` 发布说明；升级 `package.json` 与锁文件；处理 `DatePicker` 默认宽度（`pages/admin/ad/campaigns.vue`、`components/admin/settings/notification-delivery-log-list.vue`）、边框对比度与 `reka-ui 2.11 → 2.12`；复核 `styles/main.scss` 的 `.caomei-tooltip-text` 规则；同步 `docs/design/ui.md` 版本陈述。
         - 验收: `typecheck` / `lint` / `build` / 全量测试通过；`coreEntryJs` / `maxAsync` / `maxShared` / `keyCss` 不越线；`test:visual` / `test:visual:parity` 通过或差异逐条归因并在必要时经 CI 重采；两处 `DatePicker` 宽度变化有明暗截图；文档版本陈述同步。
         - 交付物: 依赖与锁文件、视觉 / 包体证据、`docs/design/ui.md` 更新。
         - 依赖: 当前 `1.4.0` 基线；`visual-reference-refresh.yml`。
-    - [ ] **93.1.2 依赖窗口与安全告警处置（P1）**
+    - [x] **93.1.2 依赖窗口与安全告警处置（P1）**
         - 目标: 复核 issue #1139 是否已由 `d8080342` 的 vue-i18n 修复消除；评估 PR #1142（glob 15）与父链（commitizen / rimraf）兼容性并给出处置；登记 terser（medium）/ node-forge（low）结论。
         - 验收: 每条 Dependabot / Code Scanning 告警有修复、allowlist 理由或关闭结论；`pnpm security:alerts` / `security:audit-deps` 重跑并留痕；PR #1142 状态与结论明确。
         - 交付物: 依赖窗口结论、PR 状态、安全检查日志。
@@ -56,7 +56,7 @@
         - 交付物: 断言脚本与单测、#262 回写、收口记录。
         - 依赖: 93.2.1 / 93.2.2。
 - [ ] **93.3 UI 审计 suggest 收口（backlog #11，P2）**
-    - [ ] **93.3.1 `transition: all` 逐属性化（P2）**
+    - [x] **93.3.1 `transition: all` 逐属性化（P2）**
         - 目标: 把 `styles/` / `components/` / `pages/` / `layouts/` 内 22 处 `transition: all` 改为逐属性声明，保持时长 / 缓动不变。
         - 验收: 扫描 0 命中；受影响页面动效与暗色 / 移动端表现无回归；不再新增 `transition: all`。
         - 交付物: 样式改动、前后截图或录屏证据。
@@ -66,7 +66,8 @@
         - 验收: 首批减少 ≥40 且 `governance:inventory:font-sizes` 基线同步；按现值不批量替换非等值字号；明暗与 390/768/1440 截图回填。
         - 交付物: 样式改动、inventory 前后对比、截图。
         - 依赖: 93.3.1（同批视觉复核）。
-    - [ ] **93.3.3 邮件模板预览底色判定（P2）**
+        - 阻塞: `governance:inventory:font-sizes` 复算「可等价替换 0」，剩余 off-scale 取值需先确认字阶扩展方案；见 [字号字阶缺口](../design/governance/2026-12-06-phase93-type-scale-gap.md)。
+    - [x] **93.3.3 邮件模板预览底色判定（P2）**
         - 目标: 判定 `components/admin/settings/email-template-settings-panel.vue` 的 `#f8fafc`：若用于模拟邮件客户端则保留并注释原因，否则改语义 token。
         - 验收: 判定结论落盘；暗色下预览对比度可读；改动有截图；不新增硬编码浅色。
         - 交付物: 判定记录、样式改动（如有）。

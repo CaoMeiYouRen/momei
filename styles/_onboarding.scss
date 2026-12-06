@@ -46,7 +46,7 @@ body .driver-popover {
         padding: 0.5rem 1rem;
         font-size: var(--m-font-size-sm);
         border-radius: $border-radius-sm;
-        transition: all 0.2s;
+        transition: background-color 0.2s, transform 0.2s;
         cursor: pointer;
         font-weight: 500;
 

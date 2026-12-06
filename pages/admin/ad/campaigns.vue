@@ -342,5 +342,11 @@ function getAdCampaignStatusTone(status: CampaignStatus): 'success' | 'warning' 
     &__table {
         --caomei-data-table-pagination-justify: center;
     }
+
+    // caomei-ui 1.5.0 起 `DatePicker` 触发器默认宽度收敛为内容档位（含时间 15rem），
+    // 弹窗内需与同列 `Input` / `Select` 对齐，故恢复随容器全宽。
+    :deep(.caomei-date-picker) {
+        --caomei-date-picker-max-width: 100%;
+    }
 }
 </style>

@@ -118,7 +118,7 @@ usePageSeo({
     border-radius: 1rem;
     padding: 1.5rem;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     height: 100%;
 
     &:hover {

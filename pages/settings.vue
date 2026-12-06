@@ -154,7 +154,7 @@ watch(() => route.query.tab, syncTabFromRoute, { immediate: true })
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 
     &:hover {
         background-color: var(--m-surface-100);
