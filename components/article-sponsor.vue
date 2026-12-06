@@ -234,7 +234,7 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
   border-radius: $border-radius-md;
   overflow: hidden;
   background-color: var(--m-surface-0);
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease;
 
   &:hover {
     border-color: var(--caomei-color-primary);

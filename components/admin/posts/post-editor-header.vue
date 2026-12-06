@@ -627,7 +627,7 @@ defineExpose({
 
 .translation-badge {
     cursor: pointer;
-    transition: all 0.2s;
+    transition: opacity 0.2s, box-shadow 0.2s;
     font-size: 0.7rem;
     padding: 0.2rem 0.5rem;
     font-weight: 700;
