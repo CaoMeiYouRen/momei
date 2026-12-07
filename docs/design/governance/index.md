@@ -99,6 +99,7 @@
 
 ## 性能、缓存与流量
 
+- **[94.1.1 首页首屏性能归因](./2026-12-07-phase94-first-screen-performance)**: 首页 CLS 0.33–0.38 的 layout-shift 来源、F1–F4 修复候选与验证口径；结论为延迟区段下推 + 订阅占位高度不一致。
 - **[入口包体构成与首屏 JS 收敛](./2026-11-13-entry-bundle-composition)**: `coreEntryJs` / `keyCss` 的口径与首屏收敛结论。
 - **[性能优化历史记录](./performance-optimization-log)**: 已实施的性能优化条目与验证口径（阈值以 [性能规范](../../standards/performance.md) 为准）。
 - **[Postgres 流量治理](./postgres-traffic-governance)**: 网络传输与 `pg_stat_statements` 开销分析及减列 / 缓存结论。
