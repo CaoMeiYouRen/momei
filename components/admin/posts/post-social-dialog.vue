@@ -155,7 +155,7 @@ async function handleCopy() {
             display: block;
             margin-bottom: $spacing-xs;
             font-weight: 500;
-            font-size: $font-size-sm;
+            font-size: var(--m-font-size-sm);
         }
     }
 

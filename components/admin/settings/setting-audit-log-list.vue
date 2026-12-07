@@ -213,7 +213,7 @@ defineExpose({ refresh: loadLogs })
 
     &__title {
         margin: 0;
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
         font-weight: 600;
     }
 

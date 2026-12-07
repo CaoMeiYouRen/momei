@@ -193,7 +193,7 @@ function getPlatformName(key: string) {
 
     &__section-title {
         margin: 0;
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
         font-weight: 600;
         display: flex;
         align-items: center;
@@ -210,7 +210,7 @@ function getPlatformName(key: string) {
 
     &__desc {
         margin: $spacing-xs 0 0;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         color: var(--m-surface-500);
     }
 
@@ -317,7 +317,7 @@ function getPlatformName(key: string) {
     }
 
     &__card-value {
-        font-size: $font-size-xs;
+        font-size: var(--m-font-size-xs);
         color: var(--m-surface-500);
         word-break: break-all;
         margin-top: 2px;

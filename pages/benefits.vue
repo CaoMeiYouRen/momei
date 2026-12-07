@@ -408,7 +408,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__title {
-        font-size: $font-size-4xl;
+        font-size: var(--m-font-size-4xl);
         font-family: $font-serif;
         font-weight: 700;
         margin-bottom: $spacing-lg;
@@ -421,7 +421,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__subtitle {
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
         color: $color-accent;
         margin-bottom: $spacing-xl * 1.25;
         line-height: 1.75;
@@ -460,7 +460,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__heading {
-        font-size: $font-size-3xl;
+        font-size: var(--m-font-size-3xl);
         font-family: $font-serif;
         font-weight: 700;
         margin-bottom: $spacing-lg;
@@ -468,7 +468,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__subtitle {
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
         color: $color-accent;
         text-align: center;
         max-width: 36rem;
@@ -512,13 +512,13 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__title {
-        font-size: $font-size-base;
+        font-size: var(--m-font-size-md);
         font-weight: 700;
         margin-bottom: $spacing-xs;
     }
 
     &__desc {
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         color: $color-accent;
         line-height: 1.6;
     }
@@ -567,14 +567,14 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__title {
-        font-size: $font-size-xl;
+        font-size: var(--m-font-size-xl);
         font-weight: 700;
         margin-bottom: $spacing-md;
         color: $color-ink;
     }
 
     &__desc {
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         color: $color-accent;
         line-height: 1.6;
     }
@@ -609,7 +609,7 @@ $color-white: var(--caomei-color-bg);
         align-items: center;
         justify-content: center;
         text-align: center;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
 
         &--feature {
             justify-content: flex-start;
@@ -619,7 +619,7 @@ $color-white: var(--caomei-color-bg);
 
         &--label {
             font-weight: 700;
-            font-size: $font-size-sm;
+            font-size: var(--m-font-size-sm);
         }
 
         &--highlight {
@@ -628,7 +628,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__icon {
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
 
         &--check {
             color: $color-plum;
@@ -662,7 +662,7 @@ $color-white: var(--caomei-color-bg);
 
         &::after {
             content: '+';
-            font-size: $font-size-xl;
+            font-size: var(--m-font-size-xl);
             font-weight: 300;
             color: $color-accent;
             transition: transform 0.2s ease;
@@ -677,7 +677,7 @@ $color-white: var(--caomei-color-bg);
         padding: 0 $spacing-lg $spacing-lg;
         margin: 0;
         color: $color-accent;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         line-height: 1.7;
     }
 }
@@ -697,7 +697,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__label {
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         font-weight: 600;
         color: $color-ink;
     }
@@ -705,7 +705,7 @@ $color-white: var(--caomei-color-bg);
     &__input {
         padding: $spacing-sm * 1.5 $spacing-md;
         border-radius: $border-radius-sm;
-        font-size: $font-size-base;
+        font-size: var(--m-font-size-md);
         background-color: $color-white;
         color: $color-ink;
         transition: $transition-fast;
@@ -725,7 +725,7 @@ $color-white: var(--caomei-color-bg);
     &__message {
         padding: $spacing-md;
         border-radius: $border-radius-sm;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         text-align: center;
 
         &--success {
@@ -748,7 +748,7 @@ $color-white: var(--caomei-color-bg);
         color: #fff;
         border: 0;
         border-radius: $border-radius-sm;
-        font-size: $font-size-base;
+        font-size: var(--m-font-size-md);
         font-weight: 600;
         cursor: pointer;
         transition: $transition-base;
@@ -764,7 +764,7 @@ $color-white: var(--caomei-color-bg);
     }
 
     &__privacy {
-        font-size: $font-size-xs;
+        font-size: var(--m-font-size-xs);
         color: $color-accent;
         text-align: center;
     }
@@ -774,7 +774,7 @@ $color-white: var(--caomei-color-bg);
 .back-link {
     color: $color-accent;
     text-decoration: none;
-    font-size: $font-size-sm;
+    font-size: var(--m-font-size-sm);
     transition: $transition-base;
 
     &:hover {
@@ -792,7 +792,7 @@ $color-white: var(--caomei-color-bg);
 
         &__cell {
             padding: $spacing-sm * 1.5;
-            font-size: $font-size-xs;
+            font-size: var(--m-font-size-xs);
         }
     }
 }
