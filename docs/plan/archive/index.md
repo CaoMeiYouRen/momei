@@ -9,12 +9,12 @@
 - `docs/plan/backlog.md`: 只保留长期主线、待上收候选与待跟踪项；已上收 / 已闭合 / 已完成的短期候选整条迁入 `docs/plan/archive/backlog-resolved-candidates.md`，主文档不留历史摘要。
 - `docs/reports/regression/current.md`: 继续沿用独立活动窗口治理，不并回规划文档。
 
-## 2. 当前基线（2026-12-05）
+## 2. 当前基线（2026-12-07）
 
-- `roadmap.md`: `567` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十三阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-93.md`；第九十三阶段已于 2026-12-07 归档，当前无进行中阶段）。
+- `roadmap.md`: `638` 行（`docs:check:line-count` 口径），处于健康窗口（第一至第五十三阶段与第五十四至第六十七阶段已迁入区间分片；第六十八至第九十三阶段分别迁入 `roadmap-phases-68.md` ~ `roadmap-phases-93.md`；第九十三阶段已于 2026-12-07 归档；第九十四阶段于 2026-12-07 立项，当前进行中）。
 - `todo-archive.md`: `461` 行（`docs:check:line-count` 口径），健康窗口（主窗口保留第七十一至第九十三阶段共 23 个近线归档块；深度归档索引已改为 4 列表格，倒序覆盖 15 个 todo 分片；第六十五至第六十八阶段、第六十九阶段、第七十阶段分别迁入 `todo-archive-phases-65-68.md`、`todo-archive-phases-69.md`、`todo-archive-phases-70.md`）。
-- `backlog.md`: `249` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 短期候选 4 条 + 周期性回归验证层 + 跨主线待跟踪项；caomei-ui `1.4.0 → 1.6.0` 升级已上收第九十三阶段 93.1 并迁入 `archive/backlog-resolved-candidates.md`；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，第九十一阶段立项回填到 #1 / #5 / #10，第九十二阶段立项与归档回填 #1 / #5 / #8 / #10 + UI 审计 suggest 回填 #11，第九十三阶段立项与归档回填 #1 / #10 / #11，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 functions **88.31%**（`8,330 / 9,432`）/ statements **90.71%**（`37,080 / 40,874`）/ branches **80.77%**（`22,730 / 28,139`，93.4 收口）、#2 0.31%（37 clones / 537 行，91.2 后 strict Pass）、#10 `no-unsafe-member-access` typed 五目录 0 命中（inventory 余 4 / 2 文件，未纳入断言面）、`no-unsafe-assignment` typed 五目录 0 命中（inventory 余 5 / 2 文件，已接入断言脚本）、`restrict-template-expressions` typed 生产 TS 面 0 命中（含 `lib/` / `types/`，91.2 清零）、`explicit-module-boundary-types` 四目录 0 命中（92.2 两目录 + 93.2 新增 `utils/shared` / `server/utils`，全仓剩余约 353）、#11 字号 token **370 / 462（80.09%）**、`transition: all` 0、等值待替换 0）。
-- `todo.md`: `36` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前无进行中阶段（第九十三阶段已于 2026-12-07 归档）。
+- `backlog.md`: `249` 行（`docs:check:line-count` 口径），处于健康窗口（长期主线 12 条 + 短期候选 4 条 + 周期性回归验证层 + 跨主线待跟踪项；caomei-ui `1.4.0 → 1.6.0` 升级已上收第九十三阶段 93.1 并迁入 `archive/backlog-resolved-candidates.md`；第八十九阶段上收条目回填到主线 #1 / #2 / #6 / #8 / #10，第九十阶段上收条目回填到 #1 / #9 / #10 / #12，第九十一阶段立项回填到 #1 / #5 / #10，第九十二阶段立项与归档回填 #1 / #5 / #8 / #10 + UI 审计 suggest 回填 #11，第九十三阶段立项与归档回填 #1 / #10 / #11，第九十四阶段立项回填 #1 / #8 / #10，已闭合条目统一迁入 `archive/backlog-resolved-candidates.md`；#1 覆盖率基线 functions **88.31%**（`8,330 / 9,432`）/ statements **90.71%**（`37,080 / 40,874`）/ branches **80.77%**（`22,730 / 28,139`，93.4 收口）、#2 0.30%（37 clones / 531 行，2026-12-07 复算）、#8 首页 CLS **0.21** / 桌面 Perf **59** / 移动 Perf **50**（2026-12-04 / 12-01 本地基线，94.1 上收）、#10 `no-unsafe-member-access` typed 五目录 0 命中（inventory 余 4 / 2 文件，未纳入断言面）、`no-unsafe-assignment` typed 五目录 0 命中（inventory 余 5 / 2 文件，已接入断言脚本）、`no-unsafe-return` typed 五目录 0 命中（inventory 余 4 / 4 文件，94.2 上收）、`restrict-template-expressions` typed 生产 TS 面 0 命中（含 `lib/` / `types/`，91.2 清零）、`explicit-module-boundary-types` 四目录 0 命中（92.2 两目录 + 93.2 新增 `utils/shared` / `server/utils`，全仓生产 TS 剩余 **47**：`utils/web` 21 / `server/middleware` 8 / `server/database` 7 / `lib` 5 / `server/api` 3 / `server/decorators` 2 / `plugins` 1，94.3 上收清零）、#11 字号 token **370 / 462（80.09%）**、`transition: all` 0、等值待替换 0）。
+- `todo.md`: `89` 行（`wc -l` 口径；该文件未纳入 `docs:check:line-count` 目标），当前进行中阶段为第九十四阶段（4 大条目 / 9 小条目）。
 - `docs/reports/regression/current.md`: `112` 行（`docs:check:line-count` 口径），**8 条阶段记录 + 固定说明节**（`entryCount = 8`，已达 `maxEntries = 8` 上限）——第八十八至第九十三阶段收口 6 条 + 2026-12-02 发版前回归 1 条 + 2026-12-05 92.5 UI 审计修复 1 条；更早窗口依次迁入 `archive/2026-11-27-phase87-close.md`、`archive/2026-11-27-phase86-close.md`、`archive/2026-11-26-phase85-close.md`、`archive/2026-11-26-workflow-precheck.md`、`archive/2026-11-25-phase84-close.md`、`archive/2026-11-24-phase83-close.md`、`archive/2026-11-23-phase82-pre-close.md`、`archive/2026-11-22-caomei-ui-1-4-0.md`、`archive/2026-11-18-to-2026-11-21.md`；长度阈值以 `scripts/docs/check-line-count.mjs` 为单点，条数以 `LOG_WINDOW_LIMITS.maxEntries` 为单点。
 
 ## 3. 阈值定义
@@ -54,6 +54,8 @@
 - 主文档只保留摘要、索引与最近窗口，不再复制完整历史正文。
 
 ## 6. 本轮结论与下一步
+
+- 本轮（2026-12-07）完成第九十四阶段立项：用户选择「甲：A+B+C」并追加首屏性能 / Lighthouse 优化，4 大条目 / 9 小条目写入 `roadmap.md` 与 `todo.md`（94.1 首屏性能 → 94.2 `no-unsafe-return` → 94.3 `explicit-module-boundary-types` 剩余目录 → 94.4 覆盖率）；`backlog.md` 回填 #1 / #8 / #10 的上收阶段与目标；四语 roadmap 摘要同步为进行中并保持 `last_sync: 2026-12-07`；候选评估见 `phase-94-candidates.md`。
 
 - 本轮（2026-12-07）完成第九十三阶段归档收口：`roadmap.md` 迁出第九十三阶段正文至 `roadmap-phases-93.md`（主窗口保留摘要表 + 归档结论，`567` 行）；`todo-archive.md` 收录第九十三阶段 v1 归档块（`461` 行，23 个近线块）；`todo.md` 置为无进行中阶段（占位行，`36` 行）；回归窗口把最旧 2026-11-27 第八十七阶段窗口迁入 `reports/regression/archive/2026-11-27-phase87-close.md` 并写入阶段收口记录（8 条）；四语 roadmap 摘要镜像改为归档态并抬 `last_sync: 2026-12-07`；`backlog.md` 回填 #1 / #10 / #11 的 93.x 完成结果；`docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}` 全绿。
 

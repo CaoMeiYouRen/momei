@@ -14,6 +14,8 @@ This document outlines the development blueprint for the project. For specific t
 
 ## Latest Status Snapshot
 
+- **Stage 94 is now in progress**: First-screen performance and Lighthouse optimization (homepage CLS ≤0.10, desktop performance ≥70, mobile ≥60), `no-unsafe-return` zeroing with a new assertion, the remaining `explicit-module-boundary-types` server directories, and branch/function coverage uplift.
+
 - **Stage 21 has been audited and archived**: The validation entry workflow, script entry consolidation, taxonomy translation decoupling, and default cover typography cleanup have been fully closed in the Chinese source of truth.
 - **Stage 22 has now been audited and archived**: Test effectiveness, operationalized periodic regression, batch translation orchestration assessment, phased ESLint tightening, time and date source-of-truth consolidation, and the top-bar admin post-management entry have all been closed in the Chinese source of truth.
 - **Stage 23 has now been audited and archived**: Multilingual social and sponsorship platform expansion, Vercel-side AI media timeout compensation, daily dependency-risk automation, longer-lived realtime ASR credentials, and related-post discovery on article detail pages have all been closed in the Chinese source of truth.
