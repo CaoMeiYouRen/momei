@@ -121,7 +121,7 @@ const isVisible = computed(() => {
 
     &__description {
         margin-top: 0.35rem;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         line-height: 1.5;
         color: var(--caomei-color-text-muted);
     }

@@ -87,3 +87,10 @@
 | **B（推荐）** | A + 新增 `xs-wide` 并替换 13 处 | **45** | 11→12 档 | 达验收且零视觉变化 |
 | C | 再扩 `0.8` / `0.9` / `0.7` 等 | 70+ | 11→15+ 档 | 字阶债务过大，不建议 |
 | D | 推迟到字号归一专项 | 0 | 不变 | 阻塞本阶段 93.3 |
+
+## 实施结果（2026-12-07）
+
+- 已按方案 B 完成 **45 处**替换：32 处 `$font-size-*` → 现有 token，13 处 `0.8125rem` → 新增 `--m-font-size-xs-wide`。
+- `pnpm governance:inventory:font-sizes`：token **370 / 462（80.09%）**、off-scale **90**、scss-variable **2**，与评估预期一致。
+- 未改动任何字号现值；16px 输入防缩放、图标字体与独立 feed 样式按计划保留。
+- 验证：`pnpm lint:css` / `pnpm typecheck` / `pnpm build` 通过；受影响页 390/768/1440 明暗共 18 张截图见 `artifacts/review-gate/2026-12-07-phase93-font-sizes-*`，计算样式抽查字号未变；CI Visual Regression 作为最终视觉回执。

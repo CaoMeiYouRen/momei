@@ -401,7 +401,7 @@ const handleDatabaseNext = () => {
         display: block;
         margin-top: 0.25rem;
         color: var(--m-red-500);
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         line-height: 1.5;
     }
 
@@ -409,7 +409,7 @@ const handleDatabaseNext = () => {
         display: block;
         margin-top: 0.25rem;
         color: var(--m-orange-500);
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         line-height: 1.5;
     }
 

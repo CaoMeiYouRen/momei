@@ -511,7 +511,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--caomei-color-text-muted);
     }
 
@@ -545,7 +545,7 @@
     }
 
     &__related-tag {
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--caomei-color-text-muted);
     }
 
@@ -605,7 +605,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--caomei-color-text-muted);
     }
 

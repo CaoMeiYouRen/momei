@@ -131,7 +131,7 @@ const styleLabel = computed(() => {
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 0.75rem;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         font-weight: 600;
         background: var(--m-surface-50);
         color: var(--caomei-color-text-muted);

@@ -395,9 +395,10 @@
         --m-font-mono: #{meta.inspect($font-mono)};
 
         /* 字阶：与 `_variables.scss` 的 `$font-size-*` 逐档等值（css 变量供组件内直接消费）。
-         * 8 档基础阶梯之外，按使用频率补充 3 个语义 token（值与替换前完全一致，不改变渲染）；
+         * 8 档基础阶梯之外，按使用频率补充 4 个语义 token（值与替换前完全一致，不改变渲染）；
          * 其余一次性 / 相对单位取值继续保留原值，评估口径见 `scripts/governance/inventory-font-sizes.mjs`。 */
         --m-font-size-xs: 0.75rem;
+        --m-font-size-xs-wide: 0.8125rem;
         --m-font-size-sm: 0.875rem;
         --m-font-size-md: 1rem;
         --m-font-size-lg: 1.125rem;

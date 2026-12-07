@@ -311,7 +311,7 @@ function handleConfirm() {
         .caomei-button {
             padding: 0 0.5rem;
             height: 1.5rem;
-            font-size: 0.8125rem;
+            font-size: var(--m-font-size-xs-wide);
 
             :deep(.caomei-button__icon) {
                 font-size: var(--m-font-size-xs);
@@ -440,7 +440,7 @@ function handleConfirm() {
     &__text {
         margin-top: 0.5rem;
         text-align: center;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--surface-500);
     }
 }
@@ -478,7 +478,7 @@ function handleConfirm() {
     background: linear-gradient(135deg, var(--primary-50), var(--surface-0));
     border: 1px solid var(--primary-200);
     border-radius: 6px;
-    font-size: 0.8125rem;
+    font-size: var(--m-font-size-xs-wide);
 
     &__icon {
         color: var(--primary-600);
