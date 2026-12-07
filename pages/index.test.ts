@@ -112,8 +112,8 @@ describe('IndexPage', () => {
 
         const homeCall = vi.mocked(useAppFetch).mock.calls[0]
         expect(homeCall?.[0]).toBe('/api/posts/home')
-        // 首页 latest 区段已改为 CSR：useAppFetch 第二个参数显式声明 lazy + server:false
-        expect(homeCall?.[1]).toEqual({ lazy: true, server: false })
+        // 首页 latest 区段已改为 SSR：不再传 lazy / server:false，首屏直接输出真实卡片
+        expect(homeCall?.[1]).toBeUndefined()
 
         const externalCall = vi.mocked(useAppFetch).mock.calls[1]
         expect(externalCall?.[0]).toBe('/api/external-feed/home')
