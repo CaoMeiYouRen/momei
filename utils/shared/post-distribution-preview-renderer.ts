@@ -272,7 +272,7 @@ export function renderDistributionPreviewHtml(
     value: string | null | undefined,
     emptyLabel: string,
     options?: DistributionPreviewRenderOptions,
-) {
+): string {
     const normalizedValue = value?.trim()
     if (!normalizedValue) {
         return `<p>${emptyLabel}</p>`

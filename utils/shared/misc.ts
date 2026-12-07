@@ -43,14 +43,14 @@ export const cloneJsonValue = <T>(value: T): T => {
 /**
  * Markdown 标题 slug 生成
  */
-export function slugifyMarkdownHeading(value: string) {
+export function slugifyMarkdownHeading(value: string): string {
     return value.trim().toLowerCase().replace(/[^\w\u4e00-\u9fa5]+/g, '-')
 }
 
 /**
  * 路由路径标准化：移除 locale 前缀，确保以 / 开头，不以 / 结尾
  */
-export function normalizeRoutePath(path: string, localeCodes: readonly string[]) {
+export function normalizeRoutePath(path: string, localeCodes: readonly string[]): string {
     if (!path) {
         return '/'
     }

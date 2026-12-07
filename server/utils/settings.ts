@@ -18,7 +18,7 @@ function normalizeMaskType(maskType: string | null | undefined): SettingMaskType
     return null
 }
 
-export function isPublicSettingKey(key: string) {
+export function isPublicSettingKey(key: string): boolean {
     return PUBLIC_SETTING_KEY_SET.has(key)
 }
 
@@ -99,7 +99,7 @@ export function resolveSettingMaskType(key: string, value = '', explicitMaskType
         : inferredMaskType
 }
 
-export function resolveSettingLevel(key: string, explicitLevel?: unknown) {
+export function resolveSettingLevel(key: string, explicitLevel?: unknown): number {
     if (isPublicSettingKey(key)) {
         return 0
     }

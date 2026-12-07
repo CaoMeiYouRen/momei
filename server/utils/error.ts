@@ -23,7 +23,7 @@ export class APIError extends Error {
  * @param statusCode HTTP 状态码
  * @param params 翻译替换参数
  */
-export async function throwLocalizedError(key: string, statusCode = 400, params?: Record<string, any>) {
+export async function throwLocalizedError(key: string, statusCode = 400, params?: Record<string, any>): Promise<never> {
     const message = await t(key, params)
     const locale = getLocale()
 
@@ -52,18 +52,18 @@ export function toErrorLike(error: unknown): ErrorLike {
 }
 
 export const Errors = {
-    UNAUTHORIZED: (params?: Record<string, any>) => new APIError('error.unauthorized', 401, params),
-    FORBIDDEN: (params?: Record<string, any>) => new APIError('error.forbidden', 403, params),
-    NOT_FOUND: (resource: string) => new APIError('error.notFound', 404, { resource }),
-    VALIDATION_FAILED: (field: string) => new APIError('error.validation', 400, { field }),
-    RATE_LIMITED: (params?: Record<string, any>) => new APIError('error.rateLimited', 429, params),
+    UNAUTHORIZED: (params?: Record<string, any>): APIError => new APIError('error.unauthorized', 401, params),
+    FORBIDDEN: (params?: Record<string, any>): APIError => new APIError('error.forbidden', 403, params),
+    NOT_FOUND: (resource: string): APIError => new APIError('error.notFound', 404, { resource }),
+    VALIDATION_FAILED: (field: string): APIError => new APIError('error.validation', 400, { field }),
+    RATE_LIMITED: (params?: Record<string, any>): APIError => new APIError('error.rateLimited', 429, params),
 }
 
 /**
  * 助手工具：将普通 Error 或 APIError 转化为 LocalizedResponse (H3Event 拦截器中更常用)
  * 此处作为通用组件抽取
  */
-export async function createLocalizedResponse(error: unknown) {
+export async function createLocalizedResponse(error: unknown): Promise<{ code: number, message: string, locale: string, data: null }> {
     const locale = getLocale()
     const failure = toErrorLike(error) as ErrorLike & {
         data?: { key?: string, params?: Record<string, unknown> }

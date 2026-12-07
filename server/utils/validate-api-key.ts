@@ -4,7 +4,7 @@ import { ApiKey } from '@/server/entities/api-key'
 import { verifyApiKey } from '@/server/utils/api-key'
 import { getDateTimestamp } from '@/utils/shared/date'
 
-export const validateApiKeyRequest = async (event: H3Event) => {
+const validateApiKeyRequestInternal = async (event: H3Event) => {
     const keyHeader = getRequestHeader(event, 'X-API-KEY') || getRequestHeader(event, 'Authorization')
     let token = ''
     if (keyHeader?.startsWith('Bearer ')) {
@@ -47,3 +47,5 @@ export const validateApiKeyRequest = async (event: H3Event) => {
 
     return { user, apiKey: matchedKey }
 }
+
+export const validateApiKeyRequest = (event: H3Event): ReturnType<typeof validateApiKeyRequestInternal> => validateApiKeyRequestInternal(event)

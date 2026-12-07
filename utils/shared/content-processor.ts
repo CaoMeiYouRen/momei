@@ -51,7 +51,7 @@ function splitOversizedSegment(segment: string, chunkSize: number, minChunkSize:
     return pieces
 }
 
-export function preserveMarkdownChunkBoundary(sourceChunk: string, translatedChunk: string) {
+export function preserveMarkdownChunkBoundary(sourceChunk: string, translatedChunk: string): string {
     const trailingBoundary = (/(\n\n|\n)$/.exec(sourceChunk))?.[0] || ''
     const leadingBoundary = (/^(\n\n|\n)/.exec(sourceChunk))?.[0] || ''
     let normalizedChunk = translatedChunk

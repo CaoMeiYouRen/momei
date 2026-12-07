@@ -32,7 +32,7 @@ function readInstallToken(event: H3Event) {
  * 2. 未配置 token 时，默认只允许回环/私网来源访问；
  * 3. 明确设置 `MOMEI_ALLOW_PUBLIC_INSTALL=true` 时才允许公网安装（不推荐）。
  */
-export function assertInstallAccess(event: H3Event) {
+export function assertInstallAccess(event: H3Event): void {
     if (MOMEI_INSTALL_TOKEN) {
         if (!safeEqual(readInstallToken(event), MOMEI_INSTALL_TOKEN)) {
             throw createError({

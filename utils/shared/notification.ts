@@ -108,11 +108,11 @@ interface ResolveNotificationLinkTargetOptions {
     allowAdminPaths?: boolean
 }
 
-export function buildAITaskDetailPath(taskId: string) {
+export function buildAITaskDetailPath(taskId: string): string {
     return `${AI_TASK_DETAIL_PATH}${encodeURIComponent(taskId)}`
 }
 
-export function resolveNotificationLinkTarget(link: string | null | undefined, options: ResolveNotificationLinkTargetOptions = {}) {
+export function resolveNotificationLinkTarget(link: string | null | undefined, options: ResolveNotificationLinkTargetOptions = {}): string | null {
     if (!link) {
         return null
     }

@@ -12,7 +12,7 @@ interface PostListSelectOptions {
 export function applyPostListSelect(
     qb: SelectQueryBuilder<Post>,
     options: PostListSelectOptions = {},
-) {
+): SelectQueryBuilder<Post> {
     const {
         includeAuthor = true,
         includeAuthorEmail = true,
@@ -71,7 +71,7 @@ export function applyPostListSelect(
 export function applyPublishedPostLanguageFallbackFilter(
     qb: SelectQueryBuilder<Post>,
     language?: null | string,
-) {
+): SelectQueryBuilder<Post> {
     if (!language) {
         return qb
     }

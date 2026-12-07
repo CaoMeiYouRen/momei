@@ -9,7 +9,7 @@ interface RateLimitOptions {
     max: number
 }
 
-export async function rateLimit(event: H3Event, options: RateLimitOptions) {
+export async function rateLimit(event: H3Event, options: RateLimitOptions): Promise<void> {
     // 测试模式下跳过所有限流，避免 E2E 测试因 429 重试阻塞
     if (TEST_MODE) {
         return

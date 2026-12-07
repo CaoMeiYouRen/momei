@@ -4,7 +4,7 @@ import { z } from 'zod'
  * 外部链接 API 的通用错误处理
  * 统一 POST 和 PUT 端点的错误响应格式
  */
-export function handleExternalLinkError(error: unknown, fallbackMessage: string) {
+export function handleExternalLinkError(error: unknown, fallbackMessage: string): { code: number, data: null, message: string } {
     if (error instanceof z.ZodError) {
         return {
             code: 400,

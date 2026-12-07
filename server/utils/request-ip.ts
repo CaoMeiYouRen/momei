@@ -49,7 +49,7 @@ function isPrivateIpv6(ip: string) {
  * 判断 IP 是否属于回环、私网、链路本地、CGNAT、保留/组播地址。
  * 无法识别的输入按“非私网”处理，由调用方决定是否拒绝。
  */
-export function isPrivateOrLoopbackIp(value: string | null | undefined) {
+export function isPrivateOrLoopbackIp(value: string | null | undefined): boolean {
     const ip = normalizeIp(value || '')
 
     if (!ip) {
@@ -78,7 +78,7 @@ export function isPrivateOrLoopbackIp(value: string | null | undefined) {
  * 默认只信任 socket 地址；`TRUST_PROXY=true` 时才读取 `X-Forwarded-For`，
  * 避免客户端伪造 `X-Forwarded-For` 绕过限流或审计。
  */
-export function resolveRequestIp(event: H3Event, options?: { trustProxy?: boolean }) {
+export function resolveRequestIp(event: H3Event, options?: { trustProxy?: boolean }): string {
     const trustProxy = options?.trustProxy ?? TRUST_PROXY
 
     try {

@@ -33,7 +33,7 @@ function normalizeToken(value: unknown) {
     return normalizedValue || null
 }
 
-export function sanitizeDistributionTagName(name: string | null | undefined, maxLength = DEFAULT_MAX_TAG_LENGTH) {
+export function sanitizeDistributionTagName(name: string | null | undefined, maxLength = DEFAULT_MAX_TAG_LENGTH): string {
     if (!name) {
         return ''
     }
@@ -56,7 +56,7 @@ export function sanitizeDistributionTagName(name: string | null | undefined, max
     return sanitizedName.slice(0, maxLength).replace(/[._-]+$/u, '')
 }
 
-export function resolveDistributionTagClusterKey(tag: DistributionTagSource) {
+export function resolveDistributionTagClusterKey(tag: DistributionTagSource): string | null {
     return normalizeToken(tag.translationId)
         || normalizeToken(tag.slug)
         || normalizeToken(tag.id)
@@ -70,7 +70,7 @@ export function normalizeDistributionTags(
         maxCount?: number
         maxLength?: number
     },
-) {
+): NormalizedDistributionTag[] {
     const maxCount = options?.maxCount ?? DEFAULT_MAX_TAG_COUNT
     const maxLength = options?.maxLength ?? DEFAULT_MAX_TAG_LENGTH
     const normalizedTags: NormalizedDistributionTag[] = []
@@ -103,7 +103,7 @@ export function normalizeDistributionTags(
 export function renderDistributionTags(
     tags: readonly NormalizedDistributionTag[],
     mode: DistributionTagRenderMode,
-) {
+): string {
     if (mode === 'none') {
         return ''
     }
@@ -217,15 +217,15 @@ export function resolveWechatSyncContentProfile(platformType: string | null | un
     return 'default'
 }
 
-export function resolveWechatSyncAccountTagRenderMode(account: WechatSyncAccountPlatformSource) {
+export function resolveWechatSyncAccountTagRenderMode(account: WechatSyncAccountPlatformSource): DistributionTagRenderMode {
     return resolveWechatSyncTagRenderMode(resolveWechatSyncPlatformFamily(account))
 }
 
-export function resolveWechatSyncAccountContentProfile(account: WechatSyncAccountPlatformSource) {
+export function resolveWechatSyncAccountContentProfile(account: WechatSyncAccountPlatformSource): WechatSyncContentProfile {
     return resolveWechatSyncContentProfile(resolveWechatSyncPlatformFamily(account))
 }
 
-export function groupWechatSyncAccountsByTagRenderMode(accounts: readonly WechatSyncAccount[]) {
+export function groupWechatSyncAccountsByTagRenderMode(accounts: readonly WechatSyncAccount[]): { renderMode: DistributionTagRenderMode, contentProfile: WechatSyncContentProfile, accounts: WechatSyncAccount[] }[] {
     const groupedAccounts = new Map<string, {
         renderMode: DistributionTagRenderMode
         contentProfile: WechatSyncContentProfile

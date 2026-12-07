@@ -14,7 +14,7 @@ function toFindOptionsSelect<T extends ObjectLiteral>(select?: readonly (keyof T
     return findSelect
 }
 
-export function resolveTranslationFallbackChain(language?: string) {
+export function resolveTranslationFallbackChain(language?: string): string[] {
     return [...getLocaleRegistryItem(language).fallbackChain]
 }
 
@@ -35,7 +35,7 @@ export function applyTranslationAggregation<T extends ObjectLiteral>(
         subAlias?: string
         applyFilters?: (subQuery: SelectQueryBuilder<T>) => void
     },
-) {
+): SelectQueryBuilder<T> {
     const { language = 'zh-CN', mainAlias, subAlias = 't2', applyFilters } = options
     const [preferredLanguage, ...fallbackLanguages] = resolveTranslationFallbackChain(language)
     const fallbackParams = fallbackLanguages.reduce<Record<string, string>>((acc, fallbackLanguage, index) => {
@@ -76,7 +76,7 @@ export async function attachTranslations<T extends ObjectLiteral & { translation
     options: {
         select?: (keyof T)[] | FindOptionsSelect<T>
     } = {},
-) {
+): Promise<T[]> {
     if (items.length === 0) {
         return items
     }

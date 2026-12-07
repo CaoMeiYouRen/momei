@@ -22,7 +22,7 @@ dayjs.extend(relativeTime)
  * @param tz 时区
  * @returns 格式化后的日期字符串
  */
-export const formatDate = (date: string | Date | number, format = 'YYYY-MM-DD', locale = 'zh-cn', tz?: string) => {
+export const formatDate = (date: string | Date | number, format = 'YYYY-MM-DD', locale = 'zh-cn', tz?: string): string => {
     if (!date) {
         return ''
     }
@@ -41,7 +41,7 @@ export const formatDate = (date: string | Date | number, format = 'YYYY-MM-DD', 
  * @param tz 时区
  * @returns 格式化后的日期时间字符串
  */
-export const formatDateTime = (date: string | Date | number, format = 'YYYY-MM-DD HH:mm:ss', locale = 'zh-cn', tz?: string) => {
+export const formatDateTime = (date: string | Date | number, format = 'YYYY-MM-DD HH:mm:ss', locale = 'zh-cn', tz?: string): string => {
     if (!date) {
         return ''
     }
@@ -61,7 +61,7 @@ export const getRelativeTime = (
         maxDays?: number
         fallbackFormat?: string
     } = {},
-) => {
+): string => {
     if (!date) {
         return ''
     }
@@ -86,7 +86,7 @@ export const isFutureDate = (
     date: string | Date | number,
     baseDate: string | Date | number = new Date(),
     tz?: string,
-) => {
+): boolean => {
     if (!date) {
         return false
     }
@@ -106,7 +106,7 @@ export const getDateTimestamp = (
     date: string | Date | number | null | undefined,
     fallback = 0,
     tz?: string,
-) => {
+): number => {
     if (!date) {
         return fallback
     }
@@ -120,11 +120,11 @@ export const getDateTimestamp = (
     return parsed.isValid() ? parsed.valueOf() : fallback
 }
 
-export const addSecondsToDate = (date: string | Date | number, seconds: number) => dayjs(date).add(seconds, 'second').toDate()
+export const addSecondsToDate = (date: string | Date | number, seconds: number): Date => dayjs(date).add(seconds, 'second').toDate()
 
-export const addMillisecondsToDate = (date: string | Date | number, milliseconds: number) => dayjs(date).add(milliseconds, 'millisecond').toDate()
+export const addMillisecondsToDate = (date: string | Date | number, milliseconds: number): Date => dayjs(date).add(milliseconds, 'millisecond').toDate()
 
-export const getUtcDateParts = (date: string | Date | number | null | undefined) => {
+export const getUtcDateParts = (date: string | Date | number | null | undefined): { year: string, month: string, day: string } | null => {
     if (!date) {
         return null
     }
@@ -148,7 +148,7 @@ export const getUtcDateParts = (date: string | Date | number | null | undefined)
  * @param seconds 秒数
  * @returns HH:mm:ss 格式的字符串
  */
-export const secondsToDuration = (seconds?: number | null) => {
+export const secondsToDuration = (seconds?: number | null): string => {
     if (!seconds || Number.isNaN(seconds)) {
         return '00:00:00'
     }
@@ -168,7 +168,7 @@ export const secondsToDuration = (seconds?: number | null) => {
  * @param durationStr HH:mm:ss 格式的字符串
  * @returns 秒数
  */
-export const durationToSeconds = (durationStr?: string | null) => {
+export const durationToSeconds = (durationStr?: string | null): number => {
     if (!durationStr) {
         return 0
     }

@@ -142,7 +142,7 @@ export function postToNote(post: Post, siteUrl: string): ActivityPubNote {
  * @param siteUrl 站点 URL
  * @returns Create 活动对象
  */
-export function postToCreateActivity(post: Post, siteUrl: string) {
+export function postToCreateActivity(post: Post, siteUrl: string): ActivityPubObject {
     const note = postToNote(post, siteUrl)
     const authorUrl = `${siteUrl}/fed/actor/${post.author.username}`
 
@@ -193,7 +193,7 @@ export function buildOutboxCollection(
     posts: Post[],
     siteUrl: string,
     total: number,
-) {
+): ActivityPubCollection {
     const outboxUrl = `${siteUrl}/fed/outbox/${username}`
 
     const items = posts.map((post) => postToCreateActivity(post, siteUrl))
@@ -220,7 +220,7 @@ export function buildCollection(
     username: string,
     total: number,
     siteUrl: string,
-) {
+): ActivityPubCollection {
     const collectionUrl = `${siteUrl}/fed/actor/${username}/${type}`
 
     return {

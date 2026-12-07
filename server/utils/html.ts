@@ -38,7 +38,7 @@ const HTML_ESCAPE_MAP: Record<string, string> = {
 /**
  * 转义 HTML 文本，用于把用户输入拼进邮件 HTML 模板。
  */
-export function escapeHtml(value: string) {
+export function escapeHtml(value: string): string {
     return value.replace(/[&<>"']/g, (char) => HTML_ESCAPE_MAP[char] || char)
 }
 

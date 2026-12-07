@@ -11,7 +11,7 @@ export enum UserRole {
  * @param userRole 用户拥有的角色（可能是逗号分隔的字符串）
  * @param requiredRoles 需要的角色列表
  */
-export function hasRole(userRole: string | null | undefined, requiredRoles: string | string[]) {
+export function hasRole(userRole: string | null | undefined, requiredRoles: string | string[]): boolean {
     if (!userRole) {
         return false
     }
@@ -27,7 +27,7 @@ export function hasRole(userRole: string | null | undefined, requiredRoles: stri
  * 校验用户是否为 Admin
  * @param role 用户角色
  */
-export function isAdmin(role: string | null | undefined) {
+export function isAdmin(role: string | null | undefined): boolean {
     return hasRole(role, UserRole.ADMIN)
 }
 
@@ -35,7 +35,7 @@ export function isAdmin(role: string | null | undefined) {
  * 校验用户是否为 Author
  * @param role 用户角色
  */
-export function isAuthor(role: string | null | undefined) {
+export function isAuthor(role: string | null | undefined): boolean {
     return hasRole(role, UserRole.AUTHOR)
 }
 
@@ -43,6 +43,6 @@ export function isAuthor(role: string | null | undefined) {
  * 校验用户是否为 Admin 或 Author
  * @param role 用户角色
  */
-export function isAdminOrAuthor(role: string | null | undefined) {
+export function isAdminOrAuthor(role: string | null | undefined): boolean {
     return hasRole(role, [UserRole.ADMIN, UserRole.AUTHOR])
 }

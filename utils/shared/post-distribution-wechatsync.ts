@@ -14,7 +14,7 @@ export interface WechatSyncDispatchPayloadProfile {
     usesRawPost: boolean
 }
 
-export function shouldFinalizeWechatSyncStatus(status: WechatSyncTaskStatus) {
+export function shouldFinalizeWechatSyncStatus(status: WechatSyncTaskStatus): boolean {
     const accounts = status.accounts
     if (!accounts?.length) {
         return false
@@ -56,11 +56,11 @@ export function resolveWechatSyncDispatchPayloadProfile(accounts: readonly Wecha
     }
 }
 
-export function resolveWechatSyncTaskAccountKey(account: Pick<WechatSyncTaskAccount, 'id' | 'type' | 'title'>) {
+export function resolveWechatSyncTaskAccountKey(account: Pick<WechatSyncTaskAccount, 'id' | 'type' | 'title'>): string {
     return account.type?.trim() || account.id?.trim() || account.title.trim()
 }
 
-export function resolveWechatSyncCompletionAccountKey(account: Pick<WechatSyncCompletionAccount, 'id' | 'title'>) {
+export function resolveWechatSyncCompletionAccountKey(account: Pick<WechatSyncCompletionAccount, 'id' | 'title'>): string {
     return account.id.trim() || account.title.trim()
 }
 
@@ -89,14 +89,14 @@ function mergeAccountsByKey<T>(
 export function mergeWechatSyncTaskAccounts(
     currentAccounts: readonly WechatSyncTaskAccount[],
     nextAccounts: readonly WechatSyncTaskAccount[],
-) {
+): WechatSyncTaskAccount[] {
     return mergeAccountsByKey(currentAccounts, nextAccounts, resolveWechatSyncTaskAccountKey)
 }
 
 export function mergeWechatSyncCompletionAccounts(
     currentAccounts: readonly WechatSyncCompletionAccount[],
     nextAccounts: readonly WechatSyncCompletionAccount[],
-) {
+): WechatSyncCompletionAccount[] {
     return mergeAccountsByKey(currentAccounts, nextAccounts, resolveWechatSyncCompletionAccountKey)
 }
 

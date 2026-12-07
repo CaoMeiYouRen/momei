@@ -83,7 +83,7 @@ export function normalizeDurationSeconds(
     value: DurationInput,
     fallbackSeconds: number,
     options: NormalizeDurationOptions = {},
-) {
+): number {
     return normalizeDurationFallback(parseDurationSeconds(value), fallbackSeconds, options)
 }
 
@@ -111,11 +111,11 @@ export function normalizeDurationMinutes(
     value: DurationInput,
     fallbackMinutes: number,
     options: NormalizeDurationOptions = {},
-) {
+): number {
     return normalizeDurationFallback(parseDurationMinutes(value), fallbackMinutes, options)
 }
 
-export function formatDurationSecondsForInput(value: number | null | undefined, fallback = '0s') {
+export function formatDurationSecondsForInput(value: number | null | undefined, fallback = '0s'): string {
     if (!Number.isFinite(value) || value === null || value === undefined || value < 0) {
         return fallback
     }
@@ -137,7 +137,7 @@ export function formatDurationSecondsForInput(value: number | null | undefined, 
     return `${normalizedValue}s`
 }
 
-export function formatDurationMinutesForInput(value: number | null | undefined, fallback = '0m') {
+export function formatDurationMinutesForInput(value: number | null | undefined, fallback = '0m'): string {
     if (!Number.isFinite(value) || value === null || value === undefined || value < 0) {
         return fallback
     }

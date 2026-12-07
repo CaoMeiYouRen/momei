@@ -82,7 +82,7 @@ export function normalizeAICostFactors(rawFactors?: Partial<AICostFactors> | nul
     }
 }
 
-export function resolveProviderCostCurrency(provider: string | null | undefined, factors: AICostFactors = DEFAULT_AI_COST_FACTORS) {
+export function resolveProviderCostCurrency(provider: string | null | undefined, factors: AICostFactors = DEFAULT_AI_COST_FACTORS): string {
     if (!provider) {
         return factors.currencyCode
     }
@@ -90,7 +90,7 @@ export function resolveProviderCostCurrency(provider: string | null | undefined,
     return normalizeCurrencyCode(factors.providerCurrencies[provider] || factors.currencyCode, factors.currencyCode)
 }
 
-export function convertCostToDisplayCurrency(amount: number, sourceCurrency: string | null | undefined, factors: AICostFactors = DEFAULT_AI_COST_FACTORS) {
+export function convertCostToDisplayCurrency(amount: number, sourceCurrency: string | null | undefined, factors: AICostFactors = DEFAULT_AI_COST_FACTORS): number {
     const normalizedAmount = toNumber(amount, 0)
     if (!Number.isFinite(normalizedAmount) || normalizedAmount <= 0) {
         return 0
@@ -344,7 +344,7 @@ export function deriveChargeStatus(options: ChargeStatusOptions): AIChargeStatus
     return options.settlementSource || 'actual'
 }
 
-export function serializeUsageSnapshot(snapshot: AIUsageSnapshot | null | undefined) {
+export function serializeUsageSnapshot(snapshot: AIUsageSnapshot | null | undefined): string | null {
     if (!snapshot) {
         return null
     }

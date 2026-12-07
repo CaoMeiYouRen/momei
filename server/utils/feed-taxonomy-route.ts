@@ -54,7 +54,7 @@ export function parseScopedFeedRequest(rawSlug: string): ScopedFeedRequest {
     }
 }
 
-export function buildTaxonomyFeedTitle(language: string, name: string, labels: TaxonomyFeedRouteOptions<FeedTaxonomyEntity>['labels']) {
+export function buildTaxonomyFeedTitle(language: string, name: string, labels: TaxonomyFeedRouteOptions<FeedTaxonomyEntity>['labels']): string {
     return language === 'zh-CN'
         ? `${labels.zhCN}: ${name}`
         : `${labels.default}: ${name}`
@@ -71,7 +71,7 @@ function resolveScopedFeedLanguage(event: H3Event): string {
     return getFeedLanguage(event)
 }
 
-export function createTaxonomyFeedRoute<T extends FeedTaxonomyEntity>(options: TaxonomyFeedRouteOptions<T>) {
+export function createTaxonomyFeedRoute<T extends FeedTaxonomyEntity>(options: TaxonomyFeedRouteOptions<T>): ReturnType<typeof defineEventHandler> {
     return defineEventHandler(async (event: H3Event) => {
         const { contentType, format, slug } = parseScopedFeedRequest(getRouterParam(event, 'slug') || '')
 

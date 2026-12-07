@@ -1,5 +1,5 @@
 import { resolveTranslationClusterId } from './translation-cluster'
-import { getLocaleRegistryItem, resolveAppLocaleCode } from '@/i18n/config/locale-registry'
+import { getLocaleRegistryItem, resolveAppLocaleCode, type AppLocaleCode } from '@/i18n/config/locale-registry'
 
 export interface TaxonomyTranslationOption {
     id: string
@@ -10,7 +10,7 @@ export interface TaxonomyTranslationOption {
     translations?: TaxonomyTranslationOption[] | null
 }
 
-export function resolveTaxonomyDisplayLanguageOrder(contentLanguage?: string, uiLanguage?: string) {
+export function resolveTaxonomyDisplayLanguageOrder(contentLanguage?: string, uiLanguage?: string): AppLocaleCode[] {
     const preferredContentLanguage = resolveAppLocaleCode(contentLanguage)
     const uiFallbackChain = getLocaleRegistryItem(uiLanguage || preferredContentLanguage).fallbackChain
     const contentFallbackChain = getLocaleRegistryItem(preferredContentLanguage).fallbackChain
@@ -28,7 +28,7 @@ export function buildPreferredTaxonomyOptions<T extends TaxonomyTranslationOptio
         contentLanguage?: string
         uiLanguage?: string
     },
-) {
+): T[] {
     const preferredLanguages = resolveTaxonomyDisplayLanguageOrder(options.contentLanguage, options.uiLanguage)
 
     return items.map((item) => {

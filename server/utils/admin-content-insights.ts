@@ -507,7 +507,7 @@ const buildSummaryForRange = ({
     }
 }
 
-export function isValidAdminContentInsightsTimeZone(timezone?: string | null) {
+export function isValidAdminContentInsightsTimeZone(timezone?: string | null): boolean {
     if (!timezone) {
         return false
     }
@@ -520,7 +520,7 @@ export function isValidAdminContentInsightsTimeZone(timezone?: string | null) {
     }
 }
 
-export function resolveAdminContentInsightsTimeZone(timezone?: string | null) {
+export function resolveAdminContentInsightsTimeZone(timezone?: string | null): string {
     if (!timezone || !isValidAdminContentInsightsTimeZone(timezone)) {
         return DEFAULT_ADMIN_CONTENT_INSIGHTS_TIMEZONE
     }
@@ -645,14 +645,14 @@ export function buildAdminContentInsights(
 export function resolveAdminContentInsightsPreferredLocale(
     preferredLocale?: string | null,
     contentLanguage?: string | null,
-) {
+): AppLocaleCode {
     return resolveAppLocaleCode(contentLanguage || preferredLocale || undefined)
 }
 
 export function resolveAdminContentInsightsLocaleRank(
     language: string,
     preferredLocale?: string | null,
-) {
+): number {
     const { fallbackChain } = buildLocalePreferenceChain(preferredLocale)
     return getLocaleRank(language, fallbackChain)
 }

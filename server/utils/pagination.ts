@@ -22,7 +22,7 @@ function normalizePaginationLimit(limit: unknown) {
     return Math.min(Math.floor(parsed), 200)
 }
 
-export function applyDefaultPaginationLimit<T extends Record<string, unknown>>(query: T, defaultLimit: unknown) {
+export function applyDefaultPaginationLimit<T extends Record<string, unknown>>(query: T, defaultLimit: unknown): T {
     if (query.limit !== undefined && query.limit !== null && query.limit !== '') {
         return query
     }
@@ -38,7 +38,7 @@ export function applyDefaultPaginationLimit<T extends Record<string, unknown>>(q
  * @param qb SelectQueryBuilder
  * @param options 分页参数
  */
-export function applyPagination<T extends ObjectLiteral>(qb: SelectQueryBuilder<T>, options: PaginationOptions) {
+export function applyPagination<T extends ObjectLiteral>(qb: SelectQueryBuilder<T>, options: PaginationOptions): SelectQueryBuilder<T> {
     const { page, limit } = options
     qb.skip((page - 1) * limit)
     qb.take(limit)

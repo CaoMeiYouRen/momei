@@ -39,7 +39,7 @@ interface ApplyTaxonomyPublicListOrderingOptions {
     postCountAlias: string
 }
 
-export function buildTaxonomyPublicListCacheKey(options: BuildTaxonomyPublicListCacheKeyOptions) {
+export function buildTaxonomyPublicListCacheKey(options: BuildTaxonomyPublicListCacheKeyOptions): string {
     const { extraSegments = [], namespace, query } = options
 
     return buildRuntimeApiCacheKey(
@@ -59,7 +59,7 @@ export function buildTaxonomyPublicListCacheKey(options: BuildTaxonomyPublicList
 export function applyTaxonomyPublicListFilters<Entity extends ObjectLiteral>(
     qb: SelectQueryBuilder<Entity>,
     options: ApplyTaxonomyPublicListFiltersOptions,
-) {
+): SelectQueryBuilder<Entity> {
     const {
         aggregate,
         alias,
@@ -88,7 +88,7 @@ export function applyTaxonomyPublicListFilters<Entity extends ObjectLiteral>(
 export function applyTaxonomyPublicListOrdering<Entity extends ObjectLiteral>(
     qb: SelectQueryBuilder<Entity>,
     options: ApplyTaxonomyPublicListOrderingOptions,
-) {
+): SelectQueryBuilder<Entity> {
     const {
         alias,
         order,

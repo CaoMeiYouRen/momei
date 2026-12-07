@@ -83,7 +83,7 @@ export class VolcengineTTSProvider implements Partial<AIProvider> {
         }
     }
 
-    get model() {
+    get model(): string {
         return this.config.defaultModel || 'seed-tts-2.0'
     }
 

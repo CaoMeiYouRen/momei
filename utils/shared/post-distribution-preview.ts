@@ -51,7 +51,7 @@ export function buildMemosDistributionPreview(materialBundle: DistributionMateri
 export function buildWechatSyncDistributionPreviewGroups(
     materialBundle: DistributionMaterialBundle,
     accounts: readonly WechatSyncAccount[],
-) {
+): WechatSyncDistributionPreviewGroup[] {
     return groupWechatSyncAccountsByTagRenderMode(accounts).map<WechatSyncDistributionPreviewGroup>((group) => {
         // 标签尾注的显示由 renderMode 决定：'wrapped' 或 'leading' 时显示，'none' 时不显示
         const tagLine = renderDistributionTags(materialBundle.canonical.tags, group.renderMode)

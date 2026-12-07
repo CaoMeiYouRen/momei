@@ -37,7 +37,7 @@ function createUnsafeUrlError(message: string) {
  *
  * `MOMEI_ALLOW_PRIVATE_OUTBOUND=true` 仅用于确有内网抓取需求的部署。
  */
-export async function assertSafeOutboundUrl(url: string) {
+export async function assertSafeOutboundUrl(url: string): Promise<void> {
     if (MOMEI_ALLOW_PRIVATE_OUTBOUND || isTestEnvironment()) {
         return
     }

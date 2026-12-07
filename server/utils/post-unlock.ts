@@ -54,7 +54,7 @@ export function getUnlockedPostIds(event: H3Event, now = Date.now()): string[] {
     return parseUnlockedPostCredentials(getCookie(event, POST_UNLOCK_COOKIE_NAME), now).map((entry) => entry.id)
 }
 
-export function rememberUnlockedPost(event: H3Event, postId: string, now = Date.now()) {
+export function rememberUnlockedPost(event: H3Event, postId: string, now = Date.now()): void {
     const nextCredentials = parseUnlockedPostCredentials(getCookie(event, POST_UNLOCK_COOKIE_NAME), now)
         .filter((entry) => entry.id !== postId)
 

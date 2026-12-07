@@ -190,7 +190,7 @@ function attachMarkdownImagePlaceholderSupport(md: MarkdownItInstance): Markdown
  * @param mdOptions 渲染配置
  * @returns MarkdownIt 实例
  */
-export function createMarkdownRenderer(mdOptions: MarkdownOptions = {}) {
+export function createMarkdownRenderer(mdOptions: MarkdownOptions = {}): MarkdownRendererInstance {
     const md = attachMarkdownImagePlaceholderSupport(new MarkdownIt({
         html: mdOptions.html ?? false,
         linkify: mdOptions.linkify ?? true,
@@ -329,7 +329,7 @@ export function createMarkdownRenderer(mdOptions: MarkdownOptions = {}) {
     return md
 }
 
-export function sanitizeRenderedMarkdownHtml(value: string) {
+export function sanitizeRenderedMarkdownHtml(value: string): string {
     if (!value) {
         return ''
     }

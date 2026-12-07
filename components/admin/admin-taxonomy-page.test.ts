@@ -410,3 +410,147 @@ describe('AdminTaxonomyPage', () => {
         expect(wrapper.findComponent(CaomeiTabsStub).props('modelValue')).toBe('en-US')
     })
 })
+
+describe('AdminTaxonomyPage 交互与保存/删除路径', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        adminListState.calls = []
+        adminListState.rows = []
+        fetchMock.mockImplementation(() => Promise.resolve({ data: { items: [] } }))
+    })
+
+    const vmOf = (wrapper: Awaited<ReturnType<typeof mountPage>>) => wrapper.vm as unknown as Record<string, any>
+
+    it('openAssociationCandidate 复用编辑弹窗打开候选条目', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+
+        await vm.openAssociationCandidate({ id: 'cand-1', name: 'Candidate', slug: 'candidate', language: 'zh-CN', translations: [] })
+        await flushPromises()
+
+        expect(vm.dialogVisible).toBe(true)
+        expect(vm.multiForm['zh-CN'].id).toBe('cand-1')
+    })
+
+    it('openDraftDialog 使用草稿语言并加载父级选项', async () => {
+        fetchMock.mockImplementation(() => Promise.resolve({ data: { items: [{ id: 'p1', name: 'Parent' }] } }) as any)
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+
+        await vm.openDraftDialog({
+            id: null,
+            name: 'Draft',
+            slug: 'draft',
+            description: '',
+            parentId: null,
+            language: 'en-US',
+            translationId: null,
+        })
+        await flushPromises()
+
+        expect(vm.activeTab).toBe('en-US')
+        expect(vm.dialogVisible).toBe(true)
+        expect(fetchMock).toHaveBeenCalledWith('/api/categories', expect.objectContaining({ query: expect.objectContaining({ limit: 100 }) }))
+    })
+
+    it('handleTranslationClick 分别打开已有翻译与缺失翻译草稿', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+        const base = { id: '1', name: 'Tech', slug: 'tech', language: 'zh-CN', translationId: 'tech-group' }
+
+        await vm.handleTranslationClick('en-US', { ...base, id: '2', language: 'en-US', translations: [] }, base)
+        await flushPromises()
+        expect(vm.multiForm['en-US'].id).toBe('2')
+
+        vm.hideDialog()
+        await vm.handleTranslationClick('en-US', null, base)
+        await flushPromises()
+        expect(vm.multiForm['en-US'].slug).toBe('tech')
+        expect(vm.multiForm['en-US'].id).toBeNull()
+    })
+
+    it('saveItemMulti 校验失败时不发请求，校验通过后按新增/更新分组提交', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+        await vm.openDialog()
+        await flushPromises()
+        fetchMock.mockClear()
+
+        await vm.saveItemMulti()
+        await flushPromises()
+        expect(fetchMock).not.toHaveBeenCalled()
+
+        vm.multiForm['zh-CN'] = { id: null, name: 'Tech', slug: 'tech', description: '', parentId: null, language: 'zh-CN', translationId: null }
+        vm.syncToAllLanguages = false
+        fetchMock.mockImplementation(((url: string, options: any) => {
+            if (options?.method === 'POST') {
+                return Promise.resolve({ data: { translationId: 'tech-group' } })
+            }
+            return Promise.resolve({ data: {} })
+        }) as any)
+
+        await vm.saveItemMulti()
+        await flushPromises()
+
+        expect(fetchMock).toHaveBeenCalledWith('/api/categories', expect.objectContaining({ method: 'POST' }))
+        expect(vm.dialogVisible).toBe(false)
+    })
+
+    it('删除确认与删除请求覆盖成功与失败分支', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+        const item = { id: '1', name: 'Tech', slug: 'tech', language: 'zh-CN' }
+
+        vm.confirmDeleteAction(item)
+        expect(vm.deleteDialog.visible).toBe(true)
+
+        fetchMock.mockRejectedValueOnce(new Error('network'))
+        await vm.deleteItem()
+        await flushPromises()
+        expect(fetchMock).toHaveBeenCalledWith('/api/categories/1', expect.objectContaining({ method: 'DELETE' }))
+
+        vm.deleteDialog.item = null
+        await vm.deleteItem()
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('confirmDeleteActionMulti 仅在当前表单有 id 时打开删除确认', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+
+        vm.confirmDeleteActionMulti()
+        expect(vm.deleteDialog.visible).toBe(false)
+
+        vm.multiForm[vm.activeTab] = { id: '9', name: 'X', slug: 'x', language: vm.activeTab, translationId: null }
+        vm.confirmDeleteActionMulti()
+        expect(vm.deleteDialog.visible).toBe(true)
+        expect(vm.deleteDialog.item.id).toBe('9')
+    })
+
+    it('父级与翻译 ID 设置函数保持空值契约', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+
+        vm.setParentId('zh-CN', '')
+        expect(vm.multiForm['zh-CN'].parentId).toBeNull()
+        vm.setParentId('zh-CN', 'p1')
+        expect(vm.multiForm['zh-CN'].parentId).toBe('p1')
+        vm.setTranslationId('zh-CN', 42)
+        expect(vm.multiForm['zh-CN'].translationId).toBeNull()
+        vm.setTranslationId('zh-CN', 'cluster')
+        expect(vm.multiForm['zh-CN'].translationId).toBe('cluster')
+        expect(vm.getParentSelectOptions('zh-CN')).toEqual(expect.any(Array))
+    })
+
+    it('syncTranslationIdFromSlugMulti 用 slug 补齐缺失的 translationId', async () => {
+        const wrapper = await mountPage()
+        const vm = vmOf(wrapper)
+        vm.multiForm['zh-CN'] = { id: null, name: 'Tech', slug: 'tech', description: '', parentId: null, language: 'zh-CN', translationId: null }
+        vm.multiForm['en-US'] = { id: null, name: '', slug: '', description: '', parentId: null, language: 'en-US', translationId: null }
+
+        vm.syncTranslationIdFromSlugMulti('zh-CN')
+
+        expect(vm.multiForm['zh-CN'].translationId).toBe('tech')
+        expect(vm.multiForm['en-US'].translationId).toBe('tech')
+    })
+})

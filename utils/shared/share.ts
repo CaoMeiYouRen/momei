@@ -55,7 +55,7 @@ export function buildShareCanonicalUrl(options: {
     id?: string | null
     path?: string | null
     allowedQueryKeys?: readonly string[]
-}) {
+}): string {
     const explicitPath = options.path?.trim()
     const resolvedPath = explicitPath || (() => {
         switch (options.pageKind) {
@@ -94,7 +94,7 @@ export const COPY_SHARE_PLATFORMS: SharePlatformDefinition[] = [
     { key: 'zhihu', mode: 'copy', copyMode: 'link', icon: getCommercialPlatformIcon('zhihu', 'social'), color: getCommercialPlatformColor('zhihu', 'social') },
 ]
 
-export function buildShareCopyText(payload: SharePayload, mode: ShareCopyMode = 'rich') {
+export function buildShareCopyText(payload: SharePayload, mode: ShareCopyMode = 'rich'): string {
     if (mode === 'link') {
         return payload.url
     }
@@ -102,7 +102,7 @@ export function buildShareCopyText(payload: SharePayload, mode: ShareCopyMode = 
     return [payload.title.trim(), payload.text.trim(), payload.url].filter(Boolean).join('\n\n')
 }
 
-export function buildDirectShareUrl(platform: SharePlatformKey, payload: SharePayload) {
+export function buildDirectShareUrl(platform: SharePlatformKey, payload: SharePayload): string {
     const encodedUrl = encodeURIComponent(payload.url)
     const encodedTitle = encodeURIComponent(payload.title)
     const encodedRichText = encodeURIComponent(buildShareCopyText(payload, 'rich'))

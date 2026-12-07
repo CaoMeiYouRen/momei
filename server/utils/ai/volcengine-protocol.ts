@@ -66,7 +66,7 @@ export interface VolcengineEventPacket {
  * 默认两者都使用同一个 APP ID（options.appId）。
  * 如个别接口需显式传入 appKey，可通过 options.appKey 覆盖。
  */
-export function createVolcengineAuthHeaders(options: VolcengineAuthHeadersOptions) {
+export function createVolcengineAuthHeaders(options: VolcengineAuthHeadersOptions): Record<string, string> {
     const headers: Record<string, string> = {
         'X-Api-App-Id': options.appId,
         'X-Api-App-Key': options.appKey || options.appId,
@@ -90,18 +90,18 @@ export function buildVolcengineHeader(options: {
     messageTypeFlags: number
     serialization: number
     compression: number
-}) {
+}): Buffer {
     return Buffer.from(buildSharedVolcengineHeader(options))
 }
 
-export function encodeVolcenginePayload(payload: Buffer, compression: number) {
+export function encodeVolcenginePayload(payload: Buffer, compression: number): Buffer {
     if (compression === VOLCENGINE_COMPRESSION.gzip && payload.length > 0) {
         return gzipSync(payload)
     }
     return payload
 }
 
-export function decodeVolcenginePayload(payload: Buffer, compression: number) {
+export function decodeVolcenginePayload(payload: Buffer, compression: number): Buffer {
     if (compression === VOLCENGINE_COMPRESSION.gzip && payload.length > 0) {
         return gunzipSync(payload)
     }
@@ -132,7 +132,7 @@ export function buildVolcengineBinaryFrame(options: {
     compression: number
     prefixBuffers?: Buffer[]
     payload: Buffer
-}) {
+}): Buffer {
     const compressedPayload = encodeVolcenginePayload(options.payload, options.compression)
 
     return Buffer.from(buildSharedVolcengineBinaryFrame({
@@ -175,7 +175,7 @@ export function buildVolcengineEventClientRequestFrame(options: {
     compression?: number
     messageType?: number
     messageTypeFlags?: number
-}) {
+}): Buffer {
     return Buffer.from(buildSharedVolcengineEventClientRequestFrame(options))
 }
 
@@ -185,6 +185,6 @@ export function buildVolcengineConnectionClientRequestFrame(options: {
     compression?: number
     messageType?: number
     messageTypeFlags?: number
-}) {
+}): Buffer {
     return Buffer.from(buildSharedVolcengineConnectionClientRequestFrame(options))
 }

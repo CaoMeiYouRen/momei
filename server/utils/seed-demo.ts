@@ -7,7 +7,7 @@ import { Category } from '@/server/entities/category'
 import { Tag } from '@/server/entities/tag'
 import { PostStatus } from '@/types/post'
 
-export async function seedDemoData(ds: DataSource) {
+export async function seedDemoData(ds: DataSource): Promise<void> {
     const config = useRuntimeConfig()
     const demoEmail = config.public.demoUserEmail
     const demoPassword = config.public.demoPassword

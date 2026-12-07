@@ -39,7 +39,7 @@ export function syncPostTagBindings(
     tagNames: string[],
     existingBindings: PostTagBindingInput[],
     tagEntities: PostTranslationTagOption[],
-) {
+): PostTagBindingInput[] {
     const existingBindingMap = new Map(
         existingBindings.map((binding) => [normalizeTagName(binding.name), binding]),
     )

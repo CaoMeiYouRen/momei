@@ -81,12 +81,12 @@ function serializeCacheKeyPart(part: boolean | null | number | string | undefine
     return String(part)
 }
 
-export function buildRuntimeApiCacheKey(namespace: string, ...parts: (boolean | null | number | string | undefined)[]) {
+export function buildRuntimeApiCacheKey(namespace: string, ...parts: (boolean | null | number | string | undefined)[]): string {
     const normalizedNamespace = normalizeRuntimeApiCacheNamespace(namespace)
     return [normalizedNamespace, ...parts.map(serializeCacheKeyPart)].join(':')
 }
 
-export function applyRuntimeApiCacheControl(event: H3Event, isSharedPublicResponse: boolean, ttlSeconds: number) {
+export function applyRuntimeApiCacheControl(event: H3Event, isSharedPublicResponse: boolean, ttlSeconds: number): void {
     const cacheControl = isSharedPublicResponse
         ? `public, max-age=${ttlSeconds}`
         : 'private, no-store'
@@ -94,7 +94,7 @@ export function applyRuntimeApiCacheControl(event: H3Event, isSharedPublicRespon
     event.node?.res?.setHeader('Cache-Control', cacheControl)
 }
 
-export async function withRuntimeApiCache<T>(options: RuntimeApiCacheOptions<T>) {
+export async function withRuntimeApiCache<T>(options: RuntimeApiCacheOptions<T>): Promise<T> {
     const { event, key, namespace, ttlSeconds, isSharedPublicResponse, loader } = options
     const normalizedNamespace = normalizeRuntimeApiCacheNamespace(namespace)
 
@@ -120,7 +120,7 @@ export async function withRuntimeApiCache<T>(options: RuntimeApiCacheOptions<T>)
     return response
 }
 
-export function getRuntimeApiCacheStatsSnapshot(namespace?: string) {
+export function getRuntimeApiCacheStatsSnapshot(namespace?: string): RuntimeApiCacheMetricSnapshot | Record<string, RuntimeApiCacheMetricSnapshot> | undefined {
     if (namespace) {
         const normalizedNamespace = normalizeRuntimeApiCacheNamespace(namespace)
         const entry = runtimeApiCacheMetrics.get(normalizedNamespace)
@@ -145,7 +145,7 @@ export function getRuntimeApiCacheStatsSnapshot(namespace?: string) {
     )
 }
 
-export function resetRuntimeApiCacheStats(namespace?: string) {
+export function resetRuntimeApiCacheStats(namespace?: string): void {
     if (namespace) {
         runtimeApiCacheMetrics.delete(normalizeRuntimeApiCacheNamespace(namespace))
         return
@@ -154,7 +154,7 @@ export function resetRuntimeApiCacheStats(namespace?: string) {
     runtimeApiCacheMetrics.clear()
 }
 
-export function invalidateRuntimeApiCacheNamespace(namespace: string) {
+export function invalidateRuntimeApiCacheNamespace(namespace: string): number {
     const normalizedNamespace = normalizeRuntimeApiCacheNamespace(namespace)
     const registeredKeys = runtimeApiCacheNamespaceKeyRegistry.get(normalizedNamespace)
     if (!registeredKeys) {

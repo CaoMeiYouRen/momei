@@ -115,7 +115,7 @@ export function resolveRequestErrorMessage(
     error: unknown,
     options: RequestFeedbackOptions,
     translate: (key: string) => string,
-) {
+): string {
     const candidate = error as RequestFeedbackError | null | undefined
 
     // 1. 服务端指定了 i18n 翻译键（最高优先级）

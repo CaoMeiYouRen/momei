@@ -20,7 +20,7 @@ const TEST_SEED_PUBLISHED_AT = new Date('2026-11-06T04:00:00.000Z')
 /**
  * 填充 E2E 测试所需的初始数据
  */
-export async function seedTestData(ds: DataSource) {
+export async function seedTestData(ds: DataSource): Promise<void> {
     logger.info('[Test Seed] Starting to seed test data...')
 
     try {

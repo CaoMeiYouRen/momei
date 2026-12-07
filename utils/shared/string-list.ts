@@ -18,7 +18,7 @@ function normalizeStringItem(value: string, options: NormalizeStringListOptions)
     return options.lowercase ? normalized.toLowerCase() : normalized
 }
 
-export function normalizeStringList(values: readonly string[], options: NormalizeStringListOptions = {}) {
+export function normalizeStringList(values: readonly string[], options: NormalizeStringListOptions = {}): string[] {
     const normalizedValues: string[] = []
     const seenValues = options.dedupe ? new Set<string>() : null
 
@@ -47,7 +47,7 @@ export function normalizeStringList(values: readonly string[], options: Normaliz
 export function splitAndNormalizeStringList(
     value: string | null | undefined,
     options: SplitAndNormalizeStringListOptions = {},
-) {
+): string[] {
     if (!value) {
         return []
     }

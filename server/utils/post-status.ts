@@ -10,7 +10,7 @@ import { PostStatus } from '@/types/post'
  * 管理员保持请求状态不变。定时发布只能由管理员设置，或由管理员审核后
  * 通过状态管理入口进入 `scheduled`。
  */
-export function resolveAuthorPostStatus(targetStatus: PostStatus, isAdmin: boolean) {
+export function resolveAuthorPostStatus(targetStatus: PostStatus, isAdmin: boolean): PostStatus {
     if (!isAdmin && (targetStatus === PostStatus.PUBLISHED || targetStatus === PostStatus.SCHEDULED)) {
         return PostStatus.PENDING
     }

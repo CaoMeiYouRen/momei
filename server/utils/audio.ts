@@ -17,7 +17,7 @@ const MIME_MAP: Record<string, string> = {
     AAC: 'audio/aac',
 }
 
-export async function probeRemoteAudio(url: string) {
+export async function probeRemoteAudio(url: string): Promise<{ mimeType: string | null, size: number | null, duration: number | null } | null> {
     logger.info(`[AudioProbe] 开始探测音频元数据: ${url}`)
     try {
         // 0. SSRF 前置校验：拒绝内网 / 回环 / 元数据地址

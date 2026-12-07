@@ -50,7 +50,7 @@ function buildFeedPostUrl(siteUrl: string, language: string, slug: string): stri
     return buildAbsoluteUrl(siteUrl, `${getLocaleRoutePrefix(language)}/posts/${slug}`)
 }
 
-export async function generateFeed(event: H3Event, options: FeedOptions = {}) {
+export async function generateFeed(event: H3Event, options: FeedOptions = {}): Promise<Feed> {
     const config = useRuntimeConfig()
     const siteUrl = (config.public.siteUrl) || 'https://momei.app'
     const appName = (config.public.appName) || '墨梅博客'

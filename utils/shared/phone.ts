@@ -18,7 +18,7 @@ export const SUPPORTED_REGIONS = phoneUtil.getSupportedRegions().map((region) =>
  * @param phoneNumber
  * @param region 手机号所属区域。如果没有区域代码，则根据手机号自动获取，默认为中国大陆地区
  */
-export function formatPhoneNumber(phoneNumber: string, region: RegionCode | RegionCodeUnknown = getRegionCodeForPhoneNumber(phoneNumber)) {
+export function formatPhoneNumber(phoneNumber: string, region: RegionCode | RegionCodeUnknown = getRegionCodeForPhoneNumber(phoneNumber)): string {
     const phoneNumberObj = phoneUtil.parse(phoneNumber, region)
     return phoneUtil.format(phoneNumberObj, PhoneNumberFormat.E164)
 }
@@ -33,7 +33,7 @@ export function formatPhoneNumber(phoneNumber: string, region: RegionCode | Regi
  * @param phoneNumber
  * @param region 手机号所属区域。如果没有区域代码，则根据手机号自动获取，默认为中国大陆地区
  */
-export function formatPhoneNumberInternational(phoneNumber: string, region: RegionCode | RegionCodeUnknown = getRegionCodeForPhoneNumber(phoneNumber)) {
+export function formatPhoneNumberInternational(phoneNumber: string, region: RegionCode | RegionCodeUnknown = getRegionCodeForPhoneNumber(phoneNumber)): string {
     const phoneNumberObj = phoneUtil.parse(phoneNumber, region)
     return phoneUtil.format(phoneNumberObj, PhoneNumberFormat.INTERNATIONAL)
 }

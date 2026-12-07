@@ -4,7 +4,7 @@ interface NormalizeAsciiSlugOptions {
     stripQuotes?: boolean
 }
 
-export function normalizeAsciiSlug(value: string, options: NormalizeAsciiSlugOptions = {}) {
+export function normalizeAsciiSlug(value: string, options: NormalizeAsciiSlugOptions = {}): string {
     const normalized = options.stripQuotes
         ? value.trim().toLowerCase().replace(/['"`]/g, '')
         : value.trim().toLowerCase()

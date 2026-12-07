@@ -127,6 +127,44 @@ describe('PostEditorHeader', () => {
         expect(wrapper.emitted('consolidated-review')).toEqual([[]])
     })
 
+    it('AI 写作风格与编辑器焦点辅助函数按契约工作', async () => {
+        const wrapper = await mountHeader()
+        const vm = wrapper.vm as unknown as Record<string, any>
+
+        vm.showStylePopover('continue')
+        expect(vm.pendingStyleAction).toBe('continue')
+        vm.handleRewriteSelect('casual')
+        expect(wrapper.emitted('continue-content')).toEqual([['casual']])
+
+        vm.showStylePopover('expand')
+        vm.handleRewriteSelect('detailed')
+        expect(wrapper.emitted('expand-content')).toEqual([['detailed']])
+
+        vm.showStylePopover('condense')
+        vm.handleRewriteSelect('short')
+        expect(wrapper.emitted('condense-content')).toEqual([['short']])
+
+        vm.showRewritePopover()
+        vm.handleRewriteSelect('formal')
+        expect(wrapper.emitted('rewrite-content')).toEqual([['formal']])
+
+        const target = document.createElement('div')
+        vm.rememberFocusedEditorElement({ target } as unknown as FocusEvent)
+        expect(vm.lastFocusedEditorElement).toBe(target)
+        vm.rememberActiveEditorElement()
+    })
+
+    it('未保存内容时拦截翻译徽标的 mousedown 并提示先保存', async () => {
+        const wrapper = await mountHeader({ ...defaultProps, hasUnsavedContent: true })
+        const vm = wrapper.vm as unknown as Record<string, any>
+        const event = { stopPropagation: vi.fn(), preventDefault: vi.fn() }
+
+        vm.onTranslationBadgeMousedown('en-US', event as unknown as MouseEvent)
+
+        expect(event.stopPropagation).toHaveBeenCalled()
+        expect(event.preventDefault).toHaveBeenCalled()
+    })
+
     it('renders title input correctly', async () => {
         const wrapper = await mountHeader()
 

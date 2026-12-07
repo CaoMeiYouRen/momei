@@ -35,7 +35,7 @@ export async function applyPostVisibilityFilter(
     qb: SelectQueryBuilder<Post>,
     user?: PostAccessUser | null,
     mode: 'public' | 'feed' | 'manage' = 'public',
-) {
+): Promise<SelectQueryBuilder<Post>> {
     const isSystemAdmin = user && isAdmin(user.role)
 
     // 1. 处理管理模式

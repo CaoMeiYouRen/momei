@@ -14,7 +14,7 @@ export function shouldUseTTSFrontendDirect(options: {
     provider?: string | null
     isServerless: boolean
     frontendDirectEnabled: boolean
-}) {
+}): boolean {
     return (options.isServerless || options.frontendDirectEnabled)
         && (!options.provider || options.provider === 'volcengine')
 }
