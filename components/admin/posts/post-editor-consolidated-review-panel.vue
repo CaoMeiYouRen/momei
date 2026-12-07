@@ -410,7 +410,7 @@ const perspectiveTypeLabel = (type: PerspectiveCheckItem['type']) => {
     }
 
     &__reason {
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         line-height: 1.4;
         color: var(--caomei-color-text-muted);
         padding: 0.5rem;

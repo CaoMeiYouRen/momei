@@ -51,7 +51,7 @@ defineProps<{
 
     &__title {
         margin: 0;
-        font-size: $font-size-base;
+        font-size: var(--m-font-size-md);
         font-weight: 600;
         color: var(--caomei-color-text);
     }
@@ -59,7 +59,7 @@ defineProps<{
     &__description {
         margin: 0;
         max-width: 32rem;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         color: var(--caomei-color-text-muted);
     }
 

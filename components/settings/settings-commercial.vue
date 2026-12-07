@@ -86,14 +86,14 @@ const saveSettings = async () => {
 
     &__title {
         margin: 0;
-        font-size: $font-size-2xl;
+        font-size: var(--m-font-size-2xl);
         font-weight: 600;
     }
 
     &__subtitle {
         margin: $spacing-xs 0 0;
         color: var(--caomei-color-text-muted);
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
     }
 
     &__actions {

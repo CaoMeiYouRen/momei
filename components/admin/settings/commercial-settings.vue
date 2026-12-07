@@ -179,7 +179,7 @@ useUnsavedChangesGuard({
 
     &__title {
         margin: 0;
-        font-size: $font-size-lg;
+        font-size: var(--m-font-size-lg);
         font-weight: 600;
         display: flex;
         align-items: center;
@@ -192,7 +192,7 @@ useUnsavedChangesGuard({
 
     &__desc {
         margin: $spacing-xs 0 0;
-        font-size: $font-size-sm;
+        font-size: var(--m-font-size-sm);
         color: var(--m-surface-500);
     }
 

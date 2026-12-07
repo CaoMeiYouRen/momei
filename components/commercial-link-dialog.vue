@@ -182,7 +182,7 @@ defineEmits<{ save: [], 'update:visible': [visible: boolean] }>()
             display: block;
             margin-bottom: $spacing-xs;
             font-weight: 500;
-            font-size: $font-size-sm;
+            font-size: var(--m-font-size-sm);
         }
     }
 

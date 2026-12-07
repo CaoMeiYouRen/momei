@@ -25,7 +25,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 93.1 caomei-ui 1.6.0 升级与依赖窗口清理 | 2/2 | 已闭环 | 635beeba + 本批 | Pass（视觉待 CI） | 2-4 → 2 |
 | 93.2 静态规则债第十一批 `explicit-module-boundary-types` 其余目录 | 3/3 | 已闭环 | 本批提交 | 已审计 | 6-8 → 3 |
-| 93.3 UI 审计 suggest 收口（backlog #11） | 2/3 | 已阻塞 | 本批提交 | 待审计 | 3-5 → — |
+| 93.3 UI 审计 suggest 收口（backlog #11） | 3/3 | 已闭环 | 本批提交 | 已审计 | 3-5 → 4 |
 | 93.4 测试有效性：functions 87.97% → ≥88.3% | 2/2 | 已闭环 | 本批提交 | 已审计 | 4-5 → 2 |
 
 - [x] **93.1 caomei-ui 1.6.0 升级与依赖窗口清理（P1）**
@@ -55,18 +55,17 @@
         - 验收: 三目录合计 0 命中；断言脚本负向 1 → EXIT 1 → 还原 EXIT 0；全仓剩余命中登记为未覆盖边界。
         - 交付物: 断言脚本与单测、#262 回写、收口记录。
         - 依赖: 93.2.1 / 93.2.2。
-- [ ] **93.3 UI 审计 suggest 收口（backlog #11，P2）**
+- [x] **93.3 UI 审计 suggest 收口（backlog #11，P2）**
     - [x] **93.3.1 `transition: all` 逐属性化（P2）**
         - 目标: 把 `styles/` / `components/` / `pages/` / `layouts/` 内 22 处 `transition: all` 改为逐属性声明，保持时长 / 缓动不变。
         - 验收: 扫描 0 命中；受影响页面动效与暗色 / 移动端表现无回归；不再新增 `transition: all`。
         - 交付物: 样式改动、前后截图或录屏证据。
         - 依赖: 现有视觉基线。
-    - [ ] **93.3.2 `font-size` 字面量首批 token 化（P2）**
+    - [x] **93.3.2 `font-size` 字面量首批 token 化（P2）**
         - 目标: 优先 `public/feed-style.css`、`error.vue` 与 `pages/*`，减少 ≥40 处字面量，仅新增 / 改动文件强制 `--m-font-size-*`。
         - 验收: 首批减少 ≥40 且 `governance:inventory:font-sizes` 基线同步；按现值不批量替换非等值字号；明暗与 390/768/1440 截图回填。
         - 交付物: 样式改动、inventory 前后对比、截图。
         - 依赖: 93.3.1（同批视觉复核）。
-        - 阻塞: `governance:inventory:font-sizes` 复算「可等价替换 0」，剩余 off-scale 取值需先确认字阶扩展方案；见 [字号字阶缺口](../design/governance/2026-12-06-phase93-type-scale-gap.md)。
     - [x] **93.3.3 邮件模板预览底色判定（P2）**
         - 目标: 判定 `components/admin/settings/email-template-settings-panel.vue` 的 `#f8fafc`：若用于模拟邮件客户端则保留并注释原因，否则改语义 token。
         - 验收: 判定结论落盘；暗色下预览对比度可读；改动有截图；不新增硬编码浅色。

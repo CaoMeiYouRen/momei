@@ -366,7 +366,7 @@ const mourningModeRef = computed({
     :deep(.caomei-tabs__trigger) {
         flex: 1;
         padding: 0.75rem 0.25rem;
-        font-size: 0.8125rem;
+        font-size: var(--m-font-size-xs-wide);
         white-space: nowrap;
         justify-content: center;
         color: var(--caomei-color-text-muted);
