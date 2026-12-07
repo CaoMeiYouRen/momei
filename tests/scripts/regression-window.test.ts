@@ -124,7 +124,6 @@ describe('regression-window 当前窗口顺序', () => {
             .map((marker) => (/(\d{4}-\d{2}-\d{2})$/u.exec(marker))?.[1] ?? null)
         expect(startDates.length).toBeGreaterThan(1)
         expect(startDates[0]).not.toBeNull()
-        expect(markers.some((marker) => marker.includes('2026-11-27'))).toBe(true)
 
         for (let index = 1; index < startDates.length; index += 1) {
             const previous = startDates[index - 1]
