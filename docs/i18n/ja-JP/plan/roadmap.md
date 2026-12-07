@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-05
+last_sync: 2026-12-07
 ---
 
 # ロードマップ要約
@@ -104,4 +104,4 @@ Momei は、AI 駆動・ネイティブ国際化対応の開発者向けブロ�
 
 - **第九十二段階は監査完了でアーカイブ済みです（2026-12-05）**: 読書性能と品質の継続（5 大項目 / 14 小項目を閉環）。記事詳細ページの hydration を先に評価し、`CommentList` / `ArticleShare` / `ArticleSponsor` を `Lazy` + `hydrate-on-visible` へ移行（ルート chunk 56,690 → 36,613 B、`coreEntryJs` 287.39KB、+0.08%）。`explicit-module-boundary-types` は `server/services` + `composables` の約 223 件をゼロ化（composables 108 → 0、59 ファイル）し、限定 weekly 断言と 7 例の単体テストを追加、#262 を更新。branches **80.31% → 80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%、全量 700 ファイル / 6,695 例（+1 スキップ）。i18n 重複は 56/131/25 → **48/107/17**（8 組の状態文言と 8 処の動的 key を静的マッピング化）。2026-12-04 の UI 監査 2 blocker + 8 warning もすべて閉鎖（ダーク hero 18.41:1、eyebrow 8.91:1、アクセント文字 6.17:1、本文幅 636px、ホーム hydration 不整合なし）。CI `Test` `47482954275` は Visual Regression / E2E ×4 を含め全緑。しきい値緩和なし。
 
-- **第九十三段階を立案しました（2026-12-05）**: コンポーネントライブラリ保守・ルール債・UI 収口（A+C+B+D）。`caomei-ui` `1.4.0 → ^1.6.0`（視覚 / バンドル再検証と glob / #1139 / terser / node-forge の依存窓口処理）、`explicit-module-boundary-types` の `utils/shared` + `server/utils` + `server/services/ai` 約 240 件を限定断言拡張付きでゼロ化、UI 監査 suggest（`transition: all` 22 → 0、フォントサイズのリテラル -≥40、メールプレビュー背景の判定）、functions 87.97% → ≥88.3% または branches 80.68% → ≥81.0%。新コンポーネント導入なし、全倉ルールゼロ化なし、しきい値緩和なし。
+- **第九十三段階は監査完了でアーカイブ済みです（2026-12-07）**: コンポーネントライブラリ保守・ルール債・UI 収口（A+C+B+D）。`caomei-ui` `^1.4.0 → ^1.6.0`（reka-ui 2.12、エディタ kernel 注入、DatePicker 全幅、tooltip workaround 撤去、terser / node-forge 修復、glob 7 は dev-only 管理、#1139 クローズ、PR #1142 は draft 維持）、`explicit-module-boundary-types` は `utils/shared` 84 と `server/utils` 109 を 0 化（`server/services/ai` は 0）、断言を四ディレクトリへ拡張し負向 1 → EXIT 1 → 0、#262 回写、`transition: all` 22 → 0、フォント token 325 → **370 / 462（80.09%）**（45 処の等値置換 + `xs-wide`）、メールプレビュー画布判定を記録、functions **87.94% → 88.31%**・statements 90.71%・branches 80.77%、703 ファイル / 6,706 例のクリーン全量実行。三つの PR と master CI はすべてグリーン。

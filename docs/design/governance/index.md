@@ -93,6 +93,9 @@
 - **[字号治理：字阶 token 与首批试点](./2026-11-13-font-size-scale-pilot)**: 字阶定义、分桶表快照与试点范围（数字以 `governance:inventory:font-sizes` 为准）。
 - **[非字阶字号取值归一评估](./2026-11-15-font-size-normalization-evaluation)**: 逐处清单、等距桶判定与后续批次的处置建议。
 - **[字号归一第三批（admin settings + onboarding）](./2026-11-19-font-size-batch3-admin-settings)**: 15 文件 37 处等值替换、批次拆分依据、与条目口径的偏差说明与未覆盖边界。
+- **[93.1 依赖窗口与 caomei-ui 1.6.0 升级](./2026-12-06-phase93-dependency-window)**: 升级适配、依赖告警处置与 PR #1142 结论。
+- **[93.3.2 字号字阶缺口](./2026-12-06-phase93-type-scale-gap)**: 前次「可等价替换 0」的边界与待决策项（历史记录）。
+- **[93.3.2 字号字面量 token 化评估](./2026-12-07-phase93-type-scale-evaluation)**: 32 处 SCSS 变量 + 13 处 `0.8125rem` 的精确替换方案、`xs-wide` 取值与 inventory 预期。
 
 ## 性能、缓存与流量
 
@@ -100,6 +103,10 @@
 - **[性能优化历史记录](./performance-optimization-log)**: 已实施的性能优化条目与验证口径（阈值以 [性能规范](../../standards/performance.md) 为准）。
 - **[Postgres 流量治理](./postgres-traffic-governance)**: 网络传输与 `pg_stat_statements` 开销分析及减列 / 缓存结论。
 - **[Vercel 缓存穿透与 Bot 流量治理](./vercel-cache-bot-governance)**: 边缘缓存命中、Bot 流量与函数启停循环的处置记录。
+
+## 质量与覆盖率治理
+
+- **[93.4 覆盖率基线与补测](./2026-12-07-phase93-coverage-baseline)**: 6 模块补测前后对比、风险与断言计划，functions 87.94% → 88.31%。
 
 ## 治理巡检
 

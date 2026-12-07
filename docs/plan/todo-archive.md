@@ -29,13 +29,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十一至第九十二阶段共 22 个近线归档块（约 `449` 行，`docs:check:line-count` 口径，健康窗口）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十一至第九十三阶段共 23 个近线归档块（行数见 §2「当前基线」，`docs:check:line-count` 口径）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 15 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段、第六十九阶段与第七十阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)、[archive/todo-archive-phases-70.md](./archive/todo-archive-phases-70.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第九十三阶段：组件库维护、规则债与 UI 收口（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第九十三阶段 · 2026-12-05 ~ 2026-12-07
+-   **大条目清单与状态**: 1. `caomei-ui` 1.6.0 升级与依赖窗口清理（2/2，[x]）；2. 静态规则债第十一批 `explicit-module-boundary-types` 其余目录（3/3，[x]）；3. UI 审计 suggest 收口（3/3，[x]）；4. 测试有效性 functions 87.97% → ≥88.3%（2/2，[x]）
+-   **提交清单**: `95bb1b49`（立项）；`b1e9f900`（#1145，93.1 + 93.3.1 / 93.3.3）；`4e3919af`（#1146，93.2 + 93.4）；`e8961027`（#1147，93.3.2）；归档提交待回填
+-   **质量门结果**: 干净全量 `test:coverage` **703 文件 / 6,706 例（+1 跳过）EXIT 0**；functions **88.31%**（8,330 / 9,432）、statements **90.71%**（37,080 / 40,874）、branches **80.77%**（22,730 / 28,139）、lines **90.84%**；`pnpm lint` 0 error（10 root + 3 cli 既有 warning）、`lint:css` / `typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.94 / 14KB）；`governance:inventory:font-sizes` token **370 / 462（80.09%）**、off-scale 90、scss-variable 2；`governance:check:explicit-module-boundary-types` 四目录 0 命中 / 0 显式豁免（负向 1 → EXIT 1 → 还原 0）；`docs:check:{planning-docs,archive-index,links,markers,source-of-truth}` 全绿；`security:alerts` / `security:audit-deps` Pass；PR #1145 / #1146 / #1147 全部 CI 通过，master CI run `47728407122` / `47728407217` 全绿
+-   **Review Gate 结论与轮次**: 93.1 各修复点 Pass（视觉以 CI 裁决，本机基线漂移经同环境 HEAD 对照归因）；93.2 三切片 Pass（类型注解 only，负向断言留痕）；93.3 三切片 Pass（22 处动效、45 处等值字号、邮件画布判定）；93.4 测试-only Pass（同源覆盖率复算）；归档文档 R1 Pass
+-   **未覆盖边界**: ① `explicit-module-boundary-types` 全仓剩余约 353 命中，`.vue` / `packages/*` 未纳入断言面；② `glob 7.2.3`（GHSA-c6wh-w8c3-cv3g，medium）仅 devDependencies、7.x 无补丁，按受控接受跟踪；③ PR #1142（glob 15）保留 draft，待大版本审批；④ 字号仍有 90 处 off-scale 与 16px 防缩放例外，未做全站归一；⑤ branches 80.77% 未达 81.0% 备选口径；⑥ 本机视觉基线字体渲染漂移，以 CI 为最终裁决；⑦ nuxt 4.7 构建内存回归（峰值 14.3GB）未解决，按重开条件跟踪
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-93.md)
 
 ## 第九十二阶段：阅读性能与质量续航（已审计归档）
 

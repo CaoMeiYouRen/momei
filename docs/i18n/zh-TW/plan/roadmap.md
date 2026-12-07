@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-05
+last_sync: 2026-12-07
 ---
 
 # 墨梅專案路線圖
@@ -124,4 +124,4 @@ last_sync: 2026-12-05
 
 - **第九十二階段已審計歸檔（2026-12-05）**：閱讀效能與品質續航（5 大條目 / 14 小條目閉環）。文章詳情頁 hydration 先行評估，`CommentList` / `ArticleShare` / `ArticleSponsor` 改 `Lazy` + `hydrate-on-visible`（路由 chunk 56,690 → 36,613 B，`coreEntryJs` 287.39KB，+0.08%）。`explicit-module-boundary-types` 在 `server/services` + `composables` 約 223 命中清零（composables 108 → 0，59 檔案），新增限定 weekly 斷言與 7 例單測並回寫 #262。branches **80.31% → 80.68%**（22,622 / 28,036）、functions 87.97%、statements 90.54%，全量 700 檔案 / 6,695 例（+1 跳過）。i18n 重複 56/131/25 → **48/107/17**（8 組狀態文案與 8 處動態 key 靜態映射）。2026-12-04 UI 審計 2 blocker + 8 warning 全部關閉（暗色 hero 18.41:1、eyebrow 8.91:1、強調色文字 6.17:1、正文 636px、首頁 hydration 無不匹配）。CI `Test` `47482954275` 含 Visual Regression / E2E ×4 全綠。未放寬閾值。
 
-- **第九十三階段已立項（2026-12-05）**：元件庫維護、規則債與 UI 收口（A+C+B+D）。`caomei-ui` `1.4.0 → ^1.6.0`（視覺 / 包體複驗與 glob / #1139 / terser / node-forge 依賴窗口處置）、`explicit-module-boundary-types` 於 `utils/shared` + `server/utils` + `server/services/ai` 約 240 命中以限定斷言擴面清零、UI 審計 suggest（`transition: all` 22 → 0、字號字面量 -≥40、郵件預覽底色判定）、functions 87.97% → ≥88.3% 或 branches 80.68% → ≥81.0%。不接入新元件、不清零全倉規則、不放寬閾值。
+- **第九十三階段已審計歸檔（2026-12-07）**：元件庫維護、規則債與 UI 收口（A+C+B+D）。`caomei-ui` `^1.4.0 → ^1.6.0`（reka-ui 2.12、編輯器 kernel 注入、DatePicker 全寬、tooltip workaround 移除、terser / node-forge 修復、glob 7 為 dev-only 受控、#1139 關閉、PR #1142 保留 draft）、`explicit-module-boundary-types` 於 `utils/shared` 84 與 `server/utils` 109 清零（`server/services/ai` 為 0），斷言擴至四目錄並補負向 1 → EXIT 1 → 0，#262 回寫；`transition: all` 22 → 0、字號 token 325 → **370 / 462（80.09%）**（45 處等值替換 + `xs-wide`）、郵件預覽畫布判定落盤；functions **87.94% → 88.31%**、statements 90.71%、branches 80.77%，乾淨全量 703 檔案 / 6,706 例。三個 PR 與 master CI 全綠。

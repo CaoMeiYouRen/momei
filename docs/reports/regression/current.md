@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-07 -->
+## 2026-12-07 第九十三阶段收口（人工回填）
+
+- 执行入口: PR #1145 / #1146 / #1147 的 CI；本地 `pnpm lint` / `lint:css` / `typecheck` / `build` / 干净全量 `test:coverage` / `governance:inventory:font-sizes` / `governance:check:explicit-module-boundary-types` / `docs:check:{planning-docs,archive-index,links,markers,source-of-truth}` / `security:alerts` / `security:audit-deps` / `test:perf:budget:strict`
+- 证据 artifact: `artifacts/review-gate/2026-12-06-phase93-*`、`artifacts/review-gate/2026-12-07-phase93-font-sizes-*`、`coverage/coverage-final.json`
+- 结果摘要: **Pass**。干净全量 `test:coverage` **703 文件 / 6,706 例（+1 跳过）EXIT 0**；functions **88.31%**（8,330 / 9,432）、statements **90.71%**、branches **80.77%**、lines **90.84%**；`pnpm lint` 0 error（10 root + 3 cli 既有 warning）、`lint:css` / `typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.94 / 14KB）；字号 token 370 / 462（80.09%），`explicit-module-boundary-types` 四目录 0 命中 / 0 显式豁免（负向 1 → EXIT 1 → 还原 0）；`security:alerts` / `security:audit-deps` Pass；PR #1145 / #1146 / #1147 与 master CI run `47728407122` 全绿
+- 回归窗口: 本条写入前把最旧 2026-11-27 第八十七阶段窗口迁入 `archive/2026-11-27-phase87-close.md`，维持 8 条上限
+- Review Gate: 93.1 / 93.2 / 93.3 / 93.4 各自 Pass；归档文档 R1 Pass
+- 未覆盖边界: `explicit-module-boundary-types` 全仓剩余约 353 命中（`.vue` / `packages/*` 未纳入）；`glob 7.2.3` medium 仅 devDependencies 受控接受；PR #1142 draft；字号剩余 90 处 off-scale；branches 80.77% 未达 81.0%；本机视觉基线字体漂移以 CI 为准；nuxt 4.7 构建内存回归未解决
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-07 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-05 -->
 ## 2026-12-05 第九十二阶段收口（人工回填）
 
@@ -97,15 +109,3 @@
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-11-29 -->
 
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-27 -->
-## 2026-11-27 第八十七阶段收口（人工回填）
-
-- 执行入口: `pnpm lint` / `lint:css` / `lint:md` / `typecheck` / `pnpm test`（全量单测）/ `test:perf:budget:strict`（构建后）/ `test:perf:cwv:gate`（桌面）/ `test:perf:cwv:mobile`（移动）/ `docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` / `governance:check:{index,scripts}` / `pnpm build`
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-27-phase87-item{1,2,3,4}-*.md`、`../../../artifacts/review-gate/2026-11-27-phase87-item1/bundle-budget-report.json`、`../../../artifacts/review-gate/2026-11-27-phase87-item2/cwv-gate.log`
-- 结果摘要: **Pass**。lint 0 error（10 root + 3 cli 既有 warning）/ lint:css 0 error / lint-md 通过 / typecheck EXIT 0；全量 `pnpm test` **661 文件通过 + 1 跳过，6,274 例通过 + 1 跳过**；`test:perf:budget:strict` Pass（coreEntryJs **294.43 / 310KB**、maxAsync **93.18 / 100KB**、maxShared **183.80 / 192KB**、keyCss **10.91 / 16KB**、prIncrement 0.00 / 20KB）；`test:perf:cwv:gate` **PASS**（5 路由，绝对上限随基线 ×1.5 放大 + 相对 25% 回归）；移动形态基线首次落盘（TBT 299–407ms 证明节流生效）；`pnpm build` Exit 0
-- 性能前后对比: 包体三项配额 335→**310KB**、130→**100KB**、62→**16KB**，新增 shared chunk **192KB**；实测 coreEntryJs 301,492 B、maxAsync 95,415 B、maxShared 188,207 B、keyCss 11,170 B（均为 gzip，构建产物重建后复测）。CWV 桌面 2026-11-26（LCP 3.93–4.53s / 首页 CLS 0.142）→ 2026-11-27 本机（LCP 5.03–13.93s / 首页 CLS 0.241），差异根因为 `hm.baidu.com` 在本机不可达导致首页外链请求挂起（`curl -m 5` → 000），SSR TTFB 6–7ms 与包体指标均未变化
-- 回归窗口: 8 个活动窗口 / 8 条记录（2026-11-22 ~ 2026-11-27），已达 `LOG_WINDOW_LIMITS.maxEntries` 上限，**下一阶段收口前须滚动归档最旧记录**
-- Review Gate: `Pass`（87.1 R1 W1–W3 修复 → R2 Pass；87.2 R1 W1–W4 修复 → R2 Pass；87.3 Pass；87.4 Pass）
-- 未覆盖边界: CWV 绝对值受本机外链可达性与共享主机负载主导，门禁只承诺相对回归拦截，CI weekly 为最终裁决；移动形态为 4G 模拟；INP 未采集；shared chunk 只约束最大一个；3 处死声明删除后若确需底色须另起视觉变更批次
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-27 -->
