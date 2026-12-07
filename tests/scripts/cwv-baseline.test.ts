@@ -12,11 +12,22 @@ import {
     extractCwvMetrics,
     median,
     parseArgs,
+    PERF_DEMO_ENV,
     rateMetric,
     readLhrFiles,
     runCwvBaseline,
     waitForServer,
 } from '@/scripts/perf/cwv-baseline.mjs'
+
+describe('perf demo environment', () => {
+    it('在生产运行时显式开启演示模式开关', () => {
+        expect(PERF_DEMO_ENV.DEMO_MODE).toBe('true')
+        expect(PERF_DEMO_ENV.TEST_MODE).toBe('false')
+        expect(PERF_DEMO_ENV.MOMEI_ALLOW_DEMO_IN_PRODUCTION).toBe('true')
+        expect(PERF_DEMO_ENV.MOMEI_INSTALLED).toBe('true')
+        expect(PERF_DEMO_ENV.NUXT_PUBLIC_DEMO_PASSWORD).toMatch(/demo-password/)
+    })
+})
 
 function makeLhr(overrides: { performance?: number, lcp?: number, cls?: number, tbt?: number } = {}) {
     return {

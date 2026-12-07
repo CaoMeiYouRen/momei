@@ -279,15 +279,28 @@ export async function waitForServer(host, port, timeoutMs = 120000, options = {}
     throw new Error(`Server did not start within ${timeoutMs}ms at http://${host}:${port}/`)
 }
 
+/**
+ * 演示 / 测试模式的固定环境。
+ *
+ * `DEMO_MODE` / `TEST_MODE` 在生产运行时还要求 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true`
+ * 才会生效；缺少该开关时 `.output` 会按生产库启动，性能采集会落在未安装 / 空库错误页，
+ * 指标不可用。CWV / Lighthouse 采集必须带上该开关。
+ */
+export const PERF_DEMO_ENV = {
+    DEMO_MODE: 'true',
+    NUXT_PUBLIC_DEMO_MODE: 'true',
+    TEST_MODE: 'false',
+    NUXT_PUBLIC_TEST_MODE: 'false',
+    MOMEI_ALLOW_DEMO_IN_PRODUCTION: 'true',
+    MOMEI_INSTALLED: 'true',
+    NUXT_PUBLIC_DEMO_PASSWORD: 'cwv-baseline-demo-password-123456',
+    DISABLE_CRON_JOB: 'true',
+}
+
 function startDevServer(host, port) {
     const env = {
         ...process.env,
-        DEMO_MODE: 'true',
-        NUXT_PUBLIC_DEMO_MODE: 'true',
-        TEST_MODE: 'true',
-        NUXT_PUBLIC_TEST_MODE: 'true',
-        MOMEI_INSTALLED: 'true',
-        DISABLE_CRON_JOB: 'true',
+        ...PERF_DEMO_ENV,
         HOST: host,
         PORT: String(port),
         NUXT_PUBLIC_SITE_URL: `http://${host}:${port}`,
@@ -314,12 +327,7 @@ function startDevServer(host, port) {
 function startProdServer(host, port) {
     const env = {
         ...process.env,
-        DEMO_MODE: 'true',
-        NUXT_PUBLIC_DEMO_MODE: 'true',
-        TEST_MODE: 'true',
-        NUXT_PUBLIC_TEST_MODE: 'true',
-        MOMEI_INSTALLED: 'true',
-        DISABLE_CRON_JOB: 'true',
+        ...PERF_DEMO_ENV,
         HOST: host,
         AUTH_SECRET: 'cwv-baseline-test-secret-0123456789',
         BETTER_AUTH_SECRET: 'cwv-baseline-test-secret-0123456789',

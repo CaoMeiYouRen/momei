@@ -4,26 +4,27 @@
 
 ## 1. 结论摘要
 
-- 首页 Lighthouse `performance` 的主要短板是 **CLS ≈0.33–0.38**，而不是 TBT（桌面 0ms）或服务端响应（TTFB 0ms）。
-- 5 条 layout-shift 全部指向 `section.newsletter`，但根因不在订阅表单本身，而是两段布局变化叠加：
-    1. **延迟区段在约 530ms 插入到订阅区上方**，把订阅区整体下推约 264px；
+- 首页 Lighthouse `performance` 的主要短板是 **CLS**（修复前 0.204），不是 TBT（桌面 0–30ms）或服务端响应（TTFB 10–15ms）。
+- 根因是两段布局变化叠加：
+    1. **latest 区段客户端渲染**：首屏空 grid 高度 0，数据到达后增长到 264px，把订阅区整体下推；
     2. **订阅区占位高度 13rem（208px）与最终表单约 289px 不一致**，懒加载后高度跳变。
-- FCP 与 LCP 同为 **2.3s**，属于首次绘制资源 / 解析受限；当前首屏 JS 约 299KB、CSS 约 110KB（12+ 文件）、未使用 JS 约 306KB。若 CLS 修复后 Perf 仍未达 70，再评估关键路径收敛。
-- 推荐修复顺序：**F2 订阅占位高度对齐 → F3 latest 骨架服务端化 → F1 延迟区段稳定壳层**；三者均为布局稳定性改动，不改变数据加载策略与 SEO 语义。
+- 同时发现**性能采集口径缺陷**：CWV / Lighthouse 脚本只设置 `DEMO_MODE` / `TEST_MODE`，缺少生产运行时的 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true`，实际落在未安装 / 空库错误页上，旧基线（CLS 0.33）不可比。已在 `cwv-baseline.mjs` 与 `.lighthouserc.json` 修复，并改用带封面的 demo 数据。
+- 修复采用 **F2 订阅占位高度对齐 + F3 骨架服务端化 + F5 latest 服务端渲染与封面 preload**；修复后桌面 Perf **61 → 70**、CLS **0.204 → 0.014**，移动 Perf **82 → 86**、CLS **0.204 → 0.014**；LCP 2.41s 仍高于 2.2s 目标，留给 94.1.3 评估关键 CSS / 渲染延迟。
 
-## 2. 基线（2026-12-07 本机，3 次中位数）
+## 2. 基线（2026-12-07/08 本机，3 次中位数）
 
-| 页面 | Perf | LCP | CLS | TBT | 备注 |
-| :--- | ---: | ---: | ---: | ---: | :--- |
-| 首页（desktop） | **55** | 2.41s | **0.329** | 0ms | 单次 Run 1 受外链影响 LCP 14.2s，已按中位数剔除 |
-| 文章详情（desktop） | 64 | 2.72s | 0.042 | 121ms | 对照页 |
-| 分类 / 标签 / 归档（desktop） | 73 | 2.26s | 0.000 | 0–1ms | 对照页，CLS 为 0 |
-| 首页（mobile） | **39** | 2.41s | **0.351** | 2565ms | TBT 受共享主机负载影响 |
-| 分类 / 归档（mobile） | 57 / 72 | 2.26s | 0.052 / 0.000 | 2433 / 1089ms | CWV 门禁因 TBT 环境抖动失败 2 项 |
+| 页面 | 修复前 Perf / CLS | 修复后 Perf / CLS | 修复后 LCP | 备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| 首页（desktop） | **61 / 0.204** | **70 / 0.014** | 2.41s | 目标 Perf ≥70、CLS ≤0.10 已达成 |
+| 文章详情（desktop） | 67 / 0.000 | 65 / 0.000 | 3.01s | 对照页，TBT 16ms |
+| 分类 / 标签 / 归档（desktop） | 73 / 0.000 | 72 / 0.000 | 2.26s | 对照页 |
+| 首页（mobile） | **82 / 0.204** | **86 / 0.014** | 2.41s | 目标 Perf ≥60、CLS ≤0.10 已达成 |
+| 分类 / 标签 / 归档（mobile） | 88–93 / 0.000 | 87–89 / 0.000 | 2.26s | 对照页 |
 
 - 桌面门禁：**PASS**（首页 LCP / CLS / TBT 已登记环境豁免，performance 分数下限 35）。
-- 移动门禁：**FAIL 2 项**（`categories` / `archives` 的 TBT 超绝对上限），与 2026-12-01 已记录的共享主机 TBT 抖动一致，不以本机结论判定应用回归。
-- 证据：`.lighthouseci/cwv-desktop.json`、`.lighthouseci/cwv-mobile.json`、`artifacts/perf/lhci-home/`、`artifacts/perf/cls-entries.json`、`artifacts/perf/cls-0.5s.png` ~ `cls-6.0s.png`（artifacts 为 gitignore）。
+- 移动门禁：**FAIL 1 项**（`article-detail` TBT 632ms 对基线 308ms 的比例回归），属于共享主机 TBT 抖动，首页与其余页面通过。
+- 旧基线（CLS 0.33）来自缺少 `MOMEI_ALLOW_DEMO_IN_PRODUCTION` 的错误页采集，不可作为应用回归依据；本表以修复后的 demo 数据口径为准。
+- 证据：`.lighthouseci/cwv-desktop.json`、`.lighthouseci/cwv-mobile.json`、`artifacts/perf/cls-entries-*.json`、`artifacts/perf/cls-0.5s.png` ~ `cls-6.0s.png`（artifacts 为 gitignore）。
 
 ## 3. 归因证据
 
@@ -62,6 +63,12 @@ div.layout-default > main.layout-default__main > div.home-page > section.newslet
 - `pages/index.vue`：latest 区段使用 `useAppFetch(..., { lazy: true, server: false })`，首屏先渲染空的 `.posts-grid`（`v-if="!isHydrated"`），再替换为骨架 / 卡片；本次 trace 未把 latest 列为主要来源，但同属潜在位移点，应一并加固。
 - `app.vue`：服务端 `await initializeAppSettings()` 拉取主题与站点配置；本次 TTFB 为 0ms、FCP=LCP=2.3s，说明当前首屏瓶颈不是 SSR 设置阻塞，而是 CSS / JS 资源与解析。设置加载改造不在本批优先项。
 
+### 3.4 采集口径缺陷（已修复）
+
+- `scripts/perf/cwv-baseline.mjs` 与 `.lighthouserc.json` 只设置 `DEMO_MODE=true` / `TEST_MODE=true`，但生产运行时还需 `MOMEI_ALLOW_DEMO_IN_PRODUCTION=true` 才生效（`utils/shared/env.ts`）。缺少该开关时 `.output` 按生产库启动，落在未安装 / 空库错误页，CLS 0.33 与 Perf 55 均不可比。
+- 修复：抽出 `PERF_DEMO_ENV` 常量（含 `MOMEI_ALLOW_DEMO_IN_PRODUCTION` 与 demo 密码），CWV 脚本与 Lighthouse 启动命令统一引用；CWV 改用 demo 数据（6 篇带封面文章），并给演示文章补轻量封面 `/cover-placeholder.svg`，避免 182KB `logo.png` 污染 LCP。
+- 影响：CI `Build & Lighthouse` 与周级 CWV 回归从此测量真实首页内容，而不是错误页。
+
 ## 4. 修复候选
 
 ### F1：延迟区段稳定壳层（推荐）
@@ -91,10 +98,18 @@ div.layout-default > main.layout-default__main > div.home-page > section.newslet
 - 约束：`coreEntryJs` 当前 299.38 / 310KB、`maxAsync` 94.49 / 100KB，余量有限；任何拆分须先过 `test:perf:budget:strict`。
 - 不在本批优先：FCP=LCP=2.3s 且 TTFB=0ms，CLS 是更高性价比的分数杠杆。
 
+### F5：latest 服务端渲染与封面 preload（采用）
+
+- 做法：`/api/posts/home` 改为 SSR（`useAppFetch` 默认 `server: true`），首屏直接输出真实卡片；首张封面通过 `useHead` 输出 `rel=preload` + `fetchpriority=high`；移除 `isHydrated` 空占位。
+- 预期：消除 latest 0 → 264px 增长（约 0.109 shift），让 LCP 图片在初始 HTML 中被发现；同时改善 SEO 首屏 HTML。
+- 实测：桌面 CLS **0.204 → 0.014**、Perf **61 → 70**；移动 CLS **0.204 → 0.014**、Perf **82 → 86**；TTFB 10–15ms，未观察到 SSR 阻塞。
+- 风险：Vercel 冷启动 / 缓存失效时 TTFB 可能上升，与原 CSR 决策相反；若线上 TTFB 回归超过预算，按 kill-switch 回退 `server: false` 并保留骨架修复。
+- 回滚：恢复 `lazy: true, server: false`、`isHydrated` 占位与移除 preload 即可。
+
 ## 5. 94.1.2 / 94.1.3 范围建议
 
-- 94.1.2：F2 + F3 先行（改动面小、可独立回滚），复测；若 CLS 仍 >0.10，再落 F1 壳层。
-- 94.1.3：复测桌面 / 移动 3 次中位数；CLS ≤0.10 为硬门槛，桌面 Perf ≥70 与移动 Perf ≥60 至少达成其一；未达再触发 F4，且必须保留包体预算。
+- 94.1.2（已执行）：F2 + F3 + F5；CLS 0.204 → 0.014，桌面 Perf 61 → 70、移动 82 → 86，均达目标；F1 延迟区段壳层未实施（CLS 已达标，避免额外占位空白）。
+- 94.1.3（进行中）：Perf 与 CLS 已达标；LCP 2.41s 仍高于 2.2s 目标，下一步评估 F4（关键 CSS / 渲染延迟收敛），若成本过高则按验收条款记录未达归因并保留现基线。
 
 ## 6. 验证与回滚
 

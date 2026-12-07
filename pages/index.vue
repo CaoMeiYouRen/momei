@@ -34,27 +34,7 @@
                     </NuxtLink>
                 </div>
 
-                <div
-                    v-if="!isHydrated"
-                    class="posts-grid"
-                    aria-hidden="true"
-                />
-
-                <div v-else-if="latestPending" class="posts-grid">
-                    <div
-                        v-for="i in 3"
-                        :key="i"
-                        class="post-card-skeleton"
-                    >
-                        <CaomeiSkeleton height="200px" class="mb-4" />
-                        <CaomeiSkeleton
-                            width="60%"
-                            height="1.5rem"
-                            class="mb-2"
-                        />
-                        <CaomeiSkeleton width="40%" height="1rem" />
-                    </div>
-                </div>
+                <HomePostGridSkeleton v-if="latestPending" />
 
                 <div v-else-if="latestError" class="error-state">
                     <p>{{ $t('common.error_loading') }}</p>
@@ -88,21 +68,7 @@
                     </NuxtLink>
                 </div>
 
-                <div v-if="recentHotPending" class="posts-grid">
-                    <div
-                        v-for="i in 3"
-                        :key="`recent-hot-${i}`"
-                        class="post-card-skeleton"
-                    >
-                        <CaomeiSkeleton height="200px" class="mb-4" />
-                        <CaomeiSkeleton
-                            width="60%"
-                            height="1.5rem"
-                            class="mb-2"
-                        />
-                        <CaomeiSkeleton width="40%" height="1rem" />
-                    </div>
-                </div>
+                <HomePostGridSkeleton v-if="recentHotPending" />
 
                 <div v-else-if="recentHotError" class="error-state">
                     <p>{{ $t('common.error_loading') }}</p>
@@ -130,21 +96,7 @@
                     </NuxtLink>
                 </div>
 
-                <div v-if="popularPending" class="posts-grid">
-                    <div
-                        v-for="i in 3"
-                        :key="`popular-${i}`"
-                        class="post-card-skeleton"
-                    >
-                        <CaomeiSkeleton height="200px" class="mb-4" />
-                        <CaomeiSkeleton
-                            width="60%"
-                            height="1.5rem"
-                            class="mb-2"
-                        />
-                        <CaomeiSkeleton width="40%" height="1rem" />
-                    </div>
-                </div>
+                <HomePostGridSkeleton v-if="popularPending" />
 
                 <div v-else-if="popularError" class="error-state">
                     <p>{{ $t('common.error_loading') }}</p>
@@ -161,7 +113,7 @@
             </div>
         </section>
 
-        <section v-if="shouldHydrateSecondarySections && (externalFeedPending || externalFeedError || externalFeedItems.length > 0)" class="external-feed section">
+        <section v-if="shouldHydrateSecondarySections && (externalFeedError || externalFeedItems.length > 0)" class="external-feed section">
             <div class="container">
                 <LazyHomeExternalFeedPanel
                     :items="externalFeedItems"
@@ -176,10 +128,15 @@
         <!-- Newsletter Section -->
         <section class="newsletter section">
             <div class="container flex justify-center">
-                <LazySubscriberForm
-                    v-if="shouldHydrateSecondarySections"
-                    class="max-w-4xl w-full"
-                />
+                <Suspense v-if="shouldHydrateSecondarySections">
+                    <LazySubscriberForm class="max-w-4xl w-full" />
+                    <template #fallback>
+                        <div
+                            class="newsletter__placeholder"
+                            aria-hidden="true"
+                        />
+                    </template>
+                </Suspense>
                 <div
                     v-else
                     class="newsletter__placeholder"
@@ -218,7 +175,6 @@ const config = useRuntimeConfig()
 const { runWhenIdle } = useClientEffectGuard()
 const secondarySectionsTrigger = useTemplateRef<HTMLElement>('secondarySectionsTrigger')
 const shouldHydrateSecondarySections = ref(import.meta.test || import.meta.env.MODE === 'test')
-const isHydrated = ref(false)
 let secondarySectionsObserver: IntersectionObserver | null = null
 
 const revealSecondarySections = () => {
@@ -254,14 +210,26 @@ const {
     data: homeData,
     pending: latestPending,
     error: latestError,
-} = useAppFetch<ApiResponse<HomePostsPayload>>('/api/posts/home', {
-    lazy: true,
-    server: false,
-})
+} = useAppFetch<ApiResponse<HomePostsPayload>>('/api/posts/home')
 
 const latestPosts = computed(() => homeData.value?.data?.items || [])
 const popularPosts = computed(() => homeData.value?.data?.popular || [])
 const recentHotPosts = computed(() => homeData.value?.data?.hot || [])
+
+// 首屏 LCP 通常是第一张封面图；SSR 后显式 preload，避免图片在 HTML 解析后才被发现。
+const firstCoverImage = computed(() => latestPosts.value.find((post) => post.coverImage)?.coverImage)
+useHead(() => firstCoverImage.value
+    ? {
+            link: [
+                {
+                    rel: 'preload',
+                    as: 'image',
+                    href: firstCoverImage.value,
+                    fetchpriority: 'high',
+                },
+            ],
+        }
+    : {})
 
 const popularPending = ref(true)
 const popularError = ref<unknown>(null)
@@ -291,8 +259,6 @@ watch(shouldHydrateSecondarySections, (ready) => {
 }, { immediate: true })
 
 onMounted(() => {
-    isHydrated.value = true
-
     if (shouldHydrateSecondarySections.value) {
         return
     }
@@ -444,7 +410,7 @@ const externalFeedDegraded = computed(() => Boolean(externalFeedData.value?.data
 .newsletter {
   &__placeholder {
     width: min(100%, 56rem);
-    min-height: 13rem;
+    min-height: 14rem;
     border-radius: $border-radius-lg;
     background: linear-gradient(135deg, var(--m-surface-100) 0%, var(--m-surface-0) 100%);
   }

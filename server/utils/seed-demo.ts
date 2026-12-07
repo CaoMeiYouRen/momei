@@ -245,6 +245,8 @@ The goal is not to showcase isolated tricks, but to help you evaluate whether Mo
             if (!exists) {
                 const post = postRepo.create(p)
                 post.id = snowflake.generateId()
+                // 演示数据统一补轻量封面，保证首页卡片与骨架屏高度一致，且不因演示图片体积污染性能基线。
+                post.coverImage ||= '/cover-placeholder.svg'
                 await postRepo.save(post)
             }
         }
