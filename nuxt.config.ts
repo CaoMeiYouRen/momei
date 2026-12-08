@@ -278,6 +278,8 @@ export default defineNuxtConfig({
     },
     nitro: {
         sourceMap: false,
+        // 预压缩 public 静态资源（.br / .gz），让 node 自托管与 CI Lighthouse 的传输口径与生产边缘压缩一致。
+        compressPublicAssets: true,
         experimental: {
             websocket: true,
         },
