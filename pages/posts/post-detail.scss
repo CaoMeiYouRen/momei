@@ -168,21 +168,13 @@
     &__main {
         flex: 1;
         min-width: 0;
-        max-width: 900px;
+
+        /* 宽屏下占满可用列宽：仅由布局列宽与卡片内边距约束，不再额外封顶。 */
+        max-width: 100%;
         background-color: var(--caomei-color-bg);
         padding: 2.5rem;
         border-radius: 1rem;
         box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-
-        /* 阅读宽度：正文与摘要限制在 65ch（约 700–740px），与标题左对齐。 */
-        :deep(.markdown-body),
-        .post-detail__summary-text {
-            max-width: 65ch;
-        }
-
-        @media (width <= 1024px) {
-            max-width: 100%;
-        }
 
         @media (width <= 768px) {
             padding: 1.25rem;
