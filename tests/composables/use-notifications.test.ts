@@ -1,6 +1,7 @@
 import { defineComponent, ref } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
+import { NOTIFICATION_MAX_AGE_DAYS, NOTIFICATION_PANEL_LIMIT, selectPanelNotifications } from '@/composables/use-notifications'
 
 const { fetchMock, sessionRef } = vi.hoisted(() => ({
     fetchMock: vi.fn(),
@@ -140,5 +141,37 @@ describe('useNotifications 浏览器推送与轮询', () => {
 
         await w.fetchNotifications()
         expect(fetchMock).not.toHaveBeenCalled()
+    })
+})
+
+describe('selectPanelNotifications', () => {
+    const now = Date.parse('2026-12-09T12:00:00.000Z')
+    const make = (id: string, createdAt: string, isRead = false) => ({
+        id,
+        type: 'SYSTEM',
+        title: `t-${id}`,
+        content: '',
+        link: null,
+        isRead,
+        createdAt,
+    })
+
+    it('只保留保留期内的通知，并按时间倒序', () => {
+        const items = [
+            make('old', '2026-01-01T00:00:00.000Z'),
+            make('recent', '2026-12-08T00:00:00.000Z'),
+            make('newest', '2026-12-09T11:00:00.000Z'),
+        ]
+
+        const result = selectPanelNotifications(items as never, now)
+
+        expect(result.map((item) => item.id)).toEqual(['newest', 'recent'])
+        expect(Date.parse('2026-12-09T12:00:00.000Z') - Date.parse(items[1]!.createdAt)).toBeLessThanOrEqual(NOTIFICATION_MAX_AGE_DAYS * 24 * 60 * 60 * 1000)
+    })
+
+    it('最多展示 10 条', () => {
+        const items = Array.from({ length: 15 }, (_, index) => make(String(index), new Date(now - index * 60_000).toISOString()))
+
+        expect(selectPanelNotifications(items as never, now)).toHaveLength(NOTIFICATION_PANEL_LIMIT)
     })
 })

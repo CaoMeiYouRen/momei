@@ -221,7 +221,7 @@ const resolveNotificationTarget = (link: string | null) => {
 
 .notification-content {
     flex: 1;
-    overflow-y: auto;
+    overflow: hidden auto;
 
     .notification-browser-state {
         padding: 12px 16px 0;
@@ -295,6 +295,11 @@ const resolveNotificationTarget = (link: string | null) => {
 .item-body {
     flex: 1;
     min-width: 0;
+
+    .item-text {
+        /* AI 错误详情里常见超长无空格串，避免把面板撑出横向滚动条 */
+        overflow-wrap: anywhere;
+    }
 
     .item-title {
         display: block;

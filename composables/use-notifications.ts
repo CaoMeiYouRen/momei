@@ -6,6 +6,26 @@ import type { NotificationHistoryResponseData, UserNotificationHistoryItem } fro
 
 type BrowserPushPermission = NotificationPermission | 'unsupported'
 
+/** 顶栏通知面板最多展示的条数。 */
+export const NOTIFICATION_PANEL_LIMIT = 10
+/** 顶栏通知只展示最近 N 天内的条目，更早的历史去通知设置页查看。 */
+export const NOTIFICATION_MAX_AGE_DAYS = 30
+const NOTIFICATION_MAX_AGE_MS = NOTIFICATION_MAX_AGE_DAYS * 24 * 60 * 60 * 1000
+
+/**
+ * 顶栏通知只展示「近期 + 限量」的条目：超过保留期的历史通知不再弹出，
+ * 避免长期未读堆积把面板刷屏；完整历史请在通知设置页查看。
+ */
+export function selectPanelNotifications(items: UserNotificationHistoryItem[], now = Date.now()): UserNotificationHistoryItem[] {
+    return items
+        .filter((notification) => {
+            const createdAt = Date.parse(notification.createdAt)
+            return Number.isFinite(createdAt) && now - createdAt <= NOTIFICATION_MAX_AGE_MS
+        })
+        .sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt))
+        .slice(0, NOTIFICATION_PANEL_LIMIT)
+}
+
 export type Notification = UserNotificationHistoryItem
 
 type UseNotificationsReturn = ReturnType<typeof createUseNotifications>
@@ -174,16 +194,18 @@ function createUseNotifications() {
         }
     }
 
+    const normalizeNotifications = (items: Notification[]) => selectPanelNotifications(items)
+
     const fetchNotifications = async () => {
         if (authStatus.value !== 'authenticated') {
             return
         }
         try {
             const res = await $appFetch<NotificationHistoryResponseData>('/api/notifications', {
-                query: { limit: 10, unreadOnly: false },
+                query: { limit: NOTIFICATION_PANEL_LIMIT, unreadOnly: false },
             })
-            notifications.value = res.items
-            unreadCount.value = res.items.filter((notification) => !notification.isRead).length
+            notifications.value = normalizeNotifications(res.items)
+            unreadCount.value = notifications.value.filter((notification) => !notification.isRead).length
         } catch (err) {
             console.error('Failed to fetch notifications:', err)
         }
@@ -236,14 +258,9 @@ function createUseNotifications() {
                     return
                 }
 
-                // 新通知，加到列表头部
-                notifications.value.unshift(data)
-                unreadCount.value++
-
-                // 限制长度
-                if (notifications.value.length > 50) {
-                    notifications.value.pop()
-                }
+                // 新通知，加到列表头部并按「近期 + 限量」重排
+                notifications.value = normalizeNotifications([data, ...notifications.value])
+                unreadCount.value = notifications.value.filter((notification) => !notification.isRead).length
             } catch (err) {
                 console.error('Failed to parse SSE message:', err)
             }
