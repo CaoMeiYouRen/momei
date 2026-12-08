@@ -25,7 +25,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 94.1 首屏性能与 Lighthouse 指标优化 | 3/3 | 已闭环 | 待回填 | R1 Pass | 3-4 → 3 |
 | 94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量 | 2/2 | 已闭环 | `3cca2ad2` / `039693c8` / `b86a2892` | R1 Pass（A 分区）/ R2 Pass | 2-3 → 3 |
-| 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 1/2 | 进行中 | 待回填 | 待审计 | 3-4 → — |
+| 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 2/2 | 已闭环 | `d5fa89f1` / `deb3a8bc` | R1 Pass（94.3.1）/ R1 Reject→修（94.3.2） | 3-4 → 2 |
 | 94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6% | 0/2 | 未开始 | 待提交 | 待审计 | 3 → — |
 
 - [x] **94.1 首屏性能与 Lighthouse 指标优化（P1）**
@@ -58,16 +58,17 @@
         - 进展（2026-12-08）: 断言实现收敛为 `scripts/shared/typed-rule-assertion.mjs` 工厂，新增 `governance:check:unsafe-return`（负向夹具 1 → EXIT 1 → 移除后 0）并接入 weekly（`b86a2892`）；复算余量时发现 `no-unsafe-assignment` 面内回归 **19 → 0**（同为未显式导入类型，`039693c8`），三条断言现均 0 命中；面外余量 `lib`+`types`（assignment 8 / 3、member-access 4 / 2、unsafe-return 0）登记为未覆盖边界；#262 已回写（comment 7518284462）。
         - 交付物: 断言脚本、单测、#262 回写。
         - 依赖: 94.2.1。
-- [ ] **94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录（P1）**
+- [x] **94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录（P1）**
     - [x] **94.3.1 服务端五目录切片清零（P1）**
         - 目标: 清零 `server/api` 3 / `server/database` 7 / `server/middleware` 8 / `server/decorators` 2 / `server/plugins` 0（约 20 命中），优先导出函数 / 公共方法签名。
         - 验收: 五目录单规则 0 命中 / 0 显式豁免；`typecheck` / 定向测试通过；无 `any` / `ts-ignore`。
         - 进展（2026-12-08）: 开工复算 20 命中（`server/api` 3 / `server/database` 7 / `server/middleware` 8 / `server/decorators` 2 / `server/plugins` 0），与 roadmap 预估一致；按导出边界补显式返回类型后五目录 0 命中 / 0 豁免，`getDateType` 收窄为 `'datetime' | 'timestamp with time zone'` 以满足实体 `ColumnType`。
         - 交付物: 切片提交与复算记录。
         - 依赖: 开工重跑 inventory 确认分桶。
-    - [ ] **94.3.2 `utils/web` + `lib` 与断言扩面（P1）**
+    - [x] **94.3.2 `utils/web` + `lib` 与断言扩面（P1）**
         - 目标: 清零 `utils/web` 21 + `lib` 5（约 26 命中）；把 `governance:check:explicit-module-boundary-types` 扩到本轮新目录并补负向验证；回写 #262。
         - 验收: 所列目录合计 0 命中；断言负向 1 → EXIT 1；全仓剩余命中登记为未覆盖边界。
+        - 进展（2026-12-08）: `utils/web` 21 + `lib` 5 清零，断言面由 4 目录扩到 11 目录（负向夹具 1 → EXIT 1 → 移除后 0）；实测断言面外余量 3 / 2 文件（`i18n/config/locale-runtime-loader.ts` 2、`plugins/auth-session.server.ts` 1）登记为未覆盖边界；#262 已回写（comment 7520558060）。
         - 交付物: 断言脚本扩面、单测、#262 回写。
         - 依赖: 94.3.1。
 - [ ] **94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6%（P2）**
