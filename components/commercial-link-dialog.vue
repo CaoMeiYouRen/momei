@@ -178,6 +178,15 @@ defineEmits<{ save: [], 'update:visible': [visible: boolean] }>()
     &__field {
         margin-bottom: $spacing-md;
 
+        // caomei 控件默认带宽度档位（Select / MultiSelect 会收敛到内容宽度），
+        // 弹窗内统一铺满，避免同一表单里「平台窄、链接宽、语言窄」的错位。
+        :deep(.caomei-select__field),
+        :deep(.caomei-multi-select),
+        :deep(.caomei-input) {
+            width: 100%;
+            max-width: none;
+        }
+
         label {
             display: block;
             margin-bottom: $spacing-xs;
