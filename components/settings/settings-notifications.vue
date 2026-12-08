@@ -566,6 +566,12 @@ const handleSave = async () => {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
         gap: $spacing-sm;
+
+        /* 分类可能非常多：限制高度并滚动，避免把整页拉成长条 */
+        max-height: 20rem;
+        overflow-y: auto;
+        padding-right: $spacing-xs;
+        overscroll-behavior: contain;
     }
 
     &__grid-item {
@@ -589,6 +595,12 @@ const handleSave = async () => {
         flex-wrap: wrap;
         gap: $spacing-sm;
         margin-top: $spacing-xs;
+
+        /* 标签数量通常远多于分类，同样限高滚动 */
+        max-height: 12rem;
+        overflow-y: auto;
+        padding-right: $spacing-xs;
+        overscroll-behavior: contain;
     }
 
     &__marketing-control {
