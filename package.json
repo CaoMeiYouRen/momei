@@ -205,7 +205,7 @@
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/eslint-config": "^1.17.0",
     "@nuxt/test-utils": "^4.4.0",
-    "@nuxtjs/sitemap": "^9.2.0",
+    "@nuxtjs/sitemap": "^9.3.0",
     "@playwright/test": "^1.65.2",
     "@types/debug": "^4.1.13",
     "@types/fs-extra": "^11.0.4",
