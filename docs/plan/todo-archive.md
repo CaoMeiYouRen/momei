@@ -29,13 +29,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十一至第九十三阶段共 23 个近线归档块（行数见 §2「当前基线」，`docs:check:line-count` 口径）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十一至第九十四阶段共 24 个近线归档块（行数见 §2「当前基线」，`docs:check:line-count` 口径）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 15 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段、第六十九阶段与第七十阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)、[archive/todo-archive-phases-70.md](./archive/todo-archive-phases-70.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第九十四阶段：首屏性能、规则债续航与覆盖率有效性（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第九十四阶段 · 2026-12-07 ~ 2026-12-09
+-   **大条目清单与状态**: 1. 首屏性能与 Lighthouse 指标优化（3/3，[x]）；2. 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量（2/2，[x]）；3. 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录（2/2，[x]）；4. 覆盖率有效性 branches ≥81.0% 或 functions ≥88.6%（2/2，[x]）
+-   **提交清单**: `37b6f673`（立项）；`c9a566de` / `f7a7805d` / `f15a0846` / `e618e30d`（94.1）；`3cca2ad2` / `039693c8` / `b86a2892` / `0752ffae` / `6ff901ec`（94.2）；`d5fa89f1` / `deb3a8bc` / `8b246e95`（94.3，含 `a0c99571` 归档索引行数修复）；`cfa1b1d1` / `e67f9372` / `71c8cfeb` / `7c73a9b1` / `a5d006d7`（94.4）
+-   **质量门结果**: 干净全量 `test:coverage` **707 文件 / 6,777 例通过（+1 跳过）EXIT 0**；branches **81.03%**（22,816 / 28,154）、statements **90.83%**（37,139 / 40,885）、functions **88.36%**（8,337 / 9,435）、lines **90.96%**（35,781 / 39,333）；`pnpm lint` 0 error（10 root + 3 cli 既有 warning）、`typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB）；`test:perf:cwv:gate` Pass（桌面首页 Perf 81 / LCP 1.67s / CLS 0.014）；`governance:check:{unsafe-return,unsafe-assignment,unsafe-member-access}` 均 0 命中（负向 1 → EXIT 1 → 还原 0）；`governance:check:explicit-module-boundary-types` 11 目录 0 命中 / 0 显式豁免；docs 六项机检全绿；CI `Test` `48085981736`（`8b246e95`）已完成 job 全部 success（含 Build & Lighthouse 的 7 URL），E2E 2/4–4/4 三个分片因并发取消、无失败；`7c73a9b1` 仅 E2E 3/4 被取消；`a5d006d7` 为阶段最终补测提交，推送后以新一轮 CI 为准
+-   **Review Gate 结论与轮次**: 94.1.1 R1 Pass、94.1.2 R1 Pass、94.1.3 R1 Pass（文档数值漂移修后）；94.2 并发 A/B 分区，A R1 Pass + R2 Pass、B R1 Reject → R2 Pass；94.3.1 R1 Pass、94.3.2 R1 Reject → R2 Pass；94.4.1 R1 Pass → R2 Reject（基线数值）→ R3 Pass；94.4.2 R1 Pass（弱断言与文档口径按审计建议修正）
+-   **未覆盖边界**: ① `explicit-module-boundary-types` 断言面外 3 命中（`i18n/config/locale-runtime-loader.ts` 2、`plugins/auth-session.server.ts` 1），`.vue` / `packages/*` / `types/` 未纳入；② 覆盖率计划内 `use-tts-volcengine-direct` 59 / `use-asr-direct` 45 / `ai/tts` 39 未补测，`post-distribution` 45 条未覆盖；③ 移动 TBT 本机抖动，指标以 CI 为裁决；④ `governance:check:index` 为 report 模式，5 份历史未登记文档待清理；⑤ PR #1142（glob 15）保持 draft
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-94.md)
 
 ## 第九十三阶段：组件库维护、规则债与 UI 收口（已审计归档）
 
