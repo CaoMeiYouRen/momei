@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-09 -->
+## 2026-12-09 第九十四阶段收口（人工回填）
+
+- 执行入口: `pnpm test:coverage`（干净全量） / `pnpm lint` / `pnpm typecheck` / `pnpm build` / `test:perf:budget:strict` / `test:perf:cwv:gate` / `governance:check:{unsafe-return,unsafe-assignment,unsafe-member-access,explicit-module-boundary-types}` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `48085981736`（`8b246e95`）
+- 证据 artifact: `artifacts/coverage-run-4.log`、`coverage/coverage-final.json`、`artifacts/review-gate/2026-12-08-phase94-*.md`、`docs/design/governance/2026-12-07-phase94-first-screen-performance.md`、`.../2026-12-08-phase94-coverage-gap.md`
+- 结果摘要: **Pass**。干净全量 `test:coverage` **707 文件 / 6,777 例通过（+1 跳过）EXIT 0**；branches **81.03%**（22,816 / 28,154）、statements **90.83%**（37,139 / 40,885）、functions **88.36%**、lines **90.96%**；`pnpm lint` 0 error（既有 warning 不变）、`typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB）；`test:perf:cwv:gate` Pass（桌面首页 Perf 81 / LCP 1.67s / CLS 0.014）；三条 typed 断言 0 命中（负向 1 → EXIT 1 → 还原 0）、`explicit-module-boundary-types` 11 目录 0 命中；docs 六项全绿
+- 性能: 首页 CLS **0.204 → 0.014**、桌面 Perf **61 → 81** / LCP **2.41s → 1.67s**、移动 LCP **2.41s → 1.68s**；`nitro.compressPublicAssets` 预压缩 524 个 `.br` / `.gz`，`entry.css` 60,850 → 9,538 字节
+- 回归窗口: 本条写入前把最旧 2026-11-29 第八十八阶段窗口迁入 `archive/2026-11-29-phase88-close.md`，维持 8 条上限
+- Review Gate: 94.1.3 R1 Pass；94.2 A R1+R2 Pass / B R1 Reject → R2 Pass；94.3.1 R1 Pass / 94.3.2 R1 Reject → R2 Pass；94.4.1 R1 Pass → R2 Reject → R3 Pass；94.4.2 R1 Pass
+- 未覆盖边界: `explicit-module-boundary-types` 面外 3 命中（`i18n/config` 2、`plugins` 1）；覆盖率计划内 3 个模块未补测；移动 TBT 本机抖动，以 CI 为裁决；`governance:check:index` report 模式与 5 份历史未登记文档待清理
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-09 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-07 -->
 ## 2026-12-07 第九十三阶段收口（人工回填）
 
@@ -95,17 +108,3 @@
 - 未覆盖边界: `.vue` / `packages/*` / `lib/` / `types/` 不在 typed 断言面；移动 CWV 已由 weekly run `46808821755` 首次 `--assert` 验证通过（移动首页 Perf=77 / TBT 84ms），本机 TBT 波动只作趋势参考；duplicate ≤0.28% 依赖认证页骨架（用户暂停）或跨包契约统一；`index.put` 的 handler `|| 'PUT'` 回退分支无法在 vitest 内强制
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-12-02 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-11-29 -->
-## 2026-11-29 第八十八阶段收口（人工回填）
-
-- 执行入口: `pnpm lint`（0 error）/ `lint:css` / `lint:md` / `typecheck` / 全量 `pnpm test` / `pnpm build` / `test:perf:budget:strict` / `governance:check:unsafe-member-access`（新增）/ `docs:check:{planning-docs,line-count,links,i18n,markers,source-of-truth}` / `governance:check:{index,scripts}`
-- 证据 artifact: `../../../artifacts/review-gate/2026-11-29-phase88-independent-review{,-round2,-round3}.md`、`../../../artifacts/review-gate/2026-11-29-phase88-fix-round1.md`、`../../../artifacts/review-gate/2026-11-28-phase88-item1.3-close.md`
-- 结果摘要: **Pass**。全量测试 **669 文件通过 + 1 跳过 / 6,341 例通过 + 1 跳过**；同源 statements **88.80%**（35,640 / 40,132，较八十六阶段 +334 条）；`no-unsafe-member-access` 累计 **234 命中清零**，`governance:check:unsafe-member-access` 断言 0 命中；`test:perf:budget:strict` Pass；`pnpm build` Exit 0；docs 六项与 governance 两项全绿
-- 性能/包体: `coreEntryJs` 294.43 / 310KB、`maxAsync` 93.18 / 100KB、`maxShared` 183.80 / 192KB、`keyCss` 10.91 / 16KB（沿用八十七阶段重定标，本阶段无新增预算变更）；duplicate 实测 37 clones / 545 行 / 0.31%
-- 回归窗口: **8 条记录 / 100 行**（`assessRegressionLogWindow` 计入说明节 `entryCount=8`，已达 `maxEntries=8` 上限）；下一阶段收口前须先归档最旧记录（2026-12-01 口径修复后说明节不再计入，本条按新口径复算为 `entryCount=7`）
-- Review Gate: 独立审查三轮——R1 Reject（RG-B01 + W01~W10 + S01~S09）→ R2 Reject（RG-B02 四语镜像）→ **R3 Pass**（blocker 0）
-- 未覆盖边界: `.vue` / `packages/*` / `lib/` / `types/` 不在 typed 规则断言面；`docs:check:source-of-truth` 未接 PR CI；CWV 首页基线为外链不可达水位（门禁对该路由近乎失效，需 CI 重采）；复审 suggest 与 performance 分数入门禁未处理
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-11-29 -->
-
