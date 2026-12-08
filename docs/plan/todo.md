@@ -26,7 +26,7 @@
 | 94.1 首屏性能与 Lighthouse 指标优化 | 3/3 | 已闭环 | 待回填 | R1 Pass | 3-4 → 3 |
 | 94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量 | 2/2 | 已闭环 | `3cca2ad2` / `039693c8` / `b86a2892` | R1 Pass（A 分区）/ R2 Pass | 2-3 → 3 |
 | 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 2/2 | 已闭环 | `d5fa89f1` / `deb3a8bc` | R1 Pass（94.3.1）/ R1 Reject→修（94.3.2） | 3-4 → 2 |
-| 94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6% | 1/2 | 进行中 | 待回填 | 待审计 | 3 → — |
+| 94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6% | 1/2 | 进行中 | 待回填 | R3 Pass（94.4.1） | 3 → — |
 
 - [x] **94.1 首屏性能与 Lighthouse 指标优化（P1）**
     - [x] **94.1.1 首屏性能归因评估（P1）**
