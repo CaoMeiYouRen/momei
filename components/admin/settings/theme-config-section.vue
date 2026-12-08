@@ -93,14 +93,14 @@
                                         />
                                     </AppTooltip>
                                 </div>
-                                <div class="input-with-addon mt-2">
+                                <CaomeiInputGroup class="mt-2">
                                     <SettingInput
                                         v-model="settings.themeBorderRadius"
                                         :placeholder="getCurrentPresetValue('radius')"
                                         :disabled="isLocked('themeBorderRadius')"
                                     />
                                     <span class="addon">rem/px</span>
-                                </div>
+                                </CaomeiInputGroup>
                             </div>
 
                             <CaomeiDivider />
@@ -393,7 +393,14 @@ const mourningModeRef = computed({
     @include admin-color-input-group;
 }
 
-.input-with-addon {
-    @include admin-input-with-addon;
+.addon {
+    display: flex;
+    align-items: center;
+    background-color: var(--m-surface-100);
+    border: 1px solid var(--caomei-color-border);
+    padding: 0 0.75rem;
+    font-size: var(--m-font-size-xs);
+    color: var(--caomei-color-text-muted);
+    white-space: nowrap;
 }
 </style>
