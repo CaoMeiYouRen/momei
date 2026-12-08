@@ -200,7 +200,7 @@ describe('useNotifications', () => {
     it('认证用户应拉取通知、建立 SSE，并在消息到达时更新本地列表', async () => {
         sessionRef.value = { data: { userId: 'user-1' } }
         appFetchMock.mockResolvedValueOnce({
-            items: [{ id: 'seed', isRead: false, title: 'seed', content: '', link: null, createdAt: '', type: 'comment' }],
+            items: [{ id: 'seed', isRead: false, title: 'seed', content: '', link: null, createdAt: new Date().toISOString(), type: 'comment' }],
             total: 1,
             page: 1,
             limit: 10,
@@ -227,7 +227,7 @@ describe('useNotifications', () => {
                 title: 'New notification',
                 content: '',
                 link: null,
-                createdAt: '',
+                createdAt: new Date().toISOString(),
                 type: 'comment',
             }),
         })
@@ -242,8 +242,8 @@ describe('useNotifications', () => {
             if (url === '/api/notifications') {
                 return Promise.resolve({
                     items: [
-                        { id: 'n1', isRead: false, title: 'n1', content: '', link: null, createdAt: '', type: 'comment' },
-                        { id: 'n2', isRead: false, title: 'n2', content: '', link: null, createdAt: '', type: 'comment' },
+                        { id: 'n1', isRead: false, title: 'n1', content: '', link: null, createdAt: new Date().toISOString(), type: 'comment' },
+                        { id: 'n2', isRead: false, title: 'n2', content: '', link: null, createdAt: new Date().toISOString(), type: 'comment' },
                     ],
                     total: 2,
                     page: 1,
@@ -396,7 +396,7 @@ describe('useNotifications', () => {
             },
         })
         appFetchMock.mockResolvedValueOnce({
-            items: [{ id: 'seed', isRead: false, title: 'seed', content: '', link: null, createdAt: '', type: 'comment' }],
+            items: [{ id: 'seed', isRead: false, title: 'seed', content: '', link: null, createdAt: new Date().toISOString(), type: 'comment' }],
             total: 1,
             page: 1,
             limit: 10,
