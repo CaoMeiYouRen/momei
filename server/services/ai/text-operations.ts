@@ -8,6 +8,7 @@ import {
     AI_MAX_CONTENT_LENGTH,
 } from '@/utils/shared/env'
 import { normalizeStringList, splitAndNormalizeStringList } from '@/utils/shared/string-list'
+import type { AIChatResponse, AIProvider } from '@/types/ai'
 
 interface RecommendCategoriesRequestOptions {
     title: string

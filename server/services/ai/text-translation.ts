@@ -7,7 +7,7 @@ import {
     AI_TEXT_TASK_CHUNK_SIZE,
     AI_TEXT_TASK_CONCURRENCY,
 } from '@/utils/shared/env'
-import type { AIChatResponse, AIUsageSnapshot } from '@/types/ai'
+import type { AIChatResponse, AIProvider, AIUsageSnapshot } from '@/types/ai'
 import type { TranslationTextField } from '@/types/post-translation'
 
 export interface TranslateRequestOptions {

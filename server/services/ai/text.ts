@@ -26,7 +26,7 @@ import {
 } from './text.shared'
 import type { AITask } from '@/server/entities/ai-task'
 import { getAIProviderWithFallback } from '@/server/utils/ai'
-import type { AIChatResponse, AIProvider } from '@/types/ai'
+import type { AIChatResponse, AIProvider, AIVisualPromptSuggestion } from '@/types/ai'
 import { AI_PROMPTS, formatPrompt } from '@/server/utils/ai/prompt'
 import logger from '@/server/utils/logger'
 import { ContentProcessor } from '@/utils/shared/content-processor'
