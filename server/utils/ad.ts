@@ -1,5 +1,6 @@
 import { AdFormat, type AdPlacementMetadata } from '@/types/ad'
 import { sanitizeHtmlToText } from '@/server/utils/html'
+import { parseMaybeJson } from '@/utils/shared/coerce'
 
 /**
  * Generate ad code for specified adapter
@@ -146,14 +147,16 @@ export function formatAdSize(width: number | string, height: number | string): s
  * Parse targeting rules from JSON string
  */
 export function parseTargetingRules(rulesStr: string): Record<string, unknown> {
-    try {
-        if (!rulesStr || rulesStr.trim() === '') {
-            return {}
-        }
-        return JSON.parse(rulesStr)
-    } catch {
+    if (!rulesStr || rulesStr.trim() === '') {
         return {}
     }
+
+    const parsed = parseMaybeJson<unknown>(rulesStr)
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return {}
+    }
+
+    return parsed as Record<string, unknown>
 }
 
 /**

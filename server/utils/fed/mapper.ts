@@ -9,7 +9,9 @@ import {
     DEFAULT_ACTIVITY_PUB_CONTEXT,
     type ActivityPubActor,
     type ActivityPubAttachment,
+    type ActivityPubCollection,
     type ActivityPubNote,
+    type ActivityPubObject,
     type ActivityPubTag,
 } from '@/types/federation'
 

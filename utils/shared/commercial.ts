@@ -73,11 +73,16 @@ export function getDonationPlatformType(key: string): CommercialPlatformType {
     return findCommercialPlatform(key, 'donation')?.type || 'url'
 }
 
+/** `Array.isArray` 的窄化结果是 `any[]`，这里用显式判型保留运行时保护，同时把元素类型交回调用方声明。 */
+function isLinkArray<T>(value: unknown): value is T[] {
+    return Array.isArray(value)
+}
+
 export function filterCommercialLinksByLocale<T extends { locales?: string[] }>(
     links: readonly T[] | null | undefined,
     locale: string,
 ): T[] {
-    if (!Array.isArray(links)) {
+    if (!isLinkArray<T>(links)) {
         return []
     }
 

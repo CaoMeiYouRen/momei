@@ -5,7 +5,7 @@ import { withAITimeout } from '@/server/utils/ai/timeout'
 import { sendInAppNotification, pushRealtimeEvent } from '@/server/services/notification'
 import { NotificationType, buildAITaskDetailPath } from '@/utils/shared/notification'
 import logger from '@/server/utils/logger'
-import type { TranscribeOptions, AIProvider } from '@/types/ai'
+import type { TranscribeOptions, AIProvider, TranscribeResponse } from '@/types/ai'
 
 function resolveAudioSize(audio: Buffer | Blob): number {
     if (audio instanceof Buffer) {

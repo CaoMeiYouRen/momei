@@ -142,6 +142,26 @@ describe('getFriendLinkFeeds', () => {
             expect(result).toEqual([])
             expect(mockGetRepository).toHaveBeenCalled()
         })
+
+        it('falls through to fresh fetch when the cached payload is not an array', async () => {
+            mockStorageGet.mockResolvedValue(JSON.stringify({ title: 'not-an-array' }))
+            mockFind.mockResolvedValue([])
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+            expect(mockGetRepository).toHaveBeenCalled()
+        })
+
+        it('drops malformed cached entries and refetches instead of serving a silent empty list', async () => {
+            mockStorageGet.mockResolvedValue(JSON.stringify([{ title: 'broken' }]))
+            mockFind.mockResolvedValue([])
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+            expect(mockGetRepository).toHaveBeenCalled()
+        })
     })
 
     describe('empty link list', () => {

@@ -166,6 +166,12 @@ describe('Ad Utility Functions', () => {
 
             expect(parsed).toEqual({})
         })
+
+        it('should fall back to empty object for JSON array or primitive payloads', () => {
+            expect(parseTargetingRules('["a","b"]')).toEqual({})
+            expect(parseTargetingRules('null')).toEqual({})
+            expect(parseTargetingRules('42')).toEqual({})
+        })
     })
 
     describe('isAdFormatSupported', () => {

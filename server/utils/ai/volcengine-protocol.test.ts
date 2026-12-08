@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import {
     VOLCENGINE_COMPRESSION,
     VOLCENGINE_MESSAGE_TYPE,
+    VOLCENGINE_SERIALIZATION,
     buildVolcengineEventClientRequestFrame,
     createVolcengineAuthHeaders,
+    decodeVolcenginePayloadBySerialization,
     parseVolcengineErrorPacket,
     parseVolcengineEventPacket,
 } from './volcengine-protocol'
@@ -67,5 +69,29 @@ describe('volcengine-protocol', () => {
         expect(packet).toBeTruthy()
         expect(packet?.code).toBe(code)
         expect(packet?.message).toBe(message)
+    })
+
+    describe('decodeVolcenginePayloadBySerialization', () => {
+        it('returns the raw buffer when serialization is none', () => {
+            const payload = Buffer.from('raw-bytes')
+
+            expect(decodeVolcenginePayloadBySerialization(payload, VOLCENGINE_SERIALIZATION.none)).toBe(payload)
+        })
+
+        it('parses a JSON object payload', () => {
+            const payload = Buffer.from(JSON.stringify({ result: { text: 'hello' } }), 'utf-8')
+
+            expect(decodeVolcenginePayloadBySerialization(payload, VOLCENGINE_SERIALIZATION.json)).toEqual({
+                result: { text: 'hello' },
+            })
+        })
+
+        it('falls back to raw text for JSON arrays, primitives and invalid JSON', () => {
+            for (const raw of ['[1,2,3]', 'null', '42', 'not-json']) {
+                expect(
+                    decodeVolcenginePayloadBySerialization(Buffer.from(raw, 'utf-8'), VOLCENGINE_SERIALIZATION.json),
+                ).toBe(raw)
+            }
+        })
     })
 })

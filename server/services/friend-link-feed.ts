@@ -10,6 +10,20 @@ const FEED_CACHE_NAMESPACE = 'friend-link-feed'
 const FEED_CACHE_TTL_SECONDS = 3600 // 1 hour
 const FETCH_TIMEOUT_MS = 8000
 
+/** 缓存条目形状守卫：缓存由本模块写入，命中时仍按字段收窄后再消费。 */
+function isFeedItem(value: unknown): value is FeedItem {
+    if (!value || typeof value !== 'object') {
+        return false
+    }
+
+    const item = value as Partial<Record<keyof FeedItem, unknown>>
+    return typeof item.title === 'string'
+        && typeof item.url === 'string'
+        && typeof item.siteName === 'string'
+        && typeof item.siteUrl === 'string'
+        && (item.publishedAt === null || typeof item.publishedAt === 'string')
+}
+
 interface RssItem {
     title?: string
     link?: string
@@ -151,7 +165,18 @@ export async function getFriendLinkFeeds(): Promise<FeedItem[]> {
     const cached = await limiterStorage.get(cacheKey)
     if (cached) {
         try {
-            return JSON.parse(cached)
+            const parsed = JSON.parse(cached) as unknown
+            if (Array.isArray(parsed)) {
+                const items = parsed.filter(isFeedItem)
+                if (items.length === parsed.length) {
+                    return items
+                }
+
+                // 缓存形状漂移时回源刷新，避免把「全量脏数据」当成空结果缓存一整个 TTL。
+                logger.warn('[friend-link-feed] 缓存条目形状不合法，回源刷新', {
+                    discarded: parsed.length - items.length,
+                })
+            }
         } catch {
             /* fall through */
         }
