@@ -566,4 +566,46 @@ describe('quota governance service', () => {
             }
         })
     })
+
+    it('skips role lookup when the database is not initialized', async () => {
+        const originalInitialized = dataSource.isInitialized
+        ;(dataSource as { isInitialized: boolean }).isInitialized = false
+
+        try {
+            const result = await resolveAllAIQuotaPolicies({ userId: 'user-1' })
+
+            expect(mockUserRepo.findOne).not.toHaveBeenCalled()
+            expect(result.policies).toEqual([])
+        } finally {
+            (dataSource as { isInitialized: boolean }).isInitialized = originalInitialized
+        }
+    })
+
+    it('falls back to a null role when the user record is missing', async () => {
+        vi.mocked(getSetting).mockImplementation((key: string) => {
+            const settingKey = String(key)
+            if (settingKey === 'ai_quota_enabled') {
+                return Promise.resolve('true')
+            }
+            if (settingKey === 'ai_quota_policies') {
+                return Promise.resolve(JSON.stringify([
+                    { subjectType: 'role', subjectValue: 'author', scope: 'all', period: 'day', enabled: true, maxQuotaUnits: 10 },
+                    { subjectType: 'global', subjectValue: 'default', scope: 'all', period: 'day', enabled: true, maxQuotaUnits: 20 },
+                ]))
+            }
+            return Promise.resolve('[]')
+        })
+        mockUserRepo.findOne.mockResolvedValue(null)
+
+        const result = await resolveAIQuotaPolicy({
+            userId: 'ghost-user',
+            category: 'text',
+            type: 'summarize',
+        })
+
+        expect(mockUserRepo.findOne).toHaveBeenCalled()
+        expect(result.policies).toEqual([
+            expect.objectContaining({ maxQuotaUnits: 20 }),
+        ])
+    })
 })

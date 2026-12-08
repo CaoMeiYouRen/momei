@@ -76,4 +76,13 @@ describe('commercial platform registry', () => {
         ])
         expect(filterCommercialLinksByLocale(undefined, 'zh-CN')).toEqual([])
     })
+
+    it('returns an empty list for non-array input and for empty arrays', () => {
+        expect(filterCommercialLinksByLocale(null, 'zh-CN')).toEqual([])
+        expect(filterCommercialLinksByLocale([], 'zh-CN')).toEqual([])
+        expect(filterCommercialLinksByLocale(
+            'not-an-array' as unknown as readonly { locales?: string[] }[],
+            'zh-CN',
+        )).toEqual([])
+    })
 })

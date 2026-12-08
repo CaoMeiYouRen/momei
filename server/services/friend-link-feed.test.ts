@@ -407,4 +407,174 @@ ${manyItems}
             )
         })
     })
+
+    describe('atom link fallbacks', () => {
+        it('returns an empty url when the atom link object has no href attribute', async () => {
+            const atomNoHref = `<?xml version="1.0"?>
+<feed><title>No Href</title>
+  <entry><title>No href</title><link rel="self"/></entry>
+</feed>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(atomNoHref))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result[0]).toMatchObject({ title: 'No href', url: '' })
+        })
+    })
+
+    describe('atom array link fallbacks', () => {
+        // 已知限制：extractAtomLink 只取数组首个 link，不按 rel 选择；此处锁定当前行为，
+        // 生产侧若改为按 rel 取 alternate，应同时更新本用例。
+        it('falls back to null when the first link object in an array has no href', async () => {
+            const atomArrayNoHref = `<?xml version="1.0"?>
+<feed><title>Array No Href</title>
+  <entry><title>First without href</title><link rel="self"/><link rel="alternate" href="https://second.example.com"/></entry>
+</feed>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(atomArrayNoHref))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result[0]).toMatchObject({ title: 'First without href', url: '' })
+        })
+    })
+
+    describe('structural edge cases', () => {
+        it('returns an empty list for RSS without channel and for channel without items', async () => {
+            mockFind.mockResolvedValue([mockLink(), mockLink({ id: 'link-2', rssUrl: 'https://two.example.com/feed.xml' })])
+            vi.spyOn(globalThis, 'fetch')
+                .mockResolvedValueOnce(new Response('<?xml version="1.0"?><rss version="2.0"></rss>'))
+                .mockResolvedValueOnce(new Response('<?xml version="1.0"?><rss version="2.0"><channel><title>Empty</title></channel></rss>'))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+        })
+
+        it('handles a single atom entry without title or link', async () => {
+            const atomSparse = `<?xml version="1.0"?>
+<feed><entry><summary>no title</summary></entry></feed>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(atomSparse))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toHaveLength(1)
+            expect(result[0]).toMatchObject({ title: 'Untitled', url: '', siteName: '' })
+        })
+
+        it('uses the first object link when atom links are an array of href objects', async () => {
+            const atomObjectLinks = `<?xml version="1.0"?>
+<feed><title>Obj Links</title>
+  <entry><title>First</title><link rel="alternate" href="https://obj.example.com/one"/></entry>
+</feed>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(atomObjectLinks))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result[0]).toMatchObject({ title: 'First', url: 'https://obj.example.com/one' })
+        })
+    })
+
+    describe('parser fallbacks', () => {
+        it('falls back to empty site metadata and Untitled/url defaults for sparse RSS items', async () => {
+            const sparseRss = `<?xml version="1.0"?>
+<rss version="2.0"><channel><item><description>no title/link/date</description></item></channel></rss>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(sparseRss))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toHaveLength(1)
+            expect(result[0]).toMatchObject({
+                title: 'Untitled',
+                url: '',
+                publishedAt: null,
+                siteName: '',
+                siteUrl: '',
+            })
+        })
+
+        it('returns null publishedAt for unparsable dates and sorts items without dates last', async () => {
+            const mixedDatesRss = `<?xml version="1.0"?>
+<rss version="2.0"><channel><title>Mixed</title><link>https://mixed.example.com</link>
+  <item><title>No date</title><link>https://mixed.example.com/a</link></item>
+  <item><title>Bad date</title><link>https://mixed.example.com/b</link><pubDate>not-a-date</pubDate></item>
+  <item><title>Good date</title><link>https://mixed.example.com/c</link><pubDate>Mon, 02 Jun 2025 10:00:00 GMT</pubDate></item>
+</channel></rss>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(mixedDatesRss))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result.map((item) => item.title)).toEqual(['Good date', 'No date', 'Bad date'])
+            expect(result[0]?.publishedAt).toBe('2025-06-02T10:00:00.000Z')
+            expect(result[1]?.publishedAt).toBeNull()
+            expect(result[2]?.publishedAt).toBeNull()
+        })
+
+        it('supports atom link as string, array of strings and array of link objects', async () => {
+            const atomLinkVariants = `<?xml version="1.0"?>
+<feed><title>Link Variants</title>
+  <entry><title>String link</title><link>https://links.example.com/string</link></entry>
+  <entry><title>Array of strings</title><link>https://links.example.com/first</link><link>https://links.example.com/second</link></entry>
+  <entry><title type="html">HTML title</title><link href="https://links.example.com/attr"/><link href="https://links.example.com/attr2"/></entry>
+  <entry><title type="html">Fallback title</title></entry>
+</feed>`
+
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(atomLinkVariants))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toHaveLength(4)
+            expect(result[0]).toMatchObject({ title: 'String link', url: 'https://links.example.com/string' })
+            expect(result[1]).toMatchObject({ title: 'Array of strings', url: 'https://links.example.com/first' })
+            expect(result[2]).toMatchObject({ title: 'HTML title', url: 'https://links.example.com/attr' })
+            expect(result[3]).toMatchObject({ title: 'Fallback title', url: '' })
+        })
+
+        it('returns an empty list when the document is neither RSS nor Atom', async () => {
+            mockFind.mockResolvedValue([mockLink()])
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('<?xml version="1.0"?><html><body>nope</body></html>'))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+        })
+
+        it('logs and skips feeds whose fetch throws', async () => {
+            mockFind.mockResolvedValue([mockLink({ id: 'boom', rssUrl: 'https://boom.example.com/feed.xml' })])
+            vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('network down'))
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+            expect(mockLoggerWarn).toHaveBeenCalledWith(
+                '获取友链 RSS 失败',
+                expect.objectContaining({ url: 'https://boom.example.com/feed.xml', message: 'network down' }),
+            )
+        })
+
+        it('stringifies non-Error fetch rejections', async () => {
+            mockFind.mockResolvedValue([mockLink({ id: 'boom', rssUrl: 'https://boom.example.com/feed.xml' })])
+            vi.spyOn(globalThis, 'fetch').mockRejectedValue('plain failure')
+
+            const result = await getFriendLinkFeeds()
+
+            expect(result).toEqual([])
+            expect(mockLoggerWarn).toHaveBeenCalledWith(
+                '获取友链 RSS 失败',
+                expect.objectContaining({ url: 'https://boom.example.com/feed.xml', message: 'plain failure' }),
+            )
+        })
+    })
 })
