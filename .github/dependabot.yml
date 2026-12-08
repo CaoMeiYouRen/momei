@@ -199,6 +199,13 @@ updates:
         versions:
           - ">=7.0.0"
 
+      # @nuxtjs/i18n 10.8.0 的 intlify 插件改动让 useI18n 在单测环境强依赖 setup 上下文，
+      # 现有 4 个 i18n 相关测试文件（34 例）随之失败；升级需配套改造测试，另立阶段评估。
+      # 先阻止 minor 自动抬升，patch 仍可跟进。
+      - dependency-name: "@nuxtjs/i18n"
+        update-types:
+          - version-update:semver-minor
+
       # ESLint 10.x 移除了 sourceCode.getTokenOrCommentBefore API，导致
       # eslint-plugin-import@2.32.0 运行时崩溃。等待上游发版支持后再解除屏蔽。
       # 评估见 docs/design/governance/2026-07-22-dependency-upgrade-evaluation.md
