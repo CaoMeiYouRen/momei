@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-07
+last_sync: 2026-12-09
 ---
 
 # ロードマップ要約
@@ -21,7 +21,7 @@ Momei は、AI 駆動・ネイティブ国際化対応の開発者向けブロ�
 
 ## 3. 最新状況と次段階
 
-- **第九十四段階が進行中です**: 初回画面のパフォーマンスと Lighthouse 指標の改善（ホーム CLS ≤0.10、デスクトップ Perf ≥70、モバイル ≥60）、`no-unsafe-return` のゼロ化と断言追加、`explicit-module-boundary-types` の残りサーバーディレクトリ、branches / functions カバレッジの底上げ。
+- **第九十四段階は監査完了でアーカイブ済みです（2026-12-09）**: 初回画面のパフォーマンスを収口（ホーム CLS **0.204 → 0.014**、デスクトップ Perf **61 → 81**、LCP **2.41s → 1.67s**、モバイル LCP **2.41s → 1.68s**）。latest の SSR、カバー画像 preload、安定プレースホルダー、`nitro.compressPublicAssets` により達成。`no-unsafe-return` は typed 5 ディレクトリでゼロ化し weekly 断言を追加、`no-unsafe-assignment` の面内回帰（19 → 0）も修正。`explicit-module-boundary-types` はサーバー 5 ディレクトリと `utils/web`・`lib` をゼロ化し、断言面を 11 ディレクトリへ拡張。branches **80.81% → 81.03%**（22,816 / 28,154）、statements **90.83%**、707 ファイル / 6,777 件クリーン。
 
 - **第十六・第十七段階は監査完了でアーカイブ済み**: 規範の事実源整理、Review Gate の証跡強化、skills / agents ミラー統治、設定事実源の再利用、認証セッション治理、管理画面メールテンプレート、Serverless 長文翻訳の継続実行、AI ビジュアル資産収束、既存資産リンク移行ツールまでを収束しました。
 - **第十七段階の収口補足**: release 依存リスクゲートと、管理画面の新規記事における空白ドラフトの言語切替回帰も同段階の収口修正として完了し、回帰ログに証跡を残しています。

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-07
+last_sync: 2026-12-09
 ---
 
 # 墨梅專案路線圖
@@ -39,7 +39,7 @@ last_sync: 2026-12-07
 
 ## 3. 最新進展與下一階段
 
-- **第九十四階段進行中**：首屏效能與 Lighthouse 指標最佳化（首頁 CLS ≤0.10、桌面 Perf ≥70、行動 ≥60）、`no-unsafe-return` 清零與斷言補齊、`explicit-module-boundary-types` 剩餘伺服器目錄、branches / functions 覆蓋率提升。
+- **第九十四階段已完成審計歸檔（2026-12-09）**：首屏效能收口（首頁 CLS **0.204 → 0.014**、桌面 Perf **61 → 81**、LCP **2.41s → 1.67s**、行動 LCP **2.41s → 1.68s**），以 latest 服務端渲染、封面 preload、穩定占位與 `nitro.compressPublicAssets` 達成；`no-unsafe-return` typed 五目錄清零並新增 weekly 斷言，同時修復 `no-unsafe-assignment` 面內回歸（19 → 0）；`explicit-module-boundary-types` 清零伺服器五目錄與 `utils/web`、`lib`，斷言面擴到 11 目錄；branches **80.81% → 81.03%**（22,816 / 28,154）、statements **90.83%**，707 檔案 / 6,777 例全綠。
 
 - **第十六至第十七階段已完成審計歸檔**：規範事實源收斂、Review Gate 證據鏈固化、skills / agents 鏡像治理、配置事實源復用、認證會話治理、後台郵件模板、Serverless 長文本翻譯續跑、AI 視覺資產收斂與存量資源連結遷移工具均已收口。
 - **第十七階段收口補充**：release 依賴風險門禁與後台新建文章空白草稿跨語言切換回歸也已完成修復，並已沉澱到回歸日誌，未另起新階段。

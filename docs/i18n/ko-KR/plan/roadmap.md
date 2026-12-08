@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-07
+last_sync: 2026-12-09
 ---
 
 # Momei 프로젝트 로드맵
@@ -113,3 +113,5 @@ last_sync: 2026-12-07
 - **제92단계는 감사 완료 후 아카이브되었습니다(2026-12-05)**: 읽기 성능과 품질 지속(5개 대항목 / 14개 소항목 폐쇄). 글 상세 페이지 hydration을 먼저 평가한 뒤 `CommentList` / `ArticleShare` / `ArticleSponsor`를 `Lazy` + `hydrate-on-visible`로 전환(라우트 chunk 56,690 → 36,613 B, `coreEntryJs` 287.39KB, +0.08%). `explicit-module-boundary-types`는 `server/services` + `composables`의 약 223건을 0건화(composables 108 → 0, 59개 파일)하고 범위 한정 weekly 단언과 7개 단위 테스트를 추가했으며 #262를 갱신했습니다. branches **80.31% → 80.68%**(22,622 / 28,036), functions 87.97%, statements 90.54%, 전체 700개 파일 / 6,695건(+1 스킵). i18n 중복은 56/131/25 → **48/107/17**(상태 문구 8개와 동적 key 8곳을 정적 매핑으로 전환). 2026-12-04 UI 감사의 2 blocker + 8 warning도 모두 닫았습니다(다크 hero 18.41:1, eyebrow 8.91:1, 강조 텍스트 6.17:1, 본문 폭 636px, 홈 hydration 불일치 없음). CI `Test` `47482954275`는 Visual Regression / E2E ×4 포함 전부 녹색. 임계값 완화 없음.
 
 - **제93단계는 감사 완료 후 아카이브되었습니다(2026-12-07)**: 컴포넌트 라이브러리 유지보수·규칙 부채·UI 마무리(A+C+B+D). `caomei-ui` `^1.4.0 → ^1.6.0`(reka-ui 2.12, 편집기 kernel 주입, DatePicker 전체 폭, tooltip workaround 제거, terser / node-forge 수정, glob 7 dev-only 관리, #1139 종료, PR #1142 draft 유지), `explicit-module-boundary-types`는 `utils/shared` 84와 `server/utils` 109를 0으로(`server/services/ai`는 0), 단언을 네 디렉터리로 확장하고 음성 1 → EXIT 1 → 0, #262 회신, `transition: all` 22 → 0, 폰트 token 325 → **370 / 462(80.09%)**(45개 등가 치환 + `xs-wide`), 메일 미리보기 캔버스 판정 기록, functions **87.94% → 88.31%**·statements 90.71%·branches 80.77%, 703개 파일 / 6,706개 테스트 클린 전체 실행. 세 PR과 master CI 모두 녹색.
+
+- **제94단계는 감사 완료 후 아카이브되었습니다(2026-12-09)**: 첫 화면 성능·규칙 부채·커버리지 유효성(4대 항목 / 9소항목 폐쇄). CWV 수집 기준을 바로잡고(`MOMEI_ALLOW_DEMO_IN_PRODUCTION` 누락) latest SSR·커버 preload·안정 자리표시자로 CLS **0.204 → 0.014**, 데스크톱 Perf **61 → 81**, LCP **2.41s → 1.67s**, 모바일 LCP **2.41s → 1.68s**를 달성했으며 `nitro.compressPublicAssets`로 524개 `.br`/`.gz`를 미리 압축했습니다. `no-unsafe-return`은 typed 5개 디렉터리에서 **6 → 0**으로 정리하고 weekly `governance:check:unsafe-return` 단언을 추가했으며, 같은 복산에서 발견한 `no-unsafe-assignment` 면내 회귀 **19 → 0**도 수정했습니다. `explicit-module-boundary-types`는 서버 5개 디렉터리 **20 → 0**과 `utils/web` 21 + `lib` 5를 정리하고 단언 면을 4 → **11개** 디렉터리로 확장했습니다. 커버리지는 branches **80.81% → 81.03%**(22,816 / 28,154), statements **90.83%**, 707개 파일 / 6,777개 테스트 클린 실행. CI `Test` `48085981736`(8b246e95)은 완료된 job 전부 success(빌드·Lighthouse 7 URL 포함)였고 E2E 2/4–4/4 샤드는 동시성으로 취소되었습니다(실패 없음).

@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-07
+last_sync: 2026-12-09
 translation_tier: summary-sync
 ---
 
@@ -14,7 +14,7 @@ This document outlines the development blueprint for the project. For specific t
 
 ## Latest Status Snapshot
 
-- **Stage 94 is now in progress**: First-screen performance and Lighthouse optimization (homepage CLS ≤0.10, desktop performance ≥70, mobile ≥60), `no-unsafe-return` zeroing with a new assertion, the remaining `explicit-module-boundary-types` server directories, and branch/function coverage uplift.
+- **Stage 94 has been audited and archived (2026-12-09)**: First-screen performance closure (CLS **0.204 → 0.014**, desktop Performance **61 → 81**, LCP **2.41s → 1.67s**, mobile LCP **2.41s → 1.68s**) via SSR latest posts, cover preload, stabilized placeholders and `nitro.compressPublicAssets`; `no-unsafe-return` zeroed in the typed five directories with a new weekly assertion, and an in-face `no-unsafe-assignment` regression (19 → 0) fixed; `explicit-module-boundary-types` cleared in the server five directories plus `utils/web` and `lib`, with the assertion surface extended to 11 directories; branch coverage **80.81% → 81.03%** (22,816 / 28,154), statements **90.83%**, 707 files / 6,777 tests clean.
 
 - **Stage 21 has been audited and archived**: The validation entry workflow, script entry consolidation, taxonomy translation decoupling, and default cover typography cleanup have been fully closed in the Chinese source of truth.
 - **Stage 22 has now been audited and archived**: Test effectiveness, operationalized periodic regression, batch translation orchestration assessment, phased ESLint tightening, time and date source-of-truth consolidation, and the top-bar admin post-management entry have all been closed in the Chinese source of truth.
