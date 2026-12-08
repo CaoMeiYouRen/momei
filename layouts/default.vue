@@ -54,6 +54,16 @@ onMounted(() => {
         padding-bottom: $spacing-xl;
         display: flex;
         flex-direction: column;
+
+        /*
+          整页容器是 flex 列，子页根节点普遍用 `margin: 0 auto` + `max-width` 居中；
+          flex 项的自动外边距会吞掉剩余空间、退化为「按内容收缩」，列表页因此塌成一列。
+          这里统一让页面根节点先占满列宽，再由自身 max-width / margin 居中。
+        */
+        > :deep(*) {
+            width: 100%;
+            min-width: 0;
+        }
     }
 }
 </style>
