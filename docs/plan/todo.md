@@ -24,7 +24,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 94.1 首屏性能与 Lighthouse 指标优化 | 3/3 | 已闭环 | 待回填 | R1 Pass | 3-4 → 3 |
-| 94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量 | 0/2 | 未开始 | 待提交 | 待审计 | 2-3 → — |
+| 94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量 | 2/2 | 已闭环 | `3cca2ad2` / `039693c8` / `b86a2892` | R1 Pass（A 分区）/ R2 待复审 | 2-3 → 3 |
 | 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 0/2 | 未开始 | 待提交 | 待审计 | 3-4 → — |
 | 94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6% | 0/2 | 未开始 | 待提交 | 待审计 | 3 → — |
 
@@ -45,15 +45,17 @@
         - 进展（2026-12-08）: 归因确认瓶颈是首屏资源传输体积而非 SSR / 脚本；采用 `nitro.compressPublicAssets`（构建期 `.br` + `.gz` 预压缩），桌面首页 Perf **70 → 81** / LCP **2.41s → 1.67s**、移动首页 LCP **2.41s → 1.68s**、CLS 保持 **0.014**，LCP 目标达成；`test:perf:budget:strict` 未退化。移动 TBT 为本机共享主机抖动，不作回归依据。无 DOM / 样式表面变更，`test:visual` / parity 适用性豁免；闭环以推送后 CI `Build & Lighthouse` 不低于本地结论为条件。
         - 交付物: 性能改动、前后指标表、CI 证据。
         - 依赖: 94.1.2。
-- [ ] **94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量（P1）**
-    - [ ] **94.2.1 typed 五目录 `no-unsafe-return` 清零（P1）**
+- [x] **94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量（P1）**
+    - [x] **94.2.1 typed 五目录 `no-unsafe-return` 清零（P1）**
         - 目标: 清零 `server` / `composables` / `utils` / `middleware` / `plugins` 的 4 命中，坚持「先收窄 `unknown` 再消费」。
         - 验收: 五目录单规则 0 命中 / 0 显式豁免；`lint` / `typecheck` / 定向测试通过；无 `any` / `ts-ignore`。
+        - 进展（2026-12-08）: 开工复算 **6 命中 / 6 文件**（inventory 快照记 4 / 4，差额为快照后新增）；根因是 `TranscribeResponse` / `ActivityPubCollection` / `ActivityPubObject` 未显式导入导致返回类型落成 `any` / `error`，其余为 `JSON.parse` 直返与 `Array.isArray` 窄化。已全部按「先收窄再消费」清零，未使用 `any` / `ts-ignore`；提交 `3cca2ad2`。
         - 交付物: 切片提交与复算记录。
         - 依赖: 开工重跑 `governance:inventory:eslint-rules`。
-    - [ ] **94.2.2 断言脚本与余量登记（P1）**
+    - [x] **94.2.2 断言脚本与余量登记（P1）**
         - 目标: 新增 `governance:check:unsafe-return` 并接入 weekly；复算 `no-unsafe-member-access` / `no-unsafe-assignment` 的断言面外余量；回写 #262。
         - 验收: 断言脚本负向夹具 1 → EXIT 1、移除后 EXIT 0；失败路径单测通过；余量按目录登记为未覆盖边界。
+        - 进展（2026-12-08）: 断言实现收敛为 `scripts/shared/typed-rule-assertion.mjs` 工厂，新增 `governance:check:unsafe-return`（负向夹具 1 → EXIT 1 → 移除后 0）并接入 weekly（`b86a2892`）；复算余量时发现 `no-unsafe-assignment` 面内回归 **19 → 0**（同为未显式导入类型，`039693c8`），三条断言现均 0 命中；面外余量 `lib`+`types`（assignment 8 / 3、member-access 4 / 2、unsafe-return 0）登记为未覆盖边界；#262 已回写（comment 7518284462）。
         - 交付物: 断言脚本、单测、#262 回写。
         - 依赖: 94.2.1。
 - [ ] **94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录（P1）**
