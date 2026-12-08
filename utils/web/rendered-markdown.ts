@@ -15,7 +15,7 @@ function getCodeGroupTitle(pre: Element, index: number) {
     return language || `${DEFAULT_CODE_GROUP_TITLE} ${index + 1}`
 }
 
-export function initRenderedMarkdownCodeGroups(container: ParentNode | null | undefined) {
+export function initRenderedMarkdownCodeGroups(container: ParentNode | null | undefined): void {
     if (!container) {
         return
     }
@@ -106,7 +106,7 @@ export function enhanceRenderedMarkdownTables(
     return wrapped
 }
 
-export async function copyRenderedMarkdownCode(button: HTMLElement) {
+export async function copyRenderedMarkdownCode(button: HTMLElement): Promise<boolean> {
     const code = button.closest('pre')?.querySelector('code')?.textContent || ''
     if (!code) {
         return false

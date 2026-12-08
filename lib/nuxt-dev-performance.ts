@@ -341,7 +341,13 @@ function createNitroResolveProbe() {
     }
 }
 
-export function createNitroPerfHooks() {
+export interface NitroPerfHooks {
+    'build:before': () => void
+    'rollup:before': (nitro: unknown, rollupConfig: { plugins?: { name?: string }[] }) => void
+    compiled: () => void
+}
+
+export function createNitroPerfHooks(): NitroPerfHooks {
     let buildStartedAt = 0
     let rollupStartedAt = 0
 

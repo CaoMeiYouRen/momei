@@ -15,7 +15,7 @@ export function getQueuedSetupJourneyStage(): SetupJourneyStage | null {
     return isSetupJourneyStage(stage) ? stage : null
 }
 
-export function queueSetupJourneyStage(stage: SetupJourneyStage) {
+export function queueSetupJourneyStage(stage: SetupJourneyStage): void {
     if (!import.meta.client) {
         return
     }
@@ -23,7 +23,7 @@ export function queueSetupJourneyStage(stage: SetupJourneyStage) {
     localStorage.setItem(SETUP_JOURNEY_STAGE_KEY, stage)
 }
 
-export function clearQueuedSetupJourneyStage() {
+export function clearQueuedSetupJourneyStage(): void {
     if (!import.meta.client) {
         return
     }

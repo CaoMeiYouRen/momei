@@ -28,7 +28,7 @@ function bumpAuthSessionCacheBustVersion() {
     return authSessionCacheBustVersion
 }
 
-export function getAuthSessionCacheBustVersion() {
+export function getAuthSessionCacheBustVersion(): number {
     return authSessionCacheBustVersion
 }
 
@@ -108,7 +108,7 @@ function ensureCacheBustListener() {
     cacheBustListenerBound = true
 }
 
-export function initializeAuthSessionSync() {
+export function initializeAuthSessionSync(): void {
     ensureCacheBustListener()
 }
 
@@ -124,7 +124,7 @@ function broadcastSessionCacheBust() {
     }
 }
 
-export function invalidateAuthSessionRequestCache(options?: { broadcast?: boolean }) {
+export function invalidateAuthSessionRequestCache(options?: { broadcast?: boolean }): void {
     bumpAuthSessionCacheBustVersion()
     cachedSessionSnapshot = null
     pendingSessionRequest = null
@@ -135,7 +135,7 @@ export function invalidateAuthSessionRequestCache(options?: { broadcast?: boolea
     }
 }
 
-export function primeAuthSessionRequestCache(session: AuthClientSession, ttlMs = SESSION_REQUEST_CACHE_WINDOW_MS) {
+export function primeAuthSessionRequestCache(session: AuthClientSession, ttlMs = SESSION_REQUEST_CACHE_WINDOW_MS): void {
     cachedSessionSnapshot = {
         body: JSON.stringify(session),
         status: 200,

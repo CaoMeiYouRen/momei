@@ -79,7 +79,19 @@ describe('check-explicit-module-boundary-types', () => {
         expect(() => parseArgs(['--mode=panic'])).toThrow(/Unsupported mode/)
     })
 
-    it('断言面固定为 server/services、server/utils、utils/shared 与 composables', () => {
-        expect(DEFAULT_TARGETS).toEqual(['server/services', 'server/utils', 'utils/shared', 'composables'])
+    it('断言面覆盖服务端五目录、utils 两目录、lib 与 composables', () => {
+        expect(DEFAULT_TARGETS).toEqual([
+            'server/services',
+            'server/utils',
+            'server/api',
+            'server/database',
+            'server/middleware',
+            'server/decorators',
+            'server/plugins',
+            'utils/shared',
+            'utils/web',
+            'lib',
+            'composables',
+        ])
     })
 })

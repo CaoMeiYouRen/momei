@@ -58,7 +58,7 @@ declare global {
     }
 }
 
-export function resolveSyncer() {
+export function resolveSyncer(): WechatSyncWindow | undefined {
     return import.meta.client ? window.$syncer : undefined
 }
 
@@ -78,7 +78,7 @@ export function createMemosExpandedPreview(preview: MemosDistributionPreview, t:
     }
 }
 
-export function renderWechatSyncPreviewSeverity(group: WechatSyncDistributionPreviewGroup) {
+export function renderWechatSyncPreviewSeverity(group: WechatSyncDistributionPreviewGroup): string {
     if (group.compatibility.blockers.length) {
         return 'danger'
     }
@@ -90,7 +90,7 @@ export function renderWechatSyncPreviewSeverity(group: WechatSyncDistributionPre
     return 'info'
 }
 
-export function renderWechatSyncPreviewProfile(group: WechatSyncDistributionPreviewGroup, t: Translate) {
+export function renderWechatSyncPreviewProfile(group: WechatSyncDistributionPreviewGroup, t: Translate): string {
     if (group.contentProfile === 'weibo') {
         return t('pages.admin.posts.distribution.preview.payload.weibo_compatible')
     }
@@ -124,7 +124,7 @@ export function createWechatSyncExpandedPreview(group: WechatSyncDistributionPre
     }
 }
 
-export function renderStatusSeverity(status?: PostDistributionStatus | null) {
+export function renderStatusSeverity(status?: PostDistributionStatus | null): string {
     const severityMap: Record<string, string> = {
         idle: 'secondary',
         delivering: 'info',
@@ -136,19 +136,19 @@ export function renderStatusSeverity(status?: PostDistributionStatus | null) {
     return severityMap[status || 'idle'] || 'secondary'
 }
 
-export function renderStatusLabel(status: PostDistributionStatus | null | undefined, t: Translate) {
+export function renderStatusLabel(status: PostDistributionStatus | null | undefined, t: Translate): string {
     return t(`pages.admin.posts.distribution.status.${status || 'idle'}`)
 }
 
-export function renderChannelLabel(channel: PostDistributionChannel, t: Translate) {
+export function renderChannelLabel(channel: PostDistributionChannel, t: Translate): string {
     return t(`pages.admin.posts.distribution.channels.${channel}`)
 }
 
-export function renderFailureReason(reason: PostDistributionFailureReason, t: Translate) {
+export function renderFailureReason(reason: PostDistributionFailureReason, t: Translate): string {
     return t(`pages.admin.posts.distribution.failure_reason.${reason}`)
 }
 
-export function renderActionLabel(action: PostDistributionAction, mode: PostDistributionMode | null | undefined, t: Translate) {
+export function renderActionLabel(action: PostDistributionAction, mode: PostDistributionMode | null | undefined, t: Translate): string {
     if ((action === 'update' || action === 'republish' || action === 'retry') && mode) {
         return `${t(`pages.admin.posts.distribution.action.${action}`)} · ${mode === 'update-existing'
             ? t('pages.admin.posts.distribution.mode_update_existing')
@@ -158,12 +158,12 @@ export function renderActionLabel(action: PostDistributionAction, mode: PostDist
     return t(`pages.admin.posts.distribution.action.${action}`)
 }
 
-export function renderWechatTaskLabel(status: WechatSyncTaskAccount['status'], t: Translate) {
+export function renderWechatTaskLabel(status: WechatSyncTaskAccount['status'], t: Translate): string {
     const normalizedStatus = status === 'pending' ? 'uploading' : status
     return t(`pages.admin.posts.distribution.wechatsync_task.${normalizedStatus}`)
 }
 
-export function renderChannelMessage(state: PostDistributionChannelSummary | undefined, t: Translate) {
+export function renderChannelMessage(state: PostDistributionChannelSummary | undefined, t: Translate): string {
     if (!state) {
         return t('pages.admin.posts.distribution.no_status')
     }
@@ -179,10 +179,10 @@ export function renderChannelMessage(state: PostDistributionChannelSummary | und
     return t('pages.admin.posts.distribution.no_status')
 }
 
-export function showModeSelector(state: PostDistributionChannelSummary | undefined) {
+export function showModeSelector(state: PostDistributionChannelSummary | undefined): boolean {
     return Boolean(state?.remoteId || state?.lastSuccessAt)
 }
 
-export function canRetry(state: PostDistributionChannelSummary | undefined) {
+export function canRetry(state: PostDistributionChannelSummary | undefined): boolean {
     return state?.status === 'failed'
 }

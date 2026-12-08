@@ -7,7 +7,7 @@
 
 - 断言面固定为 `server` / `composables` / `utils` / `middleware` / `plugins`，排除测试文件。
 - 规则在主配置保持 `[0]`，`pnpm lint` 不会暴露新命中；「0 命中」由独立脚本用 ESLint Node API 临时提级规则求值，任一命中即 exit 1。
-- 未覆盖面：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project）；`packages/*` 为非 type-aware 配置；`lib/` 与 `types/` 不在断言目标目录。
+- 未覆盖面：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project）；`packages/*` 为非 type-aware 配置；`lib/` 与 `types/` 不在 typed 五目录断言目标内（二者仅在 `restrict-template-expressions` 与 `explicit-module-boundary-types` 的断言面中）。
 
 ## 进度
 
@@ -18,9 +18,9 @@
 | `no-unsafe-return` | 0 命中 | 第九十四阶段 94.2.1（6 → 0） | `pnpm governance:check:unsafe-return` | 是 |
 | `no-unnecessary-condition` | 0 命中 | 第九十阶段 90.4（328 → 0，19 批） | `pnpm governance:check:unnecessary-condition` | 是 |
 | `restrict-template-expressions` | 0 命中 | 第九十一阶段 91.2（显式关闭 `allowAny` / `allowNullish` 后 63 处修复） | `pnpm governance:check:restrict-template-expressions` | 是 |
-| `explicit-module-boundary-types` | `server/services` + `composables` 两目录 0 命中 | 第九十二阶段 92.2.1（3 切片，约 223 → 0；本批 `composables` 108 → 0） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
+| `explicit-module-boundary-types` | 断言面 11 目录 0 命中 | 92.2.1（`server/services` + `composables` 约 223 → 0）、93.2（`server/utils` + `utils/shared`）、94.3（服务端五目录 20 → 0、`utils/web` 21 + `lib` 5 → 0） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
 
-> `explicit-module-boundary-types` 的断言面是 `server/services` + `composables`（92.2 首批），不是上面的 typed 五目录；全仓其余目录、`.vue` 与 `packages/*` 仍为未覆盖边界，inventory 2026-12-03 快照为 546 / 208 文件。
+> `explicit-module-boundary-types` 的断言面已于 94.3 扩到 11 个目录（`server/services`、`server/utils`、`server/api`、`server/database`、`server/middleware`、`server/decorators`、`server/plugins`、`utils/shared`、`utils/web`、`lib`、`composables`）；`.vue`、`packages/*` 与 `types/` 仍为未覆盖边界。
 
 ## 清零口径（`no-unsafe-assignment`）
 
@@ -55,10 +55,11 @@
 
 ## 清零口径（`explicit-module-boundary-types`）
 
-- 只清 `server/services` + `composables` 两目录（约 223 / 546）；前者已由切片 1-2 清零，本批把 `composables` **108 → 0**。
+- 92.2 清 `server/services` + `composables`（约 223 / 546）；93.2 清 `server/utils` + `utils/shared`；94.3 清服务端五目录（`server/api` 3 / `server/database` 7 / `server/middleware` 8 / `server/decorators` 2 / `server/plugins` 0）与 `utils/web` 21 + `lib` 5。
+- 不为过规则放宽类型：`getDateType` 收窄为 `'datetime' | 'timestamp with time zone'`（写成 `string` 会让实体 `ColumnType` 不可赋值）；装饰器工厂抽出 `DecoratorApplication` 显式签名而非 `ReturnType<any>`；`runWechatSyncTask` 用具体结果类型而非 `any`。
 - 大型返回对象用模块级命名类型：`type UseXReturn = ReturnType<typeof createUseX>` + 非导出工厂，导出函数写 `: UseXReturn`；泛型 composable 定义显式泛型接口（`UseAdminListReturn<T, F>` 等），避免 `ReturnType` 擦除类型参数。
 - 未使用 `any` / `ts-ignore` / `eslint-disable`；断言脚本同时把「显式 disable 压制」计为失败。
-- 未覆盖边界：全仓其余目录（inventory 2026-12-03 快照 546 / 208 文件）、`.vue`、`packages/*`、`lib/` / `types/` 中未纳入两目录的部分。
+- 未覆盖边界（2026-12-08 实测，生产口径排除 `tests/**` / `scripts/**` / `*.test` / `*.spec`）：断言面外仍有 **3 命中 / 2 文件**——`i18n/config/locale-runtime-loader.ts` 2、`plugins/auth-session.server.ts` 1；`.vue`、`packages/*`、`types/` 同样不在断言面。其中 `plugins/auth-session.server.ts` 属 roadmap 原 47 清单内的 `plugins` 1，`i18n/config` 的 2 处为清单外新增，均登记为未覆盖边界。
 
 ## 复核
 

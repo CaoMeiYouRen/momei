@@ -202,14 +202,14 @@ function buildWechatSyncTimeoutCompletionAccounts(
 export function mergeLocalWechatTaskAccounts(
     currentAccounts: readonly WechatSyncTaskAccount[],
     accounts: readonly WechatSyncTaskAccount[],
-) {
+): WechatSyncTaskAccount[] {
     return mergeWechatSyncTaskAccounts(currentAccounts, accounts)
 }
 
 export async function loadWechatSyncAccounts(
     syncer: WechatSyncWindow | undefined,
     currentAccounts: readonly WechatSyncAccount[],
-) {
+): Promise<WechatSyncAccount[]> {
     if (!syncer?.getAccounts) {
         return []
     }
@@ -225,14 +225,14 @@ export function buildFallbackDistributionMaterialBundle(
     sourcePost: Post,
     siteUrl: string,
     defaultLicense: string,
-) {
+): ReturnType<typeof buildDistributionMaterialBundle> {
     return buildDistributionMaterialBundle(sourcePost, {
         siteUrl,
         defaultLicense,
     })
 }
 
-export function buildPendingWechatSyncTaskAccounts(accounts: readonly WechatSyncAccount[]) {
+export function buildPendingWechatSyncTaskAccounts(accounts: readonly WechatSyncAccount[]): WechatSyncTaskAccount[] {
     return accounts.map<WechatSyncTaskAccount>((account) => ({
         id: account.id,
         type: account.type,
@@ -261,7 +261,7 @@ export async function runWechatSyncTask({
     resolveFailureMessage: (error: unknown) => string
     resolveTimeoutMessage?: () => string
     statusInactivityTimeoutMs?: number
-}) {
+}): Promise<{ completionAccounts: WechatSyncCompletionAccount[], observation: WechatSyncDispatchObservation }> {
     return new Promise<{
         completionAccounts: WechatSyncCompletionAccount[]
         observation: WechatSyncDispatchObservation
