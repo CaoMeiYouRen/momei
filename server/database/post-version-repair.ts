@@ -44,7 +44,7 @@ function groupByPostId(versions: PostVersion[]) {
     }, {})
 }
 
-export function normalizePostVersionChain(versions: PostVersion[], postFallback?: Partial<PostVersionSnapshotLike> | null) {
+export function normalizePostVersionChain(versions: PostVersion[], postFallback?: Partial<PostVersionSnapshotLike> | null): PostVersion[] {
     const sortedVersions = [...versions].sort(sortVersions)
     let previousSnapshot: PostVersionSnapshot | null = null
 
@@ -69,7 +69,7 @@ export function normalizePostVersionChain(versions: PostVersion[], postFallback?
     })
 }
 
-export async function repairLegacyPostVersionRecords(dataSource: DataSource) {
+export async function repairLegacyPostVersionRecords(dataSource: DataSource): Promise<void> {
     const versionRepo = dataSource.getRepository(PostVersion)
 
     const legacyPostRows = await versionRepo

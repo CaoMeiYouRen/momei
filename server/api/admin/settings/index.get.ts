@@ -6,7 +6,7 @@ import { getDemoSettingsPreview } from '@/server/utils/demo-settings'
 
 export function assertDemoSettingsReadAllowed(
     runtimeConfig: ReturnType<typeof useRuntimeConfig> = useRuntimeConfig(),
-) {
+): void {
     if (runtimeConfig.public.demoMode) {
         assertDemoModeRequestAllowed('/api/admin/settings', 'GET')
     }

@@ -315,8 +315,11 @@ function logPerformanceStage(scope: string, stage: string, durationMs: number, d
 /**
  * 仅初始化数据库连接与实体元数据，供安装态探测等冷路径使用。
  * 维护型动作（管理员角色同步、历史数据修复）仍由完整 initializeDB() 负责。
+ *
+ * resolve 的 DataSource 不保证 `isInitialized`：驱动初始化失败时仍会返回未就绪实例，
+ * 调用方需自行判断 `isInitialized` 或改用 `ensureDatabaseConnectionReady`。
  */
-export const initializeDatabaseConnection = async () => {
+export const initializeDatabaseConnection = async (): Promise<DataSource> => {
     if (AppDataSource?.isInitialized) {
         return AppDataSource
     }
@@ -352,7 +355,7 @@ export const initializeDatabaseConnection = async () => {
     return connectionInitializationPromise
 }
 
-export const initializeDB = async () => {
+export const initializeDB = async (): Promise<DataSource> => {
     if (isInitialized && AppDataSource?.isInitialized) {
         return AppDataSource
     }
@@ -428,7 +431,7 @@ export const initializeDB = async () => {
     return initializationPromise
 }
 
-export const ensureDatabaseReady = async () => {
+export const ensureDatabaseReady = async (): Promise<boolean> => {
     if (isInitialized && dataSource.isInitialized) {
         return true
     }
@@ -437,7 +440,7 @@ export const ensureDatabaseReady = async () => {
     return dataSource.isInitialized
 }
 
-export const ensureDatabaseConnectionReady = async () => {
+export const ensureDatabaseConnectionReady = async (): Promise<boolean> => {
     if (dataSource.isInitialized) {
         return true
     }

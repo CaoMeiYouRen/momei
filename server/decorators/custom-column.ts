@@ -1,5 +1,5 @@
 import { Column, type ColumnOptions, Index } from 'typeorm'
-import { applyDecorators } from './apply-decorators'
+import { applyDecorators, type DecoratorApplication } from './apply-decorators'
 import { DATABASE_TYPE } from '@/utils/shared/env'
 
 /**
@@ -45,7 +45,7 @@ const BOOLEAN_COLUMN_TRANSFORMER = {
     from: normalizeBooleanColumnValue,
 }
 
-export function CustomColumn(options: ColumnOptions & { index?: boolean }) {
+export function CustomColumn(options: ColumnOptions & { index?: boolean }): DecoratorApplication {
     const dbType = DATABASE_TYPE
     const decorators: PropertyDecorator[] = []
     let length = Number(options.length)

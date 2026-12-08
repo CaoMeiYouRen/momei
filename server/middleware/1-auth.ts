@@ -1,4 +1,4 @@
-import { appendResponseHeader, defineEventHandler, getHeader, setHeader, type H3Event } from 'h3'
+import { appendResponseHeader, defineEventHandler, getHeader, setHeader, type EventHandler, type H3Event } from 'h3'
 
 let authMiddlewareLoggerPromise: Promise<typeof import('@/server/utils/logger').default> | null = null
 
@@ -23,7 +23,7 @@ const SESSION_COOKIE_PATTERN = /(better-auth|session)/iu
  * 只有「GET + Accept: text/html + 非 API / 构建资源路径」才视为页面请求：静态资源与接口
  * 即便带会话 cookie 也不需要为 SSR 预置会话，避免把它们无差别拉进鉴权与数据库初始化。
  */
-export function isHtmlPageRequest(options: { method?: string | null, pathname: string, accept?: string | null }) {
+export function isHtmlPageRequest(options: { method?: string | null, pathname: string, accept?: string | null }): boolean {
     const method = (options.method ?? 'GET').toUpperCase()
 
     if (method !== 'GET') {
@@ -44,7 +44,7 @@ export function isHtmlPageRequest(options: { method?: string | null, pathname: s
  * 一旦把会话种进 payload 就会串号；这类页面因此不参与页面级会话预置，
  * 保持「客户端自行解析」的原路径。
  */
-export function isCacheSharedRouteRules(routeRules: SessionRouteRules | null | undefined) {
+export function isCacheSharedRouteRules(routeRules: SessionRouteRules | null | undefined): boolean {
     if (!routeRules) {
         return false
     }
@@ -62,7 +62,7 @@ export function shouldResolveSession(
     pathname: string,
     cookieHeader: string | null | undefined,
     options?: { isHtmlPageRequest?: boolean },
-) {
+): boolean {
     if (pathname.startsWith('/api/auth')) {
         return true
     }
@@ -101,7 +101,7 @@ export interface SessionResolutionInput {
  * 是否应为本次请求解析会话：在 `shouldResolveSession` 之上排除共享缓存页面，
  * 避免把登录态写进会被多用户复用的 SSR HTML / payload。
  */
-export function shouldResolveSessionForRequest(input: SessionResolutionInput) {
+export function shouldResolveSessionForRequest(input: SessionResolutionInput): boolean {
     if (!shouldResolveSession(input.pathname, input.cookieHeader, { isHtmlPageRequest: input.isPageRequest })) {
         return false
     }
@@ -119,7 +119,7 @@ export type RouteRulesResolver = (event: H3Event) => SessionRouteRules | null | 
  * `resolveRouteRules` 默认取 Nitro 的路由规则解析器；单测可注入固定规则，
  * 用于覆盖「共享缓存页面不种会话」的分支。
  */
-export function createAuthSessionMiddleware(resolveRouteRules: RouteRulesResolver = (event) => getRouteRules(event)) {
+export function createAuthSessionMiddleware(resolveRouteRules: RouteRulesResolver = (event) => getRouteRules(event)): EventHandler {
     return defineEventHandler(async (event) => {
         try {
             const pathname = (event.path || '').split('?')[0] ?? ''

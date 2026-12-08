@@ -25,7 +25,7 @@ function normalizePathname(pathname: string) {
     return pathname.split('?')[0] || '/'
 }
 
-export function shouldWarmupDatabase(pathname: string) {
+export function shouldWarmupDatabase(pathname: string): boolean {
     const normalizedPath = normalizePathname(pathname)
 
     if (INSTALLATION_PAGE_PATTERN.test(normalizedPath) || normalizedPath.startsWith('/api/install')) {
@@ -58,7 +58,7 @@ export function shouldWarmupDatabase(pathname: string) {
     return false
 }
 
-export async function ensureRequestDatabaseReady(event: H3Event) {
+export async function ensureRequestDatabaseReady(event: H3Event): Promise<void> {
     const { pathname } = getRequestURL(event)
 
     if (!shouldWarmupDatabase(pathname)) {

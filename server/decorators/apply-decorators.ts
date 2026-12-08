@@ -8,9 +8,16 @@
  */
 type DecoratorClassTarget = abstract new (...args: never[]) => unknown
 
+/** 应用一组装饰器得到的最终装饰器签名。 */
+export type DecoratorApplication = <Y>(
+    target: DecoratorClassTarget | object,
+    propertyKey?: string | symbol,
+    descriptor?: TypedPropertyDescriptor<Y>,
+) => void
+
 export function applyDecorators(
     ...decorators: (ClassDecorator | MethodDecorator | PropertyDecorator)[]
-) {
+): DecoratorApplication {
     return <Y>(
         target: DecoratorClassTarget | object,
         propertyKey?: string | symbol,

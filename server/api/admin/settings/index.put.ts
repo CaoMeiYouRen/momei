@@ -18,7 +18,7 @@ const settingsUpdateSchema = z.object({
     source: settingAuditSourceSchema.optional(),
 }).loose()
 
-export function filterAdminSettingsPayload(settingsPayload: Record<string, unknown>) {
+export function filterAdminSettingsPayload(settingsPayload: Record<string, unknown>): Record<string, unknown> {
     return Object.fromEntries(
         Object.entries(settingsPayload).filter(([key]) => !isAdminSettingsExcludedKey(key)),
     )
@@ -27,7 +27,7 @@ export function filterAdminSettingsPayload(settingsPayload: Record<string, unkno
 export function assertDemoSettingsWriteAllowed(
     method = 'PUT',
     runtimeConfig: ReturnType<typeof useRuntimeConfig> = useRuntimeConfig(),
-) {
+): void {
     if (runtimeConfig.public.demoMode) {
         assertDemoModeRequestAllowed('/api/admin/settings', method)
     }

@@ -4,7 +4,7 @@ import { assertDemoModeRequestAllowed } from '@/server/utils/demo-security'
 export function runDemoGuard(
     event: H3Event,
     runtimeConfig: ReturnType<typeof useRuntimeConfig> = useRuntimeConfig(),
-) {
+): void {
     const config = runtimeConfig
 
     // 仅在演示模式下运行拦截逻辑

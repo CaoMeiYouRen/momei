@@ -25,7 +25,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 94.1 首屏性能与 Lighthouse 指标优化 | 3/3 | 已闭环 | 待回填 | R1 Pass | 3-4 → 3 |
 | 94.2 静态规则债第十二批 `no-unsafe-return` 与未覆盖余量 | 2/2 | 已闭环 | `3cca2ad2` / `039693c8` / `b86a2892` | R1 Pass（A 分区）/ R2 Pass | 2-3 → 3 |
-| 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 0/2 | 未开始 | 待提交 | 待审计 | 3-4 → — |
+| 94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录 | 1/2 | 进行中 | 待回填 | 待审计 | 3-4 → — |
 | 94.4 覆盖率有效性：branches ≥81.0% 或 functions ≥88.6% | 0/2 | 未开始 | 待提交 | 待审计 | 3 → — |
 
 - [x] **94.1 首屏性能与 Lighthouse 指标优化（P1）**
@@ -59,9 +59,10 @@
         - 交付物: 断言脚本、单测、#262 回写。
         - 依赖: 94.2.1。
 - [ ] **94.3 静态规则债第十三批 `explicit-module-boundary-types` 剩余目录（P1）**
-    - [ ] **94.3.1 服务端五目录切片清零（P1）**
+    - [x] **94.3.1 服务端五目录切片清零（P1）**
         - 目标: 清零 `server/api` 3 / `server/database` 7 / `server/middleware` 8 / `server/decorators` 2 / `server/plugins` 0（约 20 命中），优先导出函数 / 公共方法签名。
         - 验收: 五目录单规则 0 命中 / 0 显式豁免；`typecheck` / 定向测试通过；无 `any` / `ts-ignore`。
+        - 进展（2026-12-08）: 开工复算 20 命中（`server/api` 3 / `server/database` 7 / `server/middleware` 8 / `server/decorators` 2 / `server/plugins` 0），与 roadmap 预估一致；按导出边界补显式返回类型后五目录 0 命中 / 0 豁免，`getDateType` 收窄为 `'datetime' | 'timestamp with time zone'` 以满足实体 `ColumnType`。
         - 交付物: 切片提交与复算记录。
         - 依赖: 开工重跑 inventory 确认分桶。
     - [ ] **94.3.2 `utils/web` + `lib` 与断言扩面（P1）**
