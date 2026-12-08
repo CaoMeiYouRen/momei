@@ -30,6 +30,7 @@
     "ai:session:hook": "node scripts/ai-hooks/session-governance.mjs",
     "governance:check:unsafe-member-access": "node scripts/governance/check-unsafe-member-access.mjs",
     "governance:check:unsafe-assignment": "node scripts/governance/check-unsafe-assignment.mjs",
+    "governance:check:unsafe-return": "node scripts/governance/check-unsafe-return.mjs",
     "governance:check:unnecessary-condition": "node scripts/governance/check-unnecessary-condition.mjs",
     "governance:check:explicit-module-boundary-types": "node scripts/governance/check-explicit-module-boundary-types.mjs",
     "governance:check:restrict-template-expressions": "node scripts/governance/check-restrict-template-expressions.mjs",

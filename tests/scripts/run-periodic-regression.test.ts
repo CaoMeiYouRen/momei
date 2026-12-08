@@ -99,6 +99,7 @@ describe('run-periodic-regression', () => {
             'governance:audit:simple-duplicates',
             'governance:check:unsafe-member-access',
             'governance:check:unsafe-assignment',
+            'governance:check:unsafe-return',
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',
@@ -115,11 +116,12 @@ describe('run-periodic-regression', () => {
         const governanceSteps = resolveRegressionProfile('weekly').steps
             .filter((step) => step.label.startsWith('governance:'))
 
-        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map 与五条规则断言。
-        // 后五者是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」。
+        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map 与六条规则断言。
+        // 后六者是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」。
         expect(governanceSteps.filter((step) => step.required !== false).map((step) => step.label)).toEqual([
             'governance:check:unsafe-member-access',
             'governance:check:unsafe-assignment',
+            'governance:check:unsafe-return',
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',

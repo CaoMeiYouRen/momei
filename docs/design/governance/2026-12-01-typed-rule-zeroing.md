@@ -15,6 +15,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `no-unsafe-member-access` | 0 命中 | 第八十八阶段 88.2.1（五切片，234 → 0） | `pnpm governance:check:unsafe-member-access` | 是 |
 | `no-unsafe-assignment` | 0 命中 | 第八十九阶段 89.1.2（74 → 0） | `pnpm governance:check:unsafe-assignment` | 是 |
+| `no-unsafe-return` | 0 命中 | 第九十四阶段 94.2.1（6 → 0） | `pnpm governance:check:unsafe-return` | 是 |
 | `no-unnecessary-condition` | 0 命中 | 第九十阶段 90.4（328 → 0，19 批） | `pnpm governance:check:unnecessary-condition` | 是 |
 | `restrict-template-expressions` | 0 命中 | 第九十一阶段 91.2（显式关闭 `allowAny` / `allowNullish` 后 63 处修复） | `pnpm governance:check:restrict-template-expressions` | 是 |
 | `explicit-module-boundary-types` | `server/services` + `composables` 两目录 0 命中 | 第九十二阶段 92.2.1（3 切片，约 223 → 0；本批 `composables` 108 → 0） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
@@ -27,6 +28,24 @@
 - 日志层：`createSafeLogData` 返回值按入参键收窄为标量联合；敏感字段只接受标量，结构化值直接 `[REDACTED]`，非敏感字段的非标量降级为 JSON 字符串。
 - 外部数据入口：`JSON.parse` / `response.json()` / `Object.entries` 的值先落到 `unknown`，再经类型守卫或已知形状锚定。
 - 数据库：`better-sqlite3` / `pg` 无类型声明（error-typed），先收窄为 `unknown` 再交给 TypeORM 的 `driver?: any` 槽位；仓储查询结果经 `asRecordOrNull` 收窄为对象映射。
+
+## 清零口径（`no-unsafe-return`）
+
+- 实际 6 命中 / 6 文件（inventory 2026-12-03 快照记 4 / 4；差额为快照后新增 2，2026-12-08 复算），全部属「返回表达式类型缺失」而非直接返回 `any`：`TranscribeResponse` / `ActivityPubCollection` / `ActivityPubObject` 等类型未在模块内显式导入，typed 规则所在的 ESLint 程序把它们解析成 `any` / `error`，而 Nuxt 侧类型检查因自动导入仍能通过。
+- `JSON.parse` 结果统一先落 `as unknown`，再按「普通对象」收窄；好友链缓存数组用 `isFeedItem` 形状守卫过滤后再消费。
+- `Array.isArray` 会把 `readonly T[]` 窄化成 `any[]`，改用显式判型 `isLinkArray<T>` 保留运行时保护。
+- 未使用 `any` / `ts-ignore` / `eslint-disable`。
+
+## 断言面外余量（2026-12-08 复算）
+
+| 规则 | 断言面内（五目录） | 断言面外 `lib/` + `types/` |
+| :--- | :--- | :--- |
+| `no-unsafe-return` | 0 | 0 |
+| `no-unsafe-assignment` | 0 | 8 / 3 文件（`lib/auth.ts`、`lib/auth-client.ts` 与 1 个测试；按 `summarizeHits` 排除测试文件的口径为 5 / 2） |
+| `no-unsafe-member-access` | 0 | 4 / 2 文件（`lib/auth.ts`、`lib/auth-client.ts`） |
+
+- 面外余量登记为未覆盖边界，不纳入 weekly 必过步；`.vue` 不适用 typed 规则。
+- 同批复算发现断言面内回归：`no-unsafe-assignment` 在 typed 五目录新增 **19** 命中（`server/services/ai` 文本与翻译链路、文章版本、图像提示接口的返回类型引用了未显式导入的类型），已随 94.2.2 一并清零并纳入断言。该回归自 2026-12-04 起未被发现，原因是 weekly 回归此后未再运行。
 
 ## 清零口径（`restrict-template-expressions`）
 
@@ -46,8 +65,9 @@
 ```bash
 pnpm governance:check:unsafe-member-access
 pnpm governance:check:unsafe-assignment
+pnpm governance:check:unsafe-return
 pnpm governance:check:unnecessary-condition
 pnpm governance:check:explicit-module-boundary-types
 pnpm governance:check:restrict-template-expressions
-pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
+pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-unsafe-member-access.test.ts tests/scripts/check-unsafe-return.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
 ```
