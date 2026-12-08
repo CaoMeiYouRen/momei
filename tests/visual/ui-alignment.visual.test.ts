@@ -48,8 +48,9 @@ test.describe('UI 对齐约束', () => {
     })
 
     test('订阅与通知的勾选区长列表限高滚动', async ({ page }) => {
-        await page.goto('/settings', { waitUntil: 'domcontentloaded' })
+        await page.goto('/settings?tab=notifications', { waitUntil: 'domcontentloaded' })
         const grid = page.locator('.subscription-settings__grid').first()
+        await grid.waitFor({ state: 'visible', timeout: 30000 }).catch(() => undefined)
         if (await grid.count() === 0) {
             test.skip(true, '当前环境无分类订阅数据')
             return
@@ -73,9 +74,15 @@ test.describe('UI 对齐约束', () => {
     })
 
     test('主题定制圆角字段使用 InputGroup', async ({ page }) => {
-        await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' })
-        await page.waitForTimeout(3000)
+        await page.goto('/admin/settings/theme', { waitUntil: 'domcontentloaded' })
+        await page.waitForTimeout(1500)
+        /* 圆角等几何项位于「设置」页签下；先激活再断言，避免读默认页签。 */
+        const settingsTab = page.getByRole('tab', { name: '设置', exact: true }).first()
+        if (await settingsTab.count() > 0) {
+            await settingsTab.click().catch(() => undefined)
+        }
         const addon = page.locator('.caomei-input-group .addon').first()
+        await addon.waitFor({ state: 'visible', timeout: 15000 }).catch(() => undefined)
         if (await addon.count() === 0) {
             test.skip(true, '当前 settings 页面入口未渲染主题定制表单')
             return
