@@ -1,7 +1,8 @@
 // Styles for enhanced markdown rendering
 @use "./variables" as *;
 
-.markdown-body {
+/* 编辑器预览与文章详情共用同一套排版规则，避免「预览好看、发布走样」或反之。 */
+:is(.markdown-body, .md-editor-preview) {
   line-height: 1.6;
   font-size: var(--m-font-size-md);
 

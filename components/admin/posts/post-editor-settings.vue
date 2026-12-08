@@ -56,17 +56,15 @@
                     {{ $t('pages.admin.posts.translation_group') }}
                     <small class="text-secondary">({{ $t('common.optional') }})</small>
                 </label>
-                <CaomeiInputGroup>
-                    <CaomeiAutoComplete
-                        id="translationId"
-                        :model-value="post.translationId ?? undefined"
-                        :options="postsForTranslation"
-                        :placeholder="$t('pages.admin.posts.translation_group_hint')"
-                        dropdown
-                        @update:model-value="onTranslationIdChange"
-                        @complete="(query: string) => emit('search-posts', {query})"
-                    />
-                </CaomeiInputGroup>
+                <CaomeiAutoComplete
+                    id="translationId"
+                    :model-value="post.translationId ?? undefined"
+                    :options="postsForTranslation"
+                    :placeholder="$t('pages.admin.posts.translation_group_hint')"
+                    dropdown
+                    @update:model-value="onTranslationIdChange"
+                    @complete="(query: string) => emit('search-posts', {query})"
+                />
             </div>
 
             <div class="form-group">
@@ -470,4 +468,10 @@ const confirmClearTags = () => {
     resize: none;
 }
 
+.settings-form {
+    :deep(.caomei-auto-complete) {
+        width: 100%;
+        max-width: none;
+    }
+}
 </style>
