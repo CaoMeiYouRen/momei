@@ -250,7 +250,7 @@
     "vitepress": "^1.6.4",
     "vitest": "5.1.2",
     "vitest-environment-nuxt": "^2.0.0",
-    "vue-tsc": "3.3.14",
+    "vue-tsc": "3.4.0",
     "wrangler": "4.169.0"
   },
   "author": "CaoMeiYouRen",
