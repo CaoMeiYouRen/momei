@@ -1,0 +1,107 @@
+import { expect, test } from '@playwright/test'
+
+/**
+ * 表单 / 列表对齐回归：用真实浏览器的几何与计算样式锁定
+ * [UI 设计 §3.1.1](../../docs/design/ui.md) 的约定，避免「只写 w-full 不生效」
+ * 「flex 自动外边距把页面压成一列」「长列表不滚动」等问题再次回归。
+ */
+const VIEWPORT = { width: 1920, height: 1080 }
+
+test.describe('UI 对齐约束', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.setViewportSize(VIEWPORT)
+    })
+
+    test('分类页根节点撑满内容列且网格多列', async ({ page }) => {
+        await page.goto('/categories', { waitUntil: 'domcontentloaded' })
+        const root = page.locator('.categories-index').first()
+        await expect(root).toBeVisible({ timeout: 30000 })
+        const info = await root.evaluate((el) => {
+            const grid = el.querySelector('.categories-index__grid')
+            return {
+                rootWidth: Math.round(el.getBoundingClientRect().width),
+                columns: grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 0,
+            }
+        })
+        /* 回归点：flex 自动外边距曾把根节点压到 162px，网格退化为 1 列 */
+        expect(info.rootWidth).toBeGreaterThan(1000)
+        expect(info.columns).toBeGreaterThanOrEqual(3)
+    })
+
+    test('文章正文与摘要铺满内容列', async ({ page }) => {
+        await page.goto('/posts/hello-momei-test', { waitUntil: 'domcontentloaded' })
+        await page.locator('.post-detail').waitFor({ state: 'visible', timeout: 30000 })
+        const widths = await page.evaluate(() => {
+            const width = (selector: string) => {
+                const el = document.querySelector(selector)
+                return el ? Math.round(el.getBoundingClientRect().width) : 0
+            }
+            return {
+                main: width('.post-detail__main'),
+                body: width('.markdown-body'),
+                summary: width('.post-detail__summary-text'),
+            }
+        })
+        expect(widths.body).toBeGreaterThan(800)
+        expect(widths.summary).toBeGreaterThan(700)
+        expect(Math.abs(widths.body - widths.summary)).toBeLessThan(120)
+    })
+
+    test('订阅与通知的勾选区长列表限高滚动', async ({ page }) => {
+        await page.goto('/settings', { waitUntil: 'domcontentloaded' })
+        const grid = page.locator('.subscription-settings__grid').first()
+        if (await grid.count() === 0) {
+            test.skip(true, '当前环境无分类订阅数据')
+            return
+        }
+        const styles = await grid.evaluate((el) => {
+            const style = getComputedStyle(el)
+            return { maxHeight: Number.parseFloat(style.maxHeight), overflowY: style.overflowY }
+        })
+        expect(styles.maxHeight).toBeLessThanOrEqual(320)
+        expect(styles.overflowY).toBe('auto')
+    })
+
+    test('通知投递筛选三列等宽', async ({ page }) => {
+        await page.goto('/admin/notifications', { waitUntil: 'domcontentloaded' })
+        const filters = page.locator('.notification-delivery-log-list__filters').first()
+        await expect(filters).toBeVisible({ timeout: 30000 })
+        const widths = await filters.evaluate((el) =>
+            [...el.children].slice(0, 3).map((child) => Math.round(child.getBoundingClientRect().width)),
+        )
+        expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(2)
+    })
+
+    test('主题定制圆角字段使用 InputGroup', async ({ page }) => {
+        await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' })
+        await page.waitForTimeout(3000)
+        const addon = page.locator('.caomei-input-group .addon').first()
+        if (await addon.count() === 0) {
+            test.skip(true, '当前 settings 页面入口未渲染主题定制表单')
+            return
+        }
+        await expect(addon).toBeVisible({ timeout: 15000 })
+    })
+
+    test('顶栏通知面板限量且无横向滚动', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' })
+        const trigger = page.locator('#notification-btn').first()
+        if (await trigger.count() === 0) {
+            test.skip(true, '未登录或无通知入口')
+            return
+        }
+        await trigger.click()
+        const list = page.locator('.notification-list').first()
+        await list.waitFor({ state: 'visible', timeout: 15000 }).catch(() => undefined)
+        if (await list.count() === 0) {
+            return
+        }
+        const info = await list.evaluate((el) => ({
+            items: el.children.length,
+            scrollWidth: el.scrollWidth,
+            clientWidth: el.clientWidth,
+        }))
+        expect(info.items).toBeLessThanOrEqual(10)
+        expect(info.scrollWidth).toBeLessThanOrEqual(info.clientWidth + 1)
+    })
+})

@@ -93,6 +93,18 @@
     -   表单弹窗的 `.field` 排版由项目样式承担，颜色取 `--caomei-color-text`。
 -   **Badges / Tags (`CaomeiBadge` / `CaomeiTag`)**: 语义由 `tone` 表达；尺寸差异（如翻译徽标高 24px / 最小宽 32px）通过 `--caomei-badge-height` / `--caomei-badge-min-width` 等钩子对齐，不直接改 `height`。
 
+### 3.1.1 表单与列表对齐（2026-12-09 专项审计沉淀）
+
+caomei-ui 的控件自带宽度档位（`Select` / `MultiSelect` / `AutoComplete` / `DatePicker` 会收敛到内容宽度），表单里只写 `class="w-full"` 不足以铺满字段列。统一约定：
+
+-   **字段内控件铺满**：表单字段容器内对 `:deep(.caomei-select__field)`、`:deep(.caomei-multi-select)`、`:deep(.caomei-autocomplete)`、`:deep(.caomei-date-picker)`、`:deep(.caomei-input)` 统一 `width: 100%; max-width: none`，不在每个控件上零散写 `w-full`。
+-   **组合控件必须用 `CaomeiInputGroup`**：输入框 + 图标按钮 / 单位后缀一律走 `InputGroup`，禁止手写 flex + 独立边框 + 单独圆角（会出现断裂边框与圆角不一致）。
+-   **页面根节点撑满内容列**：`layouts/default.vue` 主区是 flex 列，页面根节点若用 `margin: 0 auto` 居中会被自动外边距压成内容宽度；根节点必须 `width: 100%`，再由自身 `max-width` 居中。
+-   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。
+-   **长列表限高滚动**：分类 / 标签等数量无上界的勾选区，必须设 `max-height` + `overflow-y: auto`（分类 20rem、标签 12rem 起步），避免整页被拉长。
+-   **顶栏通知面板限量**：只展示近 30 天、最多 10 条（`NOTIFICATION_PANEL_LIMIT` / `NOTIFICATION_MAX_AGE_DAYS`），完整历史进通知设置页；长文本必须 `overflow-wrap: anywhere`，防止撑出横向滚动条。
+-   **回归入口**：`tests/visual/ui-alignment.visual.test.ts` 以真实浏览器断言以上几何约束（分类多列、正文满宽、筛选三列等宽、限高滚动、通知条数），`pnpm test:visual:alignment` 单独运行，随 `test:visual` 进入 CI。
+
 ### 3.2 布局 (Layout)
 
 -   **响应式**: Mobile First。
