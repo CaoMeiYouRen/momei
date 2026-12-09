@@ -80,6 +80,16 @@ test.describe('视觉一致性门禁：已迁移路由', () => {
                     /* 数据行缺失（如空列表）时按有界超时放弃，不阻断截图。 */
                     await page.locator(route.readySelector).first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => undefined)
                 }
+                if (route.requireSelector) {
+                    /* 演示数据播种竞态：首屏可能先拿到空列表，刷新重试到锚点出现（有界）。 */
+                    const deadline = Date.now() + 30000
+                    while (Date.now() < deadline && await page.locator(route.requireSelector).count() === 0) {
+                        await page.reload(route.gotoWaitUntil ? { waitUntil: route.gotoWaitUntil } : undefined)
+                        await waitForVisualStableLenient(page)
+                        await page.locator(route.readySelector ?? route.requireSelector).first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => undefined)
+                    }
+                    await expect(page.locator(route.requireSelector).first()).toBeVisible({ timeout: 5000 })
+                }
 
                 await runVisualParity(page, { name: `${route.name}-${theme}`, testInfo, tier: route.tier })
             })

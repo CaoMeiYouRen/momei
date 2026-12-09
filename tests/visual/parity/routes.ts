@@ -55,6 +55,11 @@ export interface ParityRoute {
      */
     readySelector?: string
     /**
+     * 必须存在的选择器：演示数据播种存在竞态，首次导航可能拿到空列表。
+     * 缺失时在限定时间内刷新页面重试，直到出现或有界放弃（参考态采集与门禁共用）。
+     */
+    requireSelector?: string
+    /**
      * 该路由只能在**独立 server 实例**下渲染。
      *
      * - 缺省：主实例（`MOMEI_INSTALLED=true`，端口 3001）；
@@ -389,6 +394,7 @@ export const MIGRATED_ROUTES: ParityRoute[] = [
          * 参考态与门禁共用同一等待锚点，避免「有时空网格、有时有卡片」的间歇性差异。 */
         readyResponse: '/api/posts/home',
         readySelector: '.article-card',
+        requireSelector: '.article-card',
     },
     {
         name: 'posts-list',
