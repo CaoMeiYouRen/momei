@@ -79,7 +79,7 @@ describe('check-explicit-module-boundary-types', () => {
         expect(() => parseArgs(['--mode=panic'])).toThrow(/Unsupported mode/)
     })
 
-    it('断言面覆盖服务端五目录、utils 两目录、lib 与 composables', () => {
+    it('断言面覆盖服务端五目录、utils 两目录、lib、composables 与 i18n/config、plugins', () => {
         expect(DEFAULT_TARGETS).toEqual([
             'server/services',
             'server/utils',
@@ -92,6 +92,8 @@ describe('check-explicit-module-boundary-types', () => {
             'utils/web',
             'lib',
             'composables',
+            'i18n/config',
+            'plugins',
         ])
     })
 })

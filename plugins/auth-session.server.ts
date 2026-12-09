@@ -13,7 +13,7 @@ import { type AuthClientSession, getAuthSessionCacheBustVersion } from '@/lib/au
  *
  * 只写「已解析」的请求：未命中页面判定（匿名、静态资源、接口）时不种状态，保持原有回退路径。
  */
-export function seedAuthRouteSession(session: AuthClientSession, resolvedAt = Date.now()) {
+export function seedAuthRouteSession(session: AuthClientSession, resolvedAt = Date.now()): void {
     useState<AuthClientSession>('auth:route-session:data', () => null).value = session
     useState<boolean>('auth:route-session:resolved', () => false).value = true
     useState<number>('auth:route-session:timestamp', () => 0).value = resolvedAt

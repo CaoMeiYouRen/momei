@@ -3,7 +3,21 @@ import { usernameClient, magicLinkClient, emailOTPClient, inferAdditionalFields,
 import type { auth } from './auth'
 import { AUTH_BASE_URL } from '@/utils/shared/env'
 
-const baseURL = AUTH_BASE_URL || window?.__NUXT__?.publicRuntimeConfig?.authBaseUrl || window?.location.origin
+/** Nuxt 在 `window.__NUXT__` 上挂载的运行时配置切片（仅用到的字段）。 */
+interface NuxtWindowRuntimeConfig {
+    publicRuntimeConfig?: {
+        authBaseUrl?: string
+    }
+}
+
+/**
+ * 只在客户端读取 `window.__NUXT__`：SSR 构建会把 `window` 静态替换为 `undefined`，
+ * 模块顶层若直接解引用会在服务端启动即抛错（本模块会被 SSR chunk 引入）。
+ */
+const runtimeAuthBaseUrl = import.meta.client
+    ? (window as Window & { __NUXT__?: NuxtWindowRuntimeConfig }).__NUXT__?.publicRuntimeConfig?.authBaseUrl
+    : undefined
+const baseURL = AUTH_BASE_URL || runtimeAuthBaseUrl || window?.location.origin
 
 const SESSION_REQUEST_CACHE_WINDOW_MS = 15_000
 const AUTH_SESSION_CACHE_BUST_KEY = 'momei:auth-session-cache-bust'

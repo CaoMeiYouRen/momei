@@ -9,7 +9,8 @@
  *
  * 边界：断言面为 `server/services`、`server/utils`、`server/api`、`server/database`、
  * `server/middleware`、`server/decorators`、`server/plugins`、`utils/shared`、`utils/web`、
- * `lib` 与 `composables`；`.vue`、`packages/*` 与 `types/` 不在断言面内，属未覆盖面而非已覆盖。
+ * `lib`、`composables`、`i18n/config` 与 `plugins`；`.vue`、`packages/*` 与 `types/` 不在断言面内，
+ * 属未覆盖面而非已覆盖。
  */
 
 import process from 'node:process'
@@ -29,6 +30,8 @@ export const DEFAULT_TARGETS = [
     'utils/web',
     'lib',
     'composables',
+    'i18n/config',
+    'plugins',
 ]
 const TEST_FILE_PATTERN = /\.(test|spec)\.[cm]?[jt]sx?$/
 

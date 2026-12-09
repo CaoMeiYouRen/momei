@@ -245,15 +245,15 @@ export const auth = betterAuth({
         changeEmail: {
             enabled: true, // 启用更改邮箱功能
             // 发送更改邮箱验证邮件
-            sendChangeEmailVerification: async ({ user, newEmail, url }) => {
+            sendChangeEmailVerification: async ({ user, newEmail, url }: { user: { email?: string }, newEmail?: string, url?: string }) => {
                 const locale = await resolvePreferredEmailLocale({
                     email: user.email,
                     language: getAuthUserLanguage(user),
                 })
                 await emailService.sendEmailChangeVerification(
-                    user.email as string,
-                    newEmail as string,
-                    url as string,
+                    user.email ?? '',
+                    newEmail ?? '',
+                    url ?? '',
                     locale,
                 )
             },

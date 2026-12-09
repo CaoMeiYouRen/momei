@@ -91,7 +91,7 @@ export async function ensureLocaleMessageModules(options: {
     i18n: object
     locale: string
     modules: readonly LocaleMessageModule[]
-}) {
+}): Promise<void> {
     const locale = resolveAppLocaleCode(options.locale)
     // 先请求语言，再按 fallbackChain 逐级补齐，确保缺 key 时沿同一条链路降级，
     // 避免客户端与服务端出现不同的语言回退结果。
@@ -107,7 +107,7 @@ export async function ensureRouteLocaleMessages(options: {
     locale: string
     path: string
     demoMode?: boolean
-}) {
+}): Promise<void> {
     // 路由只加载所需模块，避免一次性注入全部 locale 包导致首屏与切路由抖动。
     const modules = resolveLocaleMessageModulesForRoute(options.path, {
         demoMode: options.demoMode,
