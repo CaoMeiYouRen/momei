@@ -164,9 +164,16 @@ const categoriesPayload = {
             {
                 id: 'cat-zh',
                 name: 'Category ZH',
+                slug: 'category-zh',
                 translations: [
                     { id: 'cat-en' },
                 ],
+            },
+            {
+                id: 'cat-2',
+                name: 'Category Second',
+                slug: 'category-second',
+                translations: [],
             },
         ],
     },
@@ -178,9 +185,16 @@ const tagsPayload = {
             {
                 id: 'tag-zh',
                 name: 'Tag ZH',
+                slug: 'tag-zh',
                 translations: [
                     { id: 'tag-en' },
                 ],
+            },
+            {
+                id: 'tag-2',
+                name: 'Tag Second',
+                slug: 'tag-second',
+                translations: [],
             },
         ],
     },
@@ -295,6 +309,37 @@ describe('SettingsNotifications', () => {
         expect((toggleSwitches[1]?.element as HTMLInputElement).checked).toBe(false)
         expect((toggleSwitches[3]?.element as HTMLInputElement).disabled).toBe(true)
         expect((toggleSwitches[6]?.element as HTMLInputElement).disabled).toBe(true)
+    })
+
+    it('filters categories and tags by name or slug without losing selections', async () => {
+        const wrapper = await mountComponent()
+
+        await vi.waitFor(() => {
+            expect(wrapper.find('.subscription-settings__grid').exists()).toBe(true)
+        })
+
+        const searchInputs = wrapper.findAll('input[type="search"]')
+        expect(searchInputs).toHaveLength(2)
+
+        await searchInputs[0]?.setValue('second')
+        expect(wrapper.findAll('.subscription-settings__grid-item')).toHaveLength(1)
+        expect(wrapper.find('.subscription-settings__grid').text()).toContain('Category Second')
+
+        await searchInputs[0]?.setValue('')
+        expect(wrapper.findAll('.subscription-settings__grid-item')).toHaveLength(2)
+        expect((wrapper.get('#cat-cat-zh').element as HTMLInputElement).checked).toBe(true)
+
+        await searchInputs[0]?.setValue('no-match')
+        expect(wrapper.find('.subscription-settings__grid').exists()).toBe(false)
+        expect(wrapper.text()).toContain('pages.settings.notifications.no_matching_categories')
+
+        await searchInputs[1]?.setValue('tag second')
+        expect(wrapper.findAll('.tag-toggle')).toHaveLength(1)
+        expect(wrapper.find('.subscription-settings__tags').text()).toContain('Tag Second')
+
+        await searchInputs[1]?.setValue('no-match')
+        expect(wrapper.find('.subscription-settings__tags').exists()).toBe(false)
+        expect(wrapper.text()).toContain('pages.settings.notifications.no_matching_tags')
     })
 
     it('shows browser push actions when the browser can be enabled and runs the enable flow', async () => {

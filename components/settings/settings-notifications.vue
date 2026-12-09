@@ -44,9 +44,20 @@
                 <p class="subscription-settings__description">
                     {{ $t("pages.settings.notifications.subscription_management_desc") }}
                 </p>
-                <div class="subscription-settings__grid">
+                <CaomeiInput
+                    v-model="categorySearch"
+                    class="subscription-settings__filter"
+                    type="search"
+                    clearable
+                    :placeholder="$t('pages.settings.notifications.search_categories')"
+                >
+                    <template #prefix>
+                        <Search :size="16" />
+                    </template>
+                </CaomeiInput>
+                <div v-if="filteredCategories.length > 0" class="subscription-settings__grid">
                     <div
-                        v-for="cat in categories"
+                        v-for="cat in filteredCategories"
                         :key="cat.id"
                         class="subscription-settings__grid-item"
                     >
@@ -61,6 +72,9 @@
                         </div>
                     </div>
                 </div>
+                <p v-else class="subscription-settings__empty">
+                    {{ $t("pages.settings.notifications.no_matching_categories") }}
+                </p>
             </div>
 
             <CaomeiDivider v-if="tags.length > 0" class="subscription-settings__divider" />
@@ -68,9 +82,20 @@
             <!-- 标签订阅 -->
             <div v-if="tags.length > 0" class="subscription-settings__section">
                 <label class="subscription-settings__label">{{ $t("pages.settings.notifications.tags") }}</label>
-                <div class="subscription-settings__tags">
+                <CaomeiInput
+                    v-model="tagSearch"
+                    class="subscription-settings__filter"
+                    type="search"
+                    clearable
+                    :placeholder="$t('pages.settings.notifications.search_tags')"
+                >
+                    <template #prefix>
+                        <Search :size="16" />
+                    </template>
+                </CaomeiInput>
+                <div v-if="filteredTags.length > 0" class="subscription-settings__tags">
                     <div
-                        v-for="tag in tags"
+                        v-for="tag in filteredTags"
                         :key="tag.id"
                         class="subscription-settings__tag-item"
                     >
@@ -82,6 +107,9 @@
                         />
                     </div>
                 </div>
+                <p v-else class="subscription-settings__empty">
+                    {{ $t("pages.settings.notifications.no_matching_tags") }}
+                </p>
             </div>
 
             <CaomeiDivider class="subscription-settings__divider" />
@@ -227,6 +255,7 @@
 <script setup lang="ts">
 import { useToast } from 'caomei-ui'
 import { computed } from 'vue'
+import { Search } from '@lucide/vue'
 import NotificationHistoryList from '@/components/settings/notification-history-list.vue'
 import type { Category } from '@/types/category'
 import type { Tag } from '@/types/tag'
@@ -246,6 +275,23 @@ const { browserPermission, browserPushReady, isBrowserPushSupported, enableBrows
 
 const categories = ref<Category[]>([])
 const tags = ref<Tag[]>([])
+const categorySearch = ref('')
+const tagSearch = ref('')
+
+function matchesSubscriptionQuery(name: string, slug: string, query: string) {
+    const normalizedQuery = query.trim().toLocaleLowerCase(locale.value)
+    if (!normalizedQuery) {
+        return true
+    }
+    return [name, slug].some((value) => value.toLocaleLowerCase(locale.value).includes(normalizedQuery))
+}
+
+const filteredCategories = computed(() => categories.value.filter((category) => {
+    return matchesSubscriptionQuery(category.name, category.slug, categorySearch.value)
+}))
+const filteredTags = computed(() => tags.value.filter((tag) => {
+    return matchesSubscriptionQuery(tag.name, tag.slug, tagSearch.value)
+}))
 const notificationTypes = [
     NotificationType.COMMENT_REPLY,
     NotificationType.SYSTEM,
@@ -562,6 +608,18 @@ const handleSave = async () => {
         gap: $spacing-md;
     }
 
+    &__filter {
+        width: 100%;
+        max-width: 24rem;
+        margin-bottom: $spacing-md;
+    }
+
+    &__empty {
+        margin: $spacing-sm 0 0;
+        color: var(--caomei-color-text-muted);
+        font-size: var(--m-font-size-sm);
+    }
+
     &__grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -597,7 +655,7 @@ const handleSave = async () => {
         margin-top: $spacing-xs;
 
         /* 标签数量通常远多于分类，同样限高滚动 */
-        max-height: 12rem;
+        max-height: 14rem;
         overflow-y: auto;
         padding-right: $spacing-xs;
         overscroll-behavior: contain;

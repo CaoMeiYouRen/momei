@@ -52,6 +52,10 @@
                 "subscription_management_desc": "管理您的文章訂閱偏好。您可以選擇感興趣的分類或標籤，第一時間取得內容更新。",
                 "categories": "分類訂閱",
                 "tags": "標籤訂閱",
+                "search_categories": "搜尋分類",
+                "search_tags": "搜尋標籤",
+                "no_matching_categories": "沒有符合的分類",
+                "no_matching_tags": "沒有符合的標籤",
                 "notification_methods": "通知接收方式",
                 "notification_methods_desc": "圍繞電子郵件與瀏覽器推播管理高價值提醒。安全提醒始終保持開啟，留言回覆與系統通知可按通道單獨調整。",
                 "notification_types": {

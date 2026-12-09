@@ -52,6 +52,10 @@
                 "subscription_management_desc": "게시글 구독 설정을 관리하세요. 관심 있는 카테고리나 태그를 선택하면 업데이트를 빠르게 받아볼 수 있습니다.",
                 "categories": "카테고리 구독",
                 "tags": "태그 구독",
+                "search_categories": "카테고리 검색",
+                "search_tags": "태그 검색",
+                "no_matching_categories": "일치하는 카테고리가 없습니다",
+                "no_matching_tags": "일치하는 태그가 없습니다",
                 "notification_methods": "알림 수신 채널",
                 "notification_methods_desc": "이메일과 브라우저 푸시를 통해 중요한 알림을 관리하세요. 보안 알림은 항상 켜져 있으며 댓글 답글과 시스템 알림은 채널별로 조정할 수 있습니다.",
                 "notification_types": {

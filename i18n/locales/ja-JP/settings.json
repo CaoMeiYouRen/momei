@@ -52,6 +52,10 @@
                 "subscription_management_desc": "記事購読設定を管理します。興味のあるカテゴリやタグを選び、更新をできるだけ早く受け取りましょう。",
                 "categories": "カテゴリ購読",
                 "tags": "タグ購読",
+                "search_categories": "カテゴリを検索",
+                "search_tags": "タグを検索",
+                "no_matching_categories": "一致するカテゴリがありません",
+                "no_matching_tags": "一致するタグがありません",
                 "notification_methods": "配信チャネル",
                 "notification_methods_desc": "メールとブラウザ通知を横断して、高価値な通知を管理します。セキュリティ通知は常に有効で、コメント返信やシステム通知はチャネルごとに調整できます。",
                 "notification_types": {

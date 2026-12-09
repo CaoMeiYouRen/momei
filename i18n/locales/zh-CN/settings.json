@@ -52,6 +52,10 @@
                 "subscription_management_desc": "管理您的文章订阅偏好。您可以选择感兴趣的分类或标签，第一时间获取内容更新。",
                 "categories": "分类订阅",
                 "tags": "标签订阅",
+                "search_categories": "搜索分类",
+                "search_tags": "搜索标签",
+                "no_matching_categories": "没有匹配的分类",
+                "no_matching_tags": "没有匹配的标签",
                 "notification_methods": "通知接收方式",
                 "notification_methods_desc": "围绕邮件和浏览器推送管理高价值提醒。安全提醒始终保持开启，评论回复和系统通知可按渠道单独调整。",
                 "notification_types": {

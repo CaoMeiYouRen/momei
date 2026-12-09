@@ -52,6 +52,10 @@
                 "subscription_management_desc": "Manage your post subscription preferences. Choose categories or tags you are interested in to get updates as soon as possible.",
                 "categories": "Category Subscriptions",
                 "tags": "Tag Subscriptions",
+                "search_categories": "Search categories",
+                "search_tags": "Search tags",
+                "no_matching_categories": "No matching categories",
+                "no_matching_tags": "No matching tags",
                 "notification_methods": "Delivery Channels",
                 "notification_methods_desc": "Manage high-value reminders across email and browser push. Security alerts always stay on, while comment replies and system notifications can be adjusted per channel.",
                 "notification_types": {
