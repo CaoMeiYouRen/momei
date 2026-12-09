@@ -26,6 +26,7 @@ import { config, MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import type { MarkdownIt } from 'markdown-it'
 import { applyMarkdownRendererPlugins, type MarkdownRendererInstance } from '@/utils/shared/markdown'
+import { disableLinkShortener } from '@/utils/web/admin-markdown-editor'
 import { useUpload, UploadType } from '@/composables/use-upload'
 
 /**
@@ -85,6 +86,10 @@ config({
     markdownItConfig(md) {
         applyMarkdownRendererPlugins(md as unknown as MarkdownRendererInstance, { html: true })
         return md as unknown as MarkdownIt
+    },
+    /* 图片 / 长链接默认展示完整地址，避免内置 linkShortener 把 URL 缩略成 `...`。 */
+    codeMirrorExtensions(extensions) {
+        return disableLinkShortener(extensions)
     },
 })
 

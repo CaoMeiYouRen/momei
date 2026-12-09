@@ -57,5 +57,11 @@ test.describe('Mobile Critical Admin Flow E2E Tests', () => {
         await expect(contentEditor).toBeVisible({ timeout: 20000 })
         await contentEditor.fill('Mobile editor content smoke test.')
         await expect(contentEditor).toContainText(/Mobile editor content smoke test\./)
+
+        /* 编辑器内置 linkShortener 会把长 URL 缩成 `...`，图片语法默认应展示完整地址。 */
+        const longImageUrl = 'https://oss.cmyr.dev/images/20261209020319577.jpg'
+        await contentEditor.fill(`![IMG_202612082839](${longImageUrl})`)
+        await expect(contentEditor).toContainText(longImageUrl)
+        await expect(page.locator('.admin-markdown-editor .cm-short-text')).toHaveCount(0)
     })
 })
