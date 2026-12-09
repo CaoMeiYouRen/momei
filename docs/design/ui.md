@@ -98,7 +98,7 @@
 caomei-ui 的控件自带宽度档位（`Select` / `MultiSelect` / `AutoComplete` / `DatePicker` 会收敛到内容宽度），表单里只写 `class="w-full"` 不足以铺满字段列。统一约定：
 
 -   **字段内控件铺满**：表单字段容器内对 `:deep(.caomei-select__field)`、`:deep(.caomei-multi-select)`、`:deep(.caomei-autocomplete)`、`:deep(.caomei-date-picker)`、`:deep(.caomei-input)` 统一 `width: 100%; max-width: none`，不在每个控件上零散写 `w-full`。
--   **组合控件必须用 `CaomeiInputGroup`**：输入框 + 图标按钮 / 单位后缀一律走 `InputGroup`，禁止手写 flex + 独立边框 + 单独圆角（会出现断裂边框与圆角不一致）。
+-   **组合控件必须用 `CaomeiInputGroup`**：输入框 + 图标按钮 / 单位后缀一律走 `InputGroup`，禁止手写 flex + 独立边框 + 单独圆角（会出现断裂边框与圆角不一致）。组内的 ghost 图标按钮由 `styles/main.scss` 统一补 `--caomei-color-control-border` 边框与白底（ghost 本身是透明边框，直接放进组合会像「无边框图标悬浮」），不得在单个组件里回退成无边框。
 -   **页面根节点撑满内容列**：`layouts/default.vue` 主区是 flex 列，页面根节点若用 `margin: 0 auto` 居中会被自动外边距压成内容宽度；根节点必须 `width: 100%`，再由自身 `max-width` 居中。
 -   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。
 -   **长列表限高滚动**：分类 / 标签等数量无上界的勾选区，必须设 `max-height` + `overflow-y: auto`（分类 20rem、标签 12rem 起步），避免整页被拉长。

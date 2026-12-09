@@ -618,7 +618,12 @@ html:root.dark {
  */
 .setting-form-field__control,
 .form-group,
-.field {
+.field,
+.translation-workflow__field,
+.publish-dialog__field,
+.api-keys-form__field,
+.settings-form__field,
+.social-post-dialog__platform {
     /* 上游组件样式带 `[data-v-*]`（特异性 0,2,0），这里加 `[class]` 抬到 0,3,0 才能稳定覆盖。 */
     > .caomei-select__field[class],
     > .caomei-multi-select[class],
@@ -628,4 +633,23 @@ html:root.dark {
         width: 100%;
         max-width: none;
     }
+}
+
+/*
+ * InputGroup 内的图标按钮必须与输入框共用同一圈边框。
+ * caomei 的 ghost 变体是 `border: 1px solid transparent` + 透明底，放进输入组合后
+ * 右侧图标看起来「无边框悬浮」，与输入框断开（2026-12-09 UI 专项审计）。
+ * 这里把组合内的 ghost 按钮补成字段边框与白底，并保留 hover / active 反馈。
+ */
+.caomei-input-group > .caomei-button--ghost[class] {
+    border-color: var(--caomei-color-control-border);
+    background-color: var(--caomei-color-bg);
+}
+
+.caomei-input-group > .caomei-button--ghost[class]:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--caomei-color-text) 6%, var(--caomei-color-bg));
+}
+
+.caomei-input-group > .caomei-button--ghost[class]:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--caomei-color-text) 10%, var(--caomei-color-bg));
 }
