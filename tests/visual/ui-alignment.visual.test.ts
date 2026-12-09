@@ -90,6 +90,29 @@ test.describe('UI 对齐约束', () => {
         await expect(addon).toBeVisible({ timeout: 15000 })
     })
 
+    test('文章设置栏的输入组合无缝隙', async ({ page }) => {
+        await page.goto('/admin/posts/new', { waitUntil: 'domcontentloaded' })
+        await page.locator('.admin-markdown-editor .cm-content').waitFor({ state: 'visible', timeout: 60000 })
+        const settingsButton = page.getByRole('button', { name: /文章设置|设置/ }).first()
+        if (await settingsButton.count() > 0) {
+            await settingsButton.click().catch(() => undefined)
+        }
+        await page.waitForTimeout(800)
+        const groups = await page.evaluate(() => [...document.querySelectorAll('.settings-sidebar .caomei-input-group')].map((group) => {
+            const boxes = [...group.children].map((child) => child.getBoundingClientRect())
+            const gaps = boxes.slice(1).map((box, index) => Math.round(box.left - (boxes[index]!.right)))
+            return { count: boxes.length, gaps }
+        }))
+        const composite = groups.filter((group) => group.count > 1)
+        expect(composite.length).toBeGreaterThan(0)
+        for (const group of composite) {
+            for (const gap of group.gaps) {
+                /* 相邻成员用 -1px 重叠边框拼接，允许 ±1px 取整误差 */
+                expect(Math.abs(gap)).toBeLessThanOrEqual(1)
+            }
+        }
+    })
+
     test('顶栏通知面板限量且无横向滚动', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' })
         const trigger = page.locator('#notification-btn').first()
