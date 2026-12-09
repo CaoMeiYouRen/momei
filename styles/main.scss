@@ -609,3 +609,23 @@ html:root.dark {
         min-height: 44px;
     }
 }
+
+/*
+ * 设置 / 表单字段内的控件铺满：
+ * caomei 的 Select / MultiSelect / AutoComplete / DatePicker 默认带宽度档位
+ * （会收敛到内容宽度），字段列内只写 class="w-full" 不足以铺满，导致同一表单里
+ * 「输入框宽、下拉窄」的错位（2026-12-09 UI 专项审计）。此处按字段容器统一放开。
+ */
+.setting-form-field__control,
+.form-group,
+.field {
+    /* 上游组件样式带 `[data-v-*]`（特异性 0,2,0），这里加 `[class]` 抬到 0,3,0 才能稳定覆盖。 */
+    > .caomei-select__field[class],
+    > .caomei-multi-select[class],
+    > .caomei-auto-complete[class],
+    > .caomei-date-picker[class],
+    > .caomei-input[class] {
+        width: 100%;
+        max-width: none;
+    }
+}
