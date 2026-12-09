@@ -623,7 +623,8 @@ html:root.dark {
 .publish-dialog__field,
 .api-keys-form__field,
 .settings-form__field,
-.social-post-dialog__platform {
+.social-post-dialog__platform,
+.agreements-settings__field {
     /* 上游组件样式带 `[data-v-*]`（特异性 0,2,0），这里加 `[class]` 抬到 0,3,0 才能稳定覆盖。 */
     > .caomei-select__field[class],
     > .caomei-multi-select[class],

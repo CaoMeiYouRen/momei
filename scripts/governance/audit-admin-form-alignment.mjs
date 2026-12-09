@@ -20,7 +20,7 @@ const CONTROL_PATTERN = /<Caomei(?:Select|MultiSelect|AutoComplete|DatePicker)\b
 const WIDTH_OVERRIDE_PATTERN = /max-width:\s*none|--caomei-[a-z-]*max-width|caomei-select__field|caomei-multi-select|caomei-auto-complete|caomei-date-picker/
 /* 全局规则 `styles/main.scss` 已对 `.form-group` / `.field` / `.setting-form-field__control`
  * 内的控件统一铺满；模板使用这些容器时不再计入候选。 */
-const GLOBAL_CONTAINER_PATTERN = /class="[^"]*\b(?:form-group|field|setting-form-field__control|translation-workflow__field|publish-dialog__field|api-keys-form__field|settings-form__field|social-post-dialog__platform)\b/
+const GLOBAL_CONTAINER_PATTERN = /class="[^"]*\b(?:form-group|field|setting-form-field__control|translation-workflow__field|publish-dialog__field|api-keys-form__field|settings-form__field|social-post-dialog__platform|agreements-settings__field)\b/
 
 /*
  * 已由运行时门禁（tests/visual/admin-form-alignment.visual.test.ts）逐页确认「控件铺满」
@@ -36,6 +36,7 @@ export const VERIFIED_FILES = new Set([
     'pages/admin/friend-links/index.vue', // 友链页运行时 0 处未铺满
     'pages/admin/calendar/index.vue', // 日历页运行时 0 处未铺满
     'components/admin/settings/general-settings.vue', // 常规页签运行时 0 处未铺满（SettingFormField 渲染）
+    'components/admin/settings/agreement-edit-dialog.vue', // 协议弹窗字段已由全局 .agreements-settings__field 规则覆盖（已实测 432/432）
     'components/admin/settings/ai-settings.vue', // AI 服务页签运行时 0 处未铺满
     'components/admin/settings/email-template-settings-panel.vue', // 邮件服务页签运行时 0 处未铺满
     'components/admin/settings/external-feed-sources-editor.vue', // 第三方集成页签运行时 0 处未铺满
