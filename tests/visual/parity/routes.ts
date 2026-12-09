@@ -385,6 +385,10 @@ export const MIGRATED_ROUTES: ParityRoute[] = [
         migrated: true,
         stable: 'lenient',
         gotoWaitUntil: 'domcontentloaded',
+        /* 首屏 latest 已改服务端渲染，卡片是否已加载会直接改变整段像素；
+         * 参考态与门禁共用同一等待锚点，避免「有时空网格、有时有卡片」的间歇性差异。 */
+        readyResponse: '/api/posts/home',
+        readySelector: '.article-card',
     },
     {
         name: 'posts-list',
