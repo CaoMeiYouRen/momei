@@ -24,7 +24,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 95.1 规则债第十四批：断言面外面清零 | 2/2 | 进行中 | 待提交 | R1 Reject → R2 Reject → 待 R3 | 3-4 → 1 |
-| 95.2 治理索引断言化与 5 份未登记文档清理 | 0/3 | 未开始 | 待提交 | 待审计 | 3-4 → — |
+| 95.2 治理索引断言化与 5 份未登记文档清理 | 3/3 | 进行中 | 待提交 | R1 Reject → R2 Reject → 待 R3 | 3-4 → 1 |
 | 95.3 覆盖率有效性续推：计划内剩余 3 模块 | 1/3 | 进行中 | 待提交 | 待审计 | 3-5 → — |
 | 95.4 UI 非字阶字号收口（受控档 1.4） | 0/2 | 未开始 | 待提交 | 待审计 | 4-5 → — |
 | 95.5 国际化重复组第三轮 | 0/1 | 未开始 | 待提交 | 待审计 | 2-3 → — |
@@ -43,19 +43,22 @@
         - 交付物: 修复或登记记录、#262 回写。
         - 依赖: 95.1.1。
 - [ ] **95.2 治理索引断言化与 5 份未登记文档清理（P1）**
-    - [ ] **95.2.1 5 份未登记治理文档补录索引（P1）**
+    - [x] **95.2.1 5 份未登记治理文档补录索引（P1）**
         - 目标: 为 `2026-12-01-bundle-budget-evaluation` / `2026-12-01-cwv-home-gate` / `2026-12-01-typed-rule-zeroing` / `2026-12-02-caomei-advanced-components-evaluation` / `2026-12-02-duplicate-code-evaluation` 补索引条目与一句话定位。
         - 验收: `governance:check:index` 未登记 0；`docs:check:links` / `markers` 通过。
+        - 进展（2026-12-09）: 5 份文档（包体收紧、CWV 门禁、typed 规则清零、caomei-ui 高级组件、重复代码评估）分别补入「性能、缓存与流量」「质量与覆盖率治理」「系统治理与运行时边界」「组件库迁移与视觉一致性」四节；`governance:check:index` 复跑 100 文档 / 85 已索引 / 15 allowlist / **未登记 0**。
         - 交付物: 索引补录。
         - 依赖: 无。
-    - [ ] **95.2.2 strict 入口与 weekly / PR 面接入（P1）**
+    - [x] **95.2.2 strict 入口与 weekly / PR 面接入（P1）**
         - 目标: 新增 `governance:check:index:strict`（`--mode=error`），把 weekly 现有 warning 步骤提为必过步并接入 PR docs 面。
         - 验收: 门禁接入留痕；report 入口语义不变；`scripts/README.md` 与 `planning.md` 调度表同步。
+        - 进展（2026-12-09）: 新增 `governance:check:index:strict`（`--mode=error`）；weekly 的索引步骤改为 strict 且 `required: true`（报告型入口 `governance:check:index` 保留只读，不再随 weekly 自动执行）；`.github/workflows/test.yml` docs job 增加严格步骤；`planning.md` §4.2 调度表与补充约束 5、`scripts/README.md` 层级说明同步。
         - 交付物: 脚本入口、workflow 与文档同步。
         - 依赖: 95.2.1。
-    - [ ] **95.2.3 负向验证与单测（P1）**
+    - [x] **95.2.3 负向验证与单测（P1）**
         - 目标: 补未登记夹具 → EXIT 1 → 移除 → 0 的负向验证与失败路径单测。
         - 验收: 负向验证留痕；单测通过；`lint` / `typecheck` 通过。
+        - 进展（2026-12-09）: 端到端负向探针 `2026-12-09-negative-probe.md` → strict EXIT 1（日志 `artifacts/review-gate/2026-12-09-phase95-item2/index-strict-negative.log`），删除后 EXIT 0；`check-governance-index.test.ts` 的 `--mode=error` 判红用例与 `run-periodic-regression.test.ts` 的 required 面断言同步更新，定向 2 文件 / 26 例通过。
         - 交付物: 单测与验证日志。
         - 依赖: 95.2.2。
 - [ ] **95.3 覆盖率有效性续推：计划内剩余 3 模块（P2）**

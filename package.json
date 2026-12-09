@@ -42,6 +42,7 @@
     "governance:audit:admin-form-alignment": "node scripts/governance/audit-admin-form-alignment.mjs --output=artifacts/governance/admin-form-alignment-latest.json",
     "governance:audit:unused-components": "node scripts/governance/find-unused-components.mjs --output=artifacts/governance/unused-components-latest.json",
     "governance:check:index": "node scripts/governance/check-governance-index.mjs --output=artifacts/governance/governance-index-latest.json",
+    "governance:check:index:strict": "node scripts/governance/check-governance-index.mjs --mode=error --output=artifacts/governance/governance-index-latest.json",
     "governance:audit:comment-drift": "node scripts/governance/audit-comment-drift.mjs --output=artifacts/governance/comment-drift-latest.json",
     "governance:count:primevue-usage": "node scripts/governance/count-primevue-usage.mjs --output=artifacts/governance/primevue-usage-latest.json",
     "governance:check:token-map": "node scripts/governance/check-primevue-token-map.mjs",

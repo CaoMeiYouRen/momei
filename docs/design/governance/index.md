@@ -32,6 +32,7 @@
 - **[非字阶字号评估与 token 化](./2026-11-27-font-size-tokenization)**: 3 个高频非字阶字号抽为等值 token（+50 条，覆盖率 59.57% → 70.43%），其余 102 条按分组理由保留。
 - **[CWV 断言门禁与移动形态基线](./2026-11-27-cwv-assert-gate-and-mobile-baseline)**：`--assert` 双闸（绝对上限随基线 ×1.5 放大 + 相对基线 25% 回归）、fail-closed 判定、桌面与移动基线文件与共享主机环境边界。
 - **[duplicate 候选逐条判定（不收敛依据）](./2026-11-28-duplicate-code-review)**：36 clones / 531 行（0.30%）的 Top 10 候选逐条判定、可合并候选与下一批推进顺序；本批不做重构。
+- **[重复代码收敛评估](./2026-12-02-duplicate-code-evaluation)**：0.32% → 0.31% 的两处落地、未达 ≤0.28% 的结构性原因（认证页骨架暂停）与跨包同形不合并判定（第八十九阶段 89.4 事实源）。
 - **[包体预算重定标与 shared chunk 单列预算](./2026-11-27-bundle-budget-recalibration)**：三项配额按实测收紧（`coreEntryJs` 310KB / `maxAsync` 100KB / `keyCss` 16KB）并新增 shared chunk 192KB 上限；含 top 异步 chunk 归因与 markdown-it 共享包判定。
 - **[CWV 基线采集与周回归接入](./2026-11-26-cwv-baseline-and-weekly-regression)**：5 条公开路由的 LCP / CLS / TBT 双跑基线与 `regression-weekly` warning 接入；含 lhci 路径与 Chrome flags 修复、环境差异边界。
 - **[文章详情页按需 hydration 评估与基线](./2026-12-04-article-detail-hydration-assessment)**：第九十二阶段 92.1.1 的事实源；记录路由 chunk / 共享 markdown 栈 / CWV 基线、三个非首屏组件的延迟 hydration 选型与回滚边界。
@@ -82,6 +83,7 @@
 
 ## 组件库迁移与视觉一致性
 
+- **[caomei-ui 高级组件接入评估（富文本 / 图表 / 二维码）](./2026-12-02-caomei-advanced-components-evaluation)**: 期 1 富文本替换方案、期 2 图表 POC 的包体与视觉前置、二维码不排期结论。
 - **[PrimeVue → caomei-ui 迁移方案](./2026-09-18-primevue-to-caomei-ui-migration-plan)**: 迁移批次、组件映射、样式层叠与验收质量门（§8.2 截图识别层）。
 - **[caomei-ui 状态色 tone 对比度修正方案](./2026-10-24-caomei-status-tone-contrast)**: 状态 tone 的模式感知取值、与上游预设 / 迁移前观感的对照、契约测试调整与验收口径（候选，待上收）。
 - **[视觉一致性门禁](./2026-10-13-visual-parity-gate)**: 逐路由「当前渲染 vs 迁移前 PrimeVue 参考态」门禁的落地方式、分级预算、参考态采集与上游反馈路径。
@@ -100,6 +102,8 @@
 ## 性能、缓存与流量
 
 - **[94.1.1 首页首屏性能归因](./2026-12-07-phase94-first-screen-performance)**: 首页 CLS 0.33–0.38 的 layout-shift 来源、F1–F4 修复候选与验证口径；结论为延迟区段下推 + 订阅占位高度不一致。
+- **[包体二次收紧评估](./2026-12-01-bundle-budget-evaluation)**: `keyCss` 16 → 14KB 收紧依据、实测余量与 `coreEntryJs` 维持 310KB 的理由（第八十九阶段 89.3 事实源）。
+- **[首页 CWV 断言门禁](./2026-12-01-cwv-home-gate)**: 首页登记环境豁免并把 Lighthouse `performance` 分数纳入门禁的判定口径与重采基线（第八十九阶段 89.3 事实源）。
 - **[入口包体构成与首屏 JS 收敛](./2026-11-13-entry-bundle-composition)**: `coreEntryJs` / `keyCss` 的口径与首屏收敛结论。
 - **[性能优化历史记录](./performance-optimization-log)**: 已实施的性能优化条目与验证口径（阈值以 [性能规范](../../standards/performance.md) 为准）。
 - **[Postgres 流量治理](./postgres-traffic-governance)**: 网络传输与 `pg_stat_statements` 开销分析及减列 / 缓存结论。
@@ -109,6 +113,7 @@
 
 - **[93.4 覆盖率基线与补测](./2026-12-07-phase93-coverage-baseline)**: 6 模块补测前后对比、风险与断言计划，functions 87.94% → 88.31%。
 - **[94.4.1 覆盖率基线与模块选择](./2026-12-08-phase94-coverage-gap)**: 干净全量复算（branches 80.81% / functions 88.36%）、7 个失败优先模块与断言计划，确认走 branches ≥81.0% 口径。
+- **[typed 生产面规则清零进度](./2026-12-01-typed-rule-zeroing)**: `no-unsafe-*` / `no-unnecessary-condition` / `restrict-template-expressions` / `explicit-module-boundary-types` 的分批清零、断言面（95.1 起 13 目录）与断言面外余量登记。
 - **[95.3.1 覆盖率基线与 3 模块计划](./2026-12-09-phase95-coverage-gap)**: 干净全量复算（branches 81.04% / statements 90.85% / functions 88.41%，708 文件 / 6,784 例）、目标 +101 分支换算与 TTS / ASR / `ai/tts` 断言计划。
 
 ## 治理巡检

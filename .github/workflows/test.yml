@@ -148,6 +148,8 @@ jobs:
       - run: pnpm run docs:check:archive-index
       - run: pnpm run docs:check:line-count
       - run: pnpm run docs:check:source-of-truth
+      # 治理目录索引：未登记文档即阻断，与周级回归共用同一脚本。
+      - run: pnpm run governance:check:index:strict
 
   # ===============================================================
   #  Typecheck（与 lint / docs 检查并行，缩短 Test job 关键路径）

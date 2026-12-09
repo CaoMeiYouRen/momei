@@ -92,7 +92,7 @@ describe('run-periodic-regression', () => {
             'i18n:audit:field-copy',
             'duplicate-code:check',
             'governance:check:scripts',
-            'governance:check:index',
+            'governance:check:index:strict',
             'governance:audit:unused-components',
             'governance:audit:eslint-debt',
             'governance:audit:comment-drift',
@@ -112,13 +112,15 @@ describe('run-periodic-regression', () => {
         })
     })
 
-    it('keeps the weekly governance entries on the warning surface', () => {
+    it('混合 required 与报告型治理入口的固定组合', () => {
         const governanceSteps = resolveRegressionProfile('weekly').steps
             .filter((step) => step.label.startsWith('governance:'))
 
-        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map 与六条规则断言。
-        // 后六者是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」。
+        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map、索引严格断言与六条规则断言。
+        // 六条规则断言是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」；
+        // `governance:check:index:strict` 承接「治理目录索引 0 未登记」的阻断口径。
         expect(governanceSteps.filter((step) => step.required !== false).map((step) => step.label)).toEqual([
+            'governance:check:index:strict',
             'governance:check:unsafe-member-access',
             'governance:check:unsafe-assignment',
             'governance:check:unsafe-return',
@@ -128,7 +130,6 @@ describe('run-periodic-regression', () => {
             'governance:check:token-map',
         ])
         expect(governanceSteps.map((step) => step.label)).toEqual(expect.arrayContaining([
-            'governance:check:index',
             'governance:audit:unused-components',
         ]))
         // 构建产物几何探针同样只报告，不阻断 weekly
