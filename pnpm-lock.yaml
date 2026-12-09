@@ -268,8 +268,8 @@ importers:
         specifier: ^4.0.0-nightly.202508271359
         version: 4.0.0-nightly.202508271359
       music-metadata:
-        specifier: ^12.8.1
-        version: 12.8.1(supports-color@10.2.2)
+        specifier: ^13.0.5
+        version: 13.0.5(supports-color@10.2.2)
       mysql2:
         specifier: ^3.26.1
         version: 3.26.1(@types/node@26.6.11)
@@ -9032,8 +9032,8 @@ packages:
     resolution: {integrity: sha512-kB/+YLCZXJP3ippQ1c3NG376og/Qz+pfojyYHKFQYf+2b43HJwGDy9tEY3HQfeAcrwqiuYg/Oe1ICQeNSviDTw==}
     engines: {node: '>=12'}
 
-  music-metadata@12.8.1:
-    resolution: {integrity: sha512-05IsU5IzAlMfW2chAwmp+JsYh6ldJ6zQ1Hp8X8ncCjtwvU8CWeSapkvu1259uwrCICy7N+oUFRw8oAGlEvWIlA==}
+  music-metadata@13.0.5:
+    resolution: {integrity: sha512-X/J4Zg956RSbcujM2PA3RYAV5LbS2QRneg96oLFLjLnc+i3cCwOXVLTgatcgmCsJEAY4DD9Y02n+3wMHzeORaw==}
     engines: {node: '>=22'}
 
   mute-stream@0.0.8:
@@ -22261,17 +22261,15 @@ snapshots:
 
   muggle-string@1.0.6: {}
 
-  music-metadata@12.8.1(supports-color@10.2.2):
+  music-metadata@13.0.5(supports-color@10.2.2):
     dependencies:
       '@borewit/text-codec': 0.2.3
       '@tokenizer/token': 0.3.0
       content-type: 3.1.1
       debug: 4.4.3(supports-color@10.2.2)
-      file-type: 21.3.4(supports-color@10.2.2)
       media-typer: 2.0.0
       strtok3: 10.8.0
       token-types: 6.2.0
-      uint8array-extras: 1.6.0
       win-guid: 0.2.1
     transitivePeerDependencies:
       - supports-color
