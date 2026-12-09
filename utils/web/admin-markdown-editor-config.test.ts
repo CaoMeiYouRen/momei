@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CodeMirrorExtension } from 'md-editor-v3'
-import { disableLinkShortener } from './admin-markdown-editor'
+import { disableLinkShortener } from './admin-markdown-editor-config'
 
 describe('disableLinkShortener', () => {
     it('移除 linkShortener 并保留其他 CodeMirror 扩展', () => {
