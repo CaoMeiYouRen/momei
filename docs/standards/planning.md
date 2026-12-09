@@ -270,6 +270,7 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 1. 先 `docs/plan/todo.md`：清理进行中事项，移除已完成阶段正文，仅保留仍在执行的阶段。
 2. 再 `docs/plan/todo-archive.md`：按 [规划文档模型 v1 §4](./planning-docs.md) 必填字段追加归档块并保留 v1 标记；然后 `docs/plan/roadmap.md` 改为"已审计归档"并补一句收口结论。
 3. 涉及 backlog 变化时更新 `docs/plan/backlog.md`（长期主线补记状态、最近上收阶段与下一次切片方向；短期候选上收后去重）；最后按需同步 `docs/i18n/*/plan/roadmap.md` 的阶段状态与摘要。
+4. 阶段立项即视为「规划完成」：`docs/plan/phase-<编号>-candidates.md` 在阶段归档时一并迁入 `docs/plan/archive/`（保留原名），并修正引用与归档索引；`docs/plan/` 根目录只保留进行中或待准入阶段的候选草案，避免长期堆积。
 
 > **归档前压缩铁律**：若对 `roadmap.md` 已完成阶段执行详情压缩（如将详细规划内容替换为摘要表），必须先确保原始完整正文已提取到 `archive/roadmap-phases-*-*.md` 分片文件。禁止在未创建归档分片的情况下直接丢弃阶段详情。可从 git HEAD 恢复原文，或从 `todo-archive.md` 对应阶段的记录重建。
 
@@ -327,6 +328,7 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 - `roadmap.md` 已同步阶段状态与结论。
 - 需要同步的 `docs/i18n/*/plan/roadmap.md` 已更新。
 - 回归记录 / Review Gate 证据可追溯。
+- 该阶段候选草案已迁入 `docs/plan/archive/` 并修正引用。
 - `lint-md`、`docs:check:i18n` 与最小质量门确认已完成。
 - 已形成 `Pass / Reject` 结论。
 
