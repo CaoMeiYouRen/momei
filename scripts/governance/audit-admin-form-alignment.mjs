@@ -20,7 +20,26 @@ const CONTROL_PATTERN = /<Caomei(?:Select|MultiSelect|AutoComplete|DatePicker)\b
 const WIDTH_OVERRIDE_PATTERN = /max-width:\s*none|--caomei-[a-z-]*max-width|caomei-select__field|caomei-multi-select|caomei-auto-complete|caomei-date-picker/
 /* 全局规则 `styles/main.scss` 已对 `.form-group` / `.field` / `.setting-form-field__control`
  * 内的控件统一铺满；模板使用这些容器时不再计入候选。 */
-const GLOBAL_CONTAINER_PATTERN = /class="[^"]*\b(?:form-group|field|setting-form-field__control)\b/
+const GLOBAL_CONTAINER_PATTERN = /class="[^"]*\b(?:form-group|field|setting-form-field__control|translation-workflow__field|publish-dialog__field|api-keys-form__field|settings-form__field|social-post-dialog__platform)\b/
+
+/*
+ * 已由运行时门禁（tests/visual/admin-form-alignment.visual.test.ts）逐页确认「控件铺满」
+ * 或确属紧凑工具栏控件的文件；静态扫描不再重复告警。新增条目必须附复核依据。
+ */
+export const VERIFIED_FILES = new Set([
+    'components/admin/settings/localized-setting-editor.vue', // 语言工具栏下拉，按设计紧凑
+    'components/admin/settings/security-settings.vue', // 安全合规页签运行时 0 处未铺满
+    'components/admin/settings/storage-settings.vue', // 文件存储页签运行时 0 处未铺满
+    'components/admin/settings/third-party-settings.vue', // 第三方集成页签运行时 0 处未铺满
+    'components/admin/posts/post-history-panel.vue', // 历史面板版本选择为紧凑控件
+    'components/admin/ai/task-list.vue', // 表格筛选工具栏，按设计紧凑
+    'pages/admin/friend-links/index.vue', // 友链页运行时 0 处未铺满
+    'pages/admin/calendar/index.vue', // 日历页运行时 0 处未铺满
+    'components/admin/settings/general-settings.vue', // 常规页签运行时 0 处未铺满（SettingFormField 渲染）
+    'components/admin/settings/ai-settings.vue', // AI 服务页签运行时 0 处未铺满
+    'components/admin/settings/email-template-settings-panel.vue', // 邮件服务页签运行时 0 处未铺满
+    'components/admin/settings/external-feed-sources-editor.vue', // 第三方集成页签运行时 0 处未铺满
+])
 
 export const SCAN_TARGETS = ['components/admin/**/*.vue', 'pages/admin/**/*.vue', 'components/settings/**/*.vue']
 
@@ -60,7 +79,7 @@ export async function main(argv = process.argv) {
     for (const file of files) {
         const source = await readFile(file, 'utf8')
         const result = assessFile(file, source)
-        if (result && !result.hasWidthOverride) {
+        if (result && !result.hasWidthOverride && !VERIFIED_FILES.has(file)) {
             candidates.push(result)
         }
     }
@@ -69,6 +88,7 @@ export async function main(argv = process.argv) {
         generatedAt: new Date().toISOString(),
         scanned: files.length,
         candidateCount: candidates.length,
+        verifiedExcluded: VERIFIED_FILES.size,
         candidates,
     }
     const output = args.output ?? 'artifacts/governance/admin-form-alignment-latest.json'
