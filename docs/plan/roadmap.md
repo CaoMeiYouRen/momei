@@ -94,11 +94,11 @@
 
 ### 95.3 覆盖率有效性续推：计划内剩余 3 模块
 
-- **目标**: 把 94.4.1 已排定但未执行的 3 个模块补测到位，使 branches **81.03% → ≥81.4%**（严格需 +102 分支，规划 +105）。
+- **目标**: 把 94.4.1 已排定但未执行的 3 个模块补测到位，使 branches **81.03% → ≥81.4%**（以 95.3.1 复算分母 28,182 计，严格需 **+101** 分支，规划 +105；收口时按当次 clean run 分母重算）。
 - **优先级**: P2。
 - **范围**: 95.3.1 干净全量 coverage 复算基线并按模块写断言计划（`composables/use-tts-volcengine-direct.ts` 59 未覆盖分支 / `composables/use-asr-direct.ts` 45 / `server/services/ai/tts.ts` 39）；95.3.2 补测 TTS / ASR 直连两模块（鉴权失败、流式分片、超时与中止、权限拒绝、空音频、回落服务端）；95.3.3 补测 `ai/tts` 任务状态机（非法迁移、超时、provider 失败回滚、配额扣减失败、并发重复提交）并做同源收口复算。
 - **验收标准**: 干净全量 `pnpm test:coverage` EXIT 0；同源复算 branches ≥81.4% 且 statements 不低于 90.83%（证据落 `artifacts/coverage/` 与 `artifacts/review-gate/`）；新增用例覆盖真实失败 / 边界路径，不补恒真断言；无新增 `.skip` / `c8 ignore`；阈值不放宽；前后对比落盘。
-- **不做**: 不补 `.vue` 模板条件分支；不为数字铺量 `scripts/**`；`server/services/post-distribution.ts`（45 条）留待独立批次；functions 口径不纳入本条目验收（3 模块未覆盖函数合计约 10，不足 +23）。
+- **不做**: 不补 `.vue` 模板条件分支；不为数字铺量 `scripts/**`；`server/services/post-distribution.ts`（45 条）留待独立批次；functions 口径不纳入本条目验收（3 模块未覆盖函数合计 **7**，不足 +23）。
 - **依赖**: 95.1 / 95.2 收口后重跑，避免改动影响分母；本地 coverage 以「清缓存 + `--fsModuleCache=false`」干净全量跑。
 - **交付物**: 基线记录、测试提交、coverage 产物、收口说明。
 - **风险**: TTS / ASR 直连涉及计时器与流，需 fake timers 与 `AbortController` 模拟；本地 `virtual:intlify-i18n` 解析缺陷以 CI 为裁决。回滚边界见阶段头。
