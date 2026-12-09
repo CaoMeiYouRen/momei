@@ -22,7 +22,7 @@
 
 -   **内存与 Worker 配置**: Nuxt 环境（`@nuxt/test-utils`）下单 worker 跑大测试文件可能触发 `JavaScript heap out of memory`（表现为 `Worker exited unexpectedly` 且 `tests 0ms`）。稳定配置为 `NODE_OPTIONS=--max-old-space-size=10240` + `--pool=forks --maxWorkers=1`；多个测试文件合跑比单跑更稳（环境初始化成本分摊）。
 -   **覆盖率报告目录**: coverage 报告必须显式 `--coverage.reportsDirectory` 到 `artifacts/` 下；默认 `coverage/` 目录可能残留旧报告，解析 `coverage-final.json` 前先核对 `LastWriteTime`。
--   **全量 coverage 执行节奏**: 全仓 `vitest run --coverage` 在 Nuxt 环境下约 8-10 分钟（本地 `--maxWorkers=4` 实测 7.0-8.8 分钟，610+ 测试文件；CI 约 8.6 分钟），本地验证用定向 subset（3-5 文件）+ `--coverage.include` 限定目标文件，最终以 CI 为准。
+-   **全量 coverage 执行节奏**: 全仓 `vitest run --coverage` 在 Nuxt 环境下约 8-10 分钟（本地 `--maxWorkers=4` 实测 7.0-8.8 分钟，610+ 测试文件），本地验证用定向 subset（3-5 文件）+ `--coverage.include` 限定目标文件，最终以 CI 为准。CI 侧自 2026-12-09 起将 `Coverage` 拆为 2 个 `--shard` 并行 job，再由 `coverage-report` 合并 blob 并执行阈值校验（`--mergeReports` 的 `generateReports` 会在合并后的覆盖率上判定 thresholds）；分片内以 `--coverage.thresholds.*=0` 关闭局部阈值。
 
 ### 2.2 Mock 与断言实践 (Mock & Assertion Practices)
 

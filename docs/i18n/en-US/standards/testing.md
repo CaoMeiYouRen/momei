@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-02
+last_sync: 2026-12-09
 translation_tier: summary-sync
 ---
 
@@ -25,7 +25,7 @@ This document outlines the testing process for the Momei blog to ensure code qua
 
 -   **Memory & Worker Configuration**: Running a Nuxt test file (`@nuxt/test-utils`) in a single worker can trigger `JavaScript heap out of memory` (symptom: `Worker exited unexpectedly` plus `tests 0ms`). A stable configuration is `NODE_OPTIONS=--max-old-space-size=10240` plus `--pool=forks --maxWorkers=1`; batching multiple test files together is more stable than running them one-by-one (environment-startup cost amortises).
 -   **Coverage Report Directory**: Coverage output must explicitly point `--coverage.reportsDirectory` to `artifacts/`; the default `coverage/` directory may carry stale reports, so verify `LastWriteTime` before parsing `coverage-final.json`.
--   **Full Coverage Cadence**: A full `vitest run --coverage` in the Nuxt environment takes about 8–10 minutes (`--maxWorkers=4`: 7.0–8.8 minutes locally, 610+ test files; about 8.6 minutes in CI). Local validation should use a targeted subset (3–5 files) with `--coverage.include` restricted to the files under review; trust CI for the final numbers.
+-   **Full Coverage Cadence**: A full `vitest run --coverage` in the Nuxt environment takes about 8–10 minutes (`--maxWorkers=4`: 7.0–8.8 minutes locally, 610+ test files). Local validation should use a targeted subset (3–5 files) with `--coverage.include` restricted to the files under review; trust CI for the final numbers. Since 2026-12-09, CI splits `Coverage` into 2 parallel `--shard` jobs and a `coverage-report` job merges the blobs and enforces thresholds (`--mergeReports` runs `generateReports` on the merged coverage); each shard disables local thresholds with `--coverage.thresholds.*=0`.
 
 ### 2.2 Mock & Assertion Practices
 

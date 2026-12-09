@@ -210,13 +210,21 @@ jobs:
       - run: pnpm run test
 
   # ===============================================================
-  #  Coverage
+  #  Coverage — 2 shards + merge（2026-12-09）
+  #  全量 coverage 单 job 约 10.5 分钟，是 CI 关键路径；按 Vitest --shard
+  #  二分并行执行，blob reporter 汇总后由 `coverage-report` 合并并校验阈值
+  #  （mergeReports 走 generateReports，阈值在合并后的覆盖率上判定）。
+  #  分片内用 --coverage.thresholds.*=0 关闭局部阈值，避免半量覆盖率误判。
   # ===============================================================
   coverage:
-    name: Coverage
+    name: Coverage (${{ matrix.shard }}/2)
     needs: [build-deps]
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -237,7 +245,56 @@ jobs:
         with:
           name: dist-mcp-server
           path: packages/mcp-server/dist/
-      - run: pnpm run test:coverage
+      - name: Run coverage shard
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: >-
+          pnpm exec vitest run --coverage
+          --shard=${{ matrix.shard }}/2
+          --reporter=default --reporter=blob
+          --coverage.reporter=text-summary
+          --coverage.thresholds.lines=0
+          --coverage.thresholds.functions=0
+          --coverage.thresholds.statements=0
+          --coverage.thresholds.branches=0
+      - name: Upload coverage blob
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-blob-${{ matrix.shard }}
+          path: .vitest/blob/
+          include-hidden-files: true
+          retention-days: 3
+
+  coverage-report:
+    name: Coverage
+    needs: [coverage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+      - run: pnpm i --frozen-lockfile
+      - name: Download coverage blobs
+        uses: actions/download-artifact@v8
+        with:
+          pattern: coverage-blob-*
+          merge-multiple: true
+          path: .vitest/blob/
+      - name: Merge coverage and check thresholds
+        run: >-
+          pnpm exec vitest run
+          --mergeReports .vitest/blob
+          --coverage
+          --coverage.reporter=text
+          --coverage.reporter=json
+          --coverage.reporter=json-summary
+          --coverage.reporter=clover
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
         with:

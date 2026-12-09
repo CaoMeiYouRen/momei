@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-05
+last_sync: 2026-12-09
 ---
 
 # AI Collaboration Standards
@@ -128,6 +128,7 @@ Companion practices:
 ### F (Finish)
 - **Closure**: Update `todo.md` to `completed` and update relevant technical documentation.
 - **Push policy**: Do not push by default; authorized exceptions (CI-fix verification, completed-item push, risk-isolation branch) and their constraints follow [Git Workflow Standards §7](../../../standards/git.md).
+- **CI monitoring must not block the main thread**: after pushing, do not wait for CI serially with long `sleep` calls; prefer background monitoring (e.g. run `gh run watch <run-id> --exit-status` as a background shell command, or use a waiting plugin) and keep advancing the next item / phase in the foreground. When waiting is unavoidable, use a single short wait and continue read-only analysis in between. Treat the final run status as the CI verdict, never a guess.
 
 ## 3. Security Redlines
 
