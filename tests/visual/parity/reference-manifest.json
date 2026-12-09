@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-09T05:29:40.377Z",
+    "generatedAt": "2026-12-09T07:04:51.459Z",
     "environment": {
         "browser": "chromium 159.0.8154.6",
         "playwright": "1.65.2",
@@ -18,577 +18,577 @@
     "captures": {
         "admin-comments-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-comments-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-submissions-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-submissions-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-external-links-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-external-links-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ad-campaigns-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ad-campaigns-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ad-placements-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ad-placements-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-friend-links-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-friend-links-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-link-governance-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-link-governance-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-posts-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-posts-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-subscribers-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-subscribers-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-users-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-users-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-waitlist-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-waitlist-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-categories-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-categories-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-tags-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-tags-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ai-stats-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ai-stats-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ai-tasks-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-ai-tasks-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-marketing-form-dialog-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-marketing-form-dialog-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-marketing-overview-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-marketing-overview-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "installation-wizard-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "installation-wizard-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "user-settings-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "user-settings-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-notifications-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-notifications-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-settings-form-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-settings-form-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-settings-theme-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-settings-theme-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-forgot-password-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-forgot-password-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-login-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-login-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-register-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-register-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-reset-password-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "auth-reset-password-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "submit-page-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "submit-page-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "home-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "home-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "post-detail-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "post-detail-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "about-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "about-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-snippets-capture-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-snippets-capture-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-snippets-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "admin-snippets-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "archives-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "archives-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "benefits-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "benefits-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "categories-index-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "categories-index-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "feedback-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "feedback-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "friend-links-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "friend-links-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "posts-list-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "posts-list-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "tags-index-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "tags-index-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "privacy-policy-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "privacy-policy-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "user-agreement-dark": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         },
         "user-agreement-light": {
             "ref": "HEAD",
-            "commit": "b7ac5e3386021a3bd5266b0d632339706d38e6bf",
+            "commit": "3b58eb5bc0bb3b7dab5459ccb1701efc802363ad",
             "source": "in-place",
             "label": "HEAD",
-            "capturedAt": "2026-12-09T05:29:40.377Z"
+            "capturedAt": "2026-12-09T07:04:51.459Z"
         }
     }
 }
