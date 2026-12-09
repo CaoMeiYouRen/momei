@@ -18,6 +18,9 @@ import { isDirectExecution, parseCliOptions } from '../shared/cli.mjs'
 
 const CONTROL_PATTERN = /<Caomei(?:Select|MultiSelect|AutoComplete|DatePicker)\b/
 const WIDTH_OVERRIDE_PATTERN = /max-width:\s*none|--caomei-[a-z-]*max-width|caomei-select__field|caomei-multi-select|caomei-auto-complete|caomei-date-picker/
+/* 全局规则 `styles/main.scss` 已对 `.form-group` / `.field` / `.setting-form-field__control`
+ * 内的控件统一铺满；模板使用这些容器时不再计入候选。 */
+const GLOBAL_CONTAINER_PATTERN = /class="[^"]*\b(?:form-group|field|setting-form-field__control)\b/
 
 export const SCAN_TARGETS = ['components/admin/**/*.vue', 'pages/admin/**/*.vue', 'components/settings/**/*.vue']
 
@@ -40,7 +43,7 @@ export function assessFile(filePath, source) {
     return {
         file: filePath,
         controls: [...source.matchAll(/<Caomei(Select|MultiSelect|AutoComplete|DatePicker)\b/g)].map((m) => m[1]),
-        hasWidthOverride: WIDTH_OVERRIDE_PATTERN.test(style),
+        hasWidthOverride: WIDTH_OVERRIDE_PATTERN.test(style) || GLOBAL_CONTAINER_PATTERN.test(source),
     }
 }
 
