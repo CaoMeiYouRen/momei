@@ -34,7 +34,7 @@
                     <AppTooltip v-if="isValidImageUrl" :content="$t('common.preview')">
                         <CaomeiButton
                             icon-only
-                            variant="ghost"
+                            variant="secondary"
                             tone="neutral"
                             :label="$t('common.preview')"
                             @click="toggleImagePreview"
@@ -129,7 +129,7 @@
                     <AppTooltip v-if="isValidAudioUrl" :content="showAudioPlayer ? $t('common.close') : $t('common.preview')">
                         <CaomeiButton
                             icon-only
-                            variant="ghost"
+                            variant="secondary"
                             tone="neutral"
                             :label="showAudioPlayer ? $t('common.close') : $t('common.preview')"
                             @click="toggleAudio"
@@ -142,7 +142,7 @@
                     <AppTooltip :content="$t('pages.admin.posts.podcast.probe_metadata')">
                         <CaomeiButton
                             icon-only
-                            variant="ghost"
+                            variant="secondary"
                             tone="neutral"
                             :label="$t('pages.admin.posts.podcast.probe_metadata')"
                             :loading="probing"

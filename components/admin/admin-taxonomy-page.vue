@@ -168,7 +168,7 @@
                             <AppTooltip :content="$t('common.ai_translate')">
                                 <CaomeiButton
                                     icon-only
-                                    variant="ghost"
+                                    variant="secondary"
                                     tone="neutral"
                                     :label="$t('common.ai_translate')"
                                     :loading="aiLoading[languageOption.code]?.name"

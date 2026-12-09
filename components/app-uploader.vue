@@ -16,7 +16,7 @@
             <AppTooltip :content="$t('common.upload')">
                 <CaomeiButton
                     icon-only
-                    variant="ghost"
+                    variant="secondary"
                     :label="$t('common.upload')"
                     :loading="uploading"
                     :disabled="disabled"
@@ -51,7 +51,7 @@ import type { UploadType } from '@/composables/use-upload'
  *
  * 行为（文件选择 / 拖放 / 上传回写）由 `useAppUploaderField` 提供，外壳样式见 `./app-uploader.scss`。
  * 与已删除的 V1（PrimeVue）相比：`InputGroup` / `InputText` / `Button` 换成 caomei 组件，
- * 上传按钮为 `variant="ghost"` + lucide `Upload`，并补 `:label` 可访问名。
+ * 上传按钮为 `variant="secondary"`（带边框，便于与输入框拼成组合控件）+ lucide `Upload`，并补 `:label` 可访问名。
  */
 const props = defineProps<{
     placeholder?: string

@@ -127,7 +127,7 @@ describe('AppUploader', () => {
         useUploadCalls.length = 0
     })
 
-    it('渲染 caomei 组合（InputGroup + Input + 纯图标 Button）', async () => {
+    it('渲染 caomei 组合（InputGroup + Input + 带边框的纯图标 Button）', async () => {
         const wrapper = await mountUploader({ placeholder: '链接地址' })
 
         expect(wrapper.find('.caomei-input-group').exists()).toBe(true)
@@ -137,7 +137,7 @@ describe('AppUploader', () => {
 
         const button = wrapper.find('.caomei-button')
         expect(button.attributes('data-icon-only')).toBe('true')
-        expect(button.attributes('data-variant')).toBe('ghost')
+        expect(button.attributes('data-variant')).toBe('secondary')
         // PrimeVue 版纯图标按钮无可访问名，本实现补齐（测试环境按真实词条解析）
         expect(button.attributes('data-label')).toBe('上传')
     })

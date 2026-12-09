@@ -79,7 +79,7 @@
                         <CaomeiButton
                             id="ai-slug-btn"
                             icon-only
-                            variant="ghost"
+                            variant="secondary"
                             tone="neutral"
                             :label="$t('pages.admin.posts.ai.generate_slug')"
                             :loading="aiLoading.slug"
