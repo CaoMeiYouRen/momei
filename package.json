@@ -135,7 +135,7 @@
     "better-auth": "^1.7.29",
     "better-auth-localization": "^4.0.0",
     "better-bytes": "^1.2.6",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "canvas-nest.js": "2.0.4",
     "caomei-ui": "^1.6.0",
     "class-transformer": "^0.5.1",
