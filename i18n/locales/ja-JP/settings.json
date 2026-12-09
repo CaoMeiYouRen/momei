@@ -8,6 +8,7 @@
                 "upload": "アバターをアップロード",
                 "upload_success": "アバターを更新しました",
                 "upload_failed": "アバターのアップロードに失敗しました",
+                "avatar_preview_failed": "アバタープレビューの読み込みに失敗しました",
                 "language": "UI 言語",
                 "timezone": "タイムゾーン",
                 "save": "変更を保存",

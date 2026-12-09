@@ -8,6 +8,7 @@
                 "upload": "上傳頭像",
                 "upload_success": "頭像上傳成功",
                 "upload_failed": "頭像上傳失敗",
+                "avatar_preview_failed": "頭像預覽載入失敗",
                 "language": "介面語言",
                 "timezone": "時區設定",
                 "save": "儲存變更",

@@ -10,14 +10,24 @@
                     <!-- 会话已在 SSR 由中间件解析并种入 `auth:route-session:*`，头像 / 昵称首帧即与
                          客户端同源；此处不再需要 `ClientOnly` 兜底（曾因 SSR 缺失会话触发 Reka
                          `insertBefore` 报错）。 -->
-                    <AppAvatar
-                        :image="profileForm.image"
-                        :email="session?.data?.user?.email"
-                        :name="profileForm.name"
-                        size="xlarge"
-                        shape="circle"
-                        class="avatar-preview"
-                    />
+                    <button
+                        type="button"
+                        class="avatar-preview-button"
+                        aria-haspopup="dialog"
+                        :aria-expanded="showAvatarPreview"
+                        :aria-label="$t('common.preview')"
+                        :disabled="!avatarPreviewUrl"
+                        @click="openAvatarPreview"
+                    >
+                        <AppAvatar
+                            :image="profileForm.image"
+                            :email="session?.data?.user?.email"
+                            :name="profileForm.name"
+                            size="xlarge"
+                            shape="circle"
+                            class="avatar-preview"
+                        />
+                    </button>
                     <div class="avatar-upload">
                         <CaomeiFileUpload
                             mode="basic"
@@ -74,6 +84,30 @@
                 {{ $t('pages.settings.profile.save') }}
             </CaomeiButton>
         </form>
+
+        <CaomeiDialog
+            :open="showAvatarPreview"
+            modal
+            :title="$t('common.preview')"
+            class="avatar-preview-dialog"
+            :style="{width: '90vw', maxWidth: '32rem'}"
+            @update:open="showAvatarPreview = $event"
+        >
+            <img
+                v-if="!avatarPreviewFailed"
+                :src="avatarPreviewUrl"
+                :alt="profileForm.name"
+                class="avatar-preview-dialog__image"
+                @error="avatarPreviewFailed = true"
+            >
+            <CaomeiMessage
+                v-else
+                tone="warning"
+                :closable="false"
+            >
+                {{ $t('pages.settings.profile.avatar_preview_failed') }}
+            </CaomeiMessage>
+        </CaomeiDialog>
     </div>
 </template>
 
@@ -95,6 +129,20 @@ const profileForm = ref({
     language: '',
     timezone: '',
 })
+const showAvatarPreview = ref(false)
+const avatarPreviewFailed = ref(false)
+const { avatarUrl } = useAvatar(
+    () => session.value?.data?.user?.email,
+    () => profileForm.value.name,
+)
+const avatarPreviewUrl = computed(() => profileForm.value.image || avatarUrl.value)
+
+function openAvatarPreview() {
+    if (avatarPreviewUrl.value) {
+        avatarPreviewFailed.value = false
+        showAvatarPreview.value = true
+    }
+}
 
 const localesOptions = computed(() => {
     return locales.value.map((l) => ({
@@ -215,5 +263,29 @@ const handleUpdateProfile = async () => {
     .avatar-preview {
         flex-shrink: 0;
     }
+}
+
+.avatar-preview-button {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: zoom-in;
+    line-height: 0;
+
+    &:focus-visible {
+        outline: 2px solid var(--caomei-color-primary);
+        outline-offset: 3px;
+    }
+}
+
+.avatar-preview-dialog__image {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
 }
 </style>

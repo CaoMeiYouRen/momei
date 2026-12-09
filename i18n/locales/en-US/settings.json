@@ -8,6 +8,7 @@
                 "upload": "Upload Avatar",
                 "upload_success": "Avatar updated successfully",
                 "upload_failed": "Failed to upload avatar",
+                "avatar_preview_failed": "Failed to load avatar preview",
                 "language": "UI Language",
                 "timezone": "Timezone",
                 "save": "Save Changes",
