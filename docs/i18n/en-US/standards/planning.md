@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-05
+last_sync: 2026-12-09
 translation_tier: summary-sync
 ---
 
@@ -213,6 +213,7 @@ Any "current phase done, ready to archive and evaluate the next phase" action mu
 3.  Then update `docs/plan/roadmap.md`: change the phase status to "audited & archived" or equivalent, with a one-line closing conclusion.
 4.  If backlog changes are involved, update `docs/plan/backlog.md`: mainlines record latest status, last promoted phase, and next slice direction; short-term candidates de-duplicate or become historical notes after promotion.
 5.  Finally update `docs/i18n/*/plan/roadmap.md` as needed: only phase status and summaries, no forced translation of `todo.md` / `backlog.md`.
+6.  Phase planning is considered complete once the phase is approved: move `docs/plan/phase-<n>-candidates.md` into `docs/plan/archive/` when archiving the phase (keep the file name), fix references, and register it in the archive index; `docs/plan/` keeps candidate drafts only for active or pending phases.
 
 > **Compression iron rule**: if compressing completed-phase execution details in `roadmap.md` (e.g. replacing detailed planning with summary tables), first ensure the original full body is extracted into `archive/roadmap-phases-*-*.md` shard files. Dropping phase details without archive shards is forbidden. Restore from git HEAD or rebuild from `todo-archive.md` records.
 
@@ -257,7 +258,7 @@ Before formally evaluating a new phase, run a workspace cleanliness check to ens
 
 #### Minimal Phase Archive Checklist
 
-Confirm each item per archive: core items complete or explicitly converted to non-blocking observations; `todo.md` cleaned; `todo-archive.md` archive block appended; `roadmap.md` status and conclusion synced; required `docs/i18n/*/plan/roadmap.md` updated; regression records / Review Gate evidence traceable; `lint-md`, `docs:check:i18n`, and minimal quality gates confirmed; `Pass / Reject` conclusion formed.
+Confirm each item per archive: core items complete or explicitly converted to non-blocking observations; `todo.md` cleaned; `todo-archive.md` archive block appended; `roadmap.md` status and conclusion synced; required `docs/i18n/*/plan/roadmap.md` updated; regression records / Review Gate evidence traceable; the phase candidate draft moved to `docs/plan/archive/` with references updated; `lint-md`, `docs:check:i18n`, and minimal quality gates confirmed; `Pass / Reject` conclusion formed.
 
 ### 4.5.1 Backlog dual-track rule update
 
