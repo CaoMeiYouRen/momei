@@ -73,7 +73,6 @@
                     tone="warning"
                     :closable="false"
                 >
-                    <TriangleAlert :size="16" />
                     {{ $t('pages.posts.status_warning', {status: $t(`common.status.${post.status}`)}) }}
                 </CaomeiMessage>
             </div>
@@ -464,7 +463,6 @@ import {
     Lock,
     Pencil,
     RotateCcw,
-    TriangleAlert,
     User,
 } from '@lucide/vue'
 import { getLocaleRoutePrefix } from '@/i18n/config/locale-registry'

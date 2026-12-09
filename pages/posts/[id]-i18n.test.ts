@@ -1,20 +1,24 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { ref } from 'vue'
 import PostDetailPage from './[id].vue'
+
+const mockState = vi.hoisted(() => ({ status: 'published' }))
 
 // Mock useAppFetch
 vi.mock('@/composables/use-app-fetch', () => ({
     useAppFetch: vi.fn(() => ({
         data: ref({
-            id: '1',
-            title: 'Test Post',
-            slug: 'test-post',
-            content: '<p>Test content</p>',
-            status: 'published',
-            visibility: 'public',
-            createdAt: '2024-01-01',
-            updatedAt: '2024-01-01',
+            data: {
+                id: '1',
+                title: 'Test Post',
+                slug: 'test-post',
+                content: '<p>Test content</p>',
+                status: mockState.status,
+                visibility: 'public',
+                createdAt: '2024-01-01',
+                updatedAt: '2024-01-01',
+            },
         }),
         pending: ref(false),
         error: ref(null),
@@ -22,7 +26,20 @@ vi.mock('@/composables/use-app-fetch', () => ({
     })),
 }))
 
+afterEach(() => {
+    mockState.status = 'published'
+})
+
 describe('posts/[id] page i18n', () => {
+    it('草稿状态只渲染一个状态警告图标', async () => {
+        mockState.status = 'draft'
+        const wrapper = await mountSuspended(PostDetailPage)
+        const banner = wrapper.find('.post-detail__status-banner')
+
+        expect(banner.exists()).toBe(true)
+        expect(banner.findAll('svg')).toHaveLength(1)
+    })
+
     it('应该装配真实公开页文案而不是显示 raw key', async () => {
         const wrapper = await mountSuspended(PostDetailPage)
 
