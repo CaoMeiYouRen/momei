@@ -111,6 +111,18 @@ test.describe('UI 对齐约束', () => {
                 expect(Math.abs(gap)).toBeLessThanOrEqual(1)
             }
         }
+
+        /* 组内 ghost 按钮必须带可见边框，否则会像「无边框图标悬浮在输入框外」 */
+        const buttonBorders = await page.evaluate(() => [...document.querySelectorAll('.caomei-input-group > .caomei-button')].map((button) => {
+            const style = getComputedStyle(button)
+            return { width: style.borderTopWidth, style: style.borderTopStyle, color: style.borderTopColor }
+        }))
+        expect(buttonBorders.length).toBeGreaterThan(0)
+        for (const border of buttonBorders) {
+            expect(border.style).not.toBe('none')
+            expect(Number.parseFloat(border.width)).toBeGreaterThanOrEqual(1)
+            expect(border.color).not.toContain('rgba(0, 0, 0, 0)')
+        }
     })
 
     test('顶栏通知面板限量且无横向滚动', async ({ page }) => {
