@@ -796,3 +796,172 @@ describe('TTSService estimateProviderCost', () => {
         }))
     })
 })
+
+describe('TTSService compensateStaleTask - 非法检查点与时间字段回退', () => {
+    function buildPodcastTask(result: string | null, extra: Record<string, unknown> = {}) {
+        return {
+            id: 'task-1',
+            userId: 'user-1',
+            provider: 'openai',
+            model: 'tts-model',
+            category: 'podcast',
+            type: 'podcast',
+            mode: 'podcast',
+            voice: 'alloy',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'podcast', options: {} }),
+            result,
+            status: 'processing',
+            progress: 10,
+            startedAt: new Date('2026-03-16T00:00:00.000Z'),
+            ...extra,
+        }
+    }
+
+    function mockTaskRepo(task: Record<string, unknown>, latest: Record<string, unknown>) {
+        const taskRepo = {
+            findOneBy: vi.fn()
+                .mockResolvedValueOnce(task)
+                .mockResolvedValueOnce(latest),
+            save: vi.fn((value) => Promise.resolve(value)),
+        }
+
+        vi.mocked(dataSource.getRepository).mockImplementation((entity) => {
+            if ((entity as { name?: string })?.name === 'Post') {
+                return { findOneBy: vi.fn().mockResolvedValue(null), save: vi.fn() } as any
+            }
+
+            return taskRepo as any
+        })
+
+        return taskRepo
+    }
+
+    it('podcast 检查点 phase 非字符串时回退为 queued 并继续重试', async () => {
+        const taskRepo = mockTaskRepo(
+            buildPodcastTask(JSON.stringify({ phase: 42, resumeAttempts: 0 })),
+            { id: 'task-1', status: 'processing' },
+        )
+
+        const outcome = await TTSService.compensateStaleTask('task-1')
+
+        expect(outcome).toBe('resumed')
+        const savedResult = JSON.parse(String((taskRepo.save.mock.calls[0]?.[0] as { result: string }).result))
+        expect(savedResult.phase).toBe('queued')
+        expect(savedResult.resumeAttempts).toBe(1)
+    })
+
+    it('podcast 检查点 phase 未知时同样回退为 queued', async () => {
+        const taskRepo = mockTaskRepo(
+            buildPodcastTask(JSON.stringify({ phase: 'unknown-phase' })),
+            { id: 'task-1', status: 'processing' },
+        )
+
+        const outcome = await TTSService.compensateStaleTask('task-1')
+
+        expect(outcome).toBe('resumed')
+        const savedResult = JSON.parse(String((taskRepo.save.mock.calls[0]?.[0] as { result: string }).result))
+        expect(savedResult.phase).toBe('queued')
+    })
+
+    it('补偿次数耗尽且缺少 startedAt 时保留原 durationMs', async () => {
+        const taskRepo = mockTaskRepo(
+            buildPodcastTask(JSON.stringify({ phase: 'queued', resumeAttempts: 2 }), { startedAt: undefined, durationMs: 777 }),
+            { id: 'task-1', status: 'failed' },
+        )
+
+        const outcome = await TTSService.compensateStaleTask('task-1')
+
+        expect(outcome).toBe('failed')
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({
+            status: 'failed',
+            durationMs: 777,
+        }))
+    })
+})
+
+describe('TTSService processTask - 失败结算分支', () => {
+    function mockRepos(task: Record<string, unknown>) {
+        const taskRepo = {
+            findOneBy: vi.fn().mockResolvedValue(task),
+            save: vi.fn((value) => Promise.resolve(value)),
+        }
+        const postRepo = {
+            findOneBy: vi.fn().mockResolvedValue(null),
+            save: vi.fn(),
+        }
+
+        vi.mocked(dataSource.getRepository).mockImplementation((entity) => {
+            if ((entity as { name?: string })?.name === 'Post') {
+                return postRepo as any
+            }
+
+            return taskRepo as any
+        })
+
+        return taskRepo
+    }
+
+    it('非 Error 抛出按字符串记录并归入 provider_processing', async () => {
+        const taskRepo = mockRepos({
+            id: 'task-1',
+            userId: 'user-1',
+            provider: 'openai',
+            model: 'tts-model',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+            startedAt: new Date('2026-03-16T00:00:00.000Z'),
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            generateSpeech: vi.fn().mockRejectedValue('plain failure'),
+        })
+
+        await TTSService.processTask('task-1')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({
+            status: 'failed',
+            error: 'plain failure',
+            failureStage: 'provider_processing',
+        }))
+    })
+
+    it('上传阶段失败归入 post_process 并按估算配额计费', async () => {
+        const taskRepo = mockRepos({
+            id: 'task-1',
+            userId: 'user-1',
+            provider: 'openai',
+            model: 'tts-model',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+            durationMs: 321,
+            estimatedQuotaUnits: 4,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            generateSpeech: vi.fn().mockResolvedValue(new ReadableStream<Uint8Array>({
+                start(controller) {
+                    controller.enqueue(new Uint8Array([1, 2]))
+                    controller.close()
+                },
+            })),
+        })
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('fail.mp3')
+        vi.mocked(uploadFromBuffer).mockRejectedValue(new Error('upload exploded'))
+
+        await TTSService.processTask('task-1')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({
+            status: 'failed',
+            error: 'upload exploded',
+            failureStage: 'post_process',
+            chargeStatus: 'estimated',
+            quotaUnits: 4,
+        }))
+    })
+})
