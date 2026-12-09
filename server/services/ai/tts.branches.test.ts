@@ -1,0 +1,348 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { buildUploadStoredFilename, uploadFromBuffer } from '../upload'
+import { TTSService } from './tts'
+import { dataSource } from '@/server/database'
+import { getAIProvider } from '@/server/utils/ai'
+import { estimateAICostBreakdown } from './cost-display'
+import { SettingKey } from '@/types/setting'
+import type { AIProvider } from '@/types/ai'
+
+vi.mock('../upload', () => ({
+    buildPostUploadPrefix: vi.fn(),
+    buildUploadStoredFilename: vi.fn(),
+    uploadFromBuffer: vi.fn(),
+    UploadType: {},
+}))
+vi.mock('../setting', () => ({ getSettings: vi.fn() }))
+vi.mock('@/server/utils/ai', () => ({ getAIProvider: vi.fn() }))
+vi.mock('@/server/database', () => ({ dataSource: { getRepository: vi.fn() } }))
+vi.mock('@/server/entities/post', () => ({ Post: class Post {} }))
+vi.mock('@/server/entities/ai-task', () => ({ AITask: class AITask {} }))
+vi.mock('@/server/utils/logger', () => ({
+    default: { error: vi.fn(), info: vi.fn(), debug: vi.fn(), warn: vi.fn() },
+}))
+vi.mock('@/server/utils/post-metadata', () => ({ applyPostMetadataPatch: vi.fn() }))
+vi.mock('@/server/services/notification', () => ({ sendInAppNotification: vi.fn().mockResolvedValue(undefined) }))
+vi.mock('@/server/utils/ai/timeout', () => ({ withAITimeout: vi.fn((promise: Promise<unknown>) => promise) }))
+vi.mock('./cost-display', () => ({
+    estimateAICostBreakdown: vi.fn().mockResolvedValue({
+        providerCost: 0,
+        providerCurrency: 'USD',
+        displayCost: 0,
+        costDisplay: { currencyCode: 'CNY', currencySymbol: '¥', quotaUnitPrice: 0 },
+    }),
+    estimateAIDisplayCost: vi.fn().mockResolvedValue(0),
+}))
+
+const { getSettings } = await import('../setting')
+
+describe('TTSService - 语音与成本分支', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+    })
+
+    it('getVoices 不带 providerName 时走默认 provider', async () => {
+        const getVoices = vi.fn().mockResolvedValue([{ id: 'v1' }])
+        vi.mocked(getAIProvider).mockResolvedValue({ name: 'openai', getVoices } as unknown as AIProvider)
+
+        await expect(TTSService.getVoices()).resolves.toEqual([{ id: 'v1' }])
+        expect(getAIProvider).toHaveBeenCalledWith('tts', undefined)
+    })
+
+    it('estimateProviderCost 在仅有 estimateCost 时回退', async () => {
+        const estimateCost = vi.fn().mockResolvedValue(0.2)
+        vi.mocked(getAIProvider).mockResolvedValue({ name: 'legacy', estimateCost } as unknown as AIProvider)
+
+        await expect(TTSService.estimateProviderCost('hi', 'alloy', 'legacy')).resolves.toBe(0.2)
+    })
+
+    it('estimateProviderCost 在两种估算都缺失时返回 0', async () => {
+        vi.mocked(getAIProvider).mockResolvedValue({ name: 'none' } as unknown as AIProvider)
+
+        await expect(TTSService.estimateProviderCost('hi')).resolves.toBe(0)
+    })
+
+    it('estimateCostBreakdown 使用 podcast 模式与显式配额', async () => {
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            estimateTTSCost: vi.fn().mockResolvedValue(0.1),
+        } as unknown as AIProvider)
+
+        const result = await TTSService.estimateCostBreakdown('hi', 'alloy', 'openai', { mode: 'podcast', quotaUnits: 7 })
+
+        expect(result.quotaUnits).toBe(7)
+        expect(vi.mocked(estimateAICostBreakdown)).toHaveBeenCalledWith(expect.objectContaining({
+            category: 'podcast',
+            type: 'podcast',
+            quotaUnits: 7,
+        }))
+    })
+
+    it('estimateCost 走 speech 默认模式', async () => {
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            estimateTTSCost: vi.fn().mockResolvedValue(0.1),
+        } as unknown as AIProvider)
+
+        await expect(TTSService.estimateCost('hi', 'alloy')).resolves.toBe(0)
+        expect(vi.mocked(estimateAICostBreakdown)).toHaveBeenCalledWith(expect.objectContaining({
+            payload: expect.objectContaining({ mode: 'speech' }),
+        }))
+    })
+
+    it('getAvailableProviders 读取环境变量中的 SiliconFlow 与 Volcengine', async () => {
+        vi.mocked(getSettings).mockResolvedValue({} as never)
+        vi.stubEnv('TTS_PROVIDER', 'siliconflow')
+        vi.stubEnv('VOLCENGINE_APP_ID', 'app')
+
+        try {
+            const providers = await TTSService.getAvailableProviders()
+            expect(providers).toContain('siliconflow')
+            expect(providers).toContain('volcengine')
+            expect(providers).not.toContain('openai')
+        } finally {
+            vi.unstubAllEnvs()
+        }
+    })
+
+    it('generateSpeech 使用自定义声音且不写记录', async () => {
+        const generateSpeech = vi.fn().mockResolvedValue(new ReadableStream<Uint8Array>())
+        vi.mocked(getAIProvider).mockResolvedValue({ name: 'openai', generateSpeech } as unknown as AIProvider)
+
+        await TTSService.generateSpeech('Hi', 'custom-voice', { skipRecording: true }, 'u1')
+
+        expect(generateSpeech).toHaveBeenCalledWith('Hi', 'custom-voice', { skipRecording: true })
+    })
+})
+
+describe('TTSService processTask - 载荷与读取边界', () => {
+    function mockRepos(task: Record<string, unknown>, post: Record<string, unknown> | null = null) {
+        const taskRepo = {
+            findOneBy: vi.fn().mockResolvedValue(task),
+            save: vi.fn((value) => Promise.resolve(value)),
+        }
+        const postRepo = { findOneBy: vi.fn().mockResolvedValue(post), save: vi.fn() }
+        vi.mocked(dataSource.getRepository).mockImplementation((entity) => (
+            (entity as { name?: string })?.name === 'Post' ? postRepo as never : taskRepo as never
+        ))
+        return taskRepo
+    }
+
+    it('task 无 model 时按 provider 补全', async () => {
+        const taskRepo = mockRepos({
+            id: 't1',
+            userId: 'u1',
+            provider: 'openai',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockResolvedValue(new ReadableStream<Uint8Array>({
+                start(controller) {
+                    controller.enqueue(new Uint8Array([1]))
+                    controller.close()
+                },
+            })),
+        } as unknown as AIProvider)
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('a.mp3')
+        vi.mocked(uploadFromBuffer).mockResolvedValue({ url: '/a.mp3', filename: 'a.mp3' } as never)
+
+        await TTSService.processTask('t1')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ model: 'tts-1' }))
+    })
+
+    it('payload 无 text 时回退到文章内容并上传到文章前缀', async () => {
+        const taskRepo = mockRepos({
+            id: 't2',
+            userId: 'u1',
+            provider: 'openai',
+            model: 'tts-1',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ postId: 'p1', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        }, { id: 'p1', content: 'Post content', language: 'en-US', translationId: 'tr-1' })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockResolvedValue(new ReadableStream<Uint8Array>({
+                start(controller) {
+                    controller.enqueue(new Uint8Array([1]))
+                    controller.close()
+                },
+            })),
+        } as unknown as AIProvider)
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('a.mp3')
+        vi.mocked(uploadFromBuffer).mockResolvedValue({ url: '/a.mp3', filename: 'a.mp3' } as never)
+
+        await TTSService.processTask('t2')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'completed' }))
+    })
+
+    it('空数据块被跳过并在后续数据完成后收尾', async () => {
+        const taskRepo = mockRepos({
+            id: 't3',
+            userId: 'u1',
+            provider: 'openai',
+            model: 'tts-1',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockResolvedValue(new ReadableStream<Uint8Array>({
+                start(controller) {
+                    controller.enqueue(new Uint8Array(0))
+                    controller.enqueue(new Uint8Array([1, 2]))
+                    controller.close()
+                },
+            })),
+        } as unknown as AIProvider)
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('a.mp3')
+        vi.mocked(uploadFromBuffer).mockResolvedValue({ url: '/a.mp3', filename: 'a.mp3' } as never)
+
+        await TTSService.processTask('t3')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'completed' }))
+    })
+
+    it('空错误消息使用未知错误兜底', async () => {
+        const taskRepo = mockRepos({
+            id: 't4',
+            userId: 'u1',
+            provider: 'openai',
+            model: 'tts-1',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockRejectedValue(new Error('')),
+        } as unknown as AIProvider)
+        const { sendInAppNotification } = await import('@/server/services/notification')
+
+        await TTSService.processTask('t4')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'failed', error: '' }))
+        expect(vi.mocked(sendInAppNotification)).toHaveBeenCalledWith(expect.objectContaining({
+            content: expect.stringContaining('未知错误'),
+        }))
+    })
+})
+
+describe('TTSService - 成本与任务补充分支', () => {
+    it('estimateCostBreakdown 默认模式且不带显式配额', async () => {
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            estimateTTSCost: vi.fn().mockResolvedValue(0.1),
+        } as unknown as AIProvider)
+
+        const result = await TTSService.estimateCostBreakdown('hi')
+
+        expect(result.quotaUnits).toBeGreaterThan(0)
+        expect(vi.mocked(estimateAICostBreakdown)).toHaveBeenCalledWith(expect.objectContaining({
+            payload: expect.objectContaining({ mode: 'speech' }),
+        }))
+    })
+
+    it('getAvailableProviders 通过通用 API Key 同时启用 openai 与 siliconflow', async () => {
+        vi.mocked(getSettings).mockResolvedValue({ [SettingKey.AI_API_KEY]: 'key' } as never)
+
+        try {
+            const providers = await TTSService.getAvailableProviders()
+            expect(providers).toEqual(expect.arrayContaining(['openai', 'siliconflow']))
+        } finally {
+            vi.unstubAllEnvs()
+        }
+    })
+
+    function mockRepos(task: Record<string, unknown>, post: Record<string, unknown> | null = null) {
+        const taskRepo = {
+            findOneBy: vi.fn().mockResolvedValue(task),
+            save: vi.fn((value) => Promise.resolve(value)),
+        }
+        const postRepo = { findOneBy: vi.fn().mockResolvedValue(post), save: vi.fn() }
+        vi.mocked(dataSource.getRepository).mockImplementation((entity) => (
+            (entity as { name?: string })?.name === 'Post' ? postRepo as never : taskRepo as never
+        ))
+        return taskRepo
+    }
+
+    function streamOf(chunks: number[][]) {
+        return new ReadableStream<Uint8Array>({
+            start(controller) {
+                for (const chunk of chunks) {
+                    controller.enqueue(new Uint8Array(chunk))
+                }
+                controller.close()
+            },
+        })
+    }
+
+    it('无 postId 时上传到默认前缀', async () => {
+        const taskRepo = mockRepos({
+            id: 't5',
+            userId: 'u1',
+            provider: 'openai',
+            model: 'tts-1',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockResolvedValue(streamOf([[1, 2]])),
+        } as unknown as AIProvider)
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('a.mp3')
+        vi.mocked(uploadFromBuffer).mockResolvedValue({ url: '/a.mp3', filename: 'a.mp3' } as never)
+
+        await TTSService.processTask('t5')
+
+        expect(uploadFromBuffer).toHaveBeenCalledWith(expect.anything(), 'audio/tts/', 'a.mp3', 'audio/mpeg', 'u1')
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'completed' }))
+    })
+
+    it('postId 存在但文章缺失时回退到 payload.text', async () => {
+        const taskRepo = mockRepos({
+            id: 't7',
+            userId: 'u1',
+            provider: 'openai',
+            model: 'tts-1',
+            category: 'tts',
+            type: 'tts',
+            payload: JSON.stringify({ postId: 'p9', text: 'Hello', voice: 'alloy', mode: 'speech', options: {} }),
+            status: 'processing',
+            progress: 0,
+        })
+        vi.mocked(getAIProvider).mockResolvedValue({
+            name: 'openai',
+            model: 'tts-1',
+            generateSpeech: vi.fn().mockResolvedValue(streamOf([[1]])),
+        } as unknown as AIProvider)
+        vi.mocked(buildUploadStoredFilename).mockReturnValue('a.mp3')
+        vi.mocked(uploadFromBuffer).mockResolvedValue({ url: '/a.mp3', filename: 'a.mp3' } as never)
+
+        await TTSService.processTask('t7')
+
+        expect(taskRepo.save).toHaveBeenCalledWith(expect.objectContaining({ status: 'completed' }))
+    })
+})
