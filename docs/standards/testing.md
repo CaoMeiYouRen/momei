@@ -298,7 +298,7 @@ pnpm run test:coverage
 | 证伪 E2E flaky | 回到 HEAD 复现：`git stash push` → `pnpm build` → 跑同一 spec（可按浏览器单独跑）→ `git stash pop`；仅「清理环境后重跑通过」不足以排除自身改动。 |
 | 采集迁移前基线 | 改动 `git stash`（不带 `-u`，保留未跟踪的视觉 spec 与基线文件）→ 构建 → `--update-snapshots` → `pop`；恢复后基线文件仍在，即可与迁移后逐项对照。 |
 | 参考态齐备后全量采集 | `capture-visual-reference.mjs` 的保护口径会排除**全部**已存在参考态的用例，HEAD 全量采集因此以 Playwright `No tests found` / exit 1 硬失败；就地采集块须补 `--pass-with-no-tests`（「无待采目标 = 成功」）并用静态守卫钉在函数边界内。 |
-| `Visual Regression` job 的绿灯 | 该 job 已为阻断门禁：`pnpm test:visual` 与 `pnpm test:visual:parity` 均通过才 success，其绿灯即视觉一致证据。本地环境（chromium 版本 / 平台）与 CI 不同时，不得以本地比对结果否定 CI 判定；判断升级是否改变渲染以 CI 结果为准。 |
+| `Visual Regression` job 的绿灯 | 该 job 为汇总门禁：基线层（`Visual Screenshots`）、桌面 parity（`Visual Parity` 分片）与 `Visual Mobile` 三层全部 success 才 success，其绿灯即视觉一致证据。本地环境（chromium 版本 / 平台）与 CI 不同时，不得以本地比对结果否定 CI 判定；判断升级是否改变渲染以 CI 结果为准。 |
 
 ### 7.2 视觉一致性门禁 (Visual Parity Gate)
 
@@ -322,7 +322,7 @@ pnpm run test:coverage
 - 移动基线层：`tests/visual/mobile/*.mobile-visual.test.ts` + `playwright.visual-mobile.config.ts`，`390×844`（DPR 3，`scale: 'css'` 按 1× CSS 像素比对）、chromium、覆盖 12 条 reader 路由 × 明暗两主题；命令 `pnpm test:visual:mobile` / `pnpm test:visual:mobile:update`，产物隔离到 `tests/visual/mobile/__screenshots__/<project>/` 与 `test-results/visual-mobile/`。
     - 预算按路由分档于 `tests/visual/mobile/parity-budget.json`（reader 档 200px 绝对上限；未登记路由直接失败，不回退到更宽阈值）；比例阈值在 390×844 下恒不先触发，不入表；
     - 每个用例落 `test-results/visual-mobile/report/<name>.json`（覆盖导航 / 就绪 / 截图断言全阶段）并打印 `[mobile-visual] 路由 | 主题 | 档位 | 预算 | 结果` 行；失败时同目录下的 `*-diff.png` / `*-actual.png` 即区域归因依据；
-    - CI 的 `Visual Regression` job 依次运行基线层、桌面 parity、移动门禁，三者均为阻断步骤，产物随 `visual-regression-artifacts` 上传；移动基线随仓库提交，CI 回执用于确认 runner 渲染与基线一致。
+    - CI 将视觉三层拆成并行 job：`Visual Screenshots`（基线层）、`Visual Parity (1/2)`~`(2/2)`（桌面 parity 分片）、`Visual Mobile`（移动门禁），三者均为阻断步骤，产物分别随 `visual-screenshots-artifacts` / `visual-parity-artifacts-*` / `visual-mobile-artifacts` 上传；汇总 job 保留 `Visual Regression` 名称供分支保护与 Mergify 断言；移动基线随仓库提交，CI 回执用于确认 runner 渲染与基线一致。
 - 门禁层：`tests/visual/parity/*.visual-parity.test.ts` + `playwright.visual-parity.config.ts`，对比 `<name>.reference.png`。
 - 分级：`reader`（面向读者 / 公开页）布局必须基本不变、极小容差；`admin`（面向管理员）容许一定偏差但需「看起来差不多」。口径声明于 `tests/visual/parity-budget.json` 的 `tiers`，逐 testName 覆盖于 `entries`。
 

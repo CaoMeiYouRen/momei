@@ -18,9 +18,10 @@ permissions:
   contents: read
   actions: read
 
-# concurrency:
-#   group: ${{ github.workflow }}-${{ github.ref }}
-#   cancel-in-progress: false
+concurrency:
+  # 同一 ref 只保留最新一次运行：依赖合并 / 连续 push 不再排队堆积旧运行（2026-12-09 CI 提速）。
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   # ===============================================================
@@ -101,7 +102,7 @@ jobs:
         run: ls -la .output/ && ls -la .output/server/
 
   # ===============================================================
-  #  Lint & Typecheck
+  #  Lint & Docs（Typecheck 已拆为独立并行 job）
   # ===============================================================
   test:
     name: Test
@@ -147,6 +148,35 @@ jobs:
       - run: pnpm run docs:check:archive-index
       - run: pnpm run docs:check:line-count
       - run: pnpm run docs:check:source-of-truth
+
+  # ===============================================================
+  #  Typecheck（与 lint / docs 检查并行，缩短 Test job 关键路径）
+  # ===============================================================
+  typecheck:
+    name: Typecheck
+    needs: [build-deps]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+      - run: pnpm i --frozen-lockfile
+      - name: Download api-client dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-api-client
+          path: packages/api-client/dist/
+      - name: Download mcp-server dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-mcp-server
+          path: packages/mcp-server/dist/
       - run: pnpm run typecheck
 
   # ===============================================================
@@ -217,7 +247,7 @@ jobs:
   #  E2E — Matrix Shards
   # ===============================================================
   e2e:
-    name: E2E (${{ matrix.shard }}/4)
+    name: E2E (${{ matrix.shard }}/6)
     needs: [build-nuxt]
     runs-on: ubuntu-latest
     # 2026-11-05：`playwright install --with-deps` 要为 chromium/firefox/webkit 装 114 MB apt 包
@@ -228,7 +258,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -261,13 +291,13 @@ jobs:
         run: pnpm run build
       - name: Install Playwright Browsers
         run: pnpm exec playwright install --with-deps
-      - name: Run E2E tests (shard ${{ matrix.shard }}/4)
+      - name: Run E2E tests (shard ${{ matrix.shard }}/6)
         env:
           TEST_MODE: "true"
           NUXT_PUBLIC_TEST_MODE: "true"
           AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
           BETTER_AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
-        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4
+        run: pnpm exec playwright test --shard=${{ matrix.shard }}/6
       - name: Upload blob report
         if: always()
         uses: actions/upload-artifact@v7
@@ -311,29 +341,19 @@ jobs:
           retention-days: 14
 
   # ===============================================================
-  #  Visual Regression (screenshot layer, migration §8.2)
-  #  Independent Playwright config — does NOT touch e2e testMatch.
-  #  Three layers:
-  #    1) baseline layer  : pnpm test:visual        (self-committed snapshots)
-  #    2) parity gate     : pnpm test:visual:parity (current render vs CI reference,
-  #                         tiered budget + allowlist)
-  #    3) mobile gate     : pnpm test:visual:mobile (390x844 / DPR 3 reader baseline,
-  #                         per-route budget in tests/visual/mobile/parity-budget.json)
-  #  桌面 parity 参考态由 ubuntu runner 的 Refresh Visual Reference 工作流按当前 HEAD 复采，
-  #  CI 产物是该层唯一判定依据；桌面基线层与移动门禁的基线随仓库提交（移动基线目前由本地
-  #  Linux + chromium 采集，CI 回执用于确认 runner 渲染与之一致）。
-  #  三层均作为阻断门禁，不使用 continue-on-error。
-  #  重采命令：gh workflow run visual-reference-refresh.yml --ref master
+  #  Visual Regression（2026-12-09 拆分为 3 个并行门禁）
+  #    1) baseline screenshots : pnpm test:visual
+  #    2) desktop parity       : pnpm test:visual:parity（再按 --shard 二分）
+  #    3) mobile gate          : pnpm test:visual:mobile
+  #  汇总 job 保留原 `Visual Regression` 名称，供分支保护 / Mergify 断言。
+  #  桌面 parity 参考态由 Refresh Visual Reference 工作流按当前 HEAD 复采；
+  #  移动基线随仓库提交，CI 回执用于确认 runner 渲染一致。
   # ===============================================================
-  visual:
-    name: Visual Regression
+  visual-screenshots:
+    name: Visual Screenshots
     needs: [build-nuxt]
     runs-on: ubuntu-latest
-    # 2026-11-03：B3 的 10 条待迁移路由（20 条用例）登记后 parity 单次约 10.4 分钟，
-    # 叠加基线层（约 3 分钟）与双 server 启动，20 分钟余量不足，放宽到 30 分钟。
-    # 2026-11-25：新增移动门禁（24 用例 + 第三次 webServer 启停，约 1.5 分钟），
-    # 为三层累计留足余量并避免 timeout 掩盖视觉差异，放宽到 40 分钟。
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - name: Setup pnpm
@@ -373,16 +393,115 @@ jobs:
           AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
           BETTER_AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
         run: pnpm test:visual
-      - name: Run visual parity gate
+      - name: Upload visual diff artifacts
         if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-screenshots-artifacts
+          path: |
+            test-results/visual/
+            playwright-report/visual/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  visual-parity:
+    name: Visual Parity (${{ matrix.shard }}/2)
+    needs: [build-nuxt]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+      - run: pnpm i --frozen-lockfile
+      - name: Download api-client dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-api-client
+          path: packages/api-client/dist/
+      - name: Download mcp-server dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-mcp-server
+          path: packages/mcp-server/dist/
+      - name: Download Nuxt build output
+        id: download-nuxt-parity
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: nuxt-output
+          path: .output/
+      - name: Build Nuxt (fallback)
+        if: steps.download-nuxt-parity.outcome == 'failure' || steps.download-nuxt-parity.outcome == 'skipped'
+        run: pnpm run build
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run visual parity gate
         env:
           TEST_MODE: "true"
           NUXT_PUBLIC_TEST_MODE: "true"
           AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
           BETTER_AUTH_SECRET: ${{ secrets.E2E_AUTH_SECRET || 'ci-e2e-test-secret-for-better-auth' }}
-        run: pnpm test:visual:parity
-      - name: Run mobile visual gate
+        run: pnpm test:visual:parity -- --shard=${{ matrix.shard }}/2
+      - name: Upload visual diff artifacts
         if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-parity-artifacts-${{ matrix.shard }}
+          path: |
+            test-results/visual-parity/
+            playwright-report/visual-parity/
+            tests/visual/parity/reference-manifest.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  visual-mobile:
+    name: Visual Mobile
+    needs: [build-nuxt]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+      - name: Setup Node.js from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "pnpm"
+      - run: pnpm i --frozen-lockfile
+      - name: Download api-client dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-api-client
+          path: packages/api-client/dist/
+      - name: Download mcp-server dist
+        uses: actions/download-artifact@v8
+        with:
+          name: dist-mcp-server
+          path: packages/mcp-server/dist/
+      - name: Download Nuxt build output
+        id: download-nuxt-mobile
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: nuxt-output
+          path: .output/
+      - name: Build Nuxt (fallback)
+        if: steps.download-nuxt-mobile.outcome == 'failure' || steps.download-nuxt-mobile.outcome == 'skipped'
+        run: pnpm run build
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run mobile visual gate
         env:
           TEST_MODE: "true"
           NUXT_PUBLIC_TEST_MODE: "true"
@@ -393,16 +512,26 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: visual-regression-artifacts
+          name: visual-mobile-artifacts
           path: |
-            test-results/visual/
-            playwright-report/visual/
-            test-results/visual-parity/
-            playwright-report/visual-parity/
             test-results/visual-mobile/
-            tests/visual/parity/reference-manifest.json
           retention-days: 7
           if-no-files-found: ignore
+
+  visual:
+    name: Visual Regression
+    needs: [visual-screenshots, visual-parity, visual-mobile]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify visual gates
+        run: |
+          echo "screenshots=${{ needs.visual-screenshots.result }} parity=${{ needs.visual-parity.result }} mobile=${{ needs.visual-mobile.result }}"
+          if [ "${{ needs.visual-screenshots.result }}" != "success" ] || [ "${{ needs.visual-parity.result }}" != "success" ] || [ "${{ needs.visual-mobile.result }}" != "success" ]; then
+            echo "至少一层视觉门禁未通过"
+            exit 1
+          fi
 
   # ===============================================================
   #  Lighthouse CI (reuses shared Nuxt build)
