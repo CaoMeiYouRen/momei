@@ -36,7 +36,7 @@
 
 ## 5. 验证与未覆盖边界
 
-- `pnpm governance:inventory:font-sizes`：声明 463 / token 376（81.21%）/ 可等价替换 0 / 非字阶 85（替换前口径，回退后按 90 计）。
+- `pnpm governance:inventory:font-sizes`：声明 463 / token 376（81.21%）/ 可等价替换 0 / 非字阶 85（回退前口径；回退后为 90）。
 - `pnpm lint:css` → 0 error；`pnpm exec eslint`（相关组件）→ 0。
 - `pnpm test:visual:parity` → 82/82 失败，原因未逐区归因（本批按 kill-switch 回退，未落地任何替换）。
 - 未做真实浏览器 `getComputedStyle` 取证：本批无渲染变化，不需要为该 5 行提供复验；下一批设计确认后再按 `ui-validator` 取证。
