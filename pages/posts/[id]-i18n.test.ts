@@ -37,11 +37,16 @@ describe('posts/[id] page i18n', () => {
         const banner = wrapper.find('.post-detail__status-banner')
 
         expect(banner.exists()).toBe(true)
+        expect(banner.find('.caomei-message--warning').exists()).toBe(true)
         expect(banner.findAll('svg')).toHaveLength(1)
+        expect(banner.text()).toContain('草稿')
+        expect(banner.text()).not.toContain('pages.posts.status_warning')
     })
 
     it('应该装配真实公开页文案而不是显示 raw key', async () => {
         const wrapper = await mountSuspended(PostDetailPage)
+
+        expect(wrapper.find('.post-detail__status-banner').exists()).toBe(false)
 
         const text = wrapper.text()
 
