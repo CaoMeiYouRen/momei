@@ -24,6 +24,8 @@
 import { computed, useAttrs } from 'vue'
 import { config, MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
+import type { MarkdownIt } from 'markdown-it'
+import { applyMarkdownRendererPlugins, type MarkdownRendererInstance } from '@/utils/shared/markdown'
 import { useUpload, UploadType } from '@/composables/use-upload'
 
 /**
@@ -72,6 +74,19 @@ const props = withDefaults(defineProps<{
 
 const model = defineModel<string>({ default: '' })
 const attrs = useAttrs()
+
+/*
+ * 预览复用站点的 markdown-it 渲染管线：容器块 / GitHub 警报 / emoji / KaTeX /
+ * 代码高亮与代码组都与文章正文一致，避免「预览好看、发布走样」。
+ * md-editor-v3 自带 md 实例与本站 markdown-it 版本可能不同，运行时只看方法兼容，
+ * 类型在边界处收窄。
+ */
+config({
+    markdownItConfig(md) {
+        applyMarkdownRendererPlugins(md as unknown as MarkdownRendererInstance, { html: true })
+        return md as unknown as MarkdownIt
+    },
+})
 
 /** caomei-ui 1.6.0 起的可选 peer 内核注入（浏览器构建必需）。 */
 const editorKernel = { MdEditor, config }
@@ -140,6 +155,17 @@ const handleKeydown = (event: KeyboardEvent) => {
     :deep(.caomei-rich-text-editor) {
         width: 100%;
         height: 100%;
+    }
+
+    /*
+     * 长 URL / 图片语法的折行兜底：CodeMirror 默认只给 `overflow-wrap: anywhere`，
+     * 遇到无断点的超长链接仍可能横向溢出、被滚动区域截断（看起来像被省略）。
+     * 这里显式 pre-wrap + anywhere，保证整条链接完整换行显示。
+     */
+    :deep(.cm-line) {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: normal;
     }
 }
 </style>

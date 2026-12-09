@@ -103,7 +103,9 @@ caomei-ui 的控件自带宽度档位（`Select` / `MultiSelect` / `AutoComplete
 -   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。
 -   **长列表限高滚动**：分类 / 标签等数量无上界的勾选区，必须设 `max-height` + `overflow-y: auto`（分类 20rem、标签 12rem 起步），避免整页被拉长。
 -   **顶栏通知面板限量**：只展示近 30 天、最多 10 条（`NOTIFICATION_PANEL_LIMIT` / `NOTIFICATION_MAX_AGE_DAYS`），完整历史进通知设置页；长文本必须 `overflow-wrap: anywhere`，防止撑出横向滚动条。
--   **回归入口**：`tests/visual/ui-alignment.visual.test.ts` 以真实浏览器断言以上几何约束（分类多列、正文满宽、筛选三列等宽、限高滚动、通知条数），`pnpm test:visual:alignment` 单独运行，随 `test:visual` 进入 CI。
+-   **预览与正文同源**：编辑器预览必须复用文章正文的 markdown-it 管线（`applyMarkdownRendererPlugins`：容器块 / GitHub 警报 / emoji / KaTeX / 代码组）与同一套排版规则（`styles/_rendering.scss` 的 `:is(.markdown-body, .md-editor .md-editor-preview)`）；不得在编辑器内另起一套预览样式。
+-   **长行必须完整换行**：编辑器源码区对 `.cm-line` 强制 `white-space: pre-wrap` + `overflow-wrap: anywhere`，超长图片 / 链接地址不得被截断成省略号或横向滚动。
+-   **回归入口**：`tests/visual/ui-alignment.visual.test.ts` 以真实浏览器断言以上几何约束（分类多列、正文满宽、筛选三列等宽、限高滚动、通知条数），`pnpm test:visual:alignment` 单独运行，随 `test:visual` 进入 CI；表单控件宽度覆盖情况由 `pnpm governance:audit:admin-form-alignment` 静态扫描（报告型，候选清单进 backlog #11 逐批清理）。
 
 ### 3.2 布局 (Layout)
 

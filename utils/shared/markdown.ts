@@ -209,6 +209,12 @@ export function createMarkdownRenderer(mdOptions: MarkdownOptions = {}): Markdow
         },
     }))
 
+    applyMarkdownRendererPlugins(md, mdOptions)
+
+    return md
+}
+
+export function applyMarkdownRendererPlugins(md: MarkdownRendererInstance, mdOptions: MarkdownOptions = {}): void {
     // markdown-it 15 升级到 linkify-it 6 后默认关闭 fuzzyLink / urlAuth，
     // 显式恢复以保持既有渲染输出语义（见 applyMarkdownLinkifyCompatibility）。
     applyMarkdownLinkifyCompatibility(md)
@@ -326,7 +332,6 @@ export function createMarkdownRenderer(mdOptions: MarkdownOptions = {}): Markdow
         },
     })
 
-    return md
 }
 
 export function sanitizeRenderedMarkdownHtml(value: string): string {

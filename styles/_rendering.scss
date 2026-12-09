@@ -1,8 +1,9 @@
 // Styles for enhanced markdown rendering
 @use "./variables" as *;
+@import "katex/dist/katex.min.css";
 
 /* 编辑器预览与文章详情共用同一套排版规则，避免「预览好看、发布走样」或反之。 */
-:is(.markdown-body, .md-editor-preview) {
+:is(.markdown-body, .md-editor .md-editor-preview) {
   line-height: 1.6;
   font-size: var(--m-font-size-md);
 
@@ -321,4 +322,199 @@
     object-fit: contain;
     border-radius: 4px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== 文章正文排版（编辑器预览共用，来源：article-content.vue） ===== */
+:is(.markdown-body, .md-editor .md-editor-preview) {
+    line-height: 1.8;
+    color: var(--caomei-color-text);
+    font-size: var(--m-font-size-md-wide);
+    font-family: $font-sans;
+
+    /* 长 URL / 长行内代码在窄屏不撑破视口；正常中文与英文单词的断行行为不受影响。 */
+    overflow-wrap: anywhere;
+
+    h1, h2, h3, h4, h5, h6 {
+        margin-top: 2em;
+        margin-bottom: 0.8em;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--caomei-color-text);
+        text-wrap: balance;
+    }
+
+    h1 { font-size: 2.25em; }
+
+    h2 {
+        font-size: 1.75em;
+        border-bottom: 1px solid var(--m-surface-200);
+        padding-bottom: 0.3em;
+    }
+    h3 { font-size: 1.5em; }
+    h4 { font-size: 1.25em; }
+
+    p {
+        /* 与段落行高保持一致，避免编辑器主题把行高改回 1.6 造成预览/正文不一致 */
+        margin-top: 1em;
+        margin-bottom: 1.5em;
+        line-height: inherit;
+        color: inherit;
+        text-wrap: pretty;
+    }
+
+    ul, ol {
+        padding-left: 1.5em;
+        margin-bottom: 1.5em;
+    }
+
+    li {
+        margin-bottom: 0.5em;
+        color: inherit;
+    }
+
+    a {
+        color: var(--m-primary-500);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color $transition-fast;
+
+        &:hover {
+            border-bottom-color: var(--m-primary-500);
+        }
+    }
+
+    blockquote {
+        padding: 0.5em 1em;
+        margin: 1.5em 0;
+        background-color: var(--m-surface-50);
+        border: 1px solid var(--m-surface-100);
+        border-left: 4px solid var(--m-primary-500);
+        border-radius: 0 $border-radius-md $border-radius-md 0;
+        color: color-mix(in srgb, var(--caomei-color-text) 78%, var(--m-surface-0) 22%);
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    code {
+        background-color: var(--m-surface-100);
+        padding: 0.2em 0.4em;
+        border-radius: $border-radius-sm;
+        font-family: $font-mono;
+        font-size: 0.9em;
+        color: var(--m-primary-600);
+
+        /* 长标识符 / 哈希串在窄屏允许任意断点换行，避免行内代码撑破容器。 */
+        overflow-wrap: anywhere;
+    }
+
+    pre {
+        padding: 0;
+        border-radius: $border-radius-md;
+        overflow: hidden;
+        margin: 1.5em 0;
+        background-color: var(--m-surface-50);
+        border: 1px solid var(--m-surface-200);
+
+        code {
+            padding: 1.5em;
+            display: block;
+            background-color: transparent;
+            color: inherit;
+            font-size: 0.9em;
+            overflow-x: auto;
+            font-family: $font-mono;
+        }
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        border-radius: $border-radius-md;
+        margin: 2em auto;
+        display: block;
+        box-shadow: $shadow-md;
+    }
+
+    hr {
+        border: 0;
+        border-top: 1px solid var(--m-surface-200);
+        margin: 3em 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5em 0;
+        color: inherit;
+
+        th, td {
+            border: 1px solid var(--m-surface-200);
+            padding: 0.75em;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--m-surface-50);
+            font-weight: 600;
+        }
+    }
+
+    /* 宽表在窄屏横向滚动：容器可聚焦，键盘方向键即可浏览；不产生页面级横向滚动。 */
+    .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.5em 0;
+
+        &:focus-visible {
+            outline: 2px solid var(--m-primary-500);
+            outline-offset: 2px;
+            border-radius: $border-radius-sm;
+        }
+
+        table {
+            margin: 0;
+            min-width: max-content;
+        }
+    }
+
+    // Dark mode adjustments
+    .dark & {
+        color: color-mix(in srgb, var(--caomei-color-text) 96%, white 4%);
+
+        h2 { border-bottom-color: var(--m-surface-800); }
+
+        blockquote {
+            background-color: var(--m-surface-50);
+            border-color: var(--m-primary-600);
+            color: color-mix(in srgb, var(--caomei-color-text) 82%, white 18%);
+        }
+
+        code {
+            background-color: $color-code-bg-dark;
+            color: $color-code-text-dark;
+        }
+
+        pre {
+            background-color: $color-pre-bg-dark;
+            border-color: $color-pre-border-dark;
+        }
+
+        hr {
+            border-top-color: var(--m-surface-800);
+        }
+
+        table {
+            th, td {
+                border-color: var(--m-surface-800);
+            }
+
+            th {
+                background-color: var(--m-surface-100);
+            }
+        }
+    }
 }
