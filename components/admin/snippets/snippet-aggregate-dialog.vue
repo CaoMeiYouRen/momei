@@ -512,7 +512,7 @@ const renderMarkdown = (content: string) => md.render(content)
                     padding: 1rem;
                     max-height: 250px;
                     overflow-y: auto;
-                    font-size: 0.9375rem;
+                    font-size: var(--m-font-size-sm-relaxed);
                 }
             }
         }

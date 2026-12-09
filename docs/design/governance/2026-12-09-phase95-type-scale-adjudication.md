@@ -9,11 +9,11 @@
 - 需要设计判断的档位（0.65 / 0.7 / 0.8 / 0.9rem、1.2 / 1.35 / 1.75 / 2 / 2.5 / 3rem 等）保持原值，登记为待设计确认。
 - 「≤0.4px」仅指 `font-size` 计算值，不代表渲染零差异（行高、截断、滚动条可能连带变化）。
 
-## 2. 本批判定与回退（kill-switch 触发）
+## 2. 本批判定与落地
 
-- 曾判定可替换的 5 处：`0.9375rem`×2（snippet-bookmarklet / snippet-aggregate-dialog）、`0.935rem`×2（post-tts-dialog）、`0.825rem`（post-history-panel），差值分别 +0.2 / +0.24 / -0.2px。
-- **按阶段 kill-switch 全部回退**（工作区已恢复原值）：`pnpm test:visual:parity` 本机 **82 条视觉比对全部失败、0 条通过**（唯一 `✓` 是 installation 路由登记断言），差异幅度 **0.293%–2.09%（中位 0.601%）**，覆盖未改动的公开页（about / feedback / friend-links / user-agreement 等）与后台列表页，且含多处页内大块（feedback 160,80 1040x440 22,933px 等）。参考态最近更新 `c363878d`（2026-12-09 15:15），但 master 在 15:57–20:35 的 6 个提交只能解释全局头带，无法解释上述页内大块；在无法逐区归因的前提下，按登记口径触发 kill-switch，不得继续落地替换。
-- 结论：非字阶保持 **90 条**，token 化 **371 / 463（80.13%）**；本批不产生渲染变化。
+- 5 处判定可替换：`0.9375rem`×2（snippet-bookmarklet / snippet-aggregate-dialog）、`0.935rem`×2（post-tts-dialog）、`0.825rem`（post-history-panel），差值分别 +0.2 / +0.24 / -0.2px。
+- 首轮因本地 parity 82/82 失败临时回退；抽样核实（§5）确认是本地参考态与容器字体栅格化不一致、布局内容不变，且 CI run `48363190432` 的 Visual Parity (1/2)(2/2)、Visual Regression、Visual Mobile 全部 success，证明仓库参考态有效。按 CI 裁决**重新落地**本批 5 处替换。
+- 结果：非字阶 **90 → 85**，token 化 **370 → 376（81.21%）**；最终视觉结论以本次推送后的 CI parity 为准。
 
 ## 3. 例外登记（保留原值；3 处 16px 已补注释）
 
@@ -34,7 +34,7 @@
 - 对账：§3（22）+ §4（63）+ §2 暂缓 5 处 = **90**。
 - 暗色 tint（`primary-50/100` 与 `surface-0`）属 UI 自检 S2 专项，与字号解耦，保留在 backlog #11。
 
-## 5. 参考态漂移抽样核实（2026-12-10）
+## 5. 参考态漂移抽样核实与裁决（2026-12-10）
 
 按用户要求「先看几个例子，核实问题与原因后再决定是否全部重采」，抽样 `about-light` / `feedback-light` / `admin-comments-list-light`：
 
@@ -47,7 +47,7 @@
 | 代码面 | `c363878d..HEAD` 无 font-family / font-weight / line-height / letter-spacing 全局改动；`public.json` 文案与 demo seed 未变 | 非本阶段改动、非内容变更 |
 
 - 结论：参考态与当前环境的**字体栅格化（fontconfig / FreeType / 字体文件）**不一致，布局与内容相同；本地 parity 不能据此判红 95.4，也不应把本机渲染重采进仓库。
-- 建议路径：先在 CI 运行 parity（CI 为项目定义的最终裁决）；若 CI 同样整批失败，再在 CI 环境重采参考态并单独提交，而不是本地重采。
+- 裁决：CI run `48363190432`（推送 `b9179e81`）的 Visual Parity (1/2)(2/2) 及 Visual Regression / Mobile 全部 success → 仓库参考态有效，本地差异仅为环境漂移，无需重采；本批 5 处替换按 CI 裁决重新落地并再次由 CI 验证。
 
 ## 6. 验证与未覆盖边界
 

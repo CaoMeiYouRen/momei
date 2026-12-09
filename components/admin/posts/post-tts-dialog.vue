@@ -323,7 +323,7 @@ function handleConfirm() {
     &__label {
         font-weight: 700;
         color: var(--surface-900);
-        font-size: 0.935rem;
+        font-size: var(--m-font-size-sm-relaxed);
     }
 
     &__hint {
@@ -462,7 +462,7 @@ function handleConfirm() {
     &__label {
         font-weight: 700;
         color: var(--surface-900);
-        font-size: 0.935rem;
+        font-size: var(--m-font-size-sm-relaxed);
     }
 
     &__audio {

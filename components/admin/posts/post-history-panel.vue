@@ -613,7 +613,7 @@ watch(compareTarget, () => {
         display: flex;
         align-items: center;
         gap: 0.6rem;
-        font-size: 0.825rem;
+        font-size: var(--m-font-size-xs-wide);
     }
 }
 

@@ -72,7 +72,7 @@ const copyBookmarklet = async () => {
         .bookmarklet-desc {
             margin-bottom: 1.5rem;
             color: var(--caomei-color-text-muted);
-            font-size: 0.9375rem;
+            font-size: var(--m-font-size-sm-relaxed);
             line-height: 1.6;
         }
 
