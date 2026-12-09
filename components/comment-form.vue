@@ -209,6 +209,7 @@ const handleSubmit = async () => {
 /* 公开评论框的移动端可用性：输入字号 ≥16px 防止 iOS 聚焦缩放，提交按钮补足触控高度。 */
 @media (width <= 768px), (pointer: coarse) {
     .comment-form {
+        /* 16px：移动端防 iOS 聚焦自动缩放，属有意非字阶例外。 */
         :deep(input),
         :deep(textarea) {
             font-size: 16px;

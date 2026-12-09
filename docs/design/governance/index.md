@@ -115,6 +115,7 @@
 - **[94.4.1 覆盖率基线与模块选择](./2026-12-08-phase94-coverage-gap)**: 干净全量复算（branches 80.81% / functions 88.36%）、7 个失败优先模块与断言计划，确认走 branches ≥81.0% 口径。
 - **[typed 生产面规则清零进度](./2026-12-01-typed-rule-zeroing)**: `no-unsafe-*` / `no-unnecessary-condition` / `restrict-template-expressions` / `explicit-module-boundary-types` 的分批清零、断言面（95.1 起 13 目录）与断言面外余量登记。
 - **[95.3.1 覆盖率基线与 3 模块计划](./2026-12-09-phase95-coverage-gap)**: 干净全量复算（branches 81.04% / statements 90.85% / functions 88.41%，708 文件 / 6,784 例）、目标 +101 分支换算与 TTS / ASR / `ai/tts` 断言计划。
+- **[95.4 非字阶字号逐档判定](./2026-12-09-phase95-type-scale-adjudication)**: 90 条逐档判定（5 处判定可替换但按 kill-switch 回退）、22 条例外登记（3 处 16px 已补注释）、63 条待设计确认与暗色 tint 边界；parity 82/82 失败故本批无渲染变化。
 
 ## 治理巡检
 

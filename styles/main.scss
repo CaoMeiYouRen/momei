@@ -558,7 +558,8 @@ html:root.dark {
  * ------------------------------------------------------------------------ */
 @media (width <= 768px), (pointer: coarse) {
     .public-form {
-        /* `:is()` 取参数中最高特异性，压过 caomei 控件内部的 14px 声明（含 textarea）。 */
+        /* `:is()` 取参数中最高特异性，压过 caomei 控件内部的 14px 声明（含 textarea）。
+           16px 为移动端防 iOS 聚焦自动缩放的有意例外，不纳入字阶。 */
         :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
             font-size: 16px;
         }
