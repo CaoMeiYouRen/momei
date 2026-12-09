@@ -37,6 +37,7 @@
 - 第九十二阶段： [archive/roadmap-phases-92.md](./archive/roadmap-phases-92.md)
 - 第九十三阶段： [archive/roadmap-phases-93.md](./archive/roadmap-phases-93.md)
 - 第九十四阶段： [archive/roadmap-phases-94.md](./archive/roadmap-phases-94.md)
+- 阶段候选草案（已归档）： [archive/phase-89-candidates.md](./archive/phase-89-candidates.md) ~ [archive/phase-94-candidates.md](./archive/phase-94-candidates.md)
 - 深度归档治理索引： [archive/index.md](./archive/index.md)
 
 ## 主窗口保留范围

@@ -1,9 +1,9 @@
 # 第九十四阶段候选草案
 
-> **状态**: **已立项**。2026-12-07 用户在本候选页选择「甲：A+B+C」，并追加「继续打磨页面性能、加快首屏渲染、提高 Lighthouse 指标」；据此把性能线作为候选 H 一并纳入，正式规划为第九十四阶段 A+B+C+H（4 大条目 / 9 小条目），见 [项目计划](./roadmap.md) 与 [待办事项](./todo.md)。
+> **状态**: **已立项**。2026-12-07 用户在本候选页选择「甲：A+B+C」，并追加「继续打磨页面性能、加快首屏渲染、提高 Lighthouse 指标」；据此把性能线作为候选 H 一并纳入，正式规划为第九十四阶段 A+B+C+H（4 大条目 / 9 小条目），见 [项目计划](../roadmap.md) 与 [待办事项](../todo.md)。
 
 - 起草日期: 2026-12-07
-- 上一阶段: 第九十三阶段已于 2026-12-07 审计归档（4 大条目 / 10 小条目全部闭环），归档结论见 [项目计划 §第九十三阶段](./roadmap.md#第九十三阶段组件库维护规则债与-ui-收口已审计归档)
+- 上一阶段: 第九十三阶段已于 2026-12-07 审计归档（4 大条目 / 10 小条目全部闭环），归档结论见 [项目计划 §第九十三阶段](../roadmap.md#第九十三阶段组件库维护规则债与-ui-收口已审计归档)
 - 当前执行面: `todo.md` 无进行中阶段；`git status` 干净，master 与 `origin/master` 同步
 - 阶段主题建议: 静态规则债续航、覆盖率有效性续推与 UI 非字阶收口
 
@@ -64,7 +64,7 @@
 - **不做**: 不按现值批量替换；不改设计令牌数值；不为通过视觉门禁放宽预算；不把 U7 直接写入 `AGENTS.md`。
 - **风险**: 字号档位涉及设计判断，容易把「看起来差一点」误当等值；视觉基线与本机字体渲染存在漂移，以 CI 为最终裁决。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-6 commits。
-- **评分**: Value 3 / Alignment 4 / Difficulty 3 / Risk 2 → **Score 1.4**；双轴 重要 3 / 紧急 2 / 延后。按 [§3.3](../standards/planning.md#33-准入基准-decision-rules) 属「1.0 < Score ≤ 1.5」档，须用户在本候选页明确确认后才可受控纳入，并在阶段文本标注档位与 kill-switch。
+- **评分**: Value 3 / Alignment 4 / Difficulty 3 / Risk 2 → **Score 1.4**；双轴 重要 3 / 紧急 2 / 延后。按 [§3.3](../../standards/planning.md#33-准入基准-decision-rules) 属「1.0 < Score ≤ 1.5」档，须用户在本候选页明确确认后才可受控纳入，并在阶段文本标注档位与 kill-switch。
 
 ### 候选 E：国际化重复组第三轮
 
@@ -82,7 +82,7 @@
 - **不做**: 未验证前不替换其他页面；不与富文本或功能条目混提。
 - **风险**: `echarts` 体积大，异步面仅余 **5.51KB**；很可能触发包体预算，需独立异步 chunk 与预算评估，存在返工。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-6 commits。
-- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../standards/planning.md#33-准入基准-decision-rules) 属 ≤1.0，本阶段**不建议上收**，保留为技术预研候选。
+- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../../standards/planning.md#33-准入基准-decision-rules) 属 ≤1.0，本阶段**不建议上收**，保留为技术预研候选。
 
 ### 候选 G：依赖窗口与 glob 15 收口
 
@@ -134,9 +134,9 @@
 
 ## 六、相关文档
 
-- [项目计划](./roadmap.md)
-- [待办事项](./todo.md)
-- [长期规划与积压项](./backlog.md)
-- [项目规划规范](../standards/planning.md)
+- [项目计划](../roadmap.md)
+- [待办事项](../todo.md)
+- [长期规划与积压项](../backlog.md)
+- [项目规划规范](../../standards/planning.md)
 - [第九十三阶段候选草案](./phase-93-candidates.md)
-- [typed 生产面规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)
+- [typed 生产面规则清零进度](../../design/governance/2026-12-01-typed-rule-zeroing.md)

@@ -1,6 +1,6 @@
 # 第九十阶段候选草案（已采纳，保留为决策记录）
 
-> **状态**: 2026-12-02 用户准入「全部纳入·三期推进」，正式规划已落盘到 [项目计划](./roadmap.md) 与 [待办事项](./todo.md)；本文保留候选评估、评分与风险作为决策记录，不再作为未立项草案维护。
+> **状态**: 2026-12-02 用户准入「全部纳入·三期推进」，正式规划已落盘到 [项目计划](../roadmap.md) 与 [待办事项](../todo.md)；本文保留候选评估、评分与风险作为决策记录，不再作为未立项草案维护。
 
 - 起草日期: 2026-12-02
 - 前置事实（起草当日快照，覆盖率沿用 89.1.1 终值）: 同源 statements **89.57%**（36,203 / 40,420）；`no-unnecessary-condition` **308 命中**（2026-11-21 inventory 口径，开工须复算）；duplicate **37 clones / 545 行 / 0.31%**；`coreEntryJs` 294.52 / 310KB、`maxAsync` 93.18 / 100KB、`maxShared` 183.80 / 192KB、`keyCss` 10.91 / 14KB；回归窗口 **8 条 / 113 行（已达 `maxEntries = 8`）**；open PR 为 #1118（nuxt 4.7.0，`Build (deps)` 红）与 #1136（glob 安全修复，冲突）；issue #1137（TODO-to-Issue 误报）与 #262（规则债跟踪）均开。
@@ -44,7 +44,7 @@
 
 ## 候选 E：caomei-ui 富文本替换期 1（体验线）
 
-- **范围**: 按 [高级组件接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md) §5 先补视觉基线（文章编辑页空 / 有内容 / 预览三态、营销弹窗编辑器态、窄屏 1 条），再以 `CaomeiRichTextEditor` 替换 `mavon-editor`，保留 `AdminMavonEditorClient` 组件名与 props 作为回滚面。
+- **范围**: 按 [高级组件接入评估](../../design/governance/2026-12-02-caomei-advanced-components-evaluation.md) §5 先补视觉基线（文章编辑页空 / 有内容 / 预览三态、营销弹窗编辑器态、窄屏 1 条），再以 `CaomeiRichTextEditor` 替换 `mavon-editor`，保留 `AdminMavonEditorClient` 组件名与 props 作为回滚面。
 - **验收**: 文章编辑 / 营销推送保存、图片上传、预览代码复制、暗色主题、四语 locale 正常；`test:visual` / `parity` 在预算内；`test:perf:budget:strict` 不回归；移除 `mavon-editor` 后 build 通过。
 - **不做**: 不做图表 POC（backlog #12 期 2）；不放宽视觉 / 包体预算；不换组件名与消费方契约。
 - **容量**: 1 大条目 / 2 小条目 / 约 6-8 commits。
@@ -64,7 +64,7 @@
 
 ## 立项复算（2026-12-02）
 
-用户选择「全部纳入·三期推进」，五组候选全部纳入并按期次拆为 5 大条目 / 10 小条目，正文见 [项目计划](./roadmap.md) 的第九十阶段章节。
+用户选择「全部纳入·三期推进」，五组候选全部纳入并按期次拆为 5 大条目 / 10 小条目，正文见 [项目计划](../roadmap.md) 的第九十阶段章节。
 
 | 项 | 起草值（2026-12-02） | 立项复算（2026-12-02） | 说明 |
 |:---|:---|:---|:---|
