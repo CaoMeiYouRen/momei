@@ -20,7 +20,7 @@
             <CaomeiTabList>
                 <CaomeiTabTrigger value="insights">
                     <ChartColumn :size="16" />
-                    <span>{{ $t('pages.admin.dashboard.tab_insights') }}</span>
+                    <span>{{ $t('pages.admin.dashboard.title') }}</span>
                 </CaomeiTabTrigger>
                 <CaomeiTabTrigger value="creator">
                     <UserPen :size="16" />

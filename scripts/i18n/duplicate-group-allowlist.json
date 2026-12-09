@@ -1,7 +1,7 @@
 {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-10",
     "reviewDueAt": "2027-06-03",
-    "summary": "入口收敛后剩余 48 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason（2026-12-04 第九十二阶段复核：把 draft / pending / completed / failed / published / success / active / rejected 8 组状态文案收敛到 common.status.* / common.success，移除对应 allowlist 条目）。",
+    "summary": "入口收敛后剩余 40 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason（2026-12-09 第九十五阶段 95.5：收敛 users 状态/角色 4 组、dashboard 标题、link-governance 重定向列、AI 评审「原文」1 组、分类/标签「同步多语言」1 组，共 8 组；`role_user` 因目标路由不加载 admin-users 模块保留）。",
     "groups": [
         {
             "id": "g-00673deca495",
@@ -116,16 +116,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-2f431a81b863",
-            "keys": [
-                "pages.admin.users.active",
-                "pages.admin.users.status_options.active"
-            ],
-            "referenceValue": "正常",
-            "reason": "用户筛选选项与用户徽标两种静态语境共用「正常」文案，合并会混淆筛选与账号状态；按语义保留。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-3693a087ecea",
             "keys": [
                 "common.enhanced_pack",
@@ -188,16 +178,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-68e44af4c74f",
-            "keys": [
-                "pages.admin.users.banned",
-                "pages.admin.users.status_options.banned"
-            ],
-            "referenceValue": "已封禁",
-            "reason": "用户筛选选项与用户徽标两种静态语境共用「已封禁」文案，合并会混淆筛选与账号状态；按语义保留。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-69e2ac7fd20e",
             "keys": [
                 "pages.admin.posts.cover_column",
@@ -205,16 +185,6 @@
             ],
             "referenceValue": "封面",
             "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-74877da17132",
-            "keys": [
-                "pages.admin.users.filter_status",
-                "pages.admin.users.status_options.all"
-            ],
-            "referenceValue": "所有状态",
-            "reason": "筛选占位符与选项标签两种静态语境共用「所有状态」文案，合并会改变占位语义；按语义保留。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -231,53 +201,12 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-7fad989f684f",
-            "keys": [
-                "pages.admin.users.filter_role",
-                "pages.admin.users.roles.all"
-            ],
-            "referenceValue": "所有角色",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-802d07de2716",
-            "keys": [
-                "pages.admin.dashboard.tab_insights",
-                "pages.admin.dashboard.title"
-            ],
-            "referenceValue": "内容洞察",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-8db415d41820",
             "keys": [
                 "pages.admin.posts.distribution.status.failed",
                 "pages.admin.posts.distribution.wechatsync_task.failed"
             ],
             "referenceValue": "已失败",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-919a42e4b793",
-            "keys": [
-                "pages.admin.categories.sync_to_all_languages",
-                "pages.admin.tags.sync_to_all_languages"
-            ],
-            "referenceValue": "同步创建对应的其他语言版本",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-9993e7c7087b",
-            "keys": [
-                "pages.admin.posts.ai.perspective_original",
-                "pages.admin.posts.ai.review_original",
-                "pages.admin.posts.ai.rewrite_original"
-            ],
-            "referenceValue": "原文",
             "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
@@ -298,7 +227,7 @@
                 "components.post.copyright.title"
             ],
             "referenceValue": "版权声明",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
+            "reason": "`license_title` 被 `utils/shared/post-copyright.ts:119-126` 以消息对象字段名读取（`rawMessages.license_title`），与页面标题 `title` 解耦；合并需同改工具字段与类型。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -362,16 +291,6 @@
             ],
             "referenceValue": "按月",
             "reason": "跨模块同文案但对象/字段语义不同（角色、范围或业务含义不同）；按语义保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-ccc1974cf957",
-            "keys": [
-                "pages.admin.link_governance.columns.redirects",
-                "pages.admin.link_governance.detail.redirect_seeds"
-            ],
-            "referenceValue": "Redirect Seeds",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -471,7 +390,7 @@
                 "pages.admin.users.user"
             ],
             "referenceValue": "用户",
-            "reason": "跨模块同文案但对象/字段语义不同（角色、范围或业务含义不同）；按语义保留独立 key。",
+            "reason": "`role_user` 用于 `/admin/settings` 的 AI 额度策略，目标路由只加载 admin-settings 等模块、不加载 admin-users；合并到 `users.user` 会让该页渲染 raw key，故保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {

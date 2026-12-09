@@ -12,7 +12,6 @@
                 "columns": {
                     "created_at": "建立時間",
                     "mode": "模式",
-                    "redirects": "Redirect Seeds",
                     "requested_by": "發起人"
                 },
                 "content_types": {

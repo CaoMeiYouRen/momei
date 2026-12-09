@@ -18,7 +18,7 @@
                 <div class="rewrite-compare__col">
                     <div class="rewrite-compare__col-header">
                         <FileText :size="16" />
-                        {{ $t('pages.admin.posts.ai.rewrite_original') }}
+                        {{ $t('pages.admin.posts.ai.perspective_original') }}
                     </div>
                     <div class="rewrite-compare__content">
                         <pre>{{ data?.original }}</pre>

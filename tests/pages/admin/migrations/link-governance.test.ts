@@ -39,7 +39,6 @@ const translations: Record<string, string> = {
     'common.status_label': '状态',
     'pages.admin.link_governance.columns.requested_by': '发起人',
     'common.summary': '摘要',
-    'pages.admin.link_governance.columns.redirects': 'Redirect Seeds',
     'pages.admin.link_governance.summary.total': '总数',
     'pages.admin.link_governance.summary.needs_confirmation': '待确认',
     'pages.admin.link_governance.scopes.asset-url': '资源链接',

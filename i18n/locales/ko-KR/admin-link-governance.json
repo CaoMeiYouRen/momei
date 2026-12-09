@@ -12,7 +12,6 @@
                 "columns": {
                     "created_at": "생성 시간",
                     "mode": "모드",
-                    "redirects": "Redirect Seeds",
                     "requested_by": "요청자"
                 },
                 "content_types": {

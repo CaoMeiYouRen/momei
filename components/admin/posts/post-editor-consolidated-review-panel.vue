@@ -81,7 +81,7 @@
                         </div>
                         <div class="review-suggestion__original">
                             <span class="review-suggestion__label">
-                                {{ $t('pages.admin.posts.ai.review_original') }}:
+                                {{ $t('pages.admin.posts.ai.perspective_original') }}:
                             </span>
                             <code class="review-suggestion__text">{{ suggestion.original }}</code>
                         </div>

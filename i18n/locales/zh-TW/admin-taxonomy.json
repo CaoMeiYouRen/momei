@@ -46,8 +46,7 @@
                 "empty": "暫無標籤",
                 "empty_description": "建立第一個標籤，便於跨文章彙整主題。",
                 "save_success": "標籤儲存成功",
-                "search_placeholder": "搜尋標籤...",
-                "sync_to_all_languages": "同步建立其他語言版本"
+                "search_placeholder": "搜尋標籤..."
             }
         }
     }

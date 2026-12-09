@@ -46,7 +46,6 @@
                 "feedback": {
                     "load_failed": "콘텐츠 인사이트를 불러오지 못했습니다"
                 },
-                "tab_insights": "콘텐츠 인사이트",
                 "tab_creator": "크리에이터 통계",
                 "creator_published": "게시된 글",
                 "creator_daily": "일간",

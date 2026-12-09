@@ -105,8 +105,8 @@ describe('UserFilters', () => {
         const selects = wrapper.findAll('.caomei-select')
         expect(selects).toHaveLength(2)
         expect(selects.map((select) => select.attributes('data-placeholder'))).toEqual([
-            'pages.admin.users.filter_role',
-            'pages.admin.users.filter_status',
+            'pages.admin.users.roles.all',
+            'pages.admin.users.status_options.all',
         ])
     })
 

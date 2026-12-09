@@ -46,8 +46,7 @@
                 "empty": "아직 태그가 없습니다",
                 "empty_description": "첫 태그를 만들어 게시글 전반의 주제를 묶으세요.",
                 "save_success": "태그를 저장했습니다",
-                "search_placeholder": "태그 검색...",
-                "sync_to_all_languages": "모든 언어 버전을 함께 생성"
+                "search_placeholder": "태그 검색..."
             }
         }
     }

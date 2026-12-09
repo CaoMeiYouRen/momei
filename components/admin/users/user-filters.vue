@@ -21,7 +21,7 @@
                         :options="roleOptions"
                         option-label="label"
                         option-value="value"
-                        :placeholder="$t('pages.admin.users.filter_role')"
+                        :placeholder="$t('pages.admin.users.roles.all')"
                     />
                 </div>
                 <div class="user-filters__dropdown">
@@ -30,7 +30,7 @@
                         :options="statusOptions"
                         option-label="label"
                         option-value="value"
-                        :placeholder="$t('pages.admin.users.filter_status')"
+                        :placeholder="$t('pages.admin.users.status_options.all')"
                     />
                 </div>
             </div>
@@ -100,8 +100,8 @@ const roleOptions = computed(() => [
 
 const statusOptions = computed(() => [
     { label: t('pages.admin.users.status_options.all'), value: ALL_SENTINEL },
-    { label: t('pages.admin.users.status_options.active'), value: 'active' },
-    { label: t('pages.admin.users.status_options.banned'), value: 'banned' },
+    { label: t('pages.admin.users.active'), value: 'active' },
+    { label: t('pages.admin.users.banned'), value: 'banned' },
 ])
 </script>
 

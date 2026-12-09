@@ -37,8 +37,6 @@
                     "update_role_failed": "Failed to update user role",
                     "update_role_success": "User role updated successfully"
                 },
-                "filter_role": "All Roles",
-                "filter_status": "All Statuses",
                 "impersonate": "Impersonate",
                 "last_active": "Last Active",
                 "no_active_sessions": "No active sessions",
@@ -55,9 +53,7 @@
                 "select_role": "Select New Role",
                 "sessions": "Active Sessions",
                 "status_options": {
-                    "active": "Active",
-                    "all": "All Statuses",
-                    "banned": "Banned"
+                    "all": "All Statuses"
                 },
                 "unban_user": "Unban User",
                 "user": "User",

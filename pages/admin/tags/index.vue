@@ -25,7 +25,7 @@ const tagTaxonomyConfig = markRaw({
     deleteConfirmKey: 'pages.admin.tags.delete_confirm',
     saveSuccessKey: 'pages.admin.tags.save_success',
     deleteSuccessKey: 'pages.admin.tags.delete_success',
-    syncToAllLanguagesKey: 'pages.admin.tags.sync_to_all_languages',
+    syncToAllLanguagesKey: 'pages.admin.categories.sync_to_all_languages',
     createSchema: tagBodySchema,
     updateSchema: tagUpdateSchema,
     buildEmptyForm: (lang: string) => ({

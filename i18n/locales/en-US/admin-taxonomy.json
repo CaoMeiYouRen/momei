@@ -46,8 +46,7 @@
                 "empty": "No tags yet",
                 "empty_description": "Create your first tag to group topics across posts.",
                 "save_success": "Tag saved successfully",
-                "search_placeholder": "Search tags...",
-                "sync_to_all_languages": "Sync create corresponding versions in other languages"
+                "search_placeholder": "Search tags..."
             }
         }
     }

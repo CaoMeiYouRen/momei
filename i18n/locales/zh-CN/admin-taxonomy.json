@@ -46,8 +46,7 @@
                 "empty": "暂无标签",
                 "empty_description": "创建第一个标签，便于跨文章聚合主题。",
                 "save_success": "标签保存成功",
-                "search_placeholder": "搜索标签...",
-                "sync_to_all_languages": "同步创建对应的其他语言版本"
+                "search_placeholder": "搜索标签..."
             }
         }
     }

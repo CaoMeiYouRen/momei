@@ -37,8 +37,6 @@
                     "update_role_failed": "更新用户角色失败",
                     "update_role_success": "用户角色已更新"
                 },
-                "filter_role": "所有角色",
-                "filter_status": "所有状态",
                 "impersonate": "模拟登录",
                 "last_active": "最后活跃",
                 "no_active_sessions": "暂无活跃会话",
@@ -55,9 +53,7 @@
                 "select_role": "选择新角色",
                 "sessions": "活跃会话",
                 "status_options": {
-                    "active": "正常",
-                    "all": "所有状态",
-                    "banned": "已封禁"
+                    "all": "所有状态"
                 },
                 "unban_user": "解封用户",
                 "user": "用户",

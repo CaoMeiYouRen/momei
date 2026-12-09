@@ -46,7 +46,6 @@
                 "feedback": {
                     "load_failed": "載入內容洞察失敗"
                 },
-                "tab_insights": "內容洞察",
                 "tab_creator": "創作者統計",
                 "creator_published": "已發布文章",
                 "creator_daily": "按天",

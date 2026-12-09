@@ -12,7 +12,6 @@
                 "columns": {
                     "created_at": "作成日時",
                     "mode": "モード",
-                    "redirects": "Redirect Seeds",
                     "requested_by": "実行者"
                 },
                 "content_types": {

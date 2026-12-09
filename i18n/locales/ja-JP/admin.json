@@ -46,7 +46,6 @@
                 "feedback": {
                     "load_failed": "コンテンツインサイトの読み込みに失敗しました"
                 },
-                "tab_insights": "コンテンツインサイト",
                 "tab_creator": "クリエイター統計",
                 "creator_published": "公開済み記事",
                 "creator_daily": "日次",

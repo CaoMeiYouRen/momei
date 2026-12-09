@@ -37,8 +37,6 @@
                     "update_role_failed": "ユーザーロールの更新に失敗しました",
                     "update_role_success": "ユーザーロールを更新しました"
                 },
-                "filter_role": "すべてのロール",
-                "filter_status": "すべての状態",
                 "impersonate": "代理ログイン",
                 "last_active": "最終アクティブ",
                 "no_active_sessions": "アクティブなセッションはありません",
@@ -55,9 +53,7 @@
                 "select_role": "新しいロールを選択",
                 "sessions": "アクティブセッション",
                 "status_options": {
-                    "active": "正常",
-                    "all": "すべての状態",
-                    "banned": "BAN 済み"
+                    "all": "すべての状態"
                 },
                 "unban_user": "BAN を解除",
                 "user": "ユーザー",

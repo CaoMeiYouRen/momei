@@ -46,7 +46,6 @@
                 "feedback": {
                     "load_failed": "Failed to load content insights"
                 },
-                "tab_insights": "Content Insights",
                 "tab_creator": "Creator Stats",
                 "creator_published": "Published Posts",
                 "creator_drafts": "Drafts",

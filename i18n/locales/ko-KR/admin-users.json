@@ -37,8 +37,6 @@
                     "update_role_failed": "사용자 역할 업데이트에 실패했습니다",
                     "update_role_success": "사용자 역할을 업데이트했습니다"
                 },
-                "filter_role": "모든 역할",
-                "filter_status": "모든 상태",
                 "impersonate": "대리 로그인",
                 "last_active": "마지막 활동",
                 "no_active_sessions": "활성 세션이 없습니다",
@@ -55,9 +53,7 @@
                 "select_role": "새 역할 선택",
                 "sessions": "활성 세션",
                 "status_options": {
-                    "active": "정상",
-                    "all": "모든 상태",
-                    "banned": "차단됨"
+                    "all": "모든 상태"
                 },
                 "unban_user": "차단 해제",
                 "user": "사용자",

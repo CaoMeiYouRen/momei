@@ -46,8 +46,7 @@
                 "empty": "タグはまだありません",
                 "empty_description": "最初のタグを作成して、記事を横断してトピックをまとめましょう。",
                 "save_success": "タグを保存しました",
-                "search_placeholder": "タグを検索...",
-                "sync_to_all_languages": "他言語版も同時に作成する"
+                "search_placeholder": "タグを検索..."
             }
         }
     }
