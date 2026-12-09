@@ -23,13 +23,13 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 95.1 规则债第十四批：断言面外面清零 | 2/2 | 进行中 | 待提交 | R1 Reject → R2 Reject → 待 R3 | 3-4 → 1 |
-| 95.2 治理索引断言化与 5 份未登记文档清理 | 3/3 | 进行中 | 待提交 | R1 Reject → R2 Reject → 待 R3 | 3-4 → 1 |
+| 95.1 规则债第十四批：断言面外面清零 | 2/2 | 已闭环 | `affa991b` | R3 Pass | 3-4 → 1 |
+| 95.2 治理索引断言化与 5 份未登记文档清理 | 3/3 | 已闭环 | `fe587635` | R3 Pass | 3-4 → 1 |
 | 95.3 覆盖率有效性续推：计划内剩余 3 模块 | 1/3 | 进行中 | 待提交 | 待审计 | 3-5 → — |
 | 95.4 UI 非字阶字号收口（受控档 1.4） | 0/2 | 未开始 | 待提交 | 待审计 | 4-5 → — |
 | 95.5 国际化重复组第三轮 | 0/1 | 未开始 | 待提交 | 待审计 | 2-3 → — |
 
-- [ ] **95.1 规则债第十四批：断言面外面清零（P1）**
+- [x] **95.1 规则债第十四批：断言面外面清零（P1）**
     - [x] **95.1.1 `explicit-module-boundary-types` 面外 3 命中清零与断言扩面（P1）**
         - 目标: 清零 `i18n/config` 2 / `plugins` 1 命中，并把断言目标目录扩到覆盖这两处。
         - 验收: 单规则复算 0 命中 / 0 显式豁免；负向夹具 1 → EXIT 1、移除后 EXIT 0；`lint` / `typecheck` / 定向测试通过。
@@ -42,7 +42,7 @@
         - 进展（2026-12-09）: 复算 `lib` + `types` 为 assignment 8 / member-access 4（含测试文件 3 处 assignment）；`lib/auth-client.ts` 的窗口运行时配置改为显式类型切片、`lib/auth.ts` 回调参数补显式形状并把 `as string` 换成 `?? ''`，合计清零 **6** 处（3 assignment / 3 member-access）；残留生产面 **3** 处（assignment 2 / member 1）；`lib` + `types` 合计 assignment 5 / member 1（其中测试 3 处不入口径）源于 better-auth `$store` atom 的 payload 泛型为 `any`，按「不对未文档化结构做断言」口径登记为未覆盖边界（见 [typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)）。
         - 交付物: 修复或登记记录、#262 回写。
         - 依赖: 95.1.1。
-- [ ] **95.2 治理索引断言化与 5 份未登记文档清理（P1）**
+- [x] **95.2 治理索引断言化与 5 份未登记文档清理（P1）**
     - [x] **95.2.1 5 份未登记治理文档补录索引（P1）**
         - 目标: 为 `2026-12-01-bundle-budget-evaluation` / `2026-12-01-cwv-home-gate` / `2026-12-01-typed-rule-zeroing` / `2026-12-02-caomei-advanced-components-evaluation` / `2026-12-02-duplicate-code-evaluation` 补索引条目与一句话定位。
         - 验收: `governance:check:index` 未登记 0；`docs:check:links` / `markers` 通过。
