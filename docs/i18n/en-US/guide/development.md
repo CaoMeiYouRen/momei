@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-14
+last_sync: 2026-12-10
 translation_tier: summary-sync
 ---
 
@@ -103,7 +103,7 @@ Periodic regression is intentionally fixed around three entries instead of ad-ho
 
 - Weekly governance: run `pnpm regression:weekly` first.
 - Pre-release: run `pnpm regression:pre-release`; `release:check:full` inside it blocks `i18n:audit:missing`.
-- Before phase archive: run `pnpm regression:phase-close`; if `docs/reports/regression/current.md` exceeds `400` lines or `8` records, the script requires archive rotation to `docs/reports/regression/archive/` before it can pass.
+- Before phase archive: run `pnpm regression:phase-close`; if `docs/reports/regression/current.md` crosses the window thresholds (lines from `scripts/docs/check-line-count.mjs`, records from `LOG_WINDOW_LIMITS`), the script requires archive rotation to `docs/reports/regression/archive/` before it can pass.
 
 The docs candidate commands remain warning-only baselines for now. Treat them as planning evidence for future gate tightening rather than as release blockers.
 
