@@ -4,7 +4,7 @@
 
 ## 1. 适用范围与原则
 
-适用于 `docs/plan/todo.md`、`roadmap.md`、`todo-archive.md` 与 `docs/plan/archive/`。
+适用于 `docs/plan/todo.md`、`roadmap.md`、`todo-archive.md`、`backlog.md`、`backlog-long-term.md` 与 `docs/plan/archive/`；阶段候选草案的落点见 §4。
 
 1.  **前向统一**：新阶段按 v1 执行；存量只做机械改名（路径与因路径变化产生的链接 / 锚点），不改正文。
 2.  **模型统一、参数自理**：阶段编号、ID 格式、主窗口阈值与容量单位由项目自定；项目内唯一性由项目保证。
@@ -52,10 +52,13 @@
 | 项 | v1 约定 |
 | :--- | :--- |
 | 路径 | 主文件 `docs/plan/todo-archive.md`，分片目录 `docs/plan/archive/` |
-| 主文件职责 | 索引表 + 近线窗口；行数阈值由项目自定 |
+| 主文件职责 | **只保留索引与规则**；不保留任何阶段正文（2026-12-10 起） |
+| 归档块载体 | `todo-archive-phases-<起>[-<止>].md` 分片；主文件不再收录归档块 |
 | 分片命名 | `todo-archive-phases-<起>[-<止>].md`、`roadmap-phases-<起>[-<止>].md`；区间连续 |
 | 分片粒度 | todo 与 roadmap 分片分开，不合并为同一文件 |
 | 索引表 | 固定 4 列：阶段 / 主题 / 归档文件 / 归档日期；倒序、覆盖全部分片、无重复、无正文 |
+| roadmap | 只保留阶段摘要表 + 索引；单阶段一行，正文在 todo 分片 |
+| 候选草案 | `docs/design/governance/[YYYY-MM-DD]-phase<编号>-candidates.md`，并登记治理索引 |
 | 归档块必填 | 6 项：阶段名与时间 / 大条目清单与状态 / 提交清单 / 质量门结果 / Review Gate 结论与轮次 / 未覆盖边界 |
 
 **本仓参数**：
@@ -88,7 +91,7 @@ v1 之前形成的归档块冻结，不按本模板回改；新增与迁移块�
 | :--- | :--- | :--- |
 | 进度表存在且行数一致 | 行数 = 正文大条目数，状态值合法，`小条目` 符合 `N/M`；大条目 ≤8（7-8 需写不拆理由），小条目 ≤20 | error |
 | 归档索引一致性 | 4 列、倒序、覆盖全部 `todo-archive-phases-*.md`、无重复、文件名匹配命名式 | error |
-| v1 归档块字段 | 带 `归档块模型: v1` 标记的块 6 项齐全 | warning |
+| v1 归档块字段 | 主文件与 `todo-archive-phases-*.md` 分片中带 `归档块模型: v1` 标记的块 6 项齐全 | warning |
 
 检查已接入 `docs:build`、发版前回归与周级回归；只读、无副作用。归档正文语义、`Review Gate` 结论真实性与小条目完成质量仍由人工 `Review Gate` 负责。
 
@@ -101,6 +104,7 @@ v1 之前形成的归档块冻结，不按本模板回改；新增与迁移块�
 ## 7. 相关文档
 
 -   [项目规划规范](./planning.md)
+-   [长期主线](../plan/backlog-long-term.md)
 -   [规划文档深度归档治理](../plan/archive/index.md)
 -   [文档规范](./documentation.md)
 -   [项目计划](../plan/roadmap.md)

@@ -146,7 +146,7 @@ pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .gi
 >
 > 以上数值与 `scripts/perf/check-bundle-budget.mjs` 的 `BUDGETS` 保持一致，是**唯一的门禁口径**；修改任一数值必须同步「脚本 `BUDGETS` / `.github/perf/bundle-baseline.json` / 本节」三处，并在最近一次重定标文档（[2026-11-27](../design/governance/2026-11-27-bundle-budget-recalibration.md) / [2026-12-01](../design/governance/2026-12-01-bundle-budget-evaluation.md)）留证，不得无实测依据地机械回落。
 >
-> - **首屏 JS 310KB**：口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。当前实测 301,586 B（294.52KiB），余量 15,854 B / 5.0%。入口体积的主要构成是应用启动闭包（含 Nuxt 运行时、全局组件与插件），进一步收敛需要按需 hydration 或拆包预研，属独立性能目标（见 [backlog 长期主线 #8](./../plan/backlog.md)）；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。
+> - **首屏 JS 310KB**：口径为 Nuxt 客户端 manifest 的 `entrypoints` + `preload` JS 去重。当前实测 301,586 B（294.52KiB），余量 15,854 B / 5.0%。入口体积的主要构成是应用启动闭包（含 Nuxt 运行时、全局组件与插件），进一步收敛需要按需 hydration 或拆包预研，属独立性能目标（见 [长期主线 #8](../plan/backlog-long-term.md)）；入口构成与 Top 消费方见 [入口包体构成（2026-11-13）](../design/governance/2026-11-13-entry-bundle-composition.md)。
 > - **异步与共享 Chunk**：`100KB` 约束单条懒加载路由包；`192KB` 约束被多个 chunk 共用的包。二者口径互斥——共享包不计入单异步 Chunk，避免共享包变大时被单路由包均值掩盖。当前实测最大异步 chunk 95,415 B（93.18KiB）、最大共享 chunk 188,207 B（183.80KiB，markdown-it 渲染栈）。
 > - **关键 CSS 14KB**：MDI 图标 CSS 子集化后实测 11,170 B（10.91KiB），余量约 3.1KB / 22%；新增图标必须扩充子集而不是回退到全量字体 CSS（见 [包体余量与 MDI CSS 子集化（2026-11-27）](../design/governance/2026-11-27-bundle-budget-mdi-subset.md)）。组件样式**随消费方 chunk 归属**——入口 `keyCss` 只含基础层 `theme.css` 与全局 token 桥接，路由页消费的组件样式落对应路由 chunk。
 >

@@ -1,9 +1,9 @@
 # 第九十六阶段候选草案
 
-> **状态**: **待准入（候选评估中，未立项）**。本文件是 [项目规划规范 §4.5 Step 7](../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论，只落到「候选主线 / ROI 与风险」层，**不写入** `todo.md` 或 `roadmap.md`；用户确认组合后才执行文末的立项落盘清单。
+> **状态**: **待准入（候选评估中，未立项）**。本文件是 [项目规划规范 §4.5 Step 7](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论，只落到「候选主线 / ROI 与风险」层，**不写入** `todo.md` 或 `roadmap.md`；用户确认组合后才执行文末的立项落盘清单。
 
 - 起草日期: 2026-12-10
-- 上一阶段: 第九十五阶段已于 2026-12-10 审计归档（4 条闭环 + 95.3 按用户指示延后），归档结论见 [项目计划](./roadmap.md)
+- 上一阶段: 第九十五阶段已于 2026-12-10 审计归档（4 条闭环 + 95.3 按用户指示延后），归档结论见 [项目计划](../../plan/roadmap.md)
 - 当前执行面（2026-12-10 18:00 快照）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `bc4c6e2e`
 - 阶段主题建议: 覆盖率收口、语音直连缺陷修复与规则债续航
 
@@ -32,12 +32,12 @@
 
 ## 二、候选评估
 
-> **候选来源**: A–E 来自 [backlog](./backlog.md) 长期主线的当期切片，F–G 为短期 / 一次性候选或跟踪项，无跨阶段打包。
+> **候选来源**: A–E 来自 [backlog](../../plan/backlog.md) 长期主线的当期切片，F–G 为短期 / 一次性候选或跟踪项，无跨阶段打包。
 
 ### 候选 A：覆盖率有效性收口 —— `ai/tts` 业务分支与 TTS / ASR 守卫分支
 
 - **来源**: backlog 长期主线 **#1**（测试覆盖率与有效性治理）当期切片（95.3 延后量的直接延续）。
-- **范围**: ① `server/services/ai/tts.ts` 未覆盖业务分支 **37 条**（计费回滚、podcast 检查点、成本估算兜底，行号清单见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)）；② `use-tts-volcengine-direct` / `use-asr-direct` 的守卫型迟到事件分支（TTS 7 + ASR 11 = 18 条，可测）；③ 结构性不可达 10 条（空载荷 base64 兜底）**不再投入**，按失败 / 边界优先只补真实路径。
+- **范围**: ① `server/services/ai/tts.ts` 未覆盖业务分支 **37 条**（计费回滚、podcast 检查点、成本估算兜底，行号清单见 [95.3 覆盖率缺口记录](./2026-12-09-phase95-coverage-gap.md)）；② `use-tts-volcengine-direct` / `use-asr-direct` 的守卫型迟到事件分支（TTS 7 + ASR 11 = 18 条，可测）；③ 结构性不可达 10 条（空载荷 base64 兜底）**不再投入**，按失败 / 边界优先只补真实路径。
 - **验收**: 干净全量 `pnpm test:coverage` EXIT 0；同源复算 branches **≥81.4%**（按当次分母重算 `ceil(0.814 × 分母)`，本次快照需 **+39**）；statements 不低于 90.96%；新增用例覆盖真实失败 / 边界路径，不补恒真断言，不新增 `.skip` / `c8 ignore`，不放宽阈值。
 - **不做**: 不补 `.vue` 模板分支（需视觉回归，单独立项）；不为数字铺量 `scripts/**`；`server/services/post-distribution.ts`（45 条）留独立批次；剩余量未达目标时按 kill-switch 保留现基线并退回 backlog #1。
 - **风险**: 主要风险是为凑分支写"能跑到但无断言价值"的用例；须坚持失败 / 边界优先，未达目标允许按 kill-switch 收口。
@@ -92,7 +92,7 @@
 - **不做**: 未验证前不替换其他页面；不与功能条目混提。
 - **风险**: `echarts` 体积大，异步面仅余 **5.51KB**，大概率触发包体预算，需独立异步 chunk 与重新定标评估，返工概率高。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-6 commits。
-- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../standards/planning.md#33-准入基准-decision-rules) ≤1.0 **不建议上收**，保留为技术预研候选。
+- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../../standards/planning.md#33-准入基准-decision-rules) ≤1.0 **不建议上收**，保留为技术预研候选。
 
 ### 候选 G：Postgres Tier 3（Bot 分级缓存 + Vercel KV）
 
@@ -120,11 +120,11 @@
 2. `docs/plan/todo.md`: 写入当前进行中阶段进度表与逐条验收点，替换「暂无进行中阶段」。
 3. `docs/plan/backlog.md`: 按所选组合实际包含的候选更新对应主线的「最近一次上收阶段」与「下一次可切片方向」——A / B → #1、C → #5、D → #10、E → #11；不更新未纳入组合的主线。
 4. `docs/i18n/{en-US,zh-TW,ko-KR,ja-JP}/plan/roadmap.md`: 同步阶段状态与摘要。
-5. 本候选草案在阶段归档时迁入 `docs/plan/archive/` 并登记 [归档索引](./archive/index.md)。
+5. 本候选草案留在 `docs/design/governance/`（已在 [治理索引](./index.md) 登记），阶段归档时不再迁入 `docs/plan/archive/`。
 
 ## 相关文档
 
-- [项目计划](./roadmap.md)
-- [待办事项](./todo.md)
-- [长期规划与积压项](./backlog.md)
-- [项目规划规范](../standards/planning.md)
+- [项目计划](../../plan/roadmap.md)
+- [待办事项](../../plan/todo.md)
+- [长期规划与积压项](../../plan/backlog.md)
+- [项目规划规范](../../standards/planning.md)

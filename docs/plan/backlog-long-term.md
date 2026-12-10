@@ -1,0 +1,108 @@
+# 长期主线任务
+
+本文件是 backlog 长期主线的**当前状态单点**：每条主线只保留目标、状态、最新基线、下一次可切片方向与追溯入口。历史批次的指标与提交明细见 [长期主线执行流水](./archive/backlog-long-term-history.md)，不再回写本文件；阶段内执行明细写入对应阶段的 [待办归档](./todo-archive.md) 分片。
+
+> 维护规则：某主线被阶段抽取时，只更新本条目的「状态 / 当前基线 / 下一次可切片方向」各一行；新增批次不再堆叠历史链。主线关闭（治理循环正式结束）时整条移除，不在本文件留「归档摘要」。
+
+## 1. 测试覆盖率与有效性治理
+
+- **目标**: 覆盖率分批推进至 `90%+`（每批 1–2 个百分点），以失败 / 边界断言为主，不做低价值铺量。
+- **状态**: 进行中。
+- **当前基线（2026-12-09 95.3 收口）**: statements **90.96%**（37,232 / 40,929）、branches **81.26%**（22,903 / 28,184）、functions 88.43%、lines 91.1%；干净全量 709 文件 / 6,822 例（+1 跳过）EXIT 0。目标 branches ≥81.4% 差 **39**。
+- **下一次可切片方向**: `server/services/ai/tts.ts` 未覆盖业务分支 37（计费回滚 / podcast 检查点 / 成本估算兜底）+ TTS / ASR 守卫型分支 18；`post-distribution.ts`（45 条）与 `.vue` 模板分支另立批次。遗留：`use-asr-direct` 在 socket `CONNECTING` 阶段 `stop()` 会令 `connect()` 悬挂（`composables/use-post-editor-voice.ts` 的 `await connect()` 可能卡住）。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #1；候选与缺口明细见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)。
+
+## 2. 结构复用治理：重复代码与纯函数收敛
+
+- **目标**: 以 `pnpm duplicate-code:check` 为事实源压缩跨文件重复实现，补齐共享 helper；跨包同形不同源不合并。
+- **状态**: 进行中。
+- **当前基线（2026-12-10 复跑）**: **0.30%**（37 clones / 531 行，1253 sources，review gate Pass）；配置基线仍为 0.5% / 48 clones。
+- **下一次可切片方向**: 距 ≤0.28% 目标约需再削 70 行；认证页骨架（145 行 / 26.6%）按用户决定暂停，重启需独立批次并接受 parity 参考态更新。判定依据见 [评估](../design/governance/2026-12-02-duplicate-code-evaluation.md)。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #2。
+
+## 3. 存量代码注释治理与注释漂移收敛
+
+- **目标**: 为复杂逻辑、兼容性兜底、跨层契约与关键副作用补高价值注释，清理失效 / 误导 / 逐行复述注释；以 `pnpm governance:audit:comment-drift` 为事实源。
+- **状态**: 暂停（自第三十九阶段后未上收切片；盘点脚本仍未补齐）。
+- **当前基线**: 无自动断言；`comment-drift` 脚本已进入 weekly warning 面。
+- **下一次可切片方向**: 先补注释盘点脚本，再按候选组 A/B/C 取 1 组。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #3。
+
+## 4. Postgres 查询、CPU 与连接生命周期平衡治理
+
+- **目标**: 在公开页、鉴权与安装体验不回退的前提下平衡 PostgreSQL 查询体量、CPU 与连接生命周期。
+- **状态**: 进行中。
+- **当前基线**: 2026-06-23 跨 Vercel 函数日志与 Neon 操作日志确认根因是 `100% Cache MISS + 76% Bot 流量` 触发 SSR 冷启动；Tier 2（`routeRules` ISR/SWR + Upstash Redis）已上线。
+- **下一次可切片方向**: Tier 3（Bot 分级缓存 + Vercel KV）需先做设计文档与成本 / 配额测算；SQL 瘦身候选为首页 posts public list 的 `DISTINCT + IN (...)`。**需用户决策基础设施口径**。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #4；[治理文档](../design/governance/vercel-cache-bot-governance.md)。
+
+## 5. 国际化运行时加载与文案复用治理
+
+- **目标**: 建立「字段定义 → locale 注册 → 路由动态加载 → 运行时命中 → 回退 → 重复键审计」闭环；复用只在职责、语义与模块归属稳定一致时上收。
+- **状态**: 进行中。
+- **当前基线（2026-12-10）**: `i18n:audit:duplicates` **40 组 / 90 keys / 17 组跨模块**；`missing` 0；`check-sync` 五语一致；原文级重复键 0。
+- **下一次可切片方向**: 剩余 40 组中模块内同义串（如 `listmonk_access_token` / `memos_access_token`），跨模块 key 合并须先确认目标路由加载该模块。待跟踪：`@sentry/nuxt` orchestrion 注入与 `server/middleware/i18n.ts` 的 ALS 上下文缺陷（均已按 kill-switch 处置，重开条件见流水）。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #5。
+
+## 6. 文档事实源、翻译与分层归档治理
+
+- **目标**: 统一文档分层边界、膨胀阈值与 freshness；`docs:check:source-of-truth` / `line-count` / `archive-index` 可通过，不靠临时补 `last_sync`。
+- **状态**: 观察中。
+- **当前基线（2026-12-10）**: 治理索引 strict 未登记 0（102 文档 / 87 索引 / 15 allowlist）；`source-of-truth` 仅 2 条 soft warning（en-US `index.md`、`guide/quick-start.md` 97 天）；规划文档已改为「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
+- **下一次可切片方向**: 剩余翻译 freshness 逐篇核对；`docs:check:line-count:candidate` 独立 baseline 是否并入门禁。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #6；[归档治理](./archive/index.md)。
+
+## 7. Windows 本地 Dev / Build 性能治理
+
+- **目标**: 为 Windows 本地 `nuxt dev` / `nuxt build` 建立量化口径并收敛首请求阻塞与构建尾耗时。
+- **状态**: 暂停（第四十三阶段确认平台级瓶颈：Linux CI 106s vs Windows >1800s）。
+- **当前基线**: 见专项文档。
+- **下一次可切片方向**: 仅在上游针对 Windows 有重大改进或项目迁移 WSL2 / Linux 时重评。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #7；[专项文档](../design/governance/windows-dev-build-performance-governance.md)。
+
+## 8. 站点性能与 Core Web Vitals 持续优化
+
+- **目标**: 持续追踪核心页面 CWV（首页 > 文章详情 > 列表页 > 后台），建立跨版本回归基线。
+- **状态**: 进行中。
+- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。
+- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #8；[CWV 门禁](../design/governance/2026-11-27-cwv-assert-gate-and-mobile-baseline.md)。
+
+## 9. 脚本资产、量化口径与回归入口治理
+
+- **目标**: 让脚本成为治理事实源（计数 / 分桶 / delta / 输出落点），治理孤儿脚本与入口漂移，稳定后并入固定回归。
+- **状态**: 进行中。
+- **当前基线**: `governance:check:scripts`、`audit:simple-duplicates`、`audit:eslint-debt`、`audit:comment-drift`、`governance:check:index` 已进入 weekly warning / 必过面。
+- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #9；[脚本治理设计](../design/governance/script-governance.md)。
+
+## 10. 依赖与静态规则债治理
+
+- **目标**: Dependabot / Code Scanning 告警与 ESLint 未覆盖规则按「命中数 × 目录」分批清零，不为变绿放宽门禁；无补丁项进受控台账。
+- **状态**: 进行中。
+- **当前基线（2026-12-10）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；未开工的非千级规则为 `no-unsafe-call`，`unbound-method` / `no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 已在生产 TS 面 `[1]`；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`。
+- **下一次可切片方向**: `no-unsafe-call` 复算清零 + 已开规则面外余量收口与升 `[2]`；`no-unnecessary-condition` 从脚本提级固化为配置层（issue #262 跟踪）。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #10；[typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)。
+
+## 11. UI 视觉质量与界面自检治理
+
+- **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
+- **状态**: 进行中。
+- **当前基线（2026-12-10）**: 463 条 `font-size:` / token 化 **376（81.21%）** / 可等价替换 0 / 非字阶 85（63 档待设计确认）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；管理端表单对齐静态候选 25 → 0。
+- **下一次可切片方向**: 63 档非字阶逐档设计判定（须用户 / 设计确认）、暗色 tint、U1–U6 扩展评估。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../ui-review-checklist.md)。
+
+## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
+
+- **目标**: 把富文本、图表、二维码收敛到 caomei-ui 高级组件；未使用不替换，替换前先建视觉基线。
+- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）。
+- **当前基线**: 富文本经 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`）用于文章编辑 / 营销推送 / 协议编辑；仓库无图表库、无二维码生成；`caomei-ui` 提供 `CaomeiChart`（peer `echarts@^6`）。
+- **下一次可切片方向**: `/admin/ai` 单页图表 POC（异步面余量 5.51KB，需先评估包体）。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #12；[接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md)。
+
+## 相关文档
+
+- [长期规划与积压项（短期候选 / 待跟踪）](./backlog.md)
+- [长期主线执行流水](./archive/backlog-long-term-history.md)
+- [项目计划](./roadmap.md)
+- [项目规划规范](../standards/planning.md)

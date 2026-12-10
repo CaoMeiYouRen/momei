@@ -84,7 +84,7 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 ### 3.5 Backlog 双轴优先级（候选池排序）(Backlog Dual-Axis Priority)
 
-双轴只排序候选池，不替代 §3.1–§3.3 的准入矩阵，也不构成启动授权（§3.4 插队例外独立生效）。适用范围为 `docs/plan/backlog.md` 的「短期 / 一次性候选」区；长期主线与「待跟踪与上游反馈登记」不参与。
+双轴只排序候选池，不替代 §3.1–§3.3 的准入矩阵，也不构成启动授权（§3.4 插队例外独立生效）。适用范围为 `docs/plan/backlog.md` 的「短期 / 一次性候选」区；长期主线（`docs/plan/backlog-long-term.md`）与「待跟踪与上游反馈登记」不参与。
 
 -   **重要度（1–5）**：5 安全 / 数据正确性 / 阻断下游构建发布 / 已确认功能缺陷；4 有真实下游证据的能力或体验缺口，或用户明确指定的当前阶段方向；3 有替代路径的质量或一致性收益；2 已有等价替代；1 可选增强。
 -   **紧急度（1–5）**：5 安全告警 / 已确认回归 / 发布阻断；4 有明确时间窗；3 下游正在等待或 workaround 已产生成本；2 条件触发接近命中或按节奏推进；1 无时间压力。
@@ -96,18 +96,19 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 ## 4. 路线图与待办管理流程 (Management Workflow)
 
 ### 4.1 路线图 (Roadmap) 更新
--   `docs/plan/roadmap.md` 每月进行一次大版本审查。
--   已完成的任务应在其旁边标注 `(已完成)`。
+-   `docs/plan/roadmap.md` 只保留「当前状态 + 项目概况 + 阶段摘要表 + 长期方向 + 规划规则指针」；单阶段只加一行摘要与归档链接，不写阶段正文。
+-   阶段正文、验收标准与收口结论的唯一落点是 `docs/plan/archive/todo-archive-phases-*.md`；归档时同步 `todo-archive.md` 索引行。
 -   新的 Phase 必须在上一 Phase 核心指标达成后方可开启。
 -   **阶段切换前置条件**: 上一阶段只有在 `todo.md` 已完成清理、必要的回归记录已归档、对应内容已进入 `todo-archive.md` 后，才允许在 `roadmap.md` 中启动下一阶段的正式规划；在此之前，新需求一律先进入 `backlog.md`。
--   **backlog 双轨维护原则**: `docs/plan/backlog.md` 必须至少区分“长期主线任务”和“短期 / 一次性候选任务”两类条目。长期主线用于跨多个阶段持续推进的治理或能力建设，短期 / 一次性候选用于单次评估、单阶段落地或完成后即可关闭的事项。
+-   **backlog 双轨维护原则**: 长期主线落在 `docs/plan/backlog-long-term.md`（可跨阶段反复切片的治理 / 能力建设，只保留目标、状态、当前基线与下一次切片方向各一行）；短期候选落在 `docs/plan/backlog.md`（单次评估 / 单阶段落地 / 完成后即可关闭）。两处都不堆叠历史批次，历史写 [长期主线执行流水](../plan/archive/backlog-long-term-history.md) 或阶段归档块。
 -   **阶段升格去重原则**:
-    -   长期主线任务被某个阶段抽取为当期切片时，不得整体从 `docs/plan/backlog.md` 消失；应保留其主线卡片，并补记“最近一次上收阶段”“当前状态”与“下一次可继续切片方向”。
+    -   长期主线任务被某个阶段抽取为当期切片时，不得整体从 `docs/plan/backlog-long-term.md` 消失；只更新「状态 / 当前基线 / 下一次可切片方向」各一行。
     -   短期 / 一次性候选被正式纳入新的 Phase、当前阶段待办或修复型 Hotfix 时，必须立即从 `docs/plan/backlog.md` 中移除，或显式改写为“已上收至某阶段”的历史说明。
     -   严禁同一事项的完整实施正文同时出现在“当前 / 新阶段规划”和 backlog 两处；backlog 只保留长期主线摘要卡片或短期候选入口，避免重复统计与优先级混乱。
 
 ### 4.2 待办事项 (Todo) 维护
 -   `docs/plan/todo.md` 是实时操作手册，仅包含**当前阶段的具体实施任务**。
+-   `docs/plan/todo-archive.md` 只保留索引与归档规则，不保留任何阶段正文；阶段收口必须直接写入对应分片并在索引表登记一行。
 -   `docs/reports/regression/current.md` 集中维护周期性回归、阶段基线与补跑记录，作为活动窗口默认只保留最近 1 - 2 个阶段或最近 6 - 8 条完整记录，更早记录按滚动归档规则迁入 `docs/reports/regression/archive/`；`todo.md` 仅保留当前阶段上下文、摘要与链接，旧 `docs/plan/` 的 `regression-log*.md` 正文已迁入 `docs/reports/regression/archive/legacy-plan-regression-log*.md`。
 -   任务状态必须清晰标记：`[ ]` (待办), `[x]` (已完成), `[-]` (已取消)。
 -   当前阶段必须在标题下维护进度表，行数与大条目数一致；列名、状态值与机检口径见 [规划文档模型 v1 §3](./planning-docs.md)。无进行中阶段时保留空表头或占位行。
@@ -169,12 +170,14 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 为避免同一类周期性回归长期停留在“规范有了但每次靠人工重新拼命令”，当前阶段统一使用以下三条固定入口：
 
-| 节奏 | 正式入口 | 最小固定组合 | 责任边界 | blocker 规则 |
-| :--- | :--- | :--- | :--- | :--- |
-| PR / push | `test.yml` 的 `test` job | `docs:check:planning-docs` + `docs:check:archive-index` + `docs:check:line-count` + `docs:check:source-of-truth`（该 job checkout 必须 `fetch-depth: 0`） | CI 执行；`@code-auditor` 在 Review Gate 复核结论 | 任一检查失败即红，合入门槛取决于分支保护把 `Test` 设为 required |
-| 周级治理 | `pnpm regression:weekly` | `test:coverage` + `security:audit-deps` + `docs:check:source-of-truth` + `docs:check:i18n` + `docs:check:line-count` + `docs:check:planning-docs` + `i18n:audit:missing` + `duplicate-code:check` + `governance:check:scripts` + `governance:check:index:strict` + `governance:audit:unused-components` | `@full-stack-master` 或当前值班开发者执行；`@code-auditor` 复核 blocker；`@documentation-specialist` 回写 `docs/reports/regression/current.md` | 任一 required 命令失败即 blocker；活动日志窗口超限先记 warning |
-| 发版前 | `pnpm regression:pre-release` | `release:check:full`（内含 `i18n:audit:missing`） + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check` | `@full-stack-master` 执行；`@code-auditor` 决定放行；结果摘要继续沉淀到 `docs/reports/regression/current.md` | 任一 required 命令失败即 blocker |
-| 阶段收口前 | `pnpm regression:phase-close` | `test:coverage` + `release:check:full`（内含 `i18n:audit:missing`） + `docs:check:i18n` + `docs:check:line-count` + `test:perf:budget:strict` + `duplicate-code:check:strict` + `review-gate:generate:check` | `@full-stack-master` 执行并补齐 Review Gate；`@code-auditor` 给出 Pass / Reject；`@todo-manager` / `@documentation-specialist` 仅在通过后推进归档 | 任一 required 命令失败即 blocker；若 `docs/reports/regression/current.md` 超过 `700` 行或 `8` 条记录且尚未滚动归档，也直接视为 blocker |
+| 节奏 | 正式入口 | 责任边界 | blocker 规则 |
+| :--- | :--- | :--- | :--- |
+| PR / push | `test.yml` 的 `test` job | CI 执行；`@code-auditor` 在 Review Gate 复核结论 | 任一检查失败即红 |
+| 周级治理 | `pnpm regression:weekly` | 值班开发者执行；`@code-auditor` 复核 blocker；`@documentation-specialist` 回写回归窗口 | 任一 required 步骤失败即 blocker |
+| 发版前 | `pnpm regression:pre-release` | 值班开发者执行；`@code-auditor` 决定放行 | 任一 required 步骤失败即 blocker |
+| 阶段收口前 | `pnpm regression:phase-close` | 值班开发者执行并补齐 Review Gate；`@code-auditor` 给 Pass / Reject；通过后才推进归档 | 任一 required 步骤失败、或回归窗口超限未滚动归档即 blocker |
+
+**命令清单不在此复述**：每个入口的实际步骤与 `required` 标记以 `scripts/regression/run-periodic-regression.mjs` 的 `PERIODIC_REGRESSION_PROFILES` 与 `scripts/release/pre-release-check.mjs` 为单点；需要人读时执行 `pnpm regression:weekly --dry-run`（或对应入口）看当前组合。
 
 安全 / UI 审计不并入上述三条回归入口：按 [审计执行规范](./audit.md) 由 OpenChamber 定时任务执行，摘要写入 `docs/reports/audit/`；GitHub Actions 只运行静态到期检查与既有回归，不调用 AI。
 
@@ -182,20 +185,11 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 1. 三条固定入口生成的 artifact 仅作为引用证据，正式结果摘要仍统一沉淀到 `docs/reports/regression/current.md`。
 2. `duplicate-code:check` 在周级 / 发版前入口中默认只作为 warning 基线；进入 `phase-close` 时必须升级到 strict 口径。
-3. `docs/reports/regression/current.md` 触发滚动归档的条件继续保持唯一事实源：超过 `500 - 700` 行、或超过 `6 - 8` 条完整记录且已影响当前阶段阅读效率；`phase-close` 入口将其中的上限口径编码为正式 blocker。
+3. `docs/reports/regression/current.md` 的滚动归档阈值以 `scripts/docs/check-line-count.mjs` 与 `scripts/regression/run-periodic-regression.mjs` 的 `LOG_WINDOW_LIMITS` 为单点，本文档不复述数值；`phase-close` 入口把上限编码为 blocker。
 4. 当某条长期主线已经形成稳定的治理脚本时，应优先把该脚本接入固定入口或明确写出暂不接入的原因；不得长期保持“脚本存在，但仍只靠人工补跑或阶段叙述”的漂移状态。
 5. `governance:check:scripts` / `governance:audit:unused-components` 与 `governance:audit:simple-duplicates` / `governance:audit:eslint-debt` / `governance:audit:comment-drift` 均已在 weekly 中以 warning 基线运行（`required: false`），不阻断固定回归；`governance:check:token-map` 仍为 required。`governance:check:index:strict` 为 required，并同步进入 PR docs 面——治理目录索引的「0 未登记」由它兜底，报告型入口 `governance:check:index` 仍保留为只读报告。
 
-推荐输出模板：
-
-```md
-## 回归任务记录
-- 回归范围:
-- 触发条件: / 执行频率: / timeout budget:
-- 已执行命令:
-- 输出摘要: 已执行验证 / 结果摘要 / Review Gate 结论 / 问题分级 / 未覆盖边界 / 后续补跑计划
-- 按需补充: 测试结果 / 浏览器验证 / 性能结果 / 依赖安全结果（数据来源 / 可修复项与验证结果 / 未修复的 high+ 风险 / 延期或计划修复判断）
-```
+记录模板以 `scripts/regression/run-periodic-regression.mjs` 生成的窗口结构为准，不在此复述字段。
 
     回归记录维护要求：
 
@@ -226,14 +220,9 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 深度归档补充规则如下，完整管理入口见 [规划文档深度归档治理](../plan/archive/index.md)：
 
-- `README.md` 与根目录 `README.<locale>.md` 镜像：`<= 300` 行为健康窗口，`301 - 400` 行进入 warning，超过 `400` 行前应先把细节回收到 `docs/` 专题页。
-- `roadmap.md`：`<= 800` 行为健康窗口，`801 - 900` 行进入 warning，超过 `900` 行前必须优先拆出更早阶段的深度归档分片。
-- `backlog.md`：`<= 500` 行为健康窗口，`501 - 700` 行进入 warning，超过 `700` 行前应先收敛候选摘要与主线卡片，避免把实施正文重新堆回 backlog。
-- `todo-archive.md`：`<= 500` 行为健康窗口，`501 - 700` 行进入 warning，超过 `700` 行前必须优先拆出更早阶段区间分片；行数是唯一硬约束，归档块数量只作观察项，分片命名与归档块字段见 [规划文档模型 v1 §4](./planning-docs.md)。
-- `docs/reports/regression/current.md`：`<= 500` 行为健康窗口，`501 - 700` 行进入 warning，超过 `700` 行前必须先把旧记录整体滚动归档到 `docs/reports/regression/archive/`。
-- 深度归档后，主文档只保留近线阶段窗口、摘要与索引入口，不再长期复制全量历史正文。
-
-以上阈值由 `pnpm docs:check:line-count` 执行校验；进入 warning 区间时必须尽快安排治理，超过 error 线则视为需要立即归档收敛的阻断项。
+- 每个目标的健康线 / warning / error 阈值以 `scripts/docs/check-line-count.mjs` 的 `BASE_TARGETS` 为**唯一单点**，本文档不复述数字；当前基线见 [深度归档治理](../plan/archive/index.md) §2。
+- 保留边界：`roadmap.md` 只留摘要表 + 索引，`todo-archive.md` 只留索引，`backlog.md` 只留短期候选结论与待跟踪项，阶段正文与批次流水一律进 `archive/` 分片。
+- 阈值进入 warning 时安排治理，超过 error 线视为阻断；`pnpm docs:check:line-count` 执行的即是上述单点。
 
 ### 4.5 阶段归档与下一阶段规划标准流程 (Phase Archive Workflow)
 
@@ -268,9 +257,9 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 #### Step 4. 文件更新顺序
 
 1. 先 `docs/plan/todo.md`：清理进行中事项，移除已完成阶段正文，仅保留仍在执行的阶段。
-2. 再 `docs/plan/todo-archive.md`：按 [规划文档模型 v1 §4](./planning-docs.md) 必填字段追加归档块并保留 v1 标记；然后 `docs/plan/roadmap.md` 改为"已审计归档"并补一句收口结论。
+2. 再 `docs/plan/archive/todo-archive-phases-<区间>.md`：按 [规划文档模型 v1 §4](./planning-docs.md) 必填字段写入归档块并保留 v1 标记；同步在 `docs/plan/todo-archive.md` 索引表登记分片。最后 `docs/plan/roadmap.md` 只更新该阶段摘要行与归档链接，不写收口正文。
 3. 涉及 backlog 变化时更新 `docs/plan/backlog.md`（长期主线补记状态、最近上收阶段与下一次切片方向；短期候选上收后去重）；最后按需同步 `docs/i18n/*/plan/roadmap.md` 的阶段状态与摘要。
-4. 阶段立项即视为「规划完成」：`docs/plan/phase-<编号>-candidates.md` 在阶段归档时一并迁入 `docs/plan/archive/`（保留原名），并修正引用与归档索引；`docs/plan/` 根目录只保留进行中或待准入阶段的候选草案，避免长期堆积。
+4. 阶段候选草案统一落在 `docs/design/governance/[YYYY-MM-DD]-phase<编号>-candidates.md` 并登记 [治理索引](../design/governance/index.md)；阶段归档时**不迁移**候选文件（治理索引已覆盖），仅在归档块中回链。`docs/plan/` 根目录不再存放候选草案。
 
 > **归档前压缩铁律**：若对 `roadmap.md` 已完成阶段执行详情压缩（如将详细规划内容替换为摘要表），必须先确保原始完整正文已提取到 `archive/roadmap-phases-*-*.md` 分片文件。禁止在未创建归档分片的情况下直接丢弃阶段详情。可从 git HEAD 恢复原文，或从 `todo-archive.md` 对应阶段的记录重建。
 
@@ -294,25 +283,25 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 1. 规划前置盘点：拉取最新 issue、PR 与 Actions 状态（`gh issue list` / `gh pr list` / `gh run list`），评估其中对下一阶段有影响的内容；作者可信度、处置与合并门槛见 [Git 工作流规范 §6](./git.md)。**准入前置必须在提交前重新 `git fetch` + 复核 open PR 与依赖 major 版本升级 / 自动合并状态**：依赖自动合并会让分支与 PR 状态在准备期间变化，沿用开工时的快照会把已合并 / 已关闭项写进准入结论。本条的检查落点为 [Review Gate 审查清单 §1.5](../../.github/skills/code-quality-auditor/references/review-checklist.md#15-阶段准入前置复核) 与 [产品经理准入复核](../../.github/agents/product-manager.agent.md)，无落点时不视为生效。
 2. 只有在当前阶段已完成上述归档流程后，才允许把 backlog 条目正式上收为下一阶段规划。
-3. 下一阶段候选方案在未落盘前，应以“评估结论 / 候选主线 / ROI 与风险”形式存在，而不是提前写入 `todo.md` 或 `roadmap.md`；候选来源应显式区分是来自 backlog 的“长期主线切片”还是“短期 / 一次性候选”。
+3. 下一阶段候选方案落 `docs/design/governance/[YYYY-MM-DD]-phase<编号>-candidates.md` 并登记治理索引，只写“评估结论 / 候选主线 / ROI 与风险”，不提前写入 `todo.md` 或 `roadmap.md`；候选来源应显式区分是来自 backlog 的“长期主线切片”还是“短期 / 一次性候选”。
 4. 若用户只要求"先分析下一阶段"，则必须停留在候选方案层，不得偷跑正式规划落盘。
 
 #### Step 8. 新阶段评估前工作区清洁检查
 
 在进入新阶段正式评估前，先执行一次工作区清洁检查，确保规划文档基座干净、归档一致：
-1. **文档基座检查**：`todo.md` 无已完成阶段残留正文（新阶段入口为"筹备中"，进度表与正文大条目一致）；`todo-archive.md` 索引表覆盖全部分片、按阶段倒序、无正文残留；`roadmap.md` 无已归档阶段的详细规划残留（只留摘要表或审计结论）；`backlog.md` 无已完成候选正文残留。
+1. **文档基座检查**：`todo.md` 无已完成阶段残留正文（新阶段入口为"筹备中"，进度表与正文大条目一致）；`todo-archive.md` 索引表覆盖全部分片、按阶段倒序、无正文残留；`roadmap.md` 无已归档阶段的详细规划残留（只留摘要表与索引）；`backlog.md` 无已完成候选正文残留，`backlog-long-term.md` 无批次流水。
 2. **归档一致性检查**：`docs/plan/archive/` 中 roadmap 与 todo-archive 分片覆盖区间基本对齐（偏小则补齐）；分片文件名与 `archive/index.md` 注册列表、`todo-archive.md` 索引表一致。
 3. **格式洁净度检查**：无 `（(` / `）)` 混用括号、无异常反引号、标题层级无跳级、末尾"相关文档"索引完整且路径有效。
 4. **执行面**：上述检查由进入新阶段评估的 `@product-manager` 或等效角色执行；问题按"阻塞 / 非阻塞"分级，阻塞项先修复再评估，非阻塞项在规划文档中标记 TODO 择机修复。
 
 #### backlog 双轨模板
 
-`docs/plan/backlog.md` 至少应维护以下两类区域：
+`docs/plan/backlog-long-term.md` 与 `docs/plan/backlog.md` 分工如下：
 
-1. **长期主线任务（可跨阶段保留）**
+1. **长期主线任务（`backlog-long-term.md`，可跨阶段保留）**
     - 适用对象: 覆盖率治理、测试有效性、ESLint / 类型债、重复代码 / 纯函数复用、周期性回归、安全 / 性能基线等可反复切片的治理主线。
-    - 最少字段: 目标、状态（建议使用“进行中 / 观察中 / 暂停 / 已关闭”之一）、最近一次上收阶段、下一次可切片方向。
-    - 管理规则: 某一阶段只提取当期切片进入 roadmap / todo，主线卡片持续留在 backlog，直到明确关闭、取消或被新的长期主线替代。**主线一旦关闭（如治理循环正式关闭）必须整条移除**，不在 backlog 留「归档摘要」「闭环整理」或历史叙述；backlog 的长期主线区只保留可跨阶段反复切片的条目。
+    - 最少字段: 目标、状态（进行中 / 观察中 / 暂停）、当前基线（只写最新一次）、下一次可切片方向、追溯链接。
+    - 管理规则: 某阶段只提取当期切片进入 roadmap / todo；主线卡片只更新上述字段，不堆叠历史批次。**主线关闭时整条移除**，不留归档摘要；历史写 `archive/backlog-long-term-history.md`。
 2. **短期 / 一次性候选任务（上收后去重）**
     - 适用对象: 单次评估、单阶段功能、一次性迁移、独立预研或完成后即可关闭的事项。
     - 最少字段: 验收目标、主要约束、是否满足上收前置条件；若同一区块使用统一共享说明，必须在区块标题下显式声明当前默认状态与上收前置条件口径。
@@ -320,22 +309,12 @@ $$Score = \frac{Value + Alignment}{Difficulty + Risk}$$
 
 #### 阶段归档最小清单
 
-每次归档至少逐项确认以下清单：
-
-- 当前阶段核心条目已完成或已明确转为非阻塞观察项。
-- `todo.md` 已清理当前阶段正文。
-- `todo-archive.md` 已追加归档块。
-- `roadmap.md` 已同步阶段状态与结论。
-- 需要同步的 `docs/i18n/*/plan/roadmap.md` 已更新。
-- 回归记录 / Review Gate 证据可追溯。
-- 该阶段候选草案已迁入 `docs/plan/archive/` 并修正引用。
-- `lint-md`、`docs:check:i18n` 与最小质量门确认已完成。
-- 已形成 `Pass / Reject` 结论。
+Step 1–6 的通过条件即归档清单；逐项核对时只确认三件事：**归档块已写入分片且索引已登记**、**roadmap 摘要行已更新**、**`Pass / Reject` 结论与证据可追溯**。其余检查由 §4.5 Step 5 的机检组合覆盖，不再重复展开。
 
 ### 4.6 上游依赖新版本的规划同步口径（文档-only 批次）
 
 -   **升级动作的落点**: 上游组件库 / 关键依赖发布新版本时，升级动作登记为 backlog 长期主线的「待执行条目」，不直接写入 `todo.md`；无进行中阶段时按 C 类事项分流，并按 §4.5 Step 7 的下一阶段闸门等阶段准入。
--   **文档-only 批次的改动面**: 只改 `roadmap.md` / `backlog.md` / `todo.md` 与 `docs/i18n/*/plan/roadmap.md` 摘要镜像；不连带架构与实现正文。
+-   **文档-only 批次的改动面**: 只改 `roadmap.md` / `backlog.md` / `backlog-long-term.md` / `todo.md` 与 `docs/i18n/*/plan/roadmap.md` 摘要镜像；不连带架构与实现正文。
 -   **禁止提前下结论**: 包体基线 note 与实测消费冲突时只标注「待复测」，不在规划层写结论；阈值类数值一律按 [性能规范](./performance.md) 的三处联动口径处理，本类批次不改数值，只加指针。
 -   **升级纪律**: 在飞依赖的新版本仍须走「读 `BREAKING CHANGES` → 组件 / 能力清单重数 → 三层回归 → 包体复测」的固定入口，规划文档不得因「只是升版」跳过。
 

@@ -71,6 +71,7 @@
 - **[VitePress 构建：`§3.5` 反例清单占位符被误识别为 HTML](./2026-08-29-vitepress-md-html-placeholder-fix)**: 治理改动单点说明；规范本体见 [文档规范 §3.5](../../standards/documentation.md)。
 - **[API 测试分层规则](./api-test-layering)**: 固化 API 测试文件的目录归属，消除 `tests/server/api/` 与 `server/api/**/*.test.ts` 双轨并存。
 - **[Session Wisdom 蒸馏机制](./session-wisdom-distillation)**: `.session/wisdom.md` 的临时知识点提纯规则与永久落点。
+- **[第九十六阶段候选草案](./2026-12-10-phase96-candidates)**: 下一阶段闸门的前置盘点（CI / PR / issue / 安全 / 覆盖率 / 复用 / i18n / 字号 / 包体 / 规则债）与候选 A–G 的范围、验收、风险、评分和组合建议；未立项，待用户选定组合。候选草案自本阶段起统一落 `docs/design/governance/`。
 
 ## 内容分发、订阅与执行态补充
 
