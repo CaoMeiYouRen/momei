@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-09
+last_sync: 2026-12-10
 translation_tier: summary-sync
 ---
 
@@ -14,7 +14,7 @@ This document outlines the development blueprint for the project. For specific t
 
 ## Latest Status Snapshot
 
-- **Stage 95 is in progress (2026-12-09)**: Rule-debt assertion-surface closeout (`explicit-module-boundary-types` remaining 3 hits in `i18n/config` / `plugins`, plus `no-unsafe-*` residuals), governance-index strict gate and clearing the 5 unregistered docs, branch-coverage continuation on the 3 planned modules (**81.03% → ≥81.4%**), adjudication of 90 non-scale `font-size` declarations (controlled tier 1.4, user-approved), and an i18n duplicate-group third round (**≥8 groups**). Scope: user selected combination A+B+C+D+E on 2026-12-09.
+- **Stage 95 has been audited and archived (2026-12-10)**: Rule-debt assertion-surface closeout (`explicit-module-boundary-types` remaining 3 hits cleared, assertion surface 11 → **13 directories**; `no-unsafe-*` residuals cleared 6, 3 registered), governance-index strict gate promoted to weekly / PR blocking with the 5 unregistered docs cleared, branch coverage **81.26%** (+63 branches; target ≥81.4% deferred by the user), non-scale `font-size` **90 → 85** with token **376 / 463 (81.21%)** and CI visual parity green, and an i18n duplicate-group third round (**48 → 40 groups / 90 keys / 17 cross-module**). 4 of 5 items closed; 95.3 deferred.
 
 - **Stage 94 has been audited and archived (2026-12-09)**: First-screen performance closure (CLS **0.204 → 0.014**, desktop Performance **61 → 81**, LCP **2.41s → 1.67s**, mobile LCP **2.41s → 1.68s**) via SSR latest posts, cover preload, stabilized placeholders and `nitro.compressPublicAssets`; `no-unsafe-return` zeroed in the typed five directories with a new weekly assertion, and an in-face `no-unsafe-assignment` regression (19 → 0) fixed; `explicit-module-boundary-types` cleared in the server five directories plus `utils/web` and `lib`, with the assertion surface extended to 11 directories; branch coverage **80.81% → 81.03%** (22,816 / 28,154), statements **90.83%**, 707 files / 6,777 tests clean.
 

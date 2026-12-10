@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-09
+last_sync: 2026-12-10
 ---
 
 # 墨梅專案路線圖
@@ -39,7 +39,7 @@ last_sync: 2026-12-09
 
 ## 3. 最新進展與下一階段
 
-- **第九十五階段進行中（2026-12-09）**：規則債斷言面外收尾（`explicit-module-boundary-types` 餘 3 處：`i18n/config` / `plugins`，以及 `no-unsafe-*` 餘量處置）、治理索引 strict 門禁與 5 份未登記文檔清零、計畫內 3 個模組的分支覆蓋續推（**81.03% → ≥81.4%**）、90 條非字階 `font-size` 逐檔判定（受控檔 1.4，使用者已確認）、i18n 重複組第三輪（**≥8 組**）。範圍：使用者 2026-12-09 選定組合 A+B+C+D+E。
+- **第九十五階段已完成審計歸檔（2026-12-10）**：規則債斷言面外收尾（`explicit-module-boundary-types` 餘 3 處清零，斷言面 11 → **13 目錄**；`no-unsafe-*` 餘量清零 6 處、殘留 3 處登記）、治理索引 strict 升為 weekly / PR 必過並清零 5 份未登記文檔、分支覆蓋 **81.26%**（+63 分支，目標 ≥81.4% 依使用者指示延後）、非字階字號 **90 → 85**、token **376 / 463（81.21%）** 且 CI 視覺門禁全綠、i18n 重複組 **48 → 40**（90 keys / 17 跨模組）。5 大條目中 4 條閉環，95.3 延後。
 
 - **第九十四階段已完成審計歸檔（2026-12-09）**：首屏效能收口（首頁 CLS **0.204 → 0.014**、桌面 Perf **61 → 81**、LCP **2.41s → 1.67s**、行動 LCP **2.41s → 1.68s**），以 latest 服務端渲染、封面 preload、穩定占位與 `nitro.compressPublicAssets` 達成；`no-unsafe-return` typed 五目錄清零並新增 weekly 斷言，同時修復 `no-unsafe-assignment` 面內回歸（19 → 0）；`explicit-module-boundary-types` 清零伺服器五目錄與 `utils/web`、`lib`，斷言面擴到 11 目錄；branches **80.81% → 81.03%**（22,816 / 28,154）、statements **90.83%**，707 檔案 / 6,777 例全綠。
 
