@@ -93,7 +93,7 @@
 - [ ] **规划文件例外（含 archive 分片）**：以下 4 个根级规划文件 + `docs/plan/archive/` 下所有分片文件 `todo-archive-phases-*.md` / `roadmap-phases-*.md` / `archive/index.md` 天然承担记录历史与状态变化的职责——不视为本条违反：
   - `docs/plan/todo.md`
   - `docs/plan/todo-archive.md`
-  - `docs/plan/backlog.md`
+  - `docs/plan/backlog.md` / `docs/plan/backlog-long-term.md`
   - `docs/plan/roadmap.md`
   - `docs/plan/archive/todo-archive-phases-*.md`
   - `docs/plan/archive/roadmap-phases-*.md`

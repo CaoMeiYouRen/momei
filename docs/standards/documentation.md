@@ -12,7 +12,7 @@
     -  `docs/design/modules/`: 各核心模块（如认证、文章管理、评论系统）的总设计文档，只保留稳定高层入口。
     -  `docs/design/governance/`: 专项治理、专项设计、迁移方案、执行矩阵与阶段复盘文档。
 -   `docs/guide/`: 用户手册、快速开始、部署指南、开发入门及 AI 协同指南。
--   `docs/plan/`: 项目路线图 (`roadmap.md`)、长期积压 (`backlog.md`)、待办事项 (`todo.md`) 及规划侧摘要与迁移说明。
+-   `docs/plan/`: 项目路线图摘要 (`roadmap.md`)、短期候选与跟踪 (`backlog.md`)、长期主线 (`backlog-long-term.md`)、待办事项 (`todo.md`)、归档索引 (`todo-archive.md`) 与 `archive/` 分片。
 -   `docs/reports/regression/`: 回归记录管理、活动回归窗口与按模块 / 日期归档。
 -   `docs/reports/audit/`: 安全 / UI 审计的精简摘要、状态文件与索引；原始截图与大 JSON 留在 gitignored 的 `artifacts/`。
 -   `docs/standards/`: 各类专项开发规范、安全规范、测试规范及本文档。
@@ -106,18 +106,9 @@
 
 ### 4.3.1 freshness 分层与 locale 范围
 
-| Tier | freshness 软上限（仅 warning） | 允许内容形态 | 当前典型范围 |
-| :-- | :-- | :-- | :-- |
-| `must-sync` | `60` 天 | 操作等价翻译，覆盖当前真实入口与操作路径 | `en-US` 首页、快速开始、部署、翻译治理 |
-| `summary-sync` | `120` 天 | 摘要同步，保留中文原文回链 | `en-US` 路线图 / 开发指南 / 核心高频规范页；`zh-TW` / `ko-KR` / `ja-JP` 公开入口页与高频 Guide |
-| `source-only` | 不做天数 SLA，但必须显式声明“中文事实源优先” | locale URL 保留页，不承诺持续翻译正文 | 低频设计页、低频 Guide、当前不再维护的深层 Standards |
-
-当前 locale 范围矩阵：
-
-- `en-US`：`must-sync`＝`index` / `guide/quick-start` / `guide/deploy` / `guide/translation-governance`；`summary-sync`＝`plan/roadmap`、`guide/development`、`guide/features`、`guide/variables` 与 `standards/{planning,documentation,security,testing,development,ai-collaboration}`；`source-only`＝`design/*`、`guide/ai-development`、`guide/comparison`、`standards/api`。
-- `zh-TW`：无 `must-sync`；`summary-sync`＝`index`、`guide/quick-start`、`guide/deploy`、`guide/translation-governance`、`guide/features`、`guide/variables`、`plan/roadmap`；`source-only`＝`design/*`、`guide/development`、`guide/ai-development`、`guide/comparison`、`standards/*`。
-- `ko-KR`：无 `must-sync`，`summary-sync` 与 `source-only` 同 `zh-TW`。
-- `ja-JP`：无 `must-sync`，`summary-sync` 与 `zh-TW` 相同，`source-only` 同 `ko-KR`。
+- **三层语义**：`must-sync`（操作等价翻译，覆盖真实入口）、`summary-sync`（摘要 + 中文回链）、`source-only`（locale URL 保留页，声明中文优先）。
+- **单点**：每个 tier 的软上限天数、locale × 路径的 tier 归属与 fallback 链，全部由 `scripts/docs/check-source-of-truth.mjs` 的 `TRANSLATION_TIER_RULES` / `inferTier` 定义；本文档不复述矩阵，改配置即改判定。
+- **判定结果**：由 `pnpm docs:check:source-of-truth` 输出，语义见 §6.3；候选 profile 仅作评估 baseline。
 
 ### 4.4 翻译件规范 (Standard for Translated Docs)
 
@@ -168,10 +159,10 @@
 约束如下：
 
 1.  **管理文档单开一条**: `docs/reports/regression/index.md` 作为回归记录管理规划与索引入口，负责说明当前窗口、归档分层与迁移状态。
-2.  **活动窗口独立存放**: 最新回归正文优先写入 `docs/reports/regression/current.md`，只保留最近 1 - 2 个阶段或最近 6 - 8 条完整记录。
+2.  **活动窗口独立存放**: 最新回归正文优先写入 `docs/reports/regression/current.md`，窗口条数与行数阈值以 `LOG_WINDOW_LIMITS` / `check-line-count.mjs` 为单点。
 3.  **按模块或日期归档**: 历史记录优先拆入 `docs/reports/regression/archive/` 下的模块或日期分片；若归档继续膨胀，再按年份或半年继续拆分。
 4.  **计划文档只留入口**: `docs/plan/` 中与回归记录有关的文件仅保留摘要与迁移说明，不再承载长篇正文。
-5.  **读写压力触发归档**: 当活动窗口越过 [规划规范 §4.4](./planning.md#44-归档管理-archive-management) 定义的 warning 区间、或超过 6 - 8 条完整记录且影响当前阶段阅读效率时，必须先滚动归档再继续追加新记录。
+5.  **读写压力触发归档**: 当活动窗口越过 [规划规范 §4.4](./planning.md#44-归档管理-archive-management) 指向的机检阈值时，必须先滚动归档再继续追加新记录。
 6.  **管理文档引用**: 文档规范、规划规范、测试规范与阶段审计文档应统一引用 `docs/reports/regression/index.md`，避免再把新记录入口散落到多个位置。
 
 根目录 `README.md` 与 `README.<locale>.md` 作为门户摘要：`<= 300` 行健康、`301 - 400` 行 warning、超过 `400` 行须先把细节回收到 `docs/` 专题页；其余规划主文档（`roadmap.md` / `backlog.md` / `todo-archive.md` / `regression/current.md`）的行数阈值见 [规划规范 §4.4 归档管理](./planning.md#44-归档管理-archive-management)（`roadmap.md` / `todo-archive.md` 的细分口径另见 [深度归档治理 §3](../plan/archive/index.md)），机检口径统一为 `scripts/docs/check-line-count.mjs`。
@@ -224,25 +215,11 @@
 
 ### 6.3 翻译 freshness 判定
 
-由 `scripts/docs/check-source-of-truth.mjs` 执行（详见脚本头部 docblock 与 `tests/scripts/check-source-of-truth.test.ts`）。为何采用此判定见 [`docs/design/governance/2026-08-29-docs-source-of-truth-freshness-redesign.md`](../design/governance/2026-08-29-docs-source-of-truth-freshness-redesign.md)。
+由 `scripts/docs/check-source-of-truth.mjs` 执行（判定矩阵、tier 天数、源路径 fallback 与 profile 均以脚本 docblock + `tests/scripts/check-source-of-truth.test.ts` 为单点；设计理由见 [`2026-08-29-docs-source-of-truth-freshness-redesign.md`](../design/governance/2026-08-29-docs-source-of-truth-freshness-redesign.md)）。
 
-| 判定 | 行为 |
-|:---|:---|
-| 源文档自 `last_sync` 以来在 git 中有提交 | **error**（必须重新翻译） |
-| 源文档自 `last_sync` 以来无 git 提交，且 last_sync 未越 tier 上限 | pass |
-| 源文档自 `last_sync` 以来无 git 提交，但 last_sync 超过 tier 软上限 | **warning**（仅提示，不阻断） |
-| 翻译文档 `last_sync` 缺失 | error |
-| 源文档无法定位 / 不存在 | error |
-
-**Tier 软上限**（仅作 warning 信号）：`must-sync` 60 天、`summary-sync` 120 天、`source-only` 为 `null`（不检查时效）。
-
-**源路径解析**（三层 fallback，缺一即降至下一层）：`frontmatter.source_origin`（显式声明，相对仓库根）→ 正文中 `original Chinese version` / `Chinese version` / `原始中文` / `中文原文` 等锚文本后的**第一个相对路径** → 目录约定 `docs/i18n/<locale>/<path>` ⇄ `docs/<path>`。
-
-**`source-only` 页面强约束**：必须在 frontmatter 显式声明 `translation_tier: source-only` 与 `source_origin`；不检查时效。
-
-**门禁分工**：`test.yml` 的 `test` job 在 PR / push 面执行 `docs:check:planning-docs`、`docs:check:archive-index`、`docs:check:line-count` 与 `docs:check:source-of-truth`（checkout 需 `fetch-depth: 0`，否则 `source-of-truth` 会因浅克隆退化为 warning）；`release:check` 把同一组四项列为 required；`regression:weekly` 保留全量回归作为第二道。三处共用同一脚本与阈值，不各写一份。
-
-**运行入口**：`pnpm docs:check:source-of-truth`（默认 `default` profile + `error` mode，CI 周级回归用，仅对源有真实改动时阻断）为唯一阻断入口；`--mode=warn` 只把 error 降级为 warning 呈现、不改 exit code；`docs:check:source-of-truth:candidate`（`candidate` profile + `warn` mode）保留 21/30 天旧阈值作收紧评估 baseline，仅展示。
+- **判定语义**：源自 `last_sync` 后有提交 → error；无提交但越过 tier 软上限 → warning；`last_sync` 缺失或源无法定位 → error。
+- **入口**：`pnpm docs:check:source-of-truth`（`default` + `error`，唯一阻断入口）；`--mode=warn` 只改呈现；`:candidate` 保留 21/30 天 baseline 仅展示。
+- **门禁分工**：PR / release 的 required 步骤与 weekly 的第二道，均以 `package.json` / `test.yml` / `pre-release-check.mjs` 为准，本文档不复述清单。
 
 智能体在引用文档时，应检查文件头部的 `last_sync` 时间戳，结合 git blame 看对应源文件是否在 `last_sync` 之后被改过。定期运行 `pnpm i18n:audit` 检查未同步的翻译键。
 

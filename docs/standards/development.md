@@ -332,67 +332,16 @@ AI 在生成代码时应严格遵守以下约定：
 
 本地运行时以仓库根的 `.nvmrc` 为单点事实源（`nvm use` 即可对齐），`engines`、CI 与 Docker 基础镜像同源该版本；升级口径与回退路径见 [2026-11-14 Node 26 运行时基线评估](../design/governance/2026-11-14-node-26-runtime-baseline.md)。
 
-```bash
-# 启动开发服务器
-pnpm dev
+常用命令以 `package.json` 的 `scripts` 为单点，不在此复述完整清单：
 
-# 代码风格检查
-pnpm lint
+| 场景 | 入口 |
+| :--- | :--- |
+| 开发 / 预览 | `pnpm dev` / `pnpm preview` |
+| 质量门 | `pnpm lint`（含 i18n 慢规则 `lint:i18n`）、`pnpm typecheck`、`pnpm test` |
+| 完整收口 | `pnpm verify`（lint + typecheck + unit + E2E） |
+| 治理 inventory | `pnpm governance:audit:*`、`pnpm docs:check:*:candidate` |
 
-# 单独运行 i18n 慢规则校验
-pnpm lint:i18n
-
-# 缺词 parity 审计（发现缺词直接失败）
-pnpm i18n:audit:missing
-
-# 样式检查
-pnpm lint:css
-
-# 重复代码检测（warn，生成报告并对比 baseline）
-pnpm duplicate-code:check
-
-# 重复代码检测（strict，超过 baseline 直接失败）
-pnpm duplicate-code:check:strict
-
-# 脚本目录治理体检（warning，产出 baseline）
-pnpm governance:check:scripts
-
-# 简单重复候选盘点（产出结构复用 baseline）
-pnpm governance:audit:simple-duplicates
-
-# ESLint / 类型债 inventory（产出 rule / 目录 / 豁免 baseline）
-pnpm governance:audit:eslint-debt
-
-# 注释治理 inventory（产出缺注释 / TODO / 漂移候选 baseline）
-pnpm governance:audit:comment-drift
-
-# 文档门禁扩面 candidate（warning baseline）
-pnpm docs:check:line-count:candidate
-
-# 翻译 freshness 收紧 candidate（warning baseline）
-pnpm docs:check:source-of-truth:candidate
-
-# 类型检查
-pnpm typecheck
-
-# 运行测试
-pnpm test
-
-# 运行测试覆盖率
-pnpm test:coverage
-
-# 运行端到端测试 (E2E)
-pnpm test:e2e
-
-# 运行 AI / Agent / Skills 治理体检
-pnpm ai:check
-
-# 全面质量验证 (Lint + Typecheck + Unit Test + E2E)
-pnpm verify
-
-# 构建生产版本
-pnpm build
-```
+需要确认某条命令的当前实现时，直接读 `package.json`；新增 / 改名脚本必须同批更新本节表格之外的引用（如 CI、skills）而不回写命令细节。
 
 ### 4.4 脚本治理 （Script Governance）
 
