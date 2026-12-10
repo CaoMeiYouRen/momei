@@ -117,7 +117,7 @@ AI_TEMPERATURE=0.7
 -   **流程**:
     1. 用户点击按钮。
     2. 后端基于当前编辑器文本生成 5 个候选标题。
-    3. 前端弹出 `OverlayPanel` (PrimeVue) 显示列表。
+    3. 前端以 `CaomeiPopover`（caomei-ui）弹出建议列表。
     4. 用户点击某个建议，标题即刻替换；支持撤销。
 
 #### 5.2 自动摘要生成 (AI Summary Generation)

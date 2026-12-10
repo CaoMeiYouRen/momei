@@ -62,7 +62,7 @@
 ### 4.1 工作量评估
 - **CLI 工具**：预计 1-2 天。核心逻辑在于实现稳定、容错的 Front-matter 解析。
 - **安装向导 (Onboarding)**：预计 3-5 天。
-  - 需要开发全新的 `/onboarding` 页面（基于 PrimeVue Stepper 组件）。
+  - 需要开发全新的 `/onboarding` 页面（安装向导，基于 `CaomeiStepper`）。
   - 需要新增 `server/api/system/initialize` 相关接口，处理管理员创建、配置写入及“初始化锁定”逻辑。
   - 需要在 `App` 顶层增加重定向逻辑。
 

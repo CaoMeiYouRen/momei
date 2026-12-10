@@ -40,8 +40,8 @@
 
 ---
 > 关联代码: `composables/use-reader-mode.ts` | `components/reader-controls.vue`
-    --reader-bg: var(--p-content-background);
-    --reader-text: var(--p-content-text-color);
+    --reader-bg: var(--m-surface-0);
+    --reader-text: var(--m-text-color);
 }
 
 .reader-mode-active {
