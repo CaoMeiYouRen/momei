@@ -533,7 +533,7 @@ export function runPlanningDocsCheck({ root = projectRoot } = {}) {
     warnings.push(...blocks.warnings)
     stats.v1Blocks = blocks.count
 
-    // 归档块自 2026-12-10 起统一落在 todo 分片；主文件只保留索引，故分片同样纳入 v1 字段机检。
+    // 归档块自 2026-12-10 起统一落在待办归档分片；主文件只保留索引，故分片同样纳入 v1 字段机检。
     for (const shard of listTodoShards(path.join(root, ARCHIVE_DIR))) {
         const shardFile = `${ARCHIVE_DIR}/${shard}`
         const shardBlocks = inspectV1Blocks({

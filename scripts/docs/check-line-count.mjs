@@ -30,7 +30,7 @@ export const BASE_TARGETS = [
         file: 'docs/plan/roadmap.md',
         warningLimit: 200,
         errorLimit: 300,
-        rationale: '路线图只保留阶段摘要表与索引，阶段正文必须在归档时写入 todo 分片；超过 warning 线即应压缩或合并区间行。',
+        rationale: '路线图只保留阶段摘要表与索引，阶段正文必须在归档时写入待办归档分片；超过 warning 线即应压缩或合并区间行。',
     },
     {
         file: 'docs/plan/backlog.md',
