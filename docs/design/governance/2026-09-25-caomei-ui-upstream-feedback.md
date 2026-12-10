@@ -4,7 +4,8 @@
 > 口径：只收录**迁移中实际踩到或实测确认**的问题；已在库文档中明确声明的「有意差异」不重复列入（见文末「非问题」）。
 > 状态：**上游已评估落档**（上游 commit `bedd2de`，2026-09-25）：真实缺口 3 条（1.3 / 1.4 / 1.5）入上游 Backlog §1.1 待决策；文档缺口 3 条（1.1 / 2.2 / 2.3）入上游 Backlog §1.6；设计如此 2 条（1.2 / 2.1）；`Select` `null` 值支持不纳入（有意契约），结论留档上游 Backlog §3。逐条处置见各条「上游处置」，落点记录见文末指针。
 > **后续（2026-10-13 复核）**：3 条真实缺口（1.3 / 1.4 / 1.5）**已由库侧 `caomei-ui@0.4.0` 交付**并在 `0.6.0` 产物中实测存在（见各条「交付复核」）；文档缺口 1.1 / 2.2 / 2.3 的补齐情况未在本轮复核，仍以库侧文档为事实源。复测证据见 [回归记录归档分片](../../reports/regression/archive/2026-10-13-phase68-caomei-drift-060.md)。
-> 事实源：`caomei-ui@0.2.0` 产物与仓库文档（本机 `/root/projects/caomei-ui`）；「交付复核」条目按 `caomei-ui@0.6.0` 产物复测（2026-10-13）。
+> **后续（2026-12-10 复核，master 未发版）**：2.1 / 2.6 / 2.7 / 2.8 已在上游 [Phase 57 M1/M2](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/design/governance/2026-12-07-phase57-archive.md) 交付（其中 2.7 的选择列 token 自 `1.2.0` 起已可用，Phase 57 新增的是 prop 与列 `minWidth`）；1.1 根因修正为 `Select` 结构性差异，A 方案待实施。`1.7.0` 按上游 Backlog 不早于 2026-12-12，下游升级前维持现有过渡写法。详见各条「交付复核」与 [视觉一致性偏差处置表](./visual-parity-deviation-register.md)。
+> 事实源：`caomei-ui@0.2.0` 产物与仓库文档（本机 `/root/projects/caomei-ui`）；「交付复核」条目按 `caomei-ui@0.6.0` 产物复测（2026-10-13）；2026-12-10 复核以 `master` 源码、Phase 57 归档与上游 Backlog 为事实源。
 
 ## 1. 建议优先处理（会在下游造成静默失效或重复补丁）
 
@@ -15,6 +16,7 @@
 - **影响**：筛选行/表单列布局出现非预期宽度，且无报错。
 - **建议**：文档在「主题与样式设计 §4.1 / Select 页」显式声明 `class` 落点为触发器；或提供根元素/字段层的 class 透传（如 `fieldClass`）。
 - **上游处置**：判定为**文档缺口**，登记上游 Backlog **§1.6**。
+- **2026-12-10 复核（根因修正）**：上游文档已声明该落点，但 momei（2026-09-25、2026-12-09）与 caomei-todo（2026-12-10）三次复发，说明只补文档不足。核实产物：`Select` 仍 `inheritAttrs: false` 并把 `$attrs` 整体绑到 `SelectTrigger`；`MultiSelect` / `AutoComplete` / `Input` / `Textarea` 均用 `useAttrForwarding`，`class` / `style` 落限宽根元素，`DatePicker` 落自身根。上游分析倾向 **A：`Select` 改用 `useAttrForwarding`（默认宽度不动）**；B（默认全宽）单独评估。截至本复核 A 尚未实施，Phase 57 M1/M2 也未包含该改动。下游过渡写法仍是字段外层设 `--caomei-select-max-width`（或 `:deep(.caomei-select__field)`），不要用组件上的 `class` 控制宽度。
 
 ### 1.2 `optionValue` 对 `null` 选项静默不渲染
 
@@ -57,6 +59,7 @@
 - **上游处置**：判定为**设计如此**（Avatar 档位少于 PrimeVue）。
 - **momei 侧落地（2026-10-15）**：过渡组件 `AppAvatarV2` 已按本条目口径实现几何保真映射——PrimeVue 有效档位 `normal`(32px) → caomei `md`(32px)；`large`(48px) / `xlarge`(64px) → caomei `lg` + 内联 `--caomei-avatar-size` 覆盖回 48 / 64px；PrimeVue 不存在的档位（如 `small`，实测被忽略并回落默认 2rem）一律回落 `md`(32px)。**不再产生边框盒尺寸缩水**（`font-size` 未覆盖，属 momei 侧已登记残差）。
 - **momei 侧落地修正（2026-11-17，第七十八阶段条目 5）**：上述「内联 `--caomei-avatar-size`」在生产构建里**不生效**——`CaomeiAvatar` 以 Fragment 为根，组件 attrs 被 Vue 丢弃；且该变量声明在 `.caomei-avatar` 自身（`:where(.caomei-avatar--lg[data-v-*])`），祖辈继承值也压不过它。现改由 `AppAvatar` 自持包装元素承载 `$attrs` 与 `--app-avatar-box`，内层头像按 100% 填满；构建产物实测 `xlarge` 64px，`large` 48px 由档位单测锁定（全仓暂无 `large` 消费者）。**仍建议上游**：把 `CaomeiAvatar` 根改为单元素（便于 attrs 透传），并补 `xl` 档位与档位对照表。
+- **交付复核（2026-12-10，master）**：上游 Phase 57 M2 已交付 `xlarge`（64px / 20px，`3ed9c030`）与图片 `loading` / `decoding` / `crossorigin` / `referrerpolicy` 落到内部 `<img>`（`7b2b333e`）；`1.6.0` 产物尚无，待 `1.7.0`。升级后 momei 需把 `AppAvatar` 的 `xlarge` 映射从 `lg` + 64px 盒改为 `xlarge`，并把图片 attrs 显式转给 `CaomeiAvatar`；包装元素仍用于承载消费处 `class`（`CaomeiAvatar` 的 attrs 丢弃行为未变，具体根因待实测）。
 
 ### 2.2 `DataTable` 列的 `class` 与 scoped 样式
 
@@ -96,13 +99,15 @@
 - **实测（momei 侧）**：`/admin/users` 是首个接线**服务端排序**的迁移路由（PrimeVue `lazy` + `@sort` 语义为「不本地排序」）。迁移后点击表头会同时触发服务端重排与当前页本地重排；两者排序口径不一致时（如 DB collation vs 内置 `alphanumeric`）当前页顺序会被本地重排覆盖。
 - **建议**：提供 `manualSorting`（或让 `lazy` 同时关闭排序）开关；至少在文档中说明 `lazy` 与排序的关系。
 - **上游处置**：**待上游确认**。momei 侧本批按「接受 + 登记」处置：保持与迁移前一致的**不绑定受控排序 prop** 形态（排序指示器初始态与迁移前相同），并把 `@sort` 载荷（caomei 字符串 `'asc' | 'desc' | ''` ↔ PrimeVue 数值 `1 | -1 | 0`）的归一收敛在共享 composable 内。
+- **交付复核（2026-12-10，master）**：上游 Phase 57 M1 已交付 `manualSorting`（`3e947fff`）；`lazy` 仍只映射 `manualPagination`（Phase 57 登记时保持既有语义）。升级后服务端排序消费处须显式传 `manualSorting`，`/admin/users` 的「不绑定受控排序」形态方可改为受控。
 
-### 2.7 `DataTable` 无「列最小宽」契约，且选择列宽度不可配置
+### 2.7 `DataTable` 无「列最小宽」契约，且选择列宽度不可配置（1.2.0 前；1.2.0 起已有选择列 token）
 
-- **现象**：① PrimeVue `Column` 的 `style` / `class` **同时落 `th` 与 `td`**（实测两态 inline style 与 class 逐字一致），caomei 需分别用 `headerStyle` / `bodyStyle` 镜像，而 `DataTableColumn.width` **只落 `th`**（且只参与冻结列的 `tableMinWidth` 推导）；② caomei **没有「列最小宽」prop**——PrimeVue `header-style="min-width: 15rem"` 这类声明在 caomei 只能以 `headerStyle: { minWidth }` 承载；③ 冻结列的 `tableMinWidth` 只统计**以 `px` 结尾**的 `width`，`rem` 宽度既不参与 min-width 推导，也不参与冻结偏移估算（`columnWidth()` 回落 `DEFAULT_PINNED_WIDTH`）；④ **选择列宽度不可配置**：PrimeVue 可在 `<Column selection-mode="multiple" header-style="width: 3rem" />` 上声明，caomei 内建选择列固定 `width: 1%` + `--caomei-space-2` 横向内边距，无 prop / token 可覆盖。
+- **现象**：① PrimeVue `Column` 的 `style` / `class` **同时落 `th` 与 `td`**（实测两态 inline style 与 class 逐字一致），caomei 需分别用 `headerStyle` / `bodyStyle` 镜像，而 `DataTableColumn.width` **只落 `th`**（且只参与冻结列的 `tableMinWidth` 推导）；② caomei **没有「列最小宽」prop**——PrimeVue `header-style="min-width: 15rem"` 这类声明在 caomei 只能以 `headerStyle: { minWidth }` 承载；③ 冻结列的 `tableMinWidth` 只统计**以 `px` 结尾**的 `width`，`rem` 宽度既不参与 min-width 推导，也不参与冻结偏移估算（`columnWidth()` 回落 `DEFAULT_PINNED_WIDTH`）；④ **选择列宽度不可配置（1.2.0 前）**：PrimeVue 可在 `<Column selection-mode="multiple" header-style="width: 3rem" />` 上声明，caomei 内建选择列当时固定 `width: 1%` + `--caomei-space-2` 横向内边距，无 prop / token 可覆盖；`1.2.0` 起已提供 `--caomei-data-table-selection-column-width` / `--caomei-data-table-selection-cell-padding-inline`。
 - **实测（momei 侧，2026-10-16 `/admin/posts`）**：逐列宽度两态**完全一致**（title 240 / author 128 / status 112 / pinned 96 / cover 112 / audio 224 / translations 128 / category 128 / views 70 / publishedAt 144 / audit 112 / actions 128），证明 `headerStyle` / `bodyStyle` 镜像可等价还原 min-width 声明；**唯一无法还原的是选择列**——PrimeVue 实测 **52px**（20px 复选框 + 单元格 `16px` 横向内边距）vs caomei **34px**（18px 复选框 + `space-2`），使整表宽度 1674px → 1656px、其余列**整体左移 18px**。
 - **建议**：① 在 DataTable 页给出一行对照表（`style` / `class` → `headerStyle` + `bodyStyle`，并显式说明 `width` 只落 `th`）；② 提供选择列宽度钩子（prop 或 token / class），便于下游保持几何不变；③ 明确 `width` 的单位口径（`px` 参与冻结偏移，`rem` 不参与）。
 - **上游处置**：**待上游确认**。momei 侧本批按「接受 + 登记」处置——不引入选择列的魔法数字选择器覆盖，差异进允许清单（`/admin/posts` 表格带内整列位移）并登记于本清单 §2.7 与迁移方案 §6.2 执行提示。
+- **交付复核（2026-12-10，master）**：选择列 token `--caomei-data-table-selection-column-width` / `--caomei-data-table-selection-cell-padding-inline` **自 `1.2.0` 起已交付**，当前 `^1.6.0` 即可用，置 `52px` 后重跑 parity；`selectionColumnWidth` prop（`2b5a30de`）与列 `minWidth`（`9fbba548`）是 Phase 57 M1 新增，待 `1.7.0`。`minWidth` 承载原 `header-style="min-width: 15rem"` 类声明。
 
 ### 2.8 `DataTable` 缺 `#header` / `#footer` 插槽（表格容器内的工具条与页脚无落点）
 
@@ -115,6 +120,8 @@
 **第 2 个使用者（2026-10-16，`/admin/marketing` 推送历史列表）**：`#header` 内是「标题 + 刷新按钮」同行结构（迁移前靠 `justify-content: space-between` 分成两端），移到表格之上后同一结构保留两端对齐；该行位移计入 `admin-marketing-overview` 的列表带（浅 8384 / 深 8674），并由契约用例断言「`.marketing-campaign-list__header` 在 `.caomei-data-table` 之前」。已两次复现 ⇒ 建议上游优先补插槽（或明示「工具条请置于表格外」的文档口径）。
 
 **momei 侧处置**：本批按外层元素渲染同结构（位置差异进允许清单）；后续若出现依赖该插槽的批量操作条 / 汇总行页面，将复用同一包装写法。
+
+**交付复核（2026-12-10，master）**：上游 Phase 57 M1 已补表级 `#header` / `#footer`（`800613f8`）。两槽位于横向滚动容器内、宽度等于可视区，未提供时不渲染容器；`/admin/ai` 与 `/admin/marketing` 的工具条可待 `1.7.0` 升级后回迁，需在滚动区外全宽时仍保留外层包装。
 
 ## 3. 非问题（已在库文档声明为有意差异，仅记录）
 
@@ -134,4 +141,5 @@
 - momei 侧在库侧处理前均已有可行写法（哨兵映射、包装元素约束 token、本地图标按钮类、`--caomei-avatar-size` 覆盖、列 `bodyStyle`、按钮文案置默认插槽），并已记录在 [迁移方案 §5.5 / §6](./2026-09-18-primevue-to-caomei-ui-migration-plan.md) 与 [回归记录](../../reports/regression/current.md)。
 - **上游已评估落档**（上游 commit `bedd2de`，2026-09-25）：真实缺口 3 条（1.3 / 1.4 / 1.5）→ 上游 Backlog **§1.1 待决策**；文档缺口 3 条（1.1 / 2.2 / 2.3）→ 上游 Backlog **§1.6**；设计如此 2 条（1.2 / 2.1）；`Select` `null` 值支持**不纳入**，判为有意契约，结论留档上游 Backlog **§3**。
 - **交付复核**（2026-10-13，`caomei-ui@0.6.0`）：3 条真实缺口（1.3 / 1.4 / 1.5）**已在 `0.4.0` 全部交付**并在 `0.6.0` 产物中实测存在，momei 侧对应的行内补丁写法可从 B2 剩余页移除；2.x 文档 / 档位项未在本轮复核。
+- **2026-12-10 复核**：2.1 / 2.6 / 2.7 / 2.8 已在上游 `master` Phase 57 M1/M2 交付（`1.7.0` 未发，不早于 2026-12-12；2.7 的选择列 token 自 `1.2.0` 起已可用）；1.1 的根因修正为 `Select` 结构性差异（仅它未走 `useAttrForwarding`），上游倾向 A 方案，尚未实施。下游在升级前继续维持现有过渡写法。
 - 上游落点记录：`caomei-ui` 仓库 [momei 上游反馈评估](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/design/governance/2026-09-25-momei-upstream-feedback-evaluation.md) 与 [docs/plan/backlog.md](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/plan/backlog.md) §1.1 / §1.6 / §3。

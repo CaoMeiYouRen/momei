@@ -82,7 +82,7 @@
     -   尺寸 / 语气通过 `--caomei-button-height` / `--caomei-button-padding-x` / `tone` 覆盖，不写死宽度。
 -   **Cards**: 页面容器统一 `.admin-content-card`（`--caomei-color-bg` + `$border-radius-md` + 微阴影）；卡内不再嵌套带边框的盒子。
 -   **Inputs (`CaomeiInput` / `CaomeiSelect` / `CaomeiSwitch`)**:
-    -   Focus 环取 `--caomei-color-primary`；字段默认 `width: 100%`，行内固定宽度由包装元素承担（`class` 只落在触发器上）。
+    -   Focus 环取 `--caomei-color-primary`；字段默认 `width: 100%`；仅 `CaomeiSelect` 的 `class` / `style` 落触发器，需要约束其字段外层时按 §3.1.1 处理。
     -   选择器的「全部」选项以哨兵值承载，`null` 不作为选项值。
 -   **Data (`CaomeiDataTable` / `CaomeiPaginator`)**:
     -   服务端分页用 `lazy` + 受控 `:page`（1 基）；筛选变更后回到第 1 页。
@@ -95,9 +95,10 @@
 
 ### 3.1.1 表单与列表对齐（2026-12-09 专项审计沉淀）
 
-caomei-ui 的控件自带宽度档位（`Select` / `MultiSelect` / `AutoComplete` / `DatePicker` 会收敛到内容宽度），表单里只写 `class="w-full"` 不足以铺满字段列。统一约定：
+caomei-ui 的控件自带宽度上限（`Select` / `MultiSelect` / `AutoComplete` 默认取 `--caomei-select-max-width: 20rem`；`DatePicker` 按内容档位另行限宽），表单里只写 `class="w-full"` 不能突破上限。统一约定：
 
--   **字段内控件铺满**：表单字段容器内对 `:deep(.caomei-select__field)`、`:deep(.caomei-multi-select)`、`:deep(.caomei-autocomplete)`、`:deep(.caomei-date-picker)`、`:deep(.caomei-input)` 统一 `width: 100%; max-width: none`，不在每个控件上零散写 `w-full`。
+-   **字段内控件铺满**：表单字段容器内对 `:deep(.caomei-select__field)`、`:deep(.caomei-multi-select)`、`:deep(.caomei-auto-complete)`、`:deep(.caomei-date-picker)`、`:deep(.caomei-input)` 统一 `width: 100%; max-width: none`，不在每个控件上零散写 `w-full`。
+-   **`Select` 是唯一例外（2026-12-10 核实）**：只有 `CaomeiSelect` 把 `class` / `style` 留在触发器 `.caomei-select`，限宽元素是字段外层 `.caomei-select__field`；`MultiSelect` / `AutoComplete` 经 `useAttrForwarding` 落在自身限宽根，`Input` / `Textarea` 落根（本就不限宽），`DatePicker` 的 `class` 落自身根。当前 `1.6.0` 仍须在字段外层设 `--caomei-select-max-width`，不用组件上的 `class` 控制宽度；上游根因与方案见 [2026-09-25 上游反馈清单](./governance/2026-09-25-caomei-ui-upstream-feedback.md)。
 -   **组合控件必须用 `CaomeiInputGroup`**：输入框 + 图标按钮 / 单位后缀一律走 `InputGroup`，禁止手写 flex + 独立边框 + 单独圆角（会出现断裂边框与圆角不一致）。组内图标按钮使用 `variant="secondary"`（outlined，自带边框与白底）；**不要用 `ghost`**——ghost 是透明边框，放进组合会像「无边框图标悬在输入框外」，也不要靠全局 CSS 给 ghost 补边框（2026-12-09 已按变体语义收敛）。
 -   **页面根节点撑满内容列**：`layouts/default.vue` 主区是 flex 列，页面根节点若用 `margin: 0 auto` 居中会被自动外边距压成内容宽度；根节点必须 `width: 100%`，再由自身 `max-width` 居中。
 -   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。
