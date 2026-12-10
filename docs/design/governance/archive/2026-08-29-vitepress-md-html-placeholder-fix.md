@@ -1,7 +1,7 @@
 # 2026-08-29 修复 VitePress 构建：`§3.5` 反例清单 Markdown 占位符被误识别为 HTML 标签
 
 > 治理改动单点说明 — 本文档只交代"为什么改、改了什么、哪些章节联动了"。
-> 新规范本体见 [`docs/standards/documentation.md` § 3.5](../../standards/documentation.md#35-无历史叙述原则-no-historical-narrative)，请直接读规范。
+> 新规范本体见 [`docs/standards/documentation.md` § 3.5](../../../standards/documentation.md)，请直接读规范。
 
 ## 1. 触发因素
 

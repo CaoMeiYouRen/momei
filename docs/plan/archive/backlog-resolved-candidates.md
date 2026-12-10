@@ -19,10 +19,10 @@
 | 8 | 设置表单 AI Image Fallback 4 项 | 第七十六阶段条目 1 | 2026-11-15 | `SETTING_ENV_MAP` + 表单控件 + 五语。 |
 | 9 | 编辑器工具栏 Phase C | 第七十六阶段条目 3 | 2026-11-15 | `PostEditorConsolidatedReviewPanel` 双 Tab + 前端编排两次调用。 |
 | 11 | `useI18n()` 内联调用形态收敛 | 第七十一阶段条目 6c | 2026-11-08 | `snippet-aggregate-dialog` 2 处事件 / 异步内调用、`creator-stats-panel` 3 处 `computed` 内调用；含失败 / 边界断言与回归巡检口径。 |
-| 12 | caomei-ui 状态色 tone 对比度修正 | 第六十九阶段条目 1 | 2026-11-01（闭合） | 上游以 `--caomei-color-*-text` 角色取代 tone 直用，momei 侧把该角色接入并存桥接；soft 8% 底实测明暗两态全部 ≥ 4.5:1，由 `tests/visual/caomei-token-bridge.visual.test.ts` 长期守卫。取证见 [2026-10-24-caomei-status-tone-contrast.md](../../design/governance/2026-10-24-caomei-status-tone-contrast.md)。 |
+| 12 | caomei-ui 状态色 tone 对比度修正 | 第六十九阶段条目 1 | 2026-11-01（闭合） | 上游以 `--caomei-color-*-text` 角色取代 tone 直用，momei 侧把该角色接入并存桥接；soft 8% 底实测明暗两态全部 ≥ 4.5:1，由 `tests/visual/caomei-token-bridge.visual.test.ts` 长期守卫。取证见 [2026-10-24-caomei-status-tone-contrast.md](../../design/governance/archive/2026-10-24-caomei-status-tone-contrast.md)。 |
 | 13 | i18n 键层缺陷清理 | 第七十一阶段条目 6b | 2026-11-08 | `admin-posts.json` 8 个重复键、`admin.json` 与 20 个模块文件的 20 组双源同键、`system.fields.*` 6 个死键、`home.hero.*` 3 个死键、`pages/submit.vue` 1 处硬编码。 |
 | 14 | 依赖与工具链现代化 | 第七十四阶段条目 1a / 1b / 1c / 2a / 2b | 2026-11-13 | js-yaml 5、ESLint 严格规则批次（issue #262）、stylelint 18 与 `stylelint-config-cmyr` `^1.1.0` 配对、视觉门禁去 `continue-on-error`、入口包体专项。 |
-| 15 | 首页 SWR / i18n cookie 决策 | 第七十六阶段条目 4 | 2026-11-15 | 线上探针确认 `/` 因 `Set-Cookie: i18n_redirected` 恒为 `DYNAMIC`（`/robots.txt` 为 `HIT`），选定「保持现状 + 边缘兜底」，不放宽 nitropack 缓存安全规则；后续改造登记为短期候选「首页缓存与语言检测解耦」。决策见 [2026-11-15-homepage-swr-i18n-cookie-decision.md §7](../../design/governance/2026-11-15-homepage-swr-i18n-cookie-decision.md#7-决策结论2026-11-15)。 |
+| 15 | 首页 SWR / i18n cookie 决策 | 第七十六阶段条目 4 | 2026-11-15 | 线上探针确认 `/` 因 `Set-Cookie: i18n_redirected` 恒为 `DYNAMIC`（`/robots.txt` 为 `HIT`），选定「保持现状 + 边缘兜底」，不放宽 nitropack 缓存安全规则；后续改造登记为短期候选「首页缓存与语言检测解耦」。决策见 [2026-11-15-homepage-swr-i18n-cookie-decision.md §7](../../design/governance/archive/2026-11-15-homepage-swr-i18n-cookie-decision.md)。 |
 | 16 | quill 上游补丁跟踪（GHSA-v3m3-f69x-jf25） | 依赖移除 | 2026-11-14 | 全仓检索确认 `quill` 零引用，实际编辑器为 `mavon-editor`；删除依赖与两处 no-op 配置后依赖图不再包含 quill，推送 `b649181e` 后 Dependabot 重扫关闭告警 #22。**边界**：若未来重新引入 quill，须先确认上游已修复 HTML 导出的 XSS（已在 backlog #10 待跟踪登记）。 |
 | 17 | devcontainer 运行时基线对齐 | 第七十七阶段条目 6 | 2026-11-16 | 镜像升 `typescript-node:26-bookworm`、`postCreateCommand` 改用 `sudo npm install -g pnpm@11.17.0`；`tests/scripts/node-runtime-baseline.test.ts` 的 6 条静态守卫长期有效（镜像主版本 = `.nvmrc`、corepack 回流判红、pnpm 引导版本漂移判红）。 |
 
@@ -81,7 +81,7 @@
 
 | 旧编号 | 条目 | 处置 | 日期 | 结论与证据 |
 | :--- | :--- | :--- | :--- | :--- |
-| 5 | Mergify 合并策略与 merge queue 采用 | 第八十六阶段条目 86.2.2（确认档） | 2026-11-26 | 用户指令 A+B+C+D 纳入；本阶段只做 6 项可行性验证与 major 门禁，未验证前不改生产 `merge_method`；原文与验证清单见 [详细方案](../../design/governance/2026-10-12-mergify-merge-queue-adoption-evaluation.md)。 |
+| 5 | Mergify 合并策略与 merge queue 采用 | 第八十六阶段条目 86.2.2（确认档） | 2026-11-26 | 用户指令 A+B+C+D 纳入；本阶段只做 6 项可行性验证与 major 门禁，未验证前不改生产 `merge_method`；原文与验证清单见 [详细方案](../../design/governance/archive/2026-10-12-mergify-merge-queue-adoption-evaluation.md)。 |
 | 6 | 列表骨架屏视觉基线 | 第八十六阶段条目 86.3.1（C 线直接准入） | 2026-11-26 | 用户指令纳入；要求组件级冻结 pending 或测试专用挂载，不向生产路由注入延迟端点；85 阶段空态基线已交付。 |
 
 ## 2026-12-05 上收批次（第九十三阶段）

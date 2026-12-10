@@ -108,5 +108,5 @@ S1 优先于 S2：先让颜色“存在”，再谈颜色“好看”。S3 的�
 - [长期积压与候选池](../../plan/backlog.md)
 - [UI 设计文档](../ui.md)
 - [视觉一致性门禁](./2026-10-13-visual-parity-gate.md)
-- [caomei-ui 状态色 tone 对比度修正方案](./2026-10-24-caomei-status-tone-contrast.md)
+- [caomei-ui 状态色 tone 对比度修正方案](archive/2026-10-24-caomei-status-tone-contrast.md)
 - [专项设计与治理索引](./index.md)

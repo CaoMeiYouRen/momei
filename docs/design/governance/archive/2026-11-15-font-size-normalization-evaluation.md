@@ -3,7 +3,7 @@
 - 数据源: `pnpm governance:inventory:font-sizes`（`artifacts/governance/font-sizes-inventory-latest.json`）
 - 扫描面: app.vue / components / error.vue / layouts / modules / pages / styles，210 个样式 / 组件文件
 - 口径: 只评估、不改值；`off-scale` 指取值不等于字阶任一档（`--m-font-size-*`），替换会改变渲染。
-- 主文档: [UI 设计 §2.3 字号字阶](../ui.md#23-字体-typography)；分桶口径与试点范围见 [字号治理试点 §2](./2026-11-13-font-size-scale-pilot.md#2-字阶)。
+- 主文档: [UI 设计 §2.3 字号字阶](../../ui.md)；分桶口径与试点范围见 [字号治理试点 §2](../2026-11-13-font-size-scale-pilot.md)。
 
 ## 结论摘要
 

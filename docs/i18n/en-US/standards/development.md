@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-21
+last_sync: 2026-12-10
 ---
 
 # Momei Development Standards
@@ -10,6 +10,8 @@ This document has been translated from Chinese. In case of any discrepancy, the 
 :::
 
 ## 1. Core Principles
+
+> 2026-12-10 sync: the command cheat-sheet moved to a pointer table backed by `package.json` scripts; pre-commit gates are owned by `pnpm verify` / `pre-release-check.mjs` and are no longer duplicated here.
 
 - **Modular & Component-based**: Follow high cohesion and low coupling principles to improve maintainability and reusability.
 - **Reduced Coupling**: Layer pure functions (pure logic) and side-effect code. Migrate common logic to `utils/**` or reusable hooks. Core modules should have unidirectional, injectable dependencies.

@@ -1,7 +1,7 @@
 # caomei-ui 状态色 tone 对比度修正方案
 
 > 状态：**被上游取代（2026-11-01）**。`caomei-ui@1.0.0-rc.1` 新增 `--caomei-color-*-text` 角色，把「状态文字 / 边框」与「soft 底色 tone」解耦，正是本方案要解决的对比度问题；本方案原定「把 tone 改 light `-700` / dark `-400`」的做法不再执行（改 tone 会连带动 soft 底色），改为在第六十九阶段条目 1 中接线新角色。本文件保留为问题取证与实测记录（§1.1 的 2.12 / 2.59 / 3.39 仍是「为什么必须修」的事实依据）。
-> 落点：已上收为 [第六十九阶段](../../plan/todo.md) 条目 1（backlog 短期候选 #12 已迁入 [短期候选解决归档](../../plan/archive/backlog-resolved-candidates.md)）；迁移批次事实源为 [PrimeVue → caomei-ui 迁移方案](./2026-09-18-primevue-to-caomei-ui-migration-plan.md)（§3.10 / §5.2）。
+> 落点：已上收为 [第六十九阶段](../../../plan/todo.md) 条目 1（backlog 短期候选 #12 已迁入 [短期候选解决归档](../../../plan/archive/backlog-resolved-candidates.md)）；迁移批次事实源为 [PrimeVue → caomei-ui 迁移方案](../2026-09-18-primevue-to-caomei-ui-migration-plan.md)（§3.10 / §5.2）。
 
 ## 0. 方案替代说明（2026-11-01）
 
@@ -46,8 +46,8 @@ caomei-ui 的 soft / outline / simple 变体把 `tone` **直接当作文字或�
 
 ### 1.2 为什么既有门禁没有暴露
 
-- 视觉一致性门禁的多数已迁移路由基线为**空态**，数据行与状态标签不入画（[偏差处置表](./visual-parity-deviation-register.md) 多处注明「Tag 不入画」）。
-- 「Tag tone 映射」本身已被登记为**有意差异**（[偏差处置表](./visual-parity-deviation-register.md) 的「Tag tone 映射（severity → tone）」行），像素比对不会把它判为回归。
+- 视觉一致性门禁的多数已迁移路由基线为**空态**，数据行与状态标签不入画（[偏差处置表](../visual-parity-deviation-register.md) 多处注明「Tag 不入画」）。
+- 「Tag tone 映射」本身已被登记为**有意差异**（[偏差处置表](../visual-parity-deviation-register.md) 的「Tag tone 映射（severity → tone）」行），像素比对不会把它判为回归。
 - 契约测试只断言「桥接值等于对应 `--p-*-500`」，不校验可读性。
 
 因此这是一次**契约层正确、可访问性与迁移前观感回退**的缺口，而不是桥接未生效。
@@ -190,8 +190,8 @@ html.dark {
 
 ## 10. 相关文档
 
-- [PrimeVue → caomei-ui 迁移方案](./2026-09-18-primevue-to-caomei-ui-migration-plan.md)
-- [视觉一致性门禁](./2026-10-13-visual-parity-gate.md)
-- [视觉一致性偏差处置表](./visual-parity-deviation-register.md)
-- [项目规划规范](../../standards/planning.md)
-- [Backlog](../../plan/backlog.md)
+- [PrimeVue → caomei-ui 迁移方案](../2026-09-18-primevue-to-caomei-ui-migration-plan.md)
+- [视觉一致性门禁](../2026-10-13-visual-parity-gate.md)
+- [视觉一致性偏差处置表](../visual-parity-deviation-register.md)
+- [项目规划规范](../../../standards/planning.md)
+- [Backlog](../../../plan/backlog.md)

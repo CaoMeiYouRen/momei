@@ -9,7 +9,7 @@
 
 ## 1. 评估范围
 
-依据 Phase 66 [`todo.md`](../../plan/todo.md) 第五条主线要求，对 `audit:comment-drift` 是否满足升格条件进行复核评估：
+依据 Phase 66 [`todo.md`](../../../plan/todo.md) 第五条主线要求，对 `audit:comment-drift` 是否满足升格条件进行复核评估：
 
 | 脚本 | npm script | 当前状态 |
 |:--|:--|:--|
@@ -23,7 +23,7 @@
 
 ## 2. 评估方法
 
-沿用 [`script-governance.md`](./script-governance.md) 第 4.3 节三段式模型（P0 候选 → P1 正式入口 → P2 回归接入）与第 6.1 节接入策略，从五个维度复核：
+沿用 [`script-governance.md`](../script-governance.md) 第 4.3 节三段式模型（P0 候选 → P1 正式入口 → P2 回归接入）与第 6.1 节接入策略，从五个维度复核：
 
 1. **稳定性**：输出能否跨轮次稳定比较
 2. **清洁度**：当前运行是否无 warning、无 crash、无误报泛滥

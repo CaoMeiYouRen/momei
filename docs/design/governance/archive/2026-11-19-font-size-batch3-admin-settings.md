@@ -2,7 +2,7 @@
 
 - 数据源: `pnpm governance:inventory:font-sizes`（`artifacts/governance/font-sizes-inventory-latest.json`）
 - 口径: 只替换与字阶逐档等值的字面量（`0.75 / 0.875 / 1 / 1.125 / 1.25 / 1.5 / 1.875 / 2.25rem` → `--m-font-size-{xs,sm,md,lg,xl,2xl,3xl,4xl}`），不改取值、不改 token 定义、不动非字阶与 SCSS 变量。
-- 主文档: [UI 设计 §2.3 字号字阶](../ui.md#23-字体-typography)；分桶口径见 [字号治理试点 §2](./2026-11-13-font-size-scale-pilot.md#2-字阶)；非字阶清单见 [字号归一评估](./2026-11-15-font-size-normalization-evaluation.md)。
+- 主文档: [UI 设计 §2.3 字号字阶](../../ui.md)；分桶口径见 [字号治理试点 §2](../2026-11-13-font-size-scale-pilot.md)；非字阶清单见 [字号归一评估](./2026-11-15-font-size-normalization-evaluation.md)。
 
 ## 1. 范围与拆分依据
 

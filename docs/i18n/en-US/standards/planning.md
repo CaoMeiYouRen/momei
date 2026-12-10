@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-09
+last_sync: 2026-12-10
 translation_tier: summary-sync
 ---
 
@@ -94,6 +94,8 @@ When additional items are discovered while executing the current iteration, hand
 ## 4. Roadmap & TODO Management Workflow
 
 ### 4.1 Roadmap Updates
+
+> 2026-12-10 model change: `roadmap.md` keeps only one summary row per stage plus archive links; stage details live in `docs/plan/archive/todo-archive-phases-*.md`. `todo-archive.md` is index-only. Stage candidates live in `docs/design/governance/[YYYY-MM-DD]-phase<N>-candidates.md`. Line-count thresholds and weekly command lists are not restated here — see `scripts/docs/check-line-count.mjs` and `PERIODIC_REGRESSION_PROFILES`.
 -   `docs/plan/roadmap.md` undergoes a major version review monthly.
 -   Completed tasks should be marked with `(Completed)`.
 -   A new Phase can only be started after the core metrics of the previous Phase are achieved.

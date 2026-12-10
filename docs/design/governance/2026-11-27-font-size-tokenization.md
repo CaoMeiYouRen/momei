@@ -1,6 +1,6 @@
 # 非字阶字号评估与 token 化（2026-11-27）
 
-> 主文档: [UI 设计 §2.3 字体与字阶](../ui.md#23-字体-typography)。上一轮归一评估见 [2026-11-15 字号归一评估](./2026-11-15-font-size-normalization-evaluation.md)。
+> 主文档: [UI 设计 §2.3 字体与字阶](../ui.md#23-字体-typography)。上一轮归一评估见 [2026-11-15 字号归一评估](archive/2026-11-15-font-size-normalization-evaluation.md)。
 
 ## 1. 结论
 

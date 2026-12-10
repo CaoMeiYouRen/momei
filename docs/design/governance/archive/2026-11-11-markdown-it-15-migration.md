@@ -1,6 +1,6 @@
 # markdown-it 15 迁移与插件兼容矩阵（2026-11-11）
 
-> 本条目的规划与验收口径见 [待办事项 - 第七十三阶段条目 5](../../plan/todo.md)；实现事实源为 [共享 Markdown 渲染器](../../../utils/shared/markdown.ts) 与 [linkify 兼容层](../../../utils/shared/markdown-linkify.ts)。本文件只记录迁移依据与结论，不复制规范条款。
+> 本条目的规划与验收口径见 [待办事项 - 第七十三阶段条目 5](../../../plan/todo.md)；实现事实源为 [共享 Markdown 渲染器](../../../../utils/shared/markdown.ts) 与 [linkify 兼容层](../../../../utils/shared/markdown-linkify.ts)。本文件只记录迁移依据与结论，不复制规范条款。
 
 ## 1. 版本与范围
 

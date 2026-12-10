@@ -3,7 +3,7 @@
 - 日期：2026-10-12
 - 性质：**调研与改动方案**。本文档为文档产物，**不含任何配置改动**；尚未授权开工。
 - 状态：**候选评估中**，结论待上收后执行。
-- 跟踪载体：[backlog.md](../../plan/backlog.md) 短期 / 一次性候选任务。
+- 跟踪载体：[backlog.md](../../../plan/backlog.md) 短期 / 一次性候选任务。
 
 ## 1. 背景与动因
 
@@ -166,6 +166,6 @@ conflict_resolvers:
 
 ## 10. 相关文档
 
-- [待办与候选池（backlog）](../../plan/backlog.md)
-- [项目规划规范](../../standards/planning.md)
-- [仓库安全与依赖风险门禁治理](./2026-09-03-dependency-override-patched-version-validation.md)
+- [待办与候选池（backlog）](../../../plan/backlog.md)
+- [项目规划规范](../../../standards/planning.md)
+- [仓库安全与依赖风险门禁治理](../2026-09-03-dependency-override-patched-version-validation.md)

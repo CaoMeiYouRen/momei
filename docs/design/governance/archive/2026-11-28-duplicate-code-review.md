@@ -1,6 +1,6 @@
 # 结构复用第五批：duplicate 候选逐条判定（不收敛依据）
 
-第八十八阶段条目 88.3.1 的事实源。事实源命令 `pnpm duplicate-code:check`（jscpd，扫描面 1,247 sources），判定纪律见 [性能与治理索引](./index.md) 与 [规划规范](../../standards/planning.md)。
+第八十八阶段条目 88.3.1 的事实源。事实源命令 `pnpm duplicate-code:check`（jscpd，扫描面 1,247 sources），判定纪律见 [性能与治理索引](./index.md) 与 [规划规范](../../../standards/planning.md)。
 
 ## 1. 当前实测
 

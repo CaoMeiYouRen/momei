@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-05
+last_sync: 2026-12-10
 translation_tier: summary-sync
 source_origin: docs/standards/documentation.md
 ---
@@ -35,6 +35,8 @@ Additional rules:
 - After the migration, legacy `docs/<locale>/` directories must stay removed and must not be recreated; create or update translated pages only under `docs/i18n/<locale>/`, otherwise VitePress will generate duplicate routes.
 
 ## 3. Writing Standards
+
+> 2026-12-10 sync: translation tier thresholds, the locale × tier matrix and the freshness decision matrix are now single-sourced in `scripts/docs/check-source-of-truth.mjs` (`TRANSLATION_TIER_RULES`, `inferTier`). This page keeps the semantics and the `§6.3` anchor, not the numeric copies.
 
 ### 3.1 Headings & Hierarchy
 

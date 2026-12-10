@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-09
+last_sync: 2026-12-10
 translation_tier: summary-sync
 ---
 
@@ -139,10 +139,9 @@ E2E test files are stored in the `tests/e2e/` directory at the project root.
 
 ## 5. Coverage Requirements
 
--   **Overall Project Target**: **≥ 60%**
--   **Core Modules (Utils, Server API)**: ≥ 80% recommended.
--   **UI Components**: ≥ 50% recommended (focus on logic over styling).
+-   **Single source of truth**: the coverage gate (lines / functions / statements / branches) is defined by `coverage.thresholds` in `vitest.shared.ts`; this document no longer restates the numbers — change the config, not the prose.
 -   Coverage-governance work should preserve or raise the current floor instead of allowing regressions in the name of cleanup.
+-   Per-stage targets are stated in the stage roadmap / todo and recomputed in the regression record.
 
 ### 5.1 Coverage Sprint Playbook
 

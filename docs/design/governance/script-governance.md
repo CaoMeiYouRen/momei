@@ -47,7 +47,7 @@
 - [docs/standards/planning.md](../../standards/planning.md)：新增了“治理脚本优先”“量化事实源优先”，并要求稳定治理脚本逐步接入固定回归入口。
 - [docs/standards/development.md](../../standards/development.md)：定义了长期脚本准入、临时脚本清理与脚本输出至少应提供计数 / 分桶 / delta 的约束。
 - [docs/guide/development.md](../../guide/development.md)：说明了三条固定回归入口，但没有集中说明“脚本治理何时进入这些入口”。
-- 现有专项治理文档：如 [ESLint / 类型债治理](./eslint-type-debt-tightening.md)、[文档翻译 freshness 治理](./docs-translation-freshness-governance.md)、[Windows Dev / Build 性能治理](./windows-dev-build-performance-governance.md)，都分别提到了“量化口径”，但仍是分散陈述。
+- 现有专项治理文档：如 [ESLint / 类型债治理](./eslint-type-debt-tightening.md)、[文档翻译 freshness 治理](archive/docs-translation-freshness-governance.md)、[Windows Dev / Build 性能治理](./windows-dev-build-performance-governance.md)，都分别提到了“量化口径”，但仍是分散陈述。
 
 本专项文档的作用，就是把上述规则收束为同一套脚本治理契约。
 
@@ -278,7 +278,7 @@
 - [docs/standards/development.md](../../standards/development.md)
 - [docs/guide/development.md](../../guide/development.md)
 - [docs/design/governance/eslint-type-debt-tightening.md](./eslint-type-debt-tightening.md)
-- [docs/design/governance/docs-translation-freshness-governance.md](./docs-translation-freshness-governance.md)
+- [docs/design/governance/docs-translation-freshness-governance.md](archive/docs-translation-freshness-governance.md)
 - [scripts/regression/run-periodic-regression.mjs](../../../scripts/regression/run-periodic-regression.mjs)
 - [scripts/docs/check-line-count.mjs](../../../scripts/docs/check-line-count.mjs)
 - [scripts/docs/check-source-of-truth.mjs](../../../scripts/docs/check-source-of-truth.mjs)

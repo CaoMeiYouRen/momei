@@ -8,7 +8,7 @@
 
 ## 1. 评估范围
 
-依据 Phase 65 [`todo.md`](../../plan/todo.md) 第五条主线要求，对以下两个治理脚本进行升格评估：
+依据 Phase 65 [`todo.md`](../../../plan/todo.md) 第五条主线要求，对以下两个治理脚本进行升格评估：
 
 | 脚本 | npm script | 当前状态 |
 |:--|:--|:--|
@@ -21,7 +21,7 @@
 
 ## 2. 评估方法
 
-依据 [`script-governance.md`](./script-governance.md) 第 4.3 节定义的三段式模型（P0 候选 → P1 正式入口 → P2 回归接入），从以下五个维度评估：
+依据 [`script-governance.md`](../script-governance.md) 第 4.3 节定义的三段式模型（P0 候选 → P1 正式入口 → P2 回归接入），从以下五个维度评估：
 
 1. **稳定性**：脚本能否稳定输出 baseline，跨轮次可比较
 2. **清洁度**：当前运行是否无 warning、无 crash、无误报泛滥
@@ -77,7 +77,7 @@
 | 10 | `governance:audit:comment-drift` | ❌ | 注释质量 inventory |
 | 11 | **`governance:audit:simple-duplicates`** | ❌ | 命名/类型重复 inventory（新增）|
 
-所有治理脚本均为 `required: false`，输出 warning 而非 blocker，通过 artifact JSON 追踪趋势。此举符合 [`script-governance.md`](./script-governance.md) 第 6.1 节"第二轮稳定 → 周级 warning"的接入策略。
+所有治理脚本均为 `required: false`，输出 warning 而非 blocker，通过 artifact JSON 追踪趋势。此举符合 [`script-governance.md`](../script-governance.md) 第 6.1 节"第二轮稳定 → 周级 warning"的接入策略。
 
 ---
 

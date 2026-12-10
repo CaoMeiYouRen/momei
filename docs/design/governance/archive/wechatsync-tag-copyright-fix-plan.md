@@ -55,7 +55,7 @@ return {
 
 **判断: 这是本地代码逻辑问题，不是 WechatSync 插件问题。** WechatSync 插件只是接收本地代码构建好的 payload 并投递到对应平台。
 
-**相关设计文档背景:** [content-distribution-template-tag-adaptation.md](./content-distribution-template-tag-adaptation.md) 第 7.2 节承认当前运行时桥接已切换为"单次 `addTask()` + raw/default payload"实验路径，标签尾注的 platform-specific 差异化在实验阶段被暂时放弃。但 `renderMode: 'none'` 完全丢弃标签的做法过于激进，应在保证兼容性的前提下回退为通用标签格式。
+**相关设计文档背景:** [content-distribution-template-tag-adaptation.md](../content-distribution-template-tag-adaptation.md) 第 7.2 节承认当前运行时桥接已切换为"单次 `addTask()` + raw/default payload"实验路径，标签尾注的 platform-specific 差异化在实验阶段被暂时放弃。但 `renderMode: 'none'` 完全丢弃标签的做法过于激进，应在保证兼容性的前提下回退为通用标签格式。
 
 ---
 
