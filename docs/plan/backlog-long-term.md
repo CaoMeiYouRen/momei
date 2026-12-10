@@ -48,7 +48,7 @@
 
 - **目标**: 统一文档分层边界、膨胀阈值与 freshness；`docs:check:source-of-truth` / `line-count` / `archive-index` 可通过，不靠临时补 `last_sync`。
 - **状态**: 观察中。
-- **当前基线（2026-12-10）**: 治理索引 strict 未登记 0（102 文档 / 87 索引 / 15 allowlist）；`source-of-truth` 仅 2 条 soft warning（en-US `index.md`、`guide/quick-start.md` 97 天）；规划文档已改为「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
+- **当前基线（2026-12-10）**: 治理索引 strict 未登记 0（74 文档 / 72 索引 / 2 allowlist）；`source-of-truth` 仅 2 条 soft warning（en-US `index.md`、`guide/quick-start.md` 97 天）；规划文档已改为「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
 - **下一次可切片方向**: 剩余翻译 freshness 逐篇核对；`docs:check:line-count:candidate` 独立 baseline 是否并入门禁。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #6；[归档治理](./archive/index.md)。
 
@@ -90,7 +90,7 @@
 - **状态**: 进行中。
 - **当前基线（2026-12-10）**: 463 条 `font-size:` / token 化 **376（81.21%）** / 可等价替换 0 / 非字阶 85（63 档待设计确认）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；管理端表单对齐静态候选 25 → 0。
 - **下一次可切片方向**: 63 档非字阶逐档设计判定（须用户 / 设计确认）、暗色 tint、U1–U6 扩展评估。
-- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../ui-review-checklist.md)。
+- **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
 

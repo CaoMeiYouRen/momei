@@ -15,7 +15,7 @@
 | open PR | 无 | 无 PR 待处置；依赖窗口只做观察 |
 | open issue | 仅 #262（ESLint 严格规则分批跟踪），最后活动为 2026-12-09 95.1 回写，之后无新评论 / 新状态 | 规则债主线继续有效；按去重规则不重复评论 |
 | 依赖安全 | `security:alerts` 上次 2026-12-05 Pass，6 条 allowlist 均 `reviewBy 2027-05-14`；下次安全审计 2026-12-12 | 本阶段只做常规复核，不做热修；不因「只是升版」跳过大版本纪律 |
-| 归档一致性 | 本轮复跑 `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth,i18n}` 与 `governance:check:index:strict` 八项全绿（治理索引 102 文档 / 87 已索引 / 15 allowlist / 未登记 0） | 新阶段闸门 Step 8 通过，无阻塞基座问题 |
+| 归档一致性 | 本轮复跑 `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth,i18n}` 与 `governance:check:index:strict` 八项全绿（治理索引 74 文档 / 72 已索引 / 2 allowlist / 未登记 0，2026-12-10 归档后复算） | 新阶段闸门 Step 8 通过，无阻塞基座问题 |
 | 文档 freshness | `source-of-truth` 只报 2 条 soft warning：en-US `index.md` 与 `guide/quick-start.md` 97 天未维护（源未变） | 非阻塞；若做须逐篇核对内容，不得只抬 `last_sync` |
 | 覆盖率 | branches **81.26%**（22,903 / 28,184）、statements **90.96%**、functions 88.43%、lines 91.1%；干净全量 709 文件 / 6,822 例（+1 跳过）EXIT 0（95.3 收口，末 2 例在全量测量后追加，下批复算略高） | 目标 ≥81.4% 差 **39** 分支；剩余可测业务分支集中在 `server/services/ai/tts.ts`（37）与 TTS / ASR 守卫型分支 |
 | 结构复用 | `duplicate-code` 实测 **0.30%**（37 clones / 531 行，1253 sources，2026-12-10 复跑，review gate Pass） | 认证页骨架（145 行 / 26.6%）按用户决定暂停，0.28% 目标仍不可达 |
