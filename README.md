@@ -137,6 +137,8 @@
 -   [**开发指南**](https://docs.momei.app/guide/development) - 环境搭建与贡献
 -   [**API 设计**](https://docs.momei.app/design/api) - 接口规范与定义
 -   [**数据库设计**](https://docs.momei.app/design/database) - 表结构与关系
+-   [**项目规划**](./docs/plan/roadmap.md) - 阶段摘要与归档索引
+-   [**待办与积压**](./docs/plan/todo.md) / [backlog](./docs/plan/backlog.md) - 当前执行面与候选池
 
 ## 📦 依赖要求
 

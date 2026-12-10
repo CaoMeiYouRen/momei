@@ -101,6 +101,17 @@
 - [ ] **本审查项触发标准**：被审改动如果未触碰 `docs/standards/**/*.md` / `docs/guide/**/*.md` / `docs/design/modules/**/*.md`，**跳过本审查项不视为漏审**；若触碰上述目录但审计执行跳过本项，**立即 `Reject` 整个 Review Gate**（措辞同 §3.5 与 `code-auditor.agent.md`、`code-quality-auditor` skill / 步骤 4 必查项保持一致）。
 
 
+## 4.8 文档结构模型与规范去重（文档改动触发）
+
+**适用场景**：改动涉及 `docs/plan/**`、`docs/design/**`、`docs/standards/**`、`docs/i18n/**` 或 `README*.md` 时触发；未触及则跳过，不视为漏审。模型单点为 [规划文档模型 v1](../../../../docs/standards/planning-docs.md) 与 [深度归档治理](../../../../docs/plan/archive/index.md)，本节只定义放行口径。
+
+- [ ] **规划文档模型**：`roadmap.md` 是否只有「单阶段一行摘要 + 归档链接」（无阶段正文）；`todo-archive.md` 是否只有索引与规则（无归档块正文）；`backlog.md` 是否只有短期候选 / 周期回归 / 待跟踪结论（无批次流水）；长期主线是否在 `backlog-long-term.md` 且只保留「目标 / 状态 / 当前基线 / 下一次方向 / 追溯」。
+- [ ] **规范不复述机器事实**：`docs/standards/**` 是否出现与脚本 / `package.json` / 配置文件重复的阈值、命令清单或文件枚举；出现即要求改为一行指针（判据：该数字改动时是否需要同时改文档）。
+- [ ] **设计文档与实现一致**：`docs/design/modules/**` 是否仍描述已被卸载 / 替换的实现（组件库、token 层、路由结构）；`docs/design/governance/**` 中结论已被取代的文档是否迁入 `archive/` 并在治理索引移除。
+- [ ] **候选与归档落点**：阶段候选草案是否位于 `docs/design/governance/[YYYY-MM-DD]-phase<N>-candidates.md` 并登记治理索引；历史候选是否留在 `docs/plan/archive/` 未重复迁移。
+- [ ] **翻译镜像同源**：被改动的中文规范 / roadmap 是否同步 en-US（及其他已启用 locale）的摘要镜像与 `last_sync`；`pnpm docs:check:source-of-truth` 是否通过。
+- [ ] 上述改动是否补跑 `pnpm docs:check:*` 与 `pnpm governance:check:index:strict`。
+
 ## 4.7 界面质量检查（UI 变更触发）
 
 **适用场景**：UI 变更（触发条件见[界面自检清单](../../../../docs/design/ui-review-checklist.md) §0）；未触及则跳过，不视为漏审。判据与阈值以该清单为唯一事实源，本节只定义放行口径。

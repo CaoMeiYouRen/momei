@@ -4,7 +4,7 @@
 
 墨梅博客提供高度灵活的外观定制能力，允许管理员通过后台直接调整博客的视觉风格。系统支持预设主题切换、主色调微调、圆角配置以及自定义 CSS 注入。
 
-> **组件库迁移进行中（2026-09-22）**：主题与 token 体系正随 [PrimeVue → caomei-ui 迁移方案](../governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)从 PrimeVue（`--p-*`）迁移到 caomei-ui（`--caomei-*`）。本章描述的 PrimeVue 色阶生成与变量注入在**迁移收尾前仍是现行实现**。
+> **组件库现状（2026-12-10）**：PrimeVue 已于第七十二阶段（2026-11-09）全量卸载，组件库为 `caomei-ui ^1.6.0`（映射与并存约束见 [迁移方案](../governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)）。主题层现行实现是项目自有 `--m-*` token：`use-theme` 注入基色 `--m-primary` / `--m-surface` / `--m-text-color`，色阶由 `styles/main.scss` 的 `color-mix` 派生，再经 `--caomei-*` 桥接层供组件库消费；`--p-*` 变量已清零。
 
 ## 2. 核心功能 (Core Features)
 
@@ -17,7 +17,7 @@
 - **自定义 (Custom)**: 完全接管色彩控制。
 
 ### 2.2 基础定制 (Visual Customization)
-- **色阶生成**: 仅需设置主色，系统自动生成 PrimeVue 50-900 五阶 UI 颜色。
+- **色阶生成**: 仅需设置主色，系统由 `--m-primary` 经 `color-mix` 派生 `--m-primary-50` 至 `--m-primary-900`（surface / 状态色同构），再由桥接层映射给 `caomei-ui`；不再依赖组件库自身的色阶生成。
 - **圆角调整**: 全局控制组件边界半径。
 - **品牌识别**: 支持上传自定义 Logo、Favicon 和背景图。
 
@@ -30,7 +30,7 @@
 ## 3. 技术实现 (Technical Architecture)
 
 ### 3.1 样式驱动
-系统利用 CSS 变量 (`--primary-50` 到 `--primary-900`) 驱动全站样式。在 `useTheme` Composable 中动态计算并注入样式字符串。
+全站样式由 `--m-*` token 驱动：`composables/use-theme.ts` 计算基色与圆角并注入样式字符串，`styles/main.scss` 负责派生色阶与 `--caomei-*` 桥接；组件消费方只读 token，不直接写字面色值。
 
 ### 3.2 零闪烁 (Flicker-free)
 通过预渲染（SSR）与前端早期的 CSS 注入机制，确保主题在页面加载过程中无视觉闪烁（Flash of Unstyled Content）。

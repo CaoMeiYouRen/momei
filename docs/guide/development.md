@@ -95,7 +95,7 @@
 
 - 周级治理优先执行 `pnpm regression:weekly`。
 - 发版前统一执行 `pnpm regression:pre-release`；其中 `release:check:full` 会阻断 `i18n:audit:missing`。
-- 阶段归档前统一执行 `pnpm regression:phase-close`；若 `docs/reports/regression/current.md` 超过 `400` 行或 `8` 条记录，脚本会直接提示必须先滚动归档到 `docs/reports/regression/archive/`。
+- 阶段归档前统一执行 `pnpm regression:phase-close`；若 `docs/reports/regression/current.md` 越过窗口阈值（行数以 `scripts/docs/check-line-count.mjs`、条数以 `LOG_WINDOW_LIMITS` 为单点），脚本会直接提示必须先滚动归档到 `docs/reports/regression/archive/`。
 
 ## 5. 参与贡献
 
