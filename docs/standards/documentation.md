@@ -167,7 +167,7 @@
 
 根目录 `README.md` 与 `README.<locale>.md` 作为门户摘要：`<= 300` 行健康、`301 - 400` 行 warning、超过 `400` 行须先把细节回收到 `docs/` 专题页；其余规划主文档（`roadmap.md` / `backlog.md` / `todo-archive.md` / `regression/current.md`）的行数阈值见 [规划规范 §4.4 归档管理](./planning.md#44-归档管理-archive-management)（`roadmap.md` / `todo-archive.md` 的细分口径另见 [深度归档治理 §3](../plan/archive/index.md)），机检口径统一为 `scripts/docs/check-line-count.mjs`。
 
-阈值由 `pnpm docs:check:line-count` 执行：warning 区间输出治理提示，超过 error 线直接阻断 `docs:build`、发版前回归、阶段归档前回归与文档类 Review Gate，不得依赖人工目测；规划文档结构一致性由 `pnpm docs:check:planning-docs` 另行检查，口径见 [规划文档模型 v1](./planning-docs.md)。
+检测面覆盖根 README、`docs/plan/` 主文档、`docs/design/` 总览与索引、`docs/standards/` 与 `docs/guide/` 全量文档、活动回归窗口；清单与阈值以 `scripts/docs/check-line-count.mjs` 为单点。阈值由 `pnpm docs:check:line-count` 执行：warning 区间输出治理提示，超过 error 线直接阻断 `docs:build`、发版前回归、阶段归档前回归与文档类 Review Gate，不得依赖人工目测；规划文档结构一致性由 `pnpm docs:check:planning-docs` 另行检查，口径见 [规划文档模型 v1](./planning-docs.md)。
 
 ### 5.2 根目录 README 多语言镜像
 

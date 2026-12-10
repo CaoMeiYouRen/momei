@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
     countLines,
@@ -6,10 +8,16 @@ import {
     DEFAULT_PROFILE,
     inspectTarget,
     LINE_COUNT_PROFILES,
+    BASE_TARGETS,
+    CANDIDATE_TARGETS,
+    DESIGN_TARGETS,
+    GUIDE_TARGETS,
     main,
     parseArgs,
+    PLAN_TARGETS,
     projectRoot,
     README_TARGETS,
+    STANDARDS_TARGETS,
 } from '@/scripts/docs/check-line-count.mjs'
 
 /**
@@ -63,6 +71,60 @@ describe('check-line-count 行数口径', () => {
 
     it('projectRoot 指向仓库根目录', () => {
         expect(projectRoot.endsWith('momei')).toBe(true)
+    })
+})
+
+describe('check-line-count 目标覆盖面', () => {
+    const groups = [
+        ['PLAN_TARGETS', PLAN_TARGETS],
+        ['DESIGN_TARGETS', DESIGN_TARGETS],
+        ['STANDARDS_TARGETS', STANDARDS_TARGETS],
+        ['GUIDE_TARGETS', GUIDE_TARGETS],
+    ] as const
+
+    it('默认 profile 包含各分组目标', () => {
+        const files = BASE_TARGETS.map((target) => target.file)
+
+        for (const [, targets] of groups) {
+            for (const target of targets) {
+                expect(files).toContain(target.file)
+            }
+        }
+    })
+
+    it('每条目标的 warning 必须低于 error 且非负', () => {
+        for (const target of [...BASE_TARGETS, ...CANDIDATE_TARGETS]) {
+            expect(target.warningLimit).toBeGreaterThanOrEqual(0)
+            expect(target.errorLimit).toBeGreaterThan(target.warningLimit)
+        }
+    })
+
+    it('规范目录的每份文档都在检测面内', () => {
+        const standardsDir = path.join(projectRoot, 'docs', 'standards')
+        const files = fs.readdirSync(standardsDir).filter((name) => name.endsWith('.md'))
+        const covered = new Set(STANDARDS_TARGETS.map((target) => path.basename(target.file)))
+
+        expect(files.length).toBeGreaterThan(0)
+        for (const file of files) {
+            expect(covered.has(file), `缺少行数目标: ${file}`).toBe(true)
+        }
+    })
+
+    it('指南目录的每份文档都在检测面内', () => {
+        const guideDir = path.join(projectRoot, 'docs', 'guide')
+        const files = fs.readdirSync(guideDir).filter((name) => name.endsWith('.md'))
+        const covered = new Set(GUIDE_TARGETS.map((target) => path.basename(target.file)))
+
+        expect(files.length).toBeGreaterThan(0)
+        for (const file of files) {
+            expect(covered.has(file), `缺少行数目标: ${file}`).toBe(true)
+        }
+    })
+
+    it('目标文件必须存在', () => {
+        for (const target of BASE_TARGETS) {
+            expect(fs.existsSync(path.join(projectRoot, target.file)), target.file).toBe(true)
+        }
     })
 })
 
