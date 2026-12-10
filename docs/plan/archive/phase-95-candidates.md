@@ -1,9 +1,9 @@
 # 第九十五阶段候选草案
 
-> **状态**: **已立项**。用户 2026-12-09 在本候选页选择「丙：A+B+C+D+E」；据此正式规划为第九十五阶段（5 大条目 / 11 小条目），见 [项目计划](./roadmap.md) 与 [待办事项](./todo.md)。本文件在阶段归档时迁入 `docs/plan/archive/`。
+> **状态**: **已立项**。用户 2026-12-09 在本候选页选择「丙：A+B+C+D+E」；据此正式规划为第九十五阶段（5 大条目 / 11 小条目），见 [项目计划](../roadmap.md) 与 [待办事项](../todo.md)。本文件在阶段归档时迁入 `docs/plan/archive/`。
 
 - 起草日期: 2026-12-09
-- 上一阶段: 第九十四阶段已于 2026-12-09 审计归档（4 大条目 / 9 小条目全部闭环），归档结论见 [项目计划](./roadmap.md)
+- 上一阶段: 第九十四阶段已于 2026-12-09 审计归档（4 大条目 / 9 小条目全部闭环），归档结论见 [项目计划](../roadmap.md)
 - 当前执行面（立项前 2026-12-09 18:00 快照）: `todo.md` 无进行中阶段；`git status` 干净，`master` 与 `origin/master` 同步（`e969894f`）。现状：第九十五阶段已立项，起草提交 `1bff6e28`，其后 master 由并行开发推进至 `1e10d82d`
 - 阶段主题建议: 规则债面外收口、治理索引断言化与覆盖率有效性续推
 
@@ -32,7 +32,7 @@
 
 ## 二、候选评估
 
-> **候选来源**: 本页 8 个候选全部来自 [backlog](./backlog.md) 长期主线的当期切片，**无短期 / 一次性候选**；各候选首行标注对应主线编号。
+> **候选来源**: 本页 8 个候选全部来自 [backlog](../backlog.md) 长期主线的当期切片，**无短期 / 一次性候选**；各候选首行标注对应主线编号。
 
 ### 候选 A：规则债第十四批 —— 断言面外面清零
 
@@ -47,7 +47,7 @@
 ### 候选 B：治理索引断言化与 5 份未登记文档清理
 
 - **来源**: backlog 长期主线 **#6**（文档事实源、翻译与分层归档治理）与 **#9**（脚本资产、量化口径与回归入口治理）交叉切片。
-- **范围**: ① 把 5 份未登记治理文档补进 [治理索引](../design/governance/index.md)：`2026-12-01-bundle-budget-evaluation` / `2026-12-01-cwv-home-gate` / `2026-12-01-typed-rule-zeroing` / `2026-12-02-caomei-advanced-components-evaluation` / `2026-12-02-duplicate-code-evaluation`；② 新增 `governance:check:index:strict`（`--mode=error`）入口，把 `regression:weekly` 中现有的 warning 基线步骤（`required: false`）提为必过步，并接入 PR docs 面；③ 补负向验证与单测（未登记夹具 → EXIT 1）。
+- **范围**: ① 把 5 份未登记治理文档补进 [治理索引](../../design/governance/index.md)：`2026-12-01-bundle-budget-evaluation` / `2026-12-01-cwv-home-gate` / `2026-12-01-typed-rule-zeroing` / `2026-12-02-caomei-advanced-components-evaluation` / `2026-12-02-duplicate-code-evaluation`；② 新增 `governance:check:index:strict`（`--mode=error`）入口，把 `regression:weekly` 中现有的 warning 基线步骤（`required: false`）提为必过步，并接入 PR docs 面；③ 补负向验证与单测（未登记夹具 → EXIT 1）。
 - **验收**: report `unregisteredCount = 0`；负向夹具 1 → EXIT 1 → 移除 → EXIT 0；weekly 与 PR 面接入留痕；`docs:check:links` / `docs:check:markers` 通过；`scripts/README.md` 层级说明同步。
 - **不做**: 不批量删除历史治理文档；不为通过门禁放宽 allowlist 理由要求；不把 report 模式入口直接改语义（保留报告入口，另加 strict 入口）。
 - **风险**: 低。索引链接写成行内路径时须核对 `.md` 省略写法与 `docs:check:links` 的兼容性（历史上 extensions 省略可过）。
@@ -102,7 +102,7 @@
 - **不做**: 未验证前不替换其他页面；不与富文本或功能条目混提。
 - **风险**: `echarts` 体积大，异步面仅余 **5.51KB**；很可能触发包体预算，需独立异步 chunk 与预算评估，返工概率高。
 - **容量**: 1 大条目 / 2 小条目 / 约 4-6 commits。
-- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../standards/planning.md#33-准入基准-decision-rules) ≤1.0，**不建议上收**，保留为技术预研候选。
+- **评分**: Value 3 / Alignment 3 / Difficulty 4 / Risk 4 → **Score 0.75**；按 [§3.3](../../standards/planning.md#33-准入基准-decision-rules) ≤1.0，**不建议上收**，保留为技术预研候选。
 
 ### 候选 H：依赖窗口观察（nuxt 4.7 构建内存回归）
 
@@ -133,4 +133,4 @@
 2. `docs/plan/todo.md`: 写入当前进行中阶段进度表与逐条验收点，替换「暂无进行中阶段」。
 3. `docs/plan/backlog.md`: 按所选组合**实际包含**的候选更新对应主线的「最近一次上收阶段」与「下一次可切片方向」——A→#10、B→#6 / #9、C→#1、D→#11、E→#5、F→#6；不更新未纳入组合的主线。
 4. `docs/i18n/{en-US,zh-TW,ko-KR,ja-JP}/plan/roadmap.md`: 同步阶段状态与摘要。
-5. 本候选草案在阶段归档时迁入 `docs/plan/archive/` 并登记 [归档索引](./archive/index.md)。
+5. 本候选草案在阶段归档时迁入 `docs/plan/archive/` 并登记 [归档索引](./index.md)。

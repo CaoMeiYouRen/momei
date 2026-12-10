@@ -29,13 +29,25 @@
 
 ## 主窗口保留范围
 
-- 主文档当前保留第七十一至第九十四阶段共 24 个近线归档块（行数见 §2「当前基线」，`docs:check:line-count` 口径）；行数为唯一硬约束，归档块数量只作观察项。
+- 主文档当前保留第七十一至第九十五阶段共 25 个近线归档块（行数见 §2「当前基线」，`docs:check:line-count` 口径）；行数为唯一硬约束，归档块数量只作观察项。
 - 深度归档索引已改为 4 列表格（阶段 / 主题 / 归档文件 / 归档日期），倒序覆盖 15 个 todo 分片；新增分片必须同步更新本表。
 - 第六十五至第六十八阶段、第六十九阶段与第七十阶段的完整待办归档正文分别见 [archive/todo-archive-phases-65-68.md](./archive/todo-archive-phases-65-68.md)、[archive/todo-archive-phases-69.md](./archive/todo-archive-phases-69.md)、[archive/todo-archive-phases-70.md](./archive/todo-archive-phases-70.md)。
 - 第一至第六十四阶段的完整待办归档正文已迁入区间分片。
 - 后续若近线窗口再次膨胀，继续按 archive/index.md 的规则把更早阶段整体迁出。
 
 ---
+
+## 第九十五阶段：规则债面外收口、治理索引断言化与覆盖率续推（已审计归档）
+
+> **归档块模型**: v1
+
+-   **阶段名与时间**: 第九十五阶段 · 2026-12-09 ~ 2026-12-10
+-   **大条目清单与状态**: 1. 规则债第十四批：断言面外面清零（2/2，[x]）；2. 治理索引断言化与 5 份未登记文档清理（3/3，[x]）；3. 覆盖率有效性续推：计划内剩余 3 模块（3/3，已阻塞·延后）；4. UI 非字阶字号收口（2/2，[x]）；5. 国际化重复组第三轮（1/1，[x]）
+-   **提交清单**: `37e172b8`（立项）；`affa991b`（95.1）；`fe587635`（95.2）；`fa8a7431` / `95852474` / `7753d7fa` / `59da28ae`（95.3，含基线、补测与边界用例）；`9409a49d` / `b8c763ff`（95.4，判定记录与 CI 裁决后落地）；`256c9a60`（95.5）；`7fddaa11` / `2e5c7ed0` / `e44eff78` / `56051cc1` / `5c7dc49e` / `36bfc941` / `b9179e81` / `bb49ef1a`（回填、归档索引与延后/闭环记录）
+-   **质量门结果**: `pnpm lint` 0 error（root 10 + cli 3 既有 warning）、`typecheck` 0、`lint:css` 0；定向测试 68 例（TTS 14 / ASR 21 / `ai/tts` 33）通过；干净全量 `test:coverage` **709 文件 / 6,822 例通过（+1 跳过）EXIT 0**，statements **90.96%**（37,232 / 40,929）、branches **81.26%**（22,903 / 28,184）、functions 88.43%、lines 91.1%；`governance:check:explicit-module-boundary-types` 13 目录 0 命中 / 0 显式豁免（负向 1 → EXIT 1 → 还原 0）；三条 `no-unsafe-*` 五目录 0 命中；`governance:check:index:strict` 未登记 0（负向 1 → EXIT 1）；`governance:inventory:font-sizes` token **376 / 463（81.21%）**、非字阶 85、可等价替换 0；`i18n:audit:duplicates:gate` 40 组、`i18n:audit:missing` 0、`i18n:check-sync` 五语一致；docs 七项机检全绿；CI Test run `48363190432`（`b9179e81`）与 `48365358108`（`b8c763ff`，重跑后）、`48374350500`（`bb49ef1a`）全绿，Visual Parity / Regression / Mobile 均 success
+-   **Review Gate 结论与轮次**: 95.1 R1 Reject（SSR 崩溃 + todo 混提交）→ R2 Reject（提交切分）→ R3 Pass；95.2 R1 Reject（提交边界 / 规范历史锚点 / 编号残留）→ R2 Reject（提交边界）→ R3 Pass；95.3 R1 Reject（用例数与模块增量）→ R2 Reject（kill-switch 证据 / 测量树）→ 最终按「目标未达·延后」收口（最终复审通过阻塞口径）；95.4 R1 Reject（parity 未归因 / 证据缺失 / 计数）→ R2 Reject（跨文件数字）→ 抽样与 CI 裁决后重做，最终 Pass（CI 视觉门禁）；95.5 R1 Reject（跨模块 raw key / 缩进 / 台账）→ R2 Reject（todo 未同步）→ R3 Reject（映射回退改错）→ 最终 Pass
+-   **未覆盖边界**: ① 95.3 branches 81.26% 未达 ≥81.4%（差 39），剩余 `ai/tts` 计费回滚 / podcast 检查点 / 超时与 TTS/ASR 错误帧等高价值分支约 40+，按用户 2026-12-10 指示延后；② 95.4 剩余 63 档非字阶字号与暗色 tint 需设计确认，留 backlog #11；③ `use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 会令 `connect()` Promise 悬挂，已登记 backlog #1；④ 本地视觉基线与容器字体栅格化不一致，parity 以 CI 为裁决；⑤ `home` parity 演示数据播种竞态本轮重跑通过，仍建议单独治理；⑥ 95.4 的 5 处替换未单独做浏览器 `getComputedStyle` 取证，以 CI parity 为视觉裁决
+-   **规划正文**: [roadmap 分片](./archive/roadmap-phases-95.md)
 
 ## 第九十四阶段：首屏性能、规则债续航与覆盖率有效性（已审计归档）
 
