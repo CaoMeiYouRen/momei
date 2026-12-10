@@ -332,16 +332,26 @@ AI 在生成代码时应严格遵守以下约定：
 
 本地运行时以仓库根的 `.nvmrc` 为单点事实源（`nvm use` 即可对齐），`engines`、CI 与 Docker 基础镜像同源该版本；升级口径与回退路径见 [2026-11-14 Node 26 运行时基线评估](../design/governance/2026-11-14-node-26-runtime-baseline.md)。
 
-常用命令以 `package.json` 的 `scripts` 为单点，不在此复述完整清单：
+日常开发、构建、测试与文档站的常用入口如下（完整脚本清单见 `package.json`；新增 / 改名脚本时同步本节，不再逐条抄写实现细节）：
 
-| 场景 | 入口 |
-| :--- | :--- |
-| 开发 / 预览 | `pnpm dev` / `pnpm preview` |
-| 质量门 | `pnpm lint`（含 i18n 慢规则 `lint:i18n`）、`pnpm typecheck`、`pnpm test` |
-| 完整收口 | `pnpm verify`（lint + typecheck + unit + E2E） |
-| 治理 inventory | `pnpm governance:audit:*`、`pnpm docs:check:*:candidate` |
+| 场景 | 命令 | 说明 |
+| :--- | :--- | :--- |
+| 开发 | `pnpm dev` | 启动开发服务器（自动打开浏览器） |
+| 构建 | `pnpm build` | 生产构建（Nitro 产物在 `.output/`） |
+| 静态生成 | `pnpm generate` | 生成静态站点 |
+| 预览 | `pnpm preview` | 预览构建产物 |
+| 单元测试 | `pnpm test` | Vitest 全量；定向用 `pnpm test <keyword>` |
+| 覆盖率 | `pnpm test:coverage` | 干净全量约 8–10 分钟，CI 为最终裁决 |
+| E2E | `pnpm test:e2e` / `pnpm test:e2e:critical` | Playwright；会自动重建过期产物 |
+| 完整验证 | `pnpm verify` | lint + typecheck + unit + E2E，收口前执行 |
+| 类型检查 | `pnpm typecheck` | `tsc --noEmit` 等 |
+| 代码检查 | `pnpm lint` | ESLint；涉及 i18n 时补 `pnpm lint:i18n` |
+| 样式检查 | `pnpm lint:css` | Stylelint（改 SCSS / Vue 样式时） |
+| 文档检查 | `pnpm lint:md` | Markdown 检查（改文档时） |
+| 文档站 | `pnpm docs:dev` / `docs:build` / `docs:preview` | VitePress；build 前会跑文档机检 |
+| 治理 / 门禁 | `pnpm governance:audit:*`、`pnpm docs:check:*`、`pnpm security:alerts` | 按改动面选择，清单见 `package.json` |
 
-需要确认某条命令的当前实现时，直接读 `package.json`；新增 / 改名脚本必须同批更新本节表格之外的引用（如 CI、skills）而不回写命令细节。
+阈值与检查项本身不在本文档复述：覆盖率以 `vitest.shared.ts`、行数与文档结构以 `scripts/docs/*.mjs`、包体与 CWV 以 `scripts/perf/*.mjs` 为单点。
 
 ### 4.4 脚本治理 （Script Governance）
 

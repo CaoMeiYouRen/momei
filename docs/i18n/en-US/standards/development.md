@@ -11,7 +11,7 @@ This document has been translated from Chinese. In case of any discrepancy, the 
 
 ## 1. Core Principles
 
-> 2026-12-10 sync: the command cheat-sheet moved to a pointer table backed by `package.json` scripts; pre-commit gates are owned by `pnpm verify` / `pre-release-check.mjs` and are no longer duplicated here.
+> 2026-12-10 sync: the common-command table keeps the everyday entries (`dev` / `build` / `generate` / `preview` / `test` / `test:coverage` / `test:e2e` / `verify` / `typecheck` / `lint` / `lint:css` / `lint:md` / `docs:*`); thresholds and check lists are single-sourced in `vitest.shared.ts`, `scripts/docs/*.mjs` and `scripts/perf/*.mjs`, and are not duplicated here.
 
 - **Modular & Component-based**: Follow high cohesion and low coupling principles to improve maintainability and reusability.
 - **Reduced Coupling**: Layer pure functions (pure logic) and side-effect code. Migrate common logic to `utils/**` or reusable hooks. Core modules should have unidirectional, injectable dependencies.
