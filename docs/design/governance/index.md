@@ -83,6 +83,7 @@
 - **[PrimeVue token 映射表（`--p-*` → `--caomei-*` / `--m-*`）](./2026-11-08-primevue-token-mapping)**: 由 `governance:check:token-map:doc` 校验文档与映射脚本一致。
 - **[字号治理：字阶 token 与首批试点](./2026-11-13-font-size-scale-pilot)**: 字阶定义、分桶表快照与试点范围（数字以 `governance:inventory:font-sizes` 为准）。
 - **[93.1 依赖窗口与 caomei-ui 1.6.0 升级](./2026-12-06-phase93-dependency-window)**: 升级适配、依赖告警处置与 PR #1142 结论。
+- **[caomei-ui 1.7.0 升级与视觉回归](./2026-12-12-caomei-ui-1.7.0-upgrade)**: 同环境 1.6.0 ↔ 1.7.0 截图对照、Select 落点 / 分页文案 / 4–5px 抗锯齿归因与四类交互探针。
 - **[93.3.2 字号字面量 token 化评估](./2026-12-07-phase93-type-scale-evaluation)**: 32 处 SCSS 变量 + 13 处 `0.8125rem` 的精确替换方案、`xs-wide` 取值与 inventory 预期。
 
 ## 性能、缓存与流量

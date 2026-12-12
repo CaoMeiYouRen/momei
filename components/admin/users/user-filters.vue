@@ -11,10 +11,9 @@
                         <Search :size="16" />
                     </template>
                 </CaomeiInput>
-                <!-- caomei `Select` 的 `class` 经 `$attrs` 落在**触发器**，而宽度 / `max-width` 钩子在
-                     **字段外层**（`.caomei-select__field`，默认 `--caomei-select-max-width: 20rem` 且为块级），
-                     且自定义属性不向上继承——故必须用包装元素约束宽度并放开上限（上游反馈 §1.1）。
-                     直接写在 `<CaomeiSelect>` 上会静默无效，两个选择器将竖向堆叠并撑高工具条。 -->
+                <!-- caomei `Select` 的宽度 / `max-width` 钩子在**字段外层**（`.caomei-select__field`，
+                     `width: 100%` 且默认 `--caomei-select-max-width: 20rem`），自定义属性不向上继承。
+                     1.7.0 起 `class` 落在字段外层，但本包装仍负责两列筛选的宽度与响应式约束（上游反馈 §1.1）。 -->
                 <div class="user-filters__dropdown">
                     <CaomeiSelect
                         v-model="roleModelValue"
@@ -134,8 +133,8 @@ const statusOptions = computed(() => [
     }
 
     &__dropdown {
-        // 包装元素承载宽度与上限：caomei `Select` 的 `class` 只落触发器，宽度钩子在字段外层，
-        // 且字段外层默认带 `--caomei-select-max-width: 20rem`（= 320px）且为块级（上游反馈 §1.1）。
+        // 包装元素承载宽度与上限：caomei `Select` 的宽度钩子在字段外层，
+        // 且字段外层为 `width: 100%` + 默认 `--caomei-select-max-width: 20rem`（= 320px）（上游反馈 §1.1）。
         --caomei-select-max-width: 100%;
 
         width: 100%;

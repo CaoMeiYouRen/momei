@@ -4,7 +4,7 @@
 
 墨梅博客提供高度灵活的外观定制能力，允许管理员通过后台直接调整博客的视觉风格。系统支持预设主题切换、主色调微调、圆角配置以及自定义 CSS 注入。
 
-> **组件库现状（2026-12-10）**：PrimeVue 已于第七十二阶段（2026-11-09）全量卸载，组件库为 `caomei-ui ^1.6.0`（映射与并存约束见 [迁移方案](../governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)）。主题层现行实现是项目自有 `--m-*` token：`use-theme` 注入基色 `--m-primary` / `--m-surface` / `--m-text-color`，色阶由 `styles/main.scss` 的 `color-mix` 派生，再经 `--caomei-*` 桥接层供组件库消费；`--p-*` 变量已清零。
+> **组件库现状**：PrimeVue 已全量卸载，组件库为 `caomei-ui ^1.7.0`（升级记录见 [1.7.0 升级记录](../governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)，映射与并存约束见 [迁移方案](../governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md)）。主题层现行实现是项目自有 `--m-*` token：`use-theme` 注入基色 `--m-primary` / `--m-surface` / `--m-text-color`，色阶由 `styles/main.scss` 的 `color-mix` 派生，再经 `--caomei-*` 桥接层供组件库消费；`--p-*` 变量已清零。
 
 ## 2. 核心功能 (Core Features)
 

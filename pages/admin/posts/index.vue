@@ -53,8 +53,8 @@
                     </div>
                     <div class="admin-filters__status">
                         <!-- 迁移前 `.status-select { width: 10rem }` 作用于 PrimeVue `Select` 的根
-                             （字段外壳）；caomei `Select` 的 `class` 只落触发器、宽度钩子在字段外层
-                             （上游反馈 §1.1），故宽度改由包装元素承载。
+                             （字段外壳）；caomei `Select` 的宽度钩子在字段外层（上游反馈 §1.1），
+                             1.7.0 起 `class` 亦落字段外层，宽度仍由包装元素统一承载。
                              `show-clear` → `show-clear`；`@change`（PrimeVue 专有事件）→
                              `@update:model-value`（caomei `Select` 仅抛该事件）。 -->
                         <CaomeiSelect
@@ -721,9 +721,9 @@ async function handleReAudit() {
     max-width: 100%;
 }
 
-// caomei `Select` 的 `class` 只落触发器、宽度 / `max-width` 钩子在**字段外层**
-// （`.caomei-select__field`，上游反馈 §1.1）；迁移前 `.status-select { width: 10rem }` 作用于
-// PrimeVue `Select` 的根（字段外壳），故宽度改由包装元素承载（10rem < 字段默认 `20rem` 上限，无需改 token）。
+// caomei `Select` 的宽度 / `max-width` 钩子在**字段外层**（`.caomei-select__field`，上游反馈 §1.1）；
+// 迁移前 `.status-select { width: 10rem }` 作用于 PrimeVue `Select` 的根（字段外壳），故宽度由包装元素
+// 承载（10rem < 字段默认 `20rem` 上限，无需改 token）；1.7.0 起 `class` 亦落字段外层。
 .admin-filters__status {
     width: 10rem;
     max-width: 100%;

@@ -70,22 +70,18 @@
 
 ### 上游组件库反馈（caomei-ui）
 
-> 2026-12-10 核实：选择列 token 自 `1.2.0` 起已有，当前 `1.6.0` 即可用；其余缺口已在上游 `master` Phase 57 M1/M2 交付（`1.7.0` 按上游 Backlog 不早于 2026-12-12）。`Select` 结构性差异仍待上游 A 方案。
+> 2026-12-12：已升级至 `caomei-ui@^1.7.0`，`Select` 的 `class` / `style` 落点（A 方案）与下列 adoption 项均已随 1.7.0 发布；升级与视觉归因见 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 
-**当前 `1.6.0` 可完成**
+**1.7.0 可用、待按需采用**
 
-- **`DataTable` 选择列宽度**: 在 `/admin/posts` 容器上设 `--caomei-data-table-selection-column-width: 52px`（必要时配 `--caomei-data-table-selection-cell-padding-inline`），重跑 parity 关闭 18px 允许清单；`selectionColumnWidth` prop 待 `1.7.0`。
+- **`Avatar` 档位与图片 attrs**: 1.7.0 已新增 `xlarge`（64px / 20px，`3ed9c030`）并把 `loading` / `decoding` / `crossorigin` / `referrerpolicy` 落到内部 `<img>`（`7b2b333e`）。待把 `AppAvatar` 的 `xlarge` 映射从 `lg` + 64px 盒改为 `xlarge`，并把图片 attrs 显式转给 `CaomeiAvatar`（当前落在包装 `span`，未到 `<img>`）。
+- **`lazy` 只关分页**: 1.7.0 已提供 `manualSorting`（`3e947fff`），`lazy` 仍只映射 `manualPagination`。待在 `/admin/users` 等服务端排序消费处显式传 `manualSorting`，再同步 `use-admin-list.ts`。
+- **`DataTable` 列最小宽 / 选择列 prop**: 1.7.0 已提供列 `minWidth`（`9fbba548`）与 `selectionColumnWidth`（`2b5a30de`）。待用 `selectionColumnWidth="52px"` 对齐 `/admin/posts` 选择列，`minWidth` 承载列的 `15rem` 类声明。
+- **`DataTable` 表级 `#header` / `#footer`**: 1.7.0 已提供（`800613f8`）。两槽位于横向滚动容器内、宽度等于可视区；未提供时不渲染容器。工具条需在滚动区外全宽时仍保留外层包装。
 
-**待 `1.7.0`（master 已交付，未发版）**
+**已关闭**
 
-- **`Avatar` 档位与图片 attrs**: 上游 `master` 已新增 `xlarge`（64px / 20px，`3ed9c030`）并把 `loading` / `decoding` / `crossorigin` / `referrerpolicy` 落到内部 `<img>`（`7b2b333e`）。升级后 momei 需把 `AppAvatar` 的 `xlarge` 映射从 `lg` + 64px 盒改为 `xlarge`，并把图片 attrs 显式转给 `CaomeiAvatar`（当前落在包装 `span`，未到 `<img>`）。
-- **`lazy` 只关分页**: 上游 `master` 已提供 `manualSorting`（`3e947fff`），`lazy` 仍只映射 `manualPagination`。升级后在 `/admin/users` 等服务端排序消费处显式传 `manualSorting`，再同步 `use-admin-list.ts`。
-- **`DataTable` 列最小宽 / 选择列 prop**: 上游 `master` 已提供列 `minWidth`（`9fbba548`）与 `selectionColumnWidth`（`2b5a30de`）。升级后用 `selectionColumnWidth="52px"` 对齐 `/admin/posts` 选择列，`minWidth` 承载列的 `15rem` 类声明。
-- **`DataTable` 表级 `#header` / `#footer`**: 上游 `master` 已提供（`800613f8`）。两槽位于横向滚动容器内、宽度等于可视区；未提供时不渲染容器。工具条需在滚动区外全宽时仍保留外层包装。
-
-**待上游方案**
-
-- **`Select` 的 `class` / `style` 落触发器**: 上游文档已声明该落点，但 momei 与 caomei-todo 两个下游三次复发，仅补文档不足。根因是只有 `Select` 未走 `useAttrForwarding`（`class` / `style` 落触发器 `.caomei-select`，限宽元素是字段外层 `.caomei-select__field`；`MultiSelect` / `AutoComplete` / `Input` / `Textarea` 均落根）。上游倾向 A（`Select` 改用 `useAttrForwarding`、默认宽度不动），B（默认全宽）单独评估；A 落地前 momei 继续在字段外层设 `--caomei-select-max-width`，不改 `styles/main.scss` 的过渡规则。
+- **`Select` 的 `class` / `style` 落触发器**: 1.7.0 随 A 方案（`bd9da8c`）改落字段外层，与其他字段家族一致；momei 源码注释与设计文档已同步，现有包装写法保留。重开条件：上游在 1.7.x 回退该落点，或字段家族出现新的 attrs 透传缺口。
 
 ## 相关文档
 

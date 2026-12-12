@@ -54,8 +54,8 @@
     &__filters {
         // caomei Select 的字段外层默认带 `--caomei-select-max-width: 20rem` 上限（PrimeVue 无此限制），
         // 会把执行区 / 筛选区的下拉截到 320px（迁移前占满其网格单元格约 420px）。按 §6.2「全宽需覆盖
-        // `*-max-width` token」还原为 100%——token 须作用于字段外层的**祖先**（`class` 只落到触发器，
-        // 自定义属性不会向上继承），故设在 `&__field` / `&__filters` 上（迁移不改几何）。
+        // `*-max-width` token」还原为 100%——token 须作用于字段外层或其祖先（自定义属性不会向上继承），
+        // 故设在 `&__field` / `&__filters` 上（迁移不改几何）。
         --caomei-select-max-width: 100%;
     }
 

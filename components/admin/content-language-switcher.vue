@@ -47,8 +47,8 @@ const options = computed(() => availableLocales.value.map((option) => ({
     min-width: 150px;
 }
 
-// `class` 透传到 caomei Select 的触发器（`.caomei-select`），宽度需落在字段外层 `.caomei-select__field`
-// （见 caomei-ui 主题与样式设计 §4.1），故以 `:deep()` 命中字段容器。
+// 1.7.0 起 caomei Select 的 `class` / `style` 与字段家族一致落在字段外层 `.caomei-select__field`；
+// 本包装仍承担内联块布局与最小宽度，字段容器铺满逻辑以 `:deep()` 命中。
 :deep(.caomei-select__field) {
     width: 100%;
 }

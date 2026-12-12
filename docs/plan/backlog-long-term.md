@@ -64,8 +64,8 @@
 
 - **目标**: 持续追踪核心页面 CWV（首页 > 文章详情 > 列表页 > 后台），建立跨版本回归基线。
 - **状态**: 进行中。
-- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。
-- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项。
+- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB（**复测漂移**：2026-12-12 入口 20.02KB，待重定标，见下一行）；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。
+- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项；`keyCss` 入口口径漂移见执行流水 #8，先定位增长来源或按三处联动重定标，不在依赖升级批次内直接放宽。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #8；[CWV 门禁](../design/governance/2026-11-27-cwv-assert-gate-and-mobile-baseline.md)。
 
 ## 9. 脚本资产、量化口径与回归入口治理

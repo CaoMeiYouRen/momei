@@ -10,8 +10,8 @@
     >
         <div class="user-management__dialog-content">
             <label class="user-management__dialog-label">{{ $t('pages.admin.users.select_role') }}</label>
-            <!-- caomei `Select` 的 `class` 只落触发器、宽度钩子在字段外层（默认 `--caomei-select-max-width: 20rem`
-                 = 320px），故用包装元素放开上限取满容器（上游反馈 §1.1）；`class="w-full"` 直接写在组件上静默无效。 -->
+            <!-- caomei `Select` 的宽度钩子在字段外层（默认 `--caomei-select-max-width: 20rem` = 320px）；
+                 1.7.0 起 `class` 虽已落字段外层，仍由包装元素统一放开上限取满容器（上游反馈 §1.1）。 -->
             <div class="user-management__select-field">
                 <CaomeiSelect
                     v-model="selectedRole"
@@ -91,7 +91,7 @@ const handleSave = async () => {
 </script>
 
 <style lang="scss" scoped>
-/* caomei `Select` 的宽度 / `max-width` 钩子在字段外层（`class` 只落触发器），
+/* caomei `Select` 的宽度 / `max-width` 钩子在字段外层，
    故以包装元素放开 `20rem` 上限取满容器（上游反馈 §1.1）。 */
 .user-management__select-field {
     --caomei-select-max-width: 100%;

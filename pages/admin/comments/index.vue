@@ -322,8 +322,8 @@ onMounted(() => {
         max-width: 100%;
     }
 
-    // 宽度需落在 caomei Select 的字段外层（`.caomei-select__field`）：`class` 会透传到触发器，
-    // 故以包装元素约束宽度（字段默认 `width: 100%`，并按 `--caomei-select-max-width` 限 20rem）。
+    // 宽度以包装元素约束 caomei Select 的字段外层（`.caomei-select__field`，默认 `width: 100%`
+    // 并按 `--caomei-select-max-width` 限 20rem）；1.7.0 起 `class` 亦落字段外层，包装保留响应式约束。
     // 180px 与迁移前 PrimeVue Select 的 `width: 180px` 一致。
     &__status-select {
         width: 100%;

@@ -391,7 +391,7 @@ const handleDelete = async () => {
         max-width: 100%;
     }
 
-    // 宽度须落在 caomei Select 的字段外层（`class` 会透传到触发器），故以包装元素约束宽度。
+    // 宽度以包装元素约束 caomei Select 的字段外层（1.7.0 起 `class` 亦落字段外层）。
     &__status-select {
         width: 100%;
 
