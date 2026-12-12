@@ -74,9 +74,9 @@ function normalizeVolcengineProviderUsage(rawUsage: unknown): TTSDirectProviderU
 
 // ---- Composable ----
 
-// eslint-disable-next-line max-lines-per-function
 type UseTTSVolcengineDirectReturn = ReturnType<typeof createUseTTSVolcengineDirect>
 
+// eslint-disable-next-line max-lines-per-function -- 直连 TTS 全流程（凭证/流式/回退/结算）内聚在同一 composable，拆分会丢失共享状态
 function createUseTTSVolcengineDirect() {
     const { t } = useI18n()
     const toast = useToast()
