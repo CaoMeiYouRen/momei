@@ -18,9 +18,9 @@ Momei is an AI-driven, natively internationalized blog platform for developers. 
 
 ## 2. Latest Status
 
-- **Phase 96 in progress**: "Documentation Front Door & Layering" (started 2026-12-13, combination 戊 / Wu). The goal is to converge the README / docs home / quick-start / navigation front door, split the guide into usage / development / reference layers, and ship the project portal plus four how-tos. Execution: [todo](../../../plan/todo.md); design artifact: [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md).
+- **Phase 96 archived (2026-12-13)**: "Documentation Front Door & Layering" closed 3/3 — README / docs home / quick-start in five languages, four sidebar groups (usage / development / reference / project), project portal, and four how-tos; docs gates and 1440 / 375 checks passed. Archive: [todo shard](../../../plan/archive/todo-archive-phases-96.md); design artifact: [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md).
 - **Previous phase**: Phase 95 was audited and archived on 2026-12-10 (4 items closed; 95.3 deferred per user instruction).
-- **Next phase**: after Phase 96 is archived, re-evaluate the Phase 97 combination against candidates A–G in the [Phase 96 candidate draft](../../../design/governance/2026-12-10-phase96-candidates.md).
+- **Next phase**: re-evaluate the Phase 97 combination against candidates A–G in the [Phase 96 candidate draft](../../../design/governance/2026-12-10-phase96-candidates.md).
 
 ## 3. Where to Read More
 

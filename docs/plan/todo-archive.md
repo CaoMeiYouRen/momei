@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 96 | 文档前门与分层：README / 首页 / quick-start 五语收敛、指南分层与项目门户 | [todo-archive-phases-96.md](./archive/todo-archive-phases-96.md) | 2026-12-13 |
 | 81-95 | 质量滚动治理 IX–XIV：规则债、覆盖率有效性、UI 与 i18n 收口 | [todo-archive-phases-81-95.md](./archive/todo-archive-phases-81-95.md) | 2026-12-10 |
 | 71-80 | PrimeVue 全量迁移收尾、门禁硬化与功能收口 | [todo-archive-phases-71-80.md](./archive/todo-archive-phases-71-80.md) | 2026-12-10 |
 | 70 | PrimeVue → caomei-ui 迁移（四）与 GA 升级 | [todo-archive-phases-70.md](./archive/todo-archive-phases-70.md) | 2026-12-04 |

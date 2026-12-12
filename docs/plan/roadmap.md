@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-- **进行中阶段**：第九十六阶段「文档前门与分层」（2026-12-13 立项，组合戊）。目标为 README / 文档首页 / quick-start / 导航前门收敛、guide 使用 / 开发 / 参考分层、项目门户与四个 how-to；执行面见 [待办事项](./todo.md)，设计工件见 [文档前门与分层设计](../design/governance/2026-12-13-docs-front-door.md)。
-- **上一阶段**：第九十五阶段已于 2026-12-10 审计归档（4 条闭环 + 95.3 按用户指示延后）。
-- **下一阶段**：第九十六阶段归档后，按 [第九十六阶段候选草案](../design/governance/2026-12-10-phase96-candidates.md) 的候选 A–G 重新评估第九十七阶段组合。
+- **无进行中阶段**：第九十六阶段「文档前门与分层」已于 2026-12-13 审计归档（3 条大条目闭环）。
+- **上一阶段**：第九十六阶段完成 README / 首页 / quick-start 五语收敛、指南使用 / 开发 / 参考分层、项目门户与四个 how-to。
+- **下一阶段**：按 [第九十六阶段候选草案](../design/governance/2026-12-10-phase96-candidates.md) 的候选 A–G 重新评估第九十七阶段组合。
 - **候选与积压**：短期候选与长期主线见 [长期规划与积压项](./backlog.md) 与 [长期主线](./backlog-long-term.md)。
 
 ## 项目概况
@@ -26,6 +26,7 @@
 
 | 阶段 | 主题 | 结果摘要 | 归档 |
 | :--- | :--- | :--- | :--- |
+| 96 | 文档前门与分层（momei 试点） | 3/3 闭环：README / 首页 / quick-start 五语收敛、侧栏 4 组、项目门户与 4 个 how-to；docs 门禁 + 1440/375 核验 | [96](./archive/todo-archive-phases-96.md) |
 | 95 | 规则债面外收口、治理索引断言化与覆盖率续推 | 4/5 闭环：`explicit-module-boundary-types` 断言面 13 目录、治理索引 strict 必过；branches 81.26%（目标 ≥81.4% 延后）；字号非字阶 90 → 85；i18n 重复组 48 → 40 | [81-95](./archive/todo-archive-phases-81-95.md) |
 | 94 | 首屏性能、规则债续航与覆盖率有效性 | 4/4 闭环：CLS 0.204 → 0.014、桌面 Perf 61 → 81；`no-unsafe-return` 与 `explicit-module-boundary-types` 服务端面清零；branches 81.03% | [81-95](./archive/todo-archive-phases-81-95.md) |
 | 93 | 组件库维护、规则债与 UI 收口 | 4/4 闭环：`caomei-ui` ^1.6.0；`transition: all` 22 → 0；字号 token 80.09%；functions 88.31% | [81-95](./archive/todo-archive-phases-81-95.md) |
