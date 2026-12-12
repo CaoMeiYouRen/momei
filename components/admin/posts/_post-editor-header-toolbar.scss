@@ -15,6 +15,15 @@
     margin-left: 0.5rem;
     flex-shrink: 0;
 
+    /*
+     * AI 审校角标向右外扩 50%，会伸进翻译按钮的区域；按钮本身无定位层级，
+     * 后声明的翻译按钮会盖住角标。把审校按钮抬到同组相邻成员之上。
+     */
+    > :deep(#ai-review-btn) {
+        position: relative;
+        z-index: 2;
+    }
+
     > :deep(.caomei-split-button):not(:first-child) .caomei-split-button__main {
         border-start-start-radius: 0;
         border-end-start-radius: 0;

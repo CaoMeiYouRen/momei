@@ -1,6 +1,8 @@
 .voice-popover {
     &__card {
-        width: 350px;
+        /* 模式选择按钮文案较长（基础 Web / 极速 Cloud Stream），固定 350px 会把内容挤出横向滚动。 */
+        width: min(92vw, 440px);
+        max-width: 92vw;
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
@@ -8,9 +10,15 @@
 
     &__header {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
+        gap: 0.5rem;
         padding-bottom: 0.5rem;
+    }
+
+    &__header :deep(.caomei-select-button) {
+        max-width: 100%;
     }
 
     &__title {
@@ -34,7 +42,7 @@
     &__content {
         min-height: 80px;
         max-height: 200px;
-        overflow-y: auto;
+        overflow: hidden auto;
         padding: 0.75rem;
         background: var(--m-surface-50);
         border-radius: var(--m-radius-md);
