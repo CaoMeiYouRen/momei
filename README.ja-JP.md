@@ -14,7 +14,7 @@
   <a href="https://github.com/CaoMeiYouRen/momei/actions?query=workflow%3ARelease" target="_blank">
     <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/CaoMeiYouRen/momei/release.yml?branch=master">
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" />
+  <img src="https://img.shields.io/badge/node-26.x-blue.svg" />
   <a href="https://docs.momei.app/ja-JP/" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
@@ -46,214 +46,106 @@
 >
 > **AI Powered, Global Creation.**
 
-## 📖 概要
-
-墨梅ブログは **Nuxt** をベースに構築されたモダンなブログプラットフォームです。AI と深い国際化対応を通じて、技術開発者や越境コンテンツクリエイターに効率的で知的な制作体験を提供することを目指しています。スマート翻訳、自動要約、多言語ルーティング管理まで、墨梅はグローバルな読者とつながるための基盤を整えます。
-
-## ✨ 主な特徴
-
--   **AI 駆動**: AI アシスタントを深く統合し、全自動翻訳、スマートタイトル、要約生成などをサポートして執筆効率を大きく向上させます。
--   **マルチモーダルコンテンツワークフロー**: AI 配図、ASR、再利用可能な音声入力、Memos / WechatSync 手動配信、定期タスク自動化をすでにサポートし、着想収集から公開までの完全な導線をカバーします。
--   **ネイティブ国際化 (i18n)**: UI からコンテンツ管理まで多言語対応が深く統合されており、世界中の読者へ自然に届けられます。
--   **モダンな技術スタック**: Nuxt（Vue 3 + TypeScript）をベースに構築され、SSG / SSR ハイブリッドレンダリングをサポートします。
--   **スムーズな移行**: カスタム URL Slug（パス別名）をサポートし、旧ブログから移行する際の SEO 損失を最小限に抑えます。
--   **Markdown 創作**: リアルタイムプレビューと画像ドラッグ＆ドロップアップロードを備えた、簡潔で効率的な Markdown エディタを提供します。
--   **コンテンツ編成とブランド意味論**: ホームの「最新記事 + 人気記事」二段構成、記事ピン留め、フッター著作権設定の導線が整理されており、運営とブランド管理に適しています。
--   **多層サブスクリプション**: 全体、カテゴリ、タグ単位の多次元 RSS 購読をサポートし、多言語検出にも対応します。
--   **コメントの読み取り専用翻訳**: コメント欄では現在の UI 言語に合わせた AI 訳文を表示でき、原文切替、言語ラベル、キャッシュ再利用、既存の配額 / レート制限ガバナンスも維持します。
--   **構成可能なシステムガバナンス**: 設定センター、環境変数ロック、設定監査ログ、デプロイガイドが連動しており、自前運用と Serverless シナリオを統一して管理できます。
--   **クラウド資産配信**: S3 / R2 直接アップロード認可、公開アセット URL ガバナンス、ユーザー / 記事単位のオブジェクトキー戦略をサポートし、CDN やストレージバックエンドの切り替えを容易にします。
-
-## 🏠 オンライン体験
-
--   **デモサイト**: [https://demo.momei.app/](https://demo.momei.app/)
-
-    -   メールアドレス `admin@example.com`、パスワード `momei123456` でデモ管理者アカウントにログインできます。
-
--   **正式サイト**: [https://momei.app/](https://momei.app/)
-
-    -   自分のアカウントを登録して、一般ユーザー視点でプロダクトを体験できます。
-
--   **ドキュメントサイト**: [https://docs.momei.app/ja-JP/](https://docs.momei.app/ja-JP/)
--   **質問・コミュニティ**:
-    -   QQ グループ: [807530287](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=K3QRQlxv_y7KqLhdEZmfouxKv9WHLN_v&authKey=pfdJX4EkvKGQXQrtM5BR968EbtFc9WnVvz8AtLiSUTGZRgw3P1wBWESSDcEjoCZB&noverify=0&group_code=807530287)
-    -   Discord: [CaoMeiYouRen's Community](https://discord.gg/6bfPevfyr6)
-
-**ページスクリーンショット**
-
-![QQスクリーンショット1](https://oss.cmyr.dev/images/20251221221052130.png)
-
-![QQスクリーンショット2](https://oss.cmyr.dev/images/20251221221240366.png)
-
-![QQスクリーンショット3](https://oss.cmyr.dev/images/20251221221300973.png)
-
-## 🛠️ 技術スタック
-
--   **コアフレームワーク**: [Nuxt](https://nuxt.com/)
--   **UI フレームワーク**: [Vue 3](https://vuejs.org/)
--   **プログラミング言語**: [TypeScript](https://www.typescriptlang.org/)
--   **スタイルプリプロセッサ**: [SCSS](https://sass-lang.com/)
--   **パッケージマネージャー**: [PNPM](https://pnpm.io/)
--   **コード規範**: ESLint + Stylelint + Conventional Commits
-
-## 📂 プロジェクト構造
-
--   `components/`: 再利用可能な Vue コンポーネント
--   `pages/`: ファイルベースのページルート
--   `layouts/`: ページレイアウトテンプレート
--   `server/`: Nitro サーバー API インターフェースとエンティティ
--   `database/`: データベース初期化スクリプトとリソース
--   `i18n/`: 国際化言語設定ファイル
--   `utils/`: 共有ユーティリティ関数と共通ロジック
--   `styles/`: グローバル SCSS スタイル定義
--   `types/`: TypeScript インターフェースと型定義
--   `docs/`: プロジェクト詳細ドキュメントと規範説明
--   `packages/cli/`: Hexo 移行ツール CLI（独立プロジェクト）
-
-## 🤖 AI 協調開発 (AI Synergy)
-
-本プロジェクトは AI 支援開発フローを深く統合しています。人間の開発者でも AI エージェントでも、ここで最も効率的な協業方法を見つけられます。
-
-- **もしあなたが開発者なら (Human)**:
-  - 🚀 **[現代 AI 開発ガイド（中国語原文）](https://docs.momei.app/guide/ai-development)** - AI エージェントを指揮して反復的な作業の 80% を処理する方法を確認できます。
-  - 🛠️ **[環境構築（従来方式・中国語原文）](https://docs.momei.app/guide/development)** - 詳細なローカル環境設定と手動開発手順を確認できます。
-- **もしあなたが AI エージェントなら (AI Agent / LLM)**:
-  - 📜 **[AGENTS.md](./AGENTS.md)** - 唯一のプロジェクトレベル AI 事実源です。まずこれを読み、その後に他の入口説明を実行してください。
-  - 🧭 現在のプラットフォームに専用アダプタファイルや Rules がある場合は、ツール差分の補足としてのみ扱ってください。`AGENTS.md` と矛盾する場合は常に `AGENTS.md` を優先します。
-  - 🗺️ **[プロジェクトマップ](./docs/index.md)** - プロジェクトの文脈をすばやく把握できます。
-  - プロジェクト内蔵の **PDTFC+ サイクル** に従って作業してください。
-
-## 📚 ドキュメント
-
-詳細な開発・設計文書は [**墨梅ブログドキュメントサイト**](https://docs.momei.app/ja-JP/) を参照してください。
-
-現在の `ja-JP` ドキュメントは段階的同期を採用しており、README、クイックスタート、デプロイ、翻訳ガバナンス、ロードマップ要約を優先公開しています。未同期ページや詳細設計は中国語原文を優先してください。
-
-主なセクション:
-
--   [**クイックスタート**](https://docs.momei.app/ja-JP/guide/quick-start) - ワンクリック展開と起動
--   [**デプロイガイド**](https://docs.momei.app/ja-JP/guide/deploy) - コア変数、推奨デプロイ先、Cloudflare 周辺能力の境界
--   [**翻訳ガバナンス**](https://docs.momei.app/ja-JP/guide/translation-governance) - ja-JP の公開範囲と未翻訳ページの扱い
--   [**ロードマップ要約**](https://docs.momei.app/ja-JP/plan/roadmap) - 日本語で公開中の進捗サマリー
--   [**拡張パック**](https://docs.momei.app/ja-JP/guide/enhanced-pack) - 一括翻訳、配信追跡とコンテンツ資産統合管理
--   [**比較ガイド（中国語原文）**](https://docs.momei.app/guide/comparison) - なぜ墨梅を選ぶのか？
--   [**環境とシステム設定（中国語原文）**](https://docs.momei.app/guide/variables) - 環境変数、設定センターマッピング、ロック戦略
--   [**開発ガイド（中国語原文）**](https://docs.momei.app/guide/development) - 環境構築と貢献
--   [**API 設計（中国語原文）**](https://docs.momei.app/design/api) - インターフェース規範と定義
--   [**データベース設計（中国語原文）**](https://docs.momei.app/design/database) - テーブル構造と関係
-
-## 📦 依存要件
-
--   Node.js 26.13.1+（バージョンは `.nvmrc` に準拠）
--   PNPM（推奨）
-
-## ☁️ デプロイ説明
-
-### サポート状況
-
-Vercel、Netlify、Docker、または自己ホスト Node 環境へのデプロイを推奨します。Cloudflare 連携が必要な場合、現時点では R2 オブジェクトストレージや Scheduled Events などの周辺機能に限定して使うのが安全です。TypeORM と Node ランタイム依存のため、現在のバージョンはアプリ本体を Cloudflare Pages / Workers に完全配置することをサポートしていません。
-
-現在のバージョンのデプロイ設定は環境変数が中心です。まず [デプロイガイド](https://docs.momei.app/ja-JP/guide/deploy) と [環境とシステム設定（中国語原文）](https://docs.momei.app/guide/variables) を読み、`AUTH_SECRET`、公開 URL、`DATABASE_URL` などのコア変数を整えたうえで、必要に応じて AI、オブジェクトストレージ、ASR、Webhook 定期タスクなどの拡張機能を有効化してください。
-
-下のボタンから Vercel にワンクリックでデプロイできます。
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fmomei)
-
-### データベースサポート
-
-墨梅は以下のデータベースをネイティブにサポートします。
-
--   **SQLite**: デフォルトの選択肢で、サーバー設定が不要なため個人ブログに適しています。`DATABASE_URL=sqlite://database/momei.sqlite` の設定を推奨します。
--   **MySQL / PostgreSQL**: より高いデータ管理要件があるユーザー向けで、`DATABASE_URL` のプロトコルヘッダーから自動判定されます。
--   **Cloudflare D1**: 計画中です。この計画は現バージョンで Cloudflare ランタイム全体を正式にサポートしていることを意味しません。現段階では外部データベースを使い、アプリ本体は Vercel、Docker、または自己ホスト Node 環境に配置することを推奨します。
-
-詳細は [デプロイガイド](https://docs.momei.app/ja-JP/guide/deploy) を参照してください。
-
-## 🔄 Hexo 移行ツール
-
-墨梅は Hexo ブログシステムから記事をすばやく移行するための独立 CLI ツールを提供します。
-
-### 機能特性
-
-- ✅ ディレクトリ内のすべての Markdown ファイルを再帰的にスキャン
-- ✅ Hexo Front-matter（YAML 形式）を正確に解析
-- ✅ 公開日時、カテゴリ、タグなどのメタデータを保持
-- ✅ API Key によるバッチインポートをサポート
-- ✅ 並列インポートをサポートして効率を向上
-- ✅ Dry Run モードによるプレビューをサポート
-
-### クイック使用
-
-```bash
-# CLI ディレクトリに入る
-cd packages/cli
-
-# 依存関係をインストール
-pnpm install
-
-# ツールをビルド
-pnpm build
-
-# プレビューインポート（実際には取り込まない）
-pnpm start import ./hexo-blog/source/_posts --dry-run --verbose
-
-# 正式インポート
-pnpm start import ./hexo-blog/source/_posts \
-  --api-url https://your-blog.com \
-  --api-key your-api-key-here
-```
-
-詳細な使用説明は [packages/cli/README.md](./packages/cli/README.md) を参照してください。
+墨梅は Nuxt 4 を基盤に、Markdown 執筆、AI 翻訳、多言語ルーティング、購読配信、運用管理画面を 1 つの技術スタックに統合した、自己ホスト可能なブログプラットフォームです。技術系クリエイターや越境コンテンツチームの運用に向いています。
 
 ## 🚀 クイックスタート
 
-### 依存関係のインストール
+### ローカル開発（ゼロコンフィグ）
 
 ```bash
+git clone https://github.com/CaoMeiYouRen/momei.git
+cd momei
 pnpm install
-```
-
-### 開発サーバーの起動
-
-```bash
 pnpm dev
 ```
 
-### 本番ビルド
+<http://localhost:3000> にアクセスします。開発環境ではローカル SQLite と一時的な `AUTH_SECRET` が自動で使われるため、事前に `.env` を書く必要はありません。
+
+### Vercel へのワンクリックデプロイ
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fmomei)
+
+本番デプロイでは少なくとも `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`、外部の `DATABASE_URL` を設定してください。Serverless 環境では既定の SQLite と `STORAGE_TYPE=local` を使い続けないでください。
+
+### Docker / 自己ホスト
 
 ```bash
-pnpm build
+docker run -d -p 3000:3000 \
+  -e HOST=0.0.0.0 -e NITRO_HOST=0.0.0.0 \
+  -e AUTH_SECRET=your-random-secret \
+  -e NUXT_PUBLIC_SITE_URL=https://blog.example.com \
+  -e NUXT_PUBLIC_AUTH_BASE_URL=https://blog.example.com \
+  -v ./database:/app/database -v ./uploads:/app/public/uploads \
+  caomeiyouren/momei
 ```
 
-### テストの実行
+データベース、オブジェクトストレージ、AI、メール、定期タスクの全変数は[デプロイガイド](https://docs.momei.app/ja-JP/guide/deploy)と[環境変数と設定](https://docs.momei.app/ja-JP/guide/variables)を参照してください。
+
+## ✨ 主な特徴
+
+- **AI 創作アシスタント**: タイトル提案、要約、タグ付け、Slug、画像生成、音声入力、ワンクリック全文翻訳まで、着想から公開までの導線をカバーします。
+- **ネイティブ国際化**: 翻訳クラスター管理、多言語ルーティング、`hreflang`、言語間ジャンプに対応し、カテゴリとタグも多言語化できます。
+- **コンテンツワークフロー**: Markdown エディタ、2 ペイン分割プレビュー、画像アップロード、記事ピン留め、予約公開、バージョン管理。
+- **購読と配信**: 全体 / カテゴリ / タグ単位の RSS、Atom、JSON Feed、ニュースレター、Memos、WechatSync、リモートリポジトリ配信。
+- **検索と読書**: ローカル全文検索、`Ctrl+K`、KaTeX、TOC、没入型リーディングモード、ダークモード。
+- **運用とコンプライアンス**: 管理画面のコンテンツ分析、コメント承認、キャプチャ、法的文書テンプレート、多言語サイト設定。
+- **移行とオープン API**: Hexo / Hugo / Jekyll / WordPress 取り込み CLI、旧リンク管理、外部公開 API、MCP サーバー。
+- **明確なデプロイ境界**: Vercel、Docker、自己ホスト Node に対応。Cloudflare は現時点で R2 や Scheduled Events など周辺機能の接続にとどめることを推奨します。
+
+## 🏠 オンライン体験
+
+- **デモサイト**: [demo.momei.app](https://demo.momei.app/)（管理者 `admin@example.com` / `momei123456`）
+- **正式サイト**: [momei.app](https://momei.app/)
+- **ドキュメントサイト**: [docs.momei.app](https://docs.momei.app/ja-JP/)
+- **フィードバック**: [Issues](https://github.com/CaoMeiYouRen/momei/issues) · QQ グループ `807530287` · [Discord](https://discord.gg/6bfPevfyr6)
+
+![墨梅ブログのホーム](https://oss.cmyr.dev/images/20251221221052130.png)
+
+![墨梅ブログの記事ページ](https://oss.cmyr.dev/images/20251221221240366.png)
+
+## 📚 ドキュメント
+
+| やりたいこと | 入口 |
+| :--- | :--- |
+| まず動きを見たい | [機能概要](https://docs.momei.app/ja-JP/guide/features) · [比較ガイド](https://docs.momei.app/guide/comparison) · [オンラインデモ](https://demo.momei.app/) |
+| デプロイしたい | [クイックスタート](https://docs.momei.app/ja-JP/guide/quick-start) · [デプロイガイド](https://docs.momei.app/ja-JP/guide/deploy) · [環境変数と設定](https://docs.momei.app/ja-JP/guide/variables) |
+| 記事を書いて公開したい | [記事の執筆と公開](https://docs.momei.app/guide/authoring)（中国語） · [AI 翻訳](https://docs.momei.app/guide/ai-translation)（中国語） · [拡張パック](https://docs.momei.app/ja-JP/guide/enhanced-pack) |
+| Hexo から移行したい | [移行ガイド](https://docs.momei.app/guide/hexo-migration)（中国語） · [CLI README](./packages/cli/README.md) |
+| トラブルを解決したい | [トラブルシューティング](https://docs.momei.app/guide/troubleshooting)（中国語） |
+| プロジェクトに参加したい | [開発ガイド](https://docs.momei.app/guide/development) · [プロジェクト概要](https://docs.momei.app/project/) · [AGENTS.md](./AGENTS.md) |
+
+## 🤝 開発とコントリビューション
+
+技術スタックは Nuxt 4 / Vue 3 / TypeScript / Nitro、スタイルは SCSS + BEM、コンポーネントライブラリは caomei-ui です。ディレクトリ構成、ビルドコマンド、コード生成規約は[開発規範](https://docs.momei.app/standards/development)を参照してください。
 
 ```bash
+pnpm install
+pnpm dev
 pnpm test
+pnpm lint
+pnpm typecheck
 ```
 
-### コードチェック
+Node.js 26.13.1+（`.nvmrc` に準拠）、PNPM。コミット前に [CONTRIBUTING.md](./CONTRIBUTING.md) を読んでください。AI エージェントと人間の開発者は [AGENTS.md](./AGENTS.md) の PDTFC+ フローを共有します。AI 協調開発の入口は[AI 協調開発](https://docs.momei.app/guide/ai-development)です。
+
+## 🔄 Hexo からの移行
+
+`packages/cli` は移行 CLI を提供し、再帰スキャン、Front-matter 解析、カテゴリ / タグのマッピング、画像アップロード、レジューム、dry run に対応します。
 
 ```bash
-pnpm lint
-pnpm lint:i18n
+cd packages/cli && pnpm install && pnpm build
+pnpm start import ./hexo-blog/source/_posts --dry-run --verbose
 ```
+
+詳細な引数と旧リンク管理は[移行ガイド](https://docs.momei.app/guide/hexo-migration)と [packages/cli/README.md](./packages/cli/README.md) を参照してください。
 
 ## 👤 作者
 
-**CaoMeiYouRen**
-
--   Website: [https://blog.cmyr.ltd/](https://blog.cmyr.ltd/)
--   GitHub: [@CaoMeiYouRen](https://github.com/CaoMeiYouRen)
-
-## 🤝 貢献
-
-貢献、質問、新機能提案を歓迎します。
-不明点があれば [Issues](https://github.com/CaoMeiYouRen/momei/issues) を確認してください。
-貢献ガイドは [CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。
+**CaoMeiYouRen** · [Blog](https://blog.cmyr.ltd/) · [GitHub](https://github.com/CaoMeiYouRen)
 
 ## 💰 サポート
 
-このプロジェクトが役に立った場合は ⭐️ を付けていただけると嬉しいです。ありがとうございます。
+このプロジェクトが役に立ったら、⭐️ を付けていただくか、[愛発電](https://afdian.com/a/CaoMeiYouRen)での継続的な維持を支援していただけると嬉しいです。
 
 <a href="https://afdian.com/@CaoMeiYouRen">
   <img src="https://oss.cmyr.dev/images/202306192324870.png" width="312px" height="78px" alt="愛発電でサポート">
@@ -267,11 +159,10 @@ pnpm lint:i18n
 
 Copyright © 2025 [CaoMeiYouRen](https://github.com/CaoMeiYouRen).
 
-本プロジェクトはデュアルライセンスです。
-- コード部分: [MIT](./LICENSE) ライセンス。
-- ドキュメント部分: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja) ライセンス。
+- コード部分: [MIT](./LICENSE)
+- ドキュメント部分: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ja)
 
-**本プロジェクトの Logo は上記ライセンスの対象外です。画像の著作権はプロジェクト所有者 [CaoMeiYouRen](https://github.com/CaoMeiYouRen) が保有します。商用利用する場合は Logo を差し替える必要があります。非商用利用は、プロジェクト所有者の権益を害しない範囲で許可されます。**
+**Logo は上記ライセンスの対象外です。画像の著作権はプロジェクト所有者が留保します。商用利用では Logo を差し替えてください。非商用利用は、プロジェクト所有者の権益を害さない範囲で許可されます。**
 
 ---
 
