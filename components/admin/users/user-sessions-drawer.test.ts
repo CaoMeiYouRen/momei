@@ -159,6 +159,7 @@ describe('UserSessionsDrawer', () => {
         await revokeAll.trigger('click')
         await nextTick()
         expect(confirmRequireMock).toHaveBeenCalledTimes(1)
+        expect(confirmRequireMock).toHaveBeenCalledWith(expect.objectContaining({ zIndex: 1003 }))
 
         // 执行确认回调
         const accept = confirmRequireMock.mock.calls[0]![0].accept as () => Promise<void>

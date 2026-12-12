@@ -103,12 +103,14 @@
         </CaomeiDataView>
 
         <!-- 图片大图预览 -->
+        <!-- 主题画廊内的图片预览是子弹窗，显式抬到父层之上（父 1001 → 子 1003）。 -->
         <CaomeiDialog
             :open="showImagePreview"
             modal
             :title="$t('common.preview')"
             class="image-preview-dialog"
             :style="{width: '90vw', maxWidth: '800px'}"
+            :z-index="1003"
             @update:open="showImagePreview = $event"
         >
             <div class="flex justify-content-center">

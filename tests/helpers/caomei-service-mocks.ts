@@ -60,6 +60,7 @@ export function createLegacyConfirmApi(require: (options: AnyRecord) => unknown)
             icon: options.tone === 'danger' ? 'warning' : 'info',
             acceptLabel: options.confirmLabel,
             rejectLabel: options.cancelLabel,
+            zIndex: options.zIndex,
             accept: () => resolve(true),
             reject: () => resolve(false),
         })

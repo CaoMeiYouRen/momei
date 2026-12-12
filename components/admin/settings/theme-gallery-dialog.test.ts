@@ -47,7 +47,8 @@ vi.mock('vue-i18n', async (importOriginal) => {
 
 const stubs = {
     CaomeiDialog: {
-        props: { open: Boolean },
+        name: 'CaomeiDialog',
+        props: { open: Boolean, zIndex: { type: Number, default: undefined } },
         template: '<div v-if="open" class="dialog"><slot /></div>',
     },
     CaomeiDataView: {
@@ -93,5 +94,7 @@ describe('ThemeGalleryDialog', () => {
         expect(wrapper.findAll('.tag')).toHaveLength(2)
         // 卡片内的操作按钮：预览 / 应用 / 删除（系统主题无删除）→ 3 + 2 = 5
         expect(wrapper.findAll('.card-button')).toHaveLength(5)
+        // 图片预览是画廊内的子弹窗，必须显式高于父层
+        expect(wrapper.findAllComponents(stubs.CaomeiDialog).some((dialog) => dialog.props('zIndex') === 1003)).toBe(true)
     })
 })

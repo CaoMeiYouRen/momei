@@ -264,6 +264,8 @@ const restoreConfirm = () => {
         confirmLabel: t('common.confirm'),
         cancelLabel: t('common.cancel'),
         tone: 'neutral',
+        /* 确认框在 Drawer 内打开，显式抬到父层之上（父 1001 → 子 1003）。 */
+        zIndex: 1003,
     }).then((confirmed) => {
         if (confirmed) {
             void restoreVersion()

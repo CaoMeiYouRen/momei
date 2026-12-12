@@ -239,7 +239,7 @@ describe('PostHistoryPanel', () => {
         await restoreButton.trigger('click')
         await flushPromises()
 
-        expect(mockConfirmRequire).toHaveBeenCalled()
+        expect(mockConfirmRequire).toHaveBeenCalledWith(expect.objectContaining({ zIndex: 1003 }))
         expect(mockAppFetch).toHaveBeenCalledWith('/api/admin/posts/post-1/versions/version-1/restore', { method: 'POST' })
         expect(wrapper.emitted('restore')?.[0]?.[0]).toMatchObject({
             title: 'Version Title',

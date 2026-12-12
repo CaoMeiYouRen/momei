@@ -14,12 +14,16 @@
                 </template>
             </CaomeiButton>
         </AppTooltip>
+        <!-- 嵌套预览必须显式抬到父层之上：caomei-ui 默认同层 1001，且同层顺序按 Portal DOM
+             顺序而非打开顺序；预览声明在主弹窗之前会被后挂载的主弹窗盖住。父 1001 → 子 1003
+             是库 `Dialog.zIndex` 类型注释给出的嵌套约定。 -->
         <CaomeiDialog
             :open="expandedPreviewVisible"
             modal
             class="post-distribution-preview-dialog"
             :title="expandedPreviewTitle"
             :style="{width: 'min(96vw, 82rem)'}"
+            :z-index="1003"
             @update:open="expandedPreviewVisible = $event"
         >
             <div v-if="expandedPreview" class="post-distribution-preview-dialog__content">

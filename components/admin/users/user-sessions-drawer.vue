@@ -157,6 +157,8 @@ const revokeAllUserSessions = async () => {
         confirmLabel: t('common.confirm'),
         cancelLabel: t('common.cancel'),
         tone: 'danger',
+        /* 确认框在 Drawer 内打开，显式抬到父层之上（父 1001 → 子 1003）。 */
+        zIndex: 1003,
     })
 
     if (!confirmed) {

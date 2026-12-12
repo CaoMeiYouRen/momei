@@ -83,6 +83,72 @@ test.describe('UI 对齐约束', () => {
         expect(geometry.barOverflow).toBeLessThanOrEqual(1)
     })
 
+    test('分发主弹窗内的预览弹窗层级高于主弹窗', async ({ page }) => {
+        const postResponse = await page.request.get('/api/posts/slug/hello-momei-test?language=zh-CN')
+        const postPayload = await postResponse.json()
+        const postId = postPayload?.data?.id
+        expect(typeof postId).toBe('string')
+        expect(postId.length).toBeGreaterThan(0)
+
+        /* 模拟 WeChatSync 扩展账号，走真实 UI 打开预览，不依赖扩展安装。 */
+        await page.addInitScript(() => {
+            (window as Window & { $syncer?: unknown }).$syncer = {
+                getAccounts: (callback: (accounts: { type: string, title: string }[]) => void) => {
+                    callback([{ type: 'wechat', title: '测试账号' }])
+                },
+                addTask: (_payload: unknown, _onStatus: unknown, onReady?: () => void) => {
+                    onReady?.()
+                },
+            }
+        })
+
+        await page.goto(`/admin/posts/${postId}`, { waitUntil: 'domcontentloaded' })
+        await page.locator('.top-bar').waitFor({ state: 'visible', timeout: 60000 })
+        await page.waitForTimeout(1500)
+        await page.locator('.post-distribution-button button').first().click()
+        await page.locator('.post-distribution-dialog').first().waitFor({ state: 'visible', timeout: 30000 })
+
+        const accountCheckbox = page.locator('.post-distribution-dialog__account-item input[type="checkbox"]').first()
+        await expect(accountCheckbox).toBeVisible({ timeout: 30000 })
+        await accountCheckbox.check()
+        const expandPreview = page.locator('.post-distribution-dialog__preview-launcher').first()
+            .getByRole('button', { name: /展开|expand/i }).first()
+        await expect(expandPreview).toBeVisible({ timeout: 15000 })
+        await expandPreview.click()
+
+        await expect(page.locator('.post-distribution-preview-dialog')).toBeVisible({ timeout: 10000 })
+
+        const layers = await page.evaluate(() => {
+            const read = (selector: string) => {
+                const element = document.querySelector(selector)
+                if (!element) {
+                    return null
+                }
+                return { zIndex: getComputedStyle(element).zIndex }
+            }
+            const top = document.elementFromPoint(
+                Math.round(window.innerWidth / 2),
+                Math.round(window.innerHeight / 2),
+            )
+            let topLayer = 'other'
+            if (top?.closest('.post-distribution-preview-dialog')) {
+                topLayer = 'preview'
+            } else if (top?.closest('.post-distribution-dialog')) {
+                topLayer = 'main'
+            }
+            return {
+                preview: read('.post-distribution-preview-dialog'),
+                main: read('.post-distribution-dialog'),
+                topLayer,
+            }
+        })
+
+        /* 回归点：未传 zIndex 时两层同为 1001，后挂载的主弹窗会盖住预览。 */
+        expect(layers.preview?.zIndex).toBe('1003')
+        expect(layers.main?.zIndex).toBe('1001')
+        expect(layers.topLayer).toBe('preview')
+    })
+
     test('订阅与通知的勾选区长列表限高滚动', async ({ page }) => {
         await page.goto('/settings?tab=notifications', { waitUntil: 'domcontentloaded' })
         const grid = page.locator('.subscription-settings__grid').first()
