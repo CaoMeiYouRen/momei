@@ -19,9 +19,9 @@ export const README_TARGETS = [
     'README.zh-TW.md',
 ].map((file) => ({
     file,
-    warningLimit: 300,
-    errorLimit: 400,
-    rationale: '根目录 README 及其多语言镜像应保持门户摘要形态，避免继续膨胀成细节手册。',
+    warningLimit: 180,
+    errorLimit: 240,
+    rationale: '根目录 README 及其多语言镜像只保留门户摘要：快速开始与部署命令在前 80 行，技术栈只留一行指针，细节回链 docs。',
 }))
 
 function docsTargets(defaultRationale, rows) {
@@ -75,17 +75,31 @@ export const GUIDE_TARGETS = docsTargets(GUIDE_RATIONALE, [
     ['docs/guide/variables.md', 300, 400],
     ['docs/guide/translation-governance.md', 220, 240],
     ['docs/guide/deploy.md', 260, 300],
-    ['docs/guide/quick-start.md', 165, 230],
+    ['docs/guide/quick-start.md', 120, 160, '快速开始只保留最小可运行路径与一种部署；第一个代码块应在前 25 行内。'],
     ['docs/guide/development.md', 130, 180],
     ['docs/guide/ai-development.md', 130, 180],
     ['docs/guide/enhanced-pack.md', 120, 180],
     ['docs/guide/features.md', 130, 180],
     ['docs/guide/comparison.md', 120, 180],
     ['docs/guide/legal-templates.md', 120, 180],
+    ['docs/guide/authoring.md', 100, 140],
+    ['docs/guide/ai-translation.md', 100, 140],
+    ['docs/guide/hexo-migration.md', 110, 150],
+    ['docs/guide/troubleshooting.md', 100, 140],
+])
+
+const FRONT_DOOR_LOCALES = ['en-US', 'ja-JP', 'ko-KR', 'zh-TW']
+
+export const FRONT_DOOR_TARGETS = docsTargets('前门页面只服务评估者、部署者与贡献者；内部规划、规范、设计与治理入口收进项目分区。行数口径含文件尾空行（与 docs:check:line-count 一致）。', [
+    ['docs/index.md', 80, 120, '文档首页只保留三条路径与用户入口，不出现项目规划 / 待办 / 规范 / 设计 / 治理卡片。'],
+    ['docs/project/index.md', 90, 130, '项目门户只做内部文档索引，不承接规范或设计正文。'],
+    ...FRONT_DOOR_LOCALES.map((locale) => [`docs/i18n/${locale}/index.md`, 80, 120, `${locale} 首页与 root 首页保持同一前门合同。`]),
+    ...FRONT_DOOR_LOCALES.map((locale) => [`docs/i18n/${locale}/guide/quick-start.md`, 120, 160, `${locale} quick-start 与 root 保持同一最小路径合同。`]),
 ])
 
 export const BASE_TARGETS = [
     ...README_TARGETS,
+    ...FRONT_DOOR_TARGETS,
     ...PLAN_TARGETS,
     ...DESIGN_TARGETS,
     ...STANDARDS_TARGETS,

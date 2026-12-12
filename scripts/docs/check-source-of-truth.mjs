@@ -201,6 +201,10 @@ export function resolveTranslationTier(filePath) {
             'guide/features.md',
             'guide/variables.md',
             'guide/enhanced-pack.md',
+            'guide/authoring.md',
+            'guide/ai-translation.md',
+            'guide/hexo-migration.md',
+            'guide/troubleshooting.md',
             'standards/planning.md',
             'standards/documentation.md',
             'standards/security.md',
@@ -225,6 +229,10 @@ export function resolveTranslationTier(filePath) {
             'guide/features.md',
             'guide/variables.md',
             'guide/enhanced-pack.md',
+            'guide/authoring.md',
+            'guide/ai-translation.md',
+            'guide/hexo-migration.md',
+            'guide/troubleshooting.md',
             'plan/roadmap.md',
         ].includes(relativePath)) {
             return 'summary-sync'
@@ -236,7 +244,7 @@ export function resolveTranslationTier(filePath) {
     }
 
     if (locale === 'ja-JP') {
-        if (['index.md', 'guide/quick-start.md', 'guide/deploy.md', 'guide/translation-governance.md', 'guide/enhanced-pack.md', 'guide/features.md', 'guide/variables.md', 'plan/roadmap.md'].includes(relativePath)) {
+        if (['index.md', 'guide/quick-start.md', 'guide/deploy.md', 'guide/translation-governance.md', 'guide/enhanced-pack.md', 'guide/features.md', 'guide/variables.md', 'guide/authoring.md', 'guide/ai-translation.md', 'guide/hexo-migration.md', 'guide/troubleshooting.md', 'plan/roadmap.md'].includes(relativePath)) {
             return 'summary-sync'
         }
     }

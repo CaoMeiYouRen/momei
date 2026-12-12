@@ -11,6 +11,7 @@ import {
     getSourceCommitCountSince,
     isShallowRepository,
     resolveSourceOrigin,
+    resolveTranslationTier,
 } from '@/scripts/docs/check-source-of-truth.mjs'
 
 // 为临时 git 仓库路径准备的追踪器；非隔离的 execSync 会被全局拦截。
@@ -192,6 +193,14 @@ describe('check-source-of-truth / tier 阈值收紧与软上限基线', () => {
     it('default profile must-sync=60 / summary-sync=120', () => {
         expect(TRANSLATION_TIER_RULES['must-sync'].maxAge).toBe(60)
         expect(TRANSLATION_TIER_RULES['summary-sync'].maxAge).toBe(120)
+    })
+
+    it('新增 how-to 在四语均按 summary-sync 解析', () => {
+        for (const locale of ['en-US', 'zh-TW', 'ko-KR', 'ja-JP']) {
+            for (const file of ['authoring', 'ai-translation', 'hexo-migration', 'troubleshooting']) {
+                expect(resolveTranslationTier(`docs/i18n/${locale}/guide/${file}.md`)).toBe('summary-sync')
+            }
+        }
     })
 })
 

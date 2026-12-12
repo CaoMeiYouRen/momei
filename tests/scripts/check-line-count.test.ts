@@ -11,6 +11,7 @@ import {
     BASE_TARGETS,
     CANDIDATE_TARGETS,
     DESIGN_TARGETS,
+    FRONT_DOOR_TARGETS,
     GUIDE_TARGETS,
     main,
     parseArgs,
@@ -69,6 +70,33 @@ describe('check-line-count 行数口径', () => {
         ])
     })
 
+    it('前门目标覆盖文档首页、项目门户、四语镜像与 quick-start 阈值', () => {
+        const frontDoor = new Map(FRONT_DOOR_TARGETS.map((target) => [target.file, target]))
+        expect(frontDoor.get('docs/index.md')).toMatchObject({ errorLimit: 120, warningLimit: 80 })
+        expect(frontDoor.get('docs/project/index.md')).toMatchObject({ errorLimit: 130, warningLimit: 90 })
+
+        for (const locale of ['en-US', 'ja-JP', 'ko-KR', 'zh-TW']) {
+            expect(frontDoor.get(`docs/i18n/${locale}/index.md`)).toMatchObject({ errorLimit: 120, warningLimit: 80 })
+            expect(frontDoor.get(`docs/i18n/${locale}/guide/quick-start.md`)).toMatchObject({ errorLimit: 160, warningLimit: 120 })
+        }
+
+        const quickStart = GUIDE_TARGETS.find((target) => target.file === 'docs/guide/quick-start.md')
+        expect(quickStart).toMatchObject({ errorLimit: 160, warningLimit: 120 })
+
+        for (const [file, warningLimit, errorLimit] of [
+            ['docs/guide/authoring.md', 100, 140],
+            ['docs/guide/ai-translation.md', 100, 140],
+            ['docs/guide/hexo-migration.md', 110, 150],
+            ['docs/guide/troubleshooting.md', 100, 140],
+        ] as const) {
+            expect(GUIDE_TARGETS.find((target) => target.file === file)).toMatchObject({ errorLimit, warningLimit })
+        }
+
+        for (const target of README_TARGETS) {
+            expect(target).toMatchObject({ errorLimit: 240, warningLimit: 180 })
+        }
+    })
+
     it('projectRoot 指向仓库根目录', () => {
         expect(projectRoot.endsWith('momei')).toBe(true)
     })
@@ -76,6 +104,7 @@ describe('check-line-count 行数口径', () => {
 
 describe('check-line-count 目标覆盖面', () => {
     const groups = [
+        ['FRONT_DOOR_TARGETS', FRONT_DOOR_TARGETS],
         ['PLAN_TARGETS', PLAN_TARGETS],
         ['DESIGN_TARGETS', DESIGN_TARGETS],
         ['STANDARDS_TARGETS', STANDARDS_TARGETS],
