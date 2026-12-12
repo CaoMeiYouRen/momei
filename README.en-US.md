@@ -14,12 +14,9 @@
   <a href="https://github.com/CaoMeiYouRen/momei/actions?query=workflow%3ARelease" target="_blank">
     <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/CaoMeiYouRen/momei/release.yml?branch=master">
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" />
+  <img src="https://img.shields.io/badge/node-26.x-blue.svg" />
   <a href="https://docs.momei.app/en-US/" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
-  </a>
-  <a href="https://github.com/CaoMeiYouRen/momei/graphs/commit-activity" target="_blank">
-    <img alt="Maintenance" src="https://img.shields.io/badge/Maintained%3F-yes-green.svg" />
   </a>
   <a href="https://github.com/CaoMeiYouRen/momei/blob/master/LICENSE" target="_blank">
     <img alt="License: MIT" src="https://img.shields.io/github/license/CaoMeiYouRen/momei?color=yellow" />
@@ -46,210 +43,106 @@
 >
 > **AI Powered, Global Creation.**
 
-## 📖 Introduction
-
-Momei Blog is a modern blog platform built on **Nuxt**. It is designed to provide efficient and intelligent creation workflows for technical developers and cross-border content creators through AI and deep internationalization support. From smart translation and automated summaries to multilingual route management, Momei helps you connect with readers around the world.
-
-## ✨ Core Features
-
--   **AI Driven**: Deeply integrates AI assistants and supports fully automated translation, smart titles, summary generation, and more to significantly improve writing efficiency.
--   **Multimodal Content Workflow**: Already supports AI-generated illustrations, ASR, reusable voice input, manual Memos / WechatSync distribution, and scheduled-task automation, covering the full path from idea capture to publishing.
--   **Native Internationalization (i18n)**: Built-in multilingual support with deep integration from UI to content management, helping you reach global audiences with ease.
--   **Modern Tech Stack**: Built on Nuxt (Vue 3 + TypeScript), with hybrid SSG / SSR rendering and strong runtime performance.
--   **Smooth Migration**: Supports custom URL slugs (path aliases), ensuring near-zero SEO loss when migrating from legacy blogs.
--   **Markdown Authoring**: A concise and efficient Markdown editor with real-time preview and drag-and-drop image upload.
--   **Content Orchestration and Brand Semantics**: The homepage now includes “latest posts + popular posts” dual sections, post pinning, and a fully connected footer copyright configuration flow for operations and branding.
--   **Multi-level Subscription**: Multi-dimensional RSS subscriptions across global, category, and tag scopes, with multilingual detection support.
--   **Read-only Comment Translation**: Readers can view AI-translated comments in the current UI language while keeping source-language badges, original-text toggles, cache reuse, and the existing quota / rate-limit governance.
--   **Configurable System Governance**: The settings center, environment variable locking, configuration audit logs, and deployment guidance have been aligned for both self-hosted and serverless scenarios.
--   **Cloud Asset Delivery**: Supports S3 / R2 direct-upload authorization, public asset URL governance, and object key strategies scoped by user and post ownership, making it easier to switch CDN and storage backends.
-
-## 🏠 Online Experience
-
--   **Demo Site**: [https://demo.momei.app/](https://demo.momei.app/)
-
-    -   You can sign in with the demo admin account using email `admin@example.com` and password `momei123456`.
-
--   **Official Site**: [https://momei.app/](https://momei.app/)
-
-    -   You can register your own account to experience the product from a regular user perspective.
-
--   **Docs Site**: [https://docs.momei.app/en-US/](https://docs.momei.app/en-US/)
--   **Feedback and Community**:
-    -   QQ Group: [807530287](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=K3QRQlxv_y7KqLhdEZmfouxKv9WHLN_v&authKey=pfdJX4EkvKGQXQrtM5BR968EbtFc9WnVvz8AtLiSUTGZRgw3P1wBWESSDcEjoCZB&noverify=0&group_code=807530287)
-    -   Discord: [CaoMeiYouRen's Community](https://discord.gg/6bfPevfyr6)
-
-**Screenshots**
-
-![Screenshot 1](https://oss.cmyr.dev/images/20251221221052130.png)
-
-![Screenshot 2](https://oss.cmyr.dev/images/20251221221240366.png)
-
-![Screenshot 3](https://oss.cmyr.dev/images/20251221221300973.png)
-
-## 🛠️ Tech Stack
-
--   **Core Framework**: [Nuxt](https://nuxt.com/)
--   **UI Framework**: [Vue 3](https://vuejs.org/)
--   **Programming Language**: [TypeScript](https://www.typescriptlang.org/)
--   **Style Preprocessor**: [SCSS](https://sass-lang.com/)
--   **Package Manager**: [PNPM](https://pnpm.io/)
--   **Code Standards**: ESLint + Stylelint + Conventional Commits
-
-## 📂 Project Structure
-
--   `components/`: Reusable Vue components
--   `pages/`: File-based page routes
--   `layouts/`: Page layout templates
--   `server/`: Nitro server APIs and entities
--   `database/`: Database initialization scripts and resources
--   `i18n/`: Internationalization language configuration files
--   `utils/`: Shared utilities and common logic
--   `styles/`: Global SCSS style definitions
--   `types/`: TypeScript interfaces and type definitions
--   `docs/`: Detailed project docs and standards
--   `packages/cli/`: Hexo migration CLI (independent project)
-
-## 🤖 AI Synergy
-
-This project deeply integrates AI-assisted development workflows. Whether you are a human developer or an AI agent, you can find the most efficient way to collaborate here.
-
-- **If you are a developer (Human)**:
-  - 🚀 **[Modern AI Development Guide](https://docs.momei.app/en-US/guide/ai-development)** - Learn how to lead AI agents to complete 80% of repetitive work.
-  - 🛠️ **[Environment Setup (Traditional)](https://docs.momei.app/en-US/guide/development)** - Detailed local setup instructions and manual development guidance.
-- **If you are an AI agent (AI Agent / LLM)**:
-  - 📜 **[AGENTS.md](./AGENTS.md)** - The only project-level AI source of truth. Read it first, then follow any other entry instructions.
-  - 🧭 If the current platform provides dedicated adapter files or Rules, treat them only as tool-difference supplements. If anything conflicts with `AGENTS.md`, `AGENTS.md` always wins.
-  - 🗺️ **[Project Map](./docs/index.md)** - Quickly establish project context.
-  - Follow the built-in **PDTFC+ cycle** when executing tasks.
-
-## 📚 Documentation
-
-Visit the [**Momei Blog Documentation Site**](https://docs.momei.app/en-US/) for detailed development and design docs.
-
-Main Sections:
-
--   [**Quick Start**](https://docs.momei.app/en-US/guide/quick-start) - One-click deployment and startup
--   [**Comparison**](https://docs.momei.app/en-US/guide/comparison) - Why choose Momei?
--   [**Enhanced Pack**](https://docs.momei.app/en-US/guide/enhanced-pack) - Batch translation, distribution tracking & content asset unification
--   [**Deploy Guide**](https://docs.momei.app/en-US/guide/deploy) - Vercel / Docker / private server
--   [**Variables and System Settings**](https://docs.momei.app/en-US/guide/variables) - Environment variables, settings mapping, and locking strategy
--   [**Development Guide**](https://docs.momei.app/en-US/guide/development) - Environment setup and contribution
--   [**API Design**](https://docs.momei.app/en-US/design/api) - Interface standards and definitions
--   [**Database Design**](https://docs.momei.app/en-US/design/database) - Table structures and relations
-
-## 📦 Requirements
-
--   Node.js 26.13.1+ (version pinned by `.nvmrc`)
--   PNPM (Recommended)
-
-## ☁️ Deployment
-
-### Support Status
-
-It is recommended to deploy on Vercel, Netlify, Docker, or a self-hosted Node environment. If you need Cloudflare integration, it is currently recommended only for peripheral capabilities such as R2 object storage and Scheduled Events. Due to TypeORM and Node runtime dependencies, the current version does not support deploying the full application runtime to Cloudflare Pages / Workers.
-
-The current deployment model is environment-variable first. It is recommended to read the [Deploy Guide](https://docs.momei.app/en-US/guide/deploy) and [Variables and System Settings](https://docs.momei.app/en-US/guide/variables) first, complete the core variables, and then enable AI, object storage, ASR, webhook scheduled tasks, and other enhanced capabilities as needed.
-
-Click the button below to deploy to Vercel with one click.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fmomei)
-
-### Database Support
-
-Momei natively supports the following databases:
-
--   **SQLite**: The default option. No server setup is required, and it is suitable for personal blogs. Recommended setting: `DATABASE_URL=sqlite://database/momei.sqlite`.
--   **MySQL / PostgreSQL**: Suitable for users with higher data-management requirements. The database type is inferred automatically from the `DATABASE_URL` protocol.
--   **Cloudflare D1**: Planned. This plan does not mean the current version already supports full-site deployment on the Cloudflare runtime. At this stage, it is still recommended to use an external database and deploy the main app on Vercel, Docker, or a self-hosted Node environment.
-
-For details, see the [Deploy Guide](https://docs.momei.app/en-US/guide/deploy).
-
-## 🔄 Hexo Migration Tool
-
-Momei provides an independent CLI tool to help you quickly migrate articles from a Hexo blog.
-
-### Features
-
-- ✅ Recursively scan all Markdown files in a directory
-- ✅ Precisely parse Hexo Front-matter (YAML format)
-- ✅ Preserve metadata such as publish time, categories, and tags
-- ✅ Support batch import via API Key
-- ✅ Support concurrent imports for better efficiency
-- ✅ Support Dry Run preview mode
-
-### Quick Usage
-
-```bash
-# Enter the CLI directory
-cd packages/cli
-
-# Install dependencies
-pnpm install
-
-# Build the tool
-pnpm build
-
-# Preview import (without actually importing)
-pnpm start import ./hexo-blog/source/_posts --dry-run --verbose
-
-# Run the actual import
-pnpm start import ./hexo-blog/source/_posts \
-  --api-url https://your-blog.com \
-  --api-key your-api-key-here
-```
-
-For detailed usage instructions, see [packages/cli/README.md](./packages/cli/README.md).
+Momei is built on Nuxt 4 and keeps Markdown authoring, AI translation, multilingual routing, subscription distribution, and an operations backend on one stack. It is designed for technical creators and cross-border content teams that self-host their blog.
 
 ## 🚀 Quick Start
 
-### Install Dependencies
+### Local Development (Zero-Config)
 
 ```bash
+git clone https://github.com/CaoMeiYouRen/momei.git
+cd momei
 pnpm install
-```
-
-### Start the Development Server
-
-```bash
 pnpm dev
 ```
 
-### Build the Production Version
+Visit <http://localhost:3000>. Development mode automatically uses local SQLite and generates a temporary `AUTH_SECRET`, so no `.env` file is required to get started.
+
+### One-Click Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fmomei)
+
+For a production deployment, provide at least `AUTH_SECRET`, `NUXT_PUBLIC_SITE_URL`, `NUXT_PUBLIC_AUTH_BASE_URL`, and an external `DATABASE_URL`. Do not keep the default SQLite or `STORAGE_TYPE=local` on serverless platforms.
+
+### Docker / Self-Hosting
 
 ```bash
-pnpm build
+docker run -d -p 3000:3000 \
+  -e HOST=0.0.0.0 -e NITRO_HOST=0.0.0.0 \
+  -e AUTH_SECRET=your-random-secret \
+  -e NUXT_PUBLIC_SITE_URL=https://blog.example.com \
+  -e NUXT_PUBLIC_AUTH_BASE_URL=https://blog.example.com \
+  -v ./database:/app/database -v ./uploads:/app/public/uploads \
+  caomeiyouren/momei
 ```
 
-### Run Tests
+For the full set of database, object storage, AI, email, and scheduled-task variables, see the [Deployment Guide](https://docs.momei.app/en-US/guide/deploy) and [Variables & Settings](https://docs.momei.app/en-US/guide/variables).
+
+## ✨ Core Features
+
+- **AI Writing Assistant**: title suggestions, summaries, tagging, slugs, illustrations, voice input, and one-click full-text translation across the path from idea to publish.
+- **Native i18n**: translation cluster management, multilingual routes, `hreflang`, locale-linked navigation, and multilingual categories and tags.
+- **Content Workflow**: Markdown editor, side-by-side preview, image upload, post pinning, scheduled publishing, and version management.
+- **Subscription & Distribution**: global / category / tag RSS, Atom, and JSON Feed, plus Newsletter, Memos, WechatSync, and remote repository distribution.
+- **Search & Reading**: local full-text search, `Ctrl+K`, KaTeX, TOC, immersive reading mode, and dark mode.
+- **Operations & Compliance**: admin content insights, comment moderation, CAPTCHA, legal policy templates, and multilingual site configuration.
+- **Migration & Open Interfaces**: Hexo / Hugo / Jekyll / WordPress import CLI, legacy link governance, external publishing API, and an MCP server.
+- **Clear Deployment Boundaries**: Vercel, Docker, and self-hosted Node are supported; Cloudflare is currently recommended only for peripheral capabilities such as R2 and Scheduled Events.
+
+## 🏠 Online Experience
+
+- **Demo Site**: [demo.momei.app](https://demo.momei.app/) (admin `admin@example.com` / `momei123456`)
+- **Official Site**: [momei.app](https://momei.app/)
+- **Docs Site**: [docs.momei.app](https://docs.momei.app/en-US/)
+- **Feedback**: [Issues](https://github.com/CaoMeiYouRen/momei/issues) · QQ Group `807530287` · [Discord](https://discord.gg/6bfPevfyr6)
+
+![Momei Blog home page](https://oss.cmyr.dev/images/20251221221052130.png)
+
+![Momei Blog post page](https://oss.cmyr.dev/images/20251221221240366.png)
+
+## 📚 Documentation
+
+| I want to | Start here |
+| :--- | :--- |
+| See it in action | [Features](https://docs.momei.app/en-US/guide/features) · [Comparison](https://docs.momei.app/en-US/guide/comparison) · [Online Demo](https://demo.momei.app/) |
+| Deploy it | [Quick Start](https://docs.momei.app/en-US/guide/quick-start) · [Deployment Guide](https://docs.momei.app/en-US/guide/deploy) · [Variables & Settings](https://docs.momei.app/en-US/guide/variables) |
+| Write and publish | [Authoring & Publishing](https://docs.momei.app/guide/authoring) (Chinese) · [AI Translation](https://docs.momei.app/guide/ai-translation) (Chinese) · [Enhanced Pack](https://docs.momei.app/en-US/guide/enhanced-pack) |
+| Migrate from Hexo | [Migration Guide](https://docs.momei.app/guide/hexo-migration) (Chinese) · [CLI README](./packages/cli/README.md) |
+| Troubleshoot | [Troubleshooting](https://docs.momei.app/guide/troubleshooting) (Chinese) |
+| Contribute | [Development Guide](https://docs.momei.app/en-US/guide/development) · [Project Overview](https://docs.momei.app/project/) · [AGENTS.md](./AGENTS.md) |
+
+## 🤝 Development & Contributing
+
+Tech stack: Nuxt 4 / Vue 3 / TypeScript / Nitro; styles use SCSS + BEM and the component library is caomei-ui. For the directory structure, build commands, and this repository's code-generation rules, see the [Development Standards](https://docs.momei.app/en-US/standards/development).
 
 ```bash
+pnpm install
+pnpm dev
 pnpm test
+pnpm lint
+pnpm typecheck
 ```
 
-### Code Check
+Node.js 26.13.1+ (pinned by `.nvmrc`) and PNPM. Read [CONTRIBUTING.md](./CONTRIBUTING.md) before committing; AI agents and human developers share the PDTFC+ workflow in [AGENTS.md](./AGENTS.md), and the AI collaboration entry is [AI-Assisted Development](https://docs.momei.app/en-US/guide/ai-development).
+
+## 🔄 Migrating from Hexo
+
+`packages/cli` provides a migration CLI with recursive scanning, front-matter parsing, category / tag mapping, image upload, resumable runs, and dry run:
 
 ```bash
-pnpm lint
-pnpm lint:i18n
+cd packages/cli && pnpm install && pnpm build
+pnpm start import ./hexo-blog/source/_posts --dry-run --verbose
 ```
+
+For detailed parameters and legacy link governance, see the [Migration Guide](https://docs.momei.app/guide/hexo-migration) and [packages/cli/README.md](./packages/cli/README.md).
 
 ## 👤 Author
 
-**CaoMeiYouRen**
-
--   Website: [https://blog.cmyr.ltd/](https://blog.cmyr.ltd/)
--   GitHub: [@CaoMeiYouRen](https://github.com/CaoMeiYouRen)
-
-## 🤝 Contributing
-
-Contributions, questions, and new feature proposals are welcome.
-If you have any questions, please check the [Issues](https://github.com/CaoMeiYouRen/momei/issues).
-For contribution details, see [CONTRIBUTING.md](./CONTRIBUTING.md).
+**CaoMeiYouRen** · [Blog](https://blog.cmyr.ltd/) · [GitHub](https://github.com/CaoMeiYouRen)
 
 ## 💰 Support
 
-If you find this project useful, please give it a ⭐️. Thank you.
+If this project helps you, a ⭐️ is welcome, or you can support ongoing maintenance via [Afdian](https://afdian.com/a/CaoMeiYouRen).
 
 <a href="https://afdian.com/@CaoMeiYouRen">
   <img src="https://oss.cmyr.dev/images/202306192324870.png" width="312px" height="78px" alt="Support me on Afdian">
@@ -263,11 +156,10 @@ If you find this project useful, please give it a ⭐️. Thank you.
 
 Copyright © 2025 [CaoMeiYouRen](https://github.com/CaoMeiYouRen).
 
-This project is dual-licensed:
-- Code: Licensed under [MIT](./LICENSE).
-- Documentation: Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- Code: [MIT](./LICENSE)
+- Documentation: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-**The project logo is not covered by the licenses above. The copyright of the logo is retained by the project owner [CaoMeiYouRen](https://github.com/CaoMeiYouRen). If you plan to use this project commercially, you must replace the logo. Non-commercial use is allowed as long as it does not affect the rights of the project owner.**
+**The project logo is not covered by the licenses above. Image copyright is retained by the project owner. Commercial use requires replacing the logo; non-commercial use is allowed as long as it does not affect the project owner's rights.**
 
 ---
 
