@@ -108,8 +108,11 @@ test.describe('UI 对齐约束', () => {
         await editor.locator('.cm-content').fill(content)
         await page.waitForTimeout(800)
 
-        await editor.locator('[title="预览"]').first().click()
         const preview = page.locator('.markdown-editor-preview')
+        /* 编辑器默认展开预览；仅在未展开时才点工具栏的「预览」按钮，避免把预览关掉。 */
+        if (!await preview.isVisible().catch(() => false)) {
+            await editor.locator('[title="预览"]').first().click()
+        }
         await expect(preview).toBeVisible({ timeout: 15000 })
         await page.waitForTimeout(500)
 
@@ -169,7 +172,7 @@ test.describe('UI 对齐约束', () => {
         await page.locator('.post-distribution-button button').first().click()
         await page.locator('.post-distribution-dialog').first().waitFor({ state: 'visible', timeout: 30000 })
 
-        const accountCheckbox = page.locator('.post-distribution-dialog__account-item input[type="checkbox"]').first()
+        const accountCheckbox = page.getByRole('checkbox', { name: '测试账号' }).first()
         await expect(accountCheckbox).toBeVisible({ timeout: 30000 })
         await accountCheckbox.check()
         const expandPreview = page.locator('.post-distribution-dialog__preview-launcher').first()
