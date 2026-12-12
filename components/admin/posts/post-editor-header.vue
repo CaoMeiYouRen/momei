@@ -1,5 +1,5 @@
 <template>
-    <div class="top-bar">
+    <div ref="topBarRef" class="top-bar">
         <div class="top-bar-left">
             <AppTooltip :content="$t('pages.admin.posts.back_to_list')">
                 <CaomeiButton
@@ -566,8 +566,11 @@ const handleFormatMarkdown = async () => {
     }
 }
 
+const topBarRef = ref<HTMLElement | null>(null)
+
 defineExpose({
     titleOp,
+    topBarRef,
     openDistribution: async () => {
         await distributionButtonRef.value?.openDialog?.()
     },
@@ -592,10 +595,12 @@ defineExpose({
 
 .top-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 0 1rem;
-    height: 4rem;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 1rem;
+    min-height: 4rem;
     background-color: var(--caomei-color-bg);
     flex-shrink: 0;
     position: relative;
@@ -603,15 +608,23 @@ defineExpose({
 
     &-left {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 1rem;
-        flex: 1;
+
+        /* 允许标题输入收缩；否则顶栏最小内容宽会超过 1440 视口并产生页面级横向滚动。 */
+        flex: 1 1 34rem;
+        min-width: 0;
     }
 
     &-right {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
+        justify-content: flex-end;
         gap: 0.5rem;
+        margin-left: auto;
+        min-width: 0;
     }
 
     &__voice-trigger {
@@ -662,7 +675,7 @@ defineExpose({
     font-size: var(--m-font-size-xl);
     font-weight: 700;
     flex: 1;
-    min-width: 8rem;
+    min-width: 4rem;
     border: none;
     box-shadow: none;
     background: transparent;

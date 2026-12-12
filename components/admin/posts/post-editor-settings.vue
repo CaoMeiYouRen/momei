@@ -354,10 +354,13 @@ const confirmClearTags = () => {
 
 .settings-sidebar {
     position: fixed;
-    top: 4rem;
+
+    /* 顶栏在窄桌面会换行，侧栏起点与高度跟随实测高度，避免覆盖第二行操作。 */
+    top: var(--editor-top-bar-height, 4rem);
     right: -24rem;
     width: 20rem;
-    height: calc(100vh - 4rem);
+    height: calc(100vh - var(--editor-top-bar-height, 4rem));
+    height: calc(100dvh - var(--editor-top-bar-height, 4rem));
     background-color: var(--caomei-color-bg);
     display: flex;
     flex-direction: column;

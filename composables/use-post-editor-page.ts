@@ -37,6 +37,7 @@ import { buildPreferredTaxonomyOptions } from '@/utils/shared/taxonomy-options'
 
 interface HeaderExpose {
     titleOp?: TitleSuggestionOverlayRef | null
+    topBarRef?: HTMLElement | null
     openDistribution?: () => Promise<void>
 }
 

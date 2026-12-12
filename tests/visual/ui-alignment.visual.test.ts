@@ -47,6 +47,42 @@ test.describe('UI 对齐约束', () => {
         expect(Math.abs(widths.body - widths.summary)).toBeLessThan(120)
     })
 
+    test('编辑器顶栏在 1440 下不产生页面级横向溢出', async ({ page }) => {
+        const postResponse = await page.request.get('/api/posts/slug/hello-momei-test?language=zh-CN')
+        const postPayload = await postResponse.json()
+        const postId = postPayload?.data?.id
+        expect(typeof postId).toBe('string')
+        expect(postId.length).toBeGreaterThan(0)
+
+        await page.setViewportSize({ width: 1440, height: 900 })
+        await page.goto(`/admin/posts/${postId}`, { waitUntil: 'domcontentloaded' })
+        await page.locator('.editor-layout').first().waitFor({ state: 'visible', timeout: 60000 })
+        await page.locator('.top-bar-right').first().waitFor({ state: 'visible', timeout: 60000 })
+        /* 等待 ResizeObserver 把顶栏实测高度写回 CSS 变量，避免固定等待掩盖同步缺陷。 */
+        await page.waitForFunction(() => {
+            const layout = document.querySelector('.editor-layout')
+            const bar = document.querySelector('.top-bar')
+            if (!layout || !bar) {
+                return false
+            }
+            const value = getComputedStyle(layout).getPropertyValue('--editor-top-bar-height').trim()
+            return Math.abs(Number.parseFloat(value) - bar.getBoundingClientRect().height) <= 1
+        }, null, { timeout: 10000 })
+
+        const geometry = await page.evaluate(() => {
+            const bar = document.querySelector('.top-bar')
+            const root = document.documentElement
+            return {
+                pageOverflow: root.scrollWidth - root.clientWidth,
+                barOverflow: bar ? bar.scrollWidth - bar.clientWidth : null,
+            }
+        })
+
+        /* 回归点：顶栏右侧操作组在 1440 下曾把页面撑出 126px 横向滚动。 */
+        expect(geometry.pageOverflow).toBeLessThanOrEqual(1)
+        expect(geometry.barOverflow).toBeLessThanOrEqual(1)
+    })
+
     test('订阅与通知的勾选区长列表限高滚动', async ({ page }) => {
         await page.goto('/settings?tab=notifications', { waitUntil: 'domcontentloaded' })
         const grid = page.locator('.subscription-settings__grid').first()

@@ -2,6 +2,7 @@
     <div
         class="editor-layout"
         :class="{'drag-over': isDragging}"
+        :style="{'--editor-top-bar-height': editorTopBarHeight}"
         @dragover.prevent="onDragOver"
         @dragleave.prevent="onDragLeave"
         @drop.prevent="onDrop"
@@ -174,7 +175,7 @@
 
 <script setup lang="ts">
 import { Share2 } from '@lucide/vue'
-import { nextTick } from 'vue'
+import { nextTick, onBeforeUnmount } from 'vue'
 import PostEditorHeader from '@/components/admin/posts/post-editor-header.vue'
 import PostEditorSettings from '@/components/admin/posts/post-editor-settings.vue'
 import PostEditorSetupReminder from '@/components/admin/posts/post-editor-setup-reminder.vue'
@@ -204,6 +205,9 @@ const route = useRoute()
 const showSetupReminder = ref(false)
 const lastAutoOpenedDistributionPostId = ref<string | null>(null)
 const autoOpeningDistributionPostId = ref<string | null>(null)
+/** 顶栏在窄桌面会换行，固定定位的编辑器面板以此为起点。 */
+const editorTopBarHeight = ref('4rem')
+let editorTopBarResizeObserver: ResizeObserver | null = null
 
 const {
     md,
@@ -421,11 +425,33 @@ onMounted(() => {
     if (getQueuedSetupJourneyStage() === 'editor') {
         showSetupReminder.value = true
     }
+
+    const topBarElement = headerRef.value?.topBarRef ?? null
+    if (topBarElement && typeof ResizeObserver !== 'undefined') {
+        editorTopBarResizeObserver = new ResizeObserver((entries) => {
+            const entry = entries[0]
+            const height = entry?.borderBoxSize?.[0]?.blockSize
+                ?? entry?.contentRect.height
+                ?? topBarElement.getBoundingClientRect().height
+            if (height > 0) {
+                editorTopBarHeight.value = `${Math.ceil(height)}px`
+            }
+        })
+        editorTopBarResizeObserver.observe(topBarElement)
+    }
+})
+
+onBeforeUnmount(() => {
+    editorTopBarResizeObserver?.disconnect()
+    editorTopBarResizeObserver = null
 })
 </script>
 
 <style lang="scss" scoped>
+/* 预览与固定面板共用的顶栏高度；挂载后由 ResizeObserver 更新。 */
 .editor-layout {
+    --editor-top-bar-height: 4rem;
+
     height: 100vh;
     height: 100dvh;
     display: flex;

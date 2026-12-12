@@ -5,10 +5,13 @@
 // ===== Panel shell =====
 %editor-panel {
     position: fixed;
-    top: 4rem;
+
+    /* 顶栏在窄桌面会换行，面板起点与高度跟随实测高度，避免覆盖第二行操作。 */
+    top: var(--editor-top-bar-height, 4rem);
     right: 0;
     width: 24rem;
-    height: calc(100vh - 4rem);
+    height: calc(100vh - var(--editor-top-bar-height, 4rem));
+    height: calc(100dvh - var(--editor-top-bar-height, 4rem));
     background: var(--caomei-color-bg);
     box-shadow: -2px 0 8px rgb(0 0 0 / 0.08);
     z-index: 300;
