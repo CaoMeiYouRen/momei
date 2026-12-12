@@ -19,6 +19,7 @@
             :no-katex="true"
             :code-theme="'github'"
             :preview-component="MarkdownEditorPreview"
+            :sanitize="sanitizeRenderedMarkdownHtml"
         />
     </div>
 </template>
@@ -28,7 +29,7 @@ import { computed, useAttrs } from 'vue'
 import { config, MdEditor } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
 import type { MarkdownIt } from 'markdown-it'
-import { applyMarkdownRendererPlugins, type MarkdownRendererInstance } from '@/utils/shared/markdown'
+import { applyMarkdownRendererPlugins, sanitizeRenderedMarkdownHtml, type MarkdownRendererInstance } from '@/utils/shared/markdown'
 import { disableLinkShortener } from '@/utils/web/admin-markdown-editor-config'
 import { useUpload, UploadType } from '@/composables/use-upload'
 import MarkdownEditorPreview from './markdown-editor-preview.vue'
