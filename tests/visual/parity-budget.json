@@ -4,7 +4,7 @@
         "viewport": "1440x900 (deviceScaleFactor 1)",
         "pixelThreshold": 0.2,
         "referenceDir": "tests/visual/parity/reference",
-        "note": "2026-11-12 迁移收口后，参考态由 ubuntu runner（Refresh Visual Reference 工作流）按当前 HEAD 复采，CI 产物为门禁唯一判定基线；82 条 allowlist 归零，参考态与当前态同源，两次阻断态 CI 运行均在 tiers 阈值内全绿（allowlist 已归零）。后续渲染漂移由 tiers 阈值判定；新增允许清单须附实测像素、归因与责任人。 2026-12-12 caomei-ui 1.7.0：admin-settings-theme light/dark 因 Select class 落点使面板下移 8px（预期修复），登记 allowlist 17,410 / 17,360px（CI run 48956555739），待下次参考态刷新清零。"
+        "note": "2026-11-12 迁移收口后，参考态由 ubuntu runner（Refresh Visual Reference 工作流）按当前 HEAD 复采，CI 产物为门禁唯一判定基线；82 条 allowlist 归零，参考态与当前态同源，两次阻断态 CI 运行均在 tiers 阈值内全绿（allowlist 已归零）。后续渲染漂移由 tiers 阈值判定；新增允许清单须附实测像素、归因与责任人。 2026-12-12 caomei-ui 1.7.0：admin-settings-theme light/dark 因 Select class 落点使面板下移 8px（预期修复），登记 allowlist 17,410 / 17,360px（CI run 48956555739），待下次参考态刷新清零。 2026-12-12 片段采集焦点环对比度修复：admin-snippets-capture light/dark 登记 allowlist 4,928px（CI run 48980826257），待参考态刷新清零。"
     },
     "tiers": {
         "reader": {
@@ -439,15 +439,39 @@
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-06 样式修复后按实测重登记。light 实测 9,087px / 0.701%（2 个互斥连通区域，区域和 = 实测，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": {
+                        "x": 440,
+                        "y": 120,
+                        "width": 560,
+                        "height": 720
+                    },
+                    "pixels": 4928,
+                    "reason": "2026-12-12 焦点环对比度修复：capture 文本域自动聚焦时，45% 主色混合改为实色 2px primary（1.82:1 → 4.76:1）；实测 4,928px / 0.380%（CI run 48980826257）；通道③（本项目样式修复）登记，待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-06 样式修复后按实测重登记。light 实测 9,087px / 0.701%（2 个互斥连通区域，区域和 = 实测，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 2026-12-12 焦点环对比度修复：capture 文本域自动聚焦时实色 2px 主色环产生 4,928px 差异（CI run 48980826257），登记 allowlist，待参考态刷新后清零。"
         },
         "admin-snippets-capture-dark": {
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-06 样式修复后按实测重登记。dark 实测 9,410px / 0.726%（2 个互斥连通区域，区域和 = 实测，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": {
+                        "x": 440,
+                        "y": 120,
+                        "width": 560,
+                        "height": 720
+                    },
+                    "pixels": 4928,
+                    "reason": "2026-12-12 焦点环对比度修复：capture 文本域自动聚焦时，45% 主色混合改为实色 2px primary（1.82:1 → 4.76:1）；实测 4,928px / 0.380%（CI run 48980826257）；通道③（本项目样式修复）登记，待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-06 样式修复后按实测重登记。dark 实测 9,410px / 0.726%（2 个互斥连通区域，区域和 = 实测，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 2026-12-12 焦点环对比度修复：capture 文本域自动聚焦时实色 2px 主色环产生 4,928px 差异（CI run 48980826257），登记 allowlist，待参考态刷新后清零。"
         },
         "home-light": {
             "tier": "reader",
