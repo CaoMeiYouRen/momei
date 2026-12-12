@@ -1,10 +1,10 @@
 {
     "meta": {
-        "updatedAt": "2026-11-12",
+        "updatedAt": "2026-12-12",
         "viewport": "1440x900 (deviceScaleFactor 1)",
         "pixelThreshold": 0.2,
         "referenceDir": "tests/visual/parity/reference",
-        "note": "2026-11-12 迁移收口后，参考态由 ubuntu runner（Refresh Visual Reference 工作流）按当前 HEAD 复采，CI 产物为门禁唯一判定基线；82 条 allowlist 归零，参考态与当前态同源，两次阻断态 CI 运行均在 tiers 阈值内全绿（allowlist 已归零）。后续渲染漂移由 tiers 阈值判定；新增允许清单须附实测像素、归因与责任人。"
+        "note": "2026-11-12 迁移收口后，参考态由 ubuntu runner（Refresh Visual Reference 工作流）按当前 HEAD 复采，CI 产物为门禁唯一判定基线；82 条 allowlist 归零，参考态与当前态同源，两次阻断态 CI 运行均在 tiers 阈值内全绿（allowlist 已归零）。后续渲染漂移由 tiers 阈值判定；新增允许清单须附实测像素、归因与责任人。 2026-12-12 caomei-ui 1.7.0：admin-settings-theme light/dark 因 Select class 落点使面板下移 8px（预期修复），登记 allowlist 17,410 / 17,360px（CI run 48956555739），待下次参考态刷新清零。"
     },
     "tiers": {
         "reader": {
@@ -275,15 +275,39 @@
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-04 第七十阶段条目 2b（主题工作台迁 caomei，并修正取色器颜色格式、页签等分与卡片外壳）后按实测登记。light 实测 42,263px / 3.261%（区域和 = 42,263px，无余量）；参考态为迁移前 HEAD 就地采集。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": {
+                        "x": 1040,
+                        "y": 200,
+                        "width": 360,
+                        "height": 520
+                    },
+                    "pixels": 17410,
+                    "reason": "2026-12-12 caomei-ui 1.7.0：Select 的 class 改落字段外层，mt-2 生效使主题设置面板整体下移 8px（上游 A 方案预期修复）；实测 17,410px / 1.343%（CI run 48956555739）；通道④（上游 A 方案交付）登记，待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-04 第七十阶段条目 2b（主题工作台迁 caomei，并修正取色器颜色格式、页签等分与卡片外壳）后按实测登记。light 实测 42,263px / 3.261%（区域和 = 42,263px，无余量）；参考态为迁移前 HEAD 就地采集。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-12 允许清单】caomei-ui 1.7.0 Select class 落点使主题设置面板下移 8px，实测 17,410px / 1.343%（CI run 48956555739）；待参考态刷新清零。"
         },
         "admin-settings-theme-dark": {
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-04 第七十阶段条目 2b 后按实测登记。dark 实测 50,759px / 3.917%（区域和 = 50,759px，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": {
+                        "x": 1040,
+                        "y": 200,
+                        "width": 360,
+                        "height": 520
+                    },
+                    "pixels": 17360,
+                    "reason": "2026-12-12 caomei-ui 1.7.0：Select 的 class 改落字段外层，mt-2 生效使主题设置面板整体下移 8px（上游 A 方案预期修复）；实测 17,360px / 1.340%（CI run 48956555739）；通道④（上游 A 方案交付）登记，待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-11-04 第七十阶段条目 2b 后按实测登记。dark 实测 50,759px / 3.917%（区域和 = 50,759px，无余量）。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-12 允许清单】caomei-ui 1.7.0 Select class 落点使主题设置面板下移 8px，实测 17,360px / 1.340%（CI run 48956555739）；待参考态刷新清零。"
         },
         "admin-notifications-list-light": {
             "tier": "admin",

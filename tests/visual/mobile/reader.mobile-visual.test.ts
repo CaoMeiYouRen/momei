@@ -42,6 +42,17 @@ test.describe('移动端公开页视觉基线', () => {
                      * 而不是把错误页当作基线截下来。 */
                     await page.getByRole('heading', { name: route.heading, exact: true }).first().waitFor({ state: 'visible' })
 
+                    /* 演示数据播种竞态：首次导航可能拿到空列表。与桌面 parity 的
+                     * `requireSelector` 同口径，缺失锚点时刷新重试（有界）后再截图。 */
+                    if (route.requireSelector) {
+                        const deadline = Date.now() + 20000
+                        while (Date.now() < deadline && await page.locator(route.requireSelector).count() === 0) {
+                            await page.reload(route.gotoWaitUntil ? { waitUntil: route.gotoWaitUntil } : undefined)
+                            await waitForMobileStable(page, { lenient: route.stable === 'lenient' })
+                        }
+                        await expect(page.locator(route.requireSelector).first()).toBeVisible({ timeout: 5000 })
+                    }
+
                     await expect(page).toHaveScreenshot(`${name}.png`, {
                         mask: mobileMask(page),
                         maxDiffPixels: entry.maxDiffPixels,

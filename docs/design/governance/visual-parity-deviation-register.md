@@ -278,7 +278,9 @@
 | `admin-posts-list` light / dark | 3082 / 3022px | `Paginator` 新增「x 到 y 共 n 条」区间文案（上游 1.7.0 新功能） | 接受，待 CI 基线刷新 |
 | `admin-theme-gallery-dialog` light / dark | 5 / 4px | 关闭按钮图标抗锯齿边缘 | 接受，随下一次基线刷新覆盖 |
 
--   **基线刷新**：上述 6 张基线须以 CI `Visual Screenshots` 失败产物的 `-actual.png` 为准刷新（沿用 `19eac0b6` 先例），不得使用本地容器截图；其中 gallery 的 4–5px 在 `maxDiffPixels: 200` 预算内，可随批刷新，必刷为 theme-settings 与 posts-list 各 2 张。
+-   **基线刷新**：上述 6 张基线须以 CI `Visual Screenshots` 失败产物的 `-actual.png` 为准刷新（沿用 `19eac0b6` 先例），不得使用本地容器截图；其中 gallery 的 4–5px 在 `maxDiffPixels: 200` 预算内，可随批刷新，必刷为 theme-settings 与 posts-list 各 2 张。2026-12-12 已按 CI run `48956555739` 的 4 张 actual 重采。
+-   **parity 允许清单**：`admin-settings-theme-light` **17,410px / 1.343%**、`admin-settings-theme-dark` **17,360px / 1.340%**（区域 `1040,200 360×520`）在 `tests/visual/parity-budget.json` 登记为通道④（上游 A 方案交付）允许清单，待下一次 `Refresh Visual Reference` 重采后清零；旧参考态不含 8px 位移，重采后同源归零。
+-   **Visual Mobile 播种竞态**：`mobile-home-{light,dark}` 2026-12-12 CI 失败为 TEST_MODE 首屏未拿到 `.article-card`（实际图为空列表），非 1.7.0 渲染差异；已给移动路由补 `requireSelector: '.article-card'` 有界刷新重试（最多 20s，与桌面 parity 同口径）+ 最后 5s 可见性硬失败，移动基线不重采。
 -   **四类交互探针**：Dialog / Drawer / Confirm 层级、图片预览工具条与缩放旋转、Input 焦点环与 label 关联、Button 键盘焦点 / 禁用态均通过；证据见 [1.7.0 升级记录](./2026-12-12-caomei-ui-1.7.0-upgrade.md) 与 `artifacts/review-gate/2026-12-12-caomei-1.7.0/`。
 
 ## 待上游反馈（通道④）

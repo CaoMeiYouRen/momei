@@ -18,6 +18,11 @@ export interface MobileReaderRoute {
     heading: string
     stable?: 'networkidle' | 'lenient'
     gotoWaitUntil?: 'load' | 'domcontentloaded'
+    /**
+     * 必须存在的选择器：TEST_MODE 演示数据播种存在竞态，首次导航可能拿到空列表。
+     * 与桌面 parity 的 `requireSelector` 同口径，避免把空列表当作基线截下来。
+     */
+    requireSelector?: string
 }
 
 export const MOBILE_READER_ROUTES: MobileReaderRoute[] = [
@@ -27,6 +32,7 @@ export const MOBILE_READER_ROUTES: MobileReaderRoute[] = [
         heading: '最新文章',
         stable: 'lenient',
         gotoWaitUntil: 'domcontentloaded',
+        requireSelector: '.article-card',
     },
     {
         name: 'mobile-posts-list',
