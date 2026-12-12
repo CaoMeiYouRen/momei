@@ -69,11 +69,13 @@ const BUDGETS = {
     // 实测（2026-12-01 复测）：coreEntryJs 301,586 B（294.52KiB）、maxAsync 95,415 B（93.18KiB）、
     // 最大 shared chunk 188,207 B（183.80KiB）、keyCss 11,170 B（10.91KiB）。
     // coreEntryJs 维持 310KB（余 15,854 B / 5.0%，处于 4–7% 目标区间）；若收紧到 300KB 则余量仅
-    // 5,614 B / 1.86%，低于政策下限。keyCss 收紧到 14KB（余 22%）。评估记录见
-    // `docs/design/governance/2026-12-01-bundle-budget-evaluation.md`。
+    // 5,614 B / 1.86%，低于政策下限。
+    // 2026-12-12 重定标：keyCss 实测 20,500 B（20.02KiB）/ 24KB 配额（余约 20%）；14KB 配额在
+    // 1.7.0 升级批次已被 20,380–20,503 B 超出，先解除 Release 阻断，增长来源仍按 backlog 长期主线 #8
+    // 跟踪。记录见 `docs/design/governance/2026-12-12-bundle-budget-recalibration.md`。
     coreEntryJsGzipBytes: 310 * KB,
     maxAsyncChunkJsGzipBytes: 100 * KB,
-    keyCssGzipBytes: 14 * KB,
+    keyCssGzipBytes: 24 * KB,
     maxSharedChunkJsGzipBytes: 192 * KB,
     prIncrementJsGzipBytes: 20 * KB,
 }

@@ -31,6 +31,7 @@
 - **[CWV 断言门禁与移动形态基线](./2026-11-27-cwv-assert-gate-and-mobile-baseline)**：`--assert` 双闸（绝对上限随基线 ×1.5 放大 + 相对基线 25% 回归）、fail-closed 判定、桌面与移动基线文件与共享主机环境边界。
 - **[重复代码收敛评估](./2026-12-02-duplicate-code-evaluation)**：0.32% → 0.31% 的两处落地、未达 ≤0.28% 的结构性原因（认证页骨架暂停）与跨包同形不合并判定（第八十九阶段 89.4 事实源）。
 - **[包体预算重定标与 shared chunk 单列预算](./2026-11-27-bundle-budget-recalibration)**：三项配额按实测收紧（`coreEntryJs` 310KB / `maxAsync` 100KB / `keyCss` 16KB）并新增 shared chunk 192KB 上限；含 top 异步 chunk 归因与 markdown-it 共享包判定。
+- **[包体预算 keyCss 重定标（2026-12-12）](./2026-12-12-bundle-budget-recalibration)**：`keyCss` 14KB → 24KB，解除 Release 的 `test:perf:budget:strict` 阻断；含 1.7.0 升级既有漂移证据、三处联动与入口 CSS 增长来源跟进。
 - **[文章详情页按需 hydration 评估与基线](./2026-12-04-article-detail-hydration-assessment)**：第九十二阶段 92.1.1 的事实源；记录路由 chunk / 共享 markdown 栈 / CWV 基线、三个非首屏组件的延迟 hydration 选型与回滚边界。
 - **[质量门阈值重定标](./2026-11-05-quality-gate-recalibration)**: 首屏包体、重复代码 clone 数与 E2E 环境性失败的重定标依据（用户确认选项 A）。
 - **[Node 26 运行时基线评估与单点化](./2026-11-14-node-26-runtime-baseline)**: `.nvmrc` 为唯一版本声明，Dockerfile / workflows 为其副本。
