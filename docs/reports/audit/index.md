@@ -18,7 +18,7 @@
 
 | 日期 | 类型 | 结论 | 摘要 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-12 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归）；2 项 UI warning | [2026-12-12-weekly.md](./2026-12-12-weekly.md) | B01/B02 `verified`；W05 焦点环修复并复验；UI-W09（U5 例外，待产品确认）与 UI-W10（编辑器 1440 溢出）登记 follow-up |
+| 2026-12-12 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归） | [2026-12-12-weekly.md](./2026-12-12-weekly.md) | B01/B02 `verified`；W05 焦点环修复复验；UI-W09 按 owner 决策关闭（U5 更新为随内容列）；UI-W10 修复并复验（5 个视口 overflow 0） |
 | 2026-12-04 | UI baseline | Reject（审计时）→ blocker 已复验 | [2026-12-04-ui-baseline.md](./2026-12-04-ui-baseline.md) | 2 个 blocker 已由 `4d4988f5`、`7387725d` 修复；2026-12-12 周审计完成 before/after 复验（见上） |
 | 2026-12-05 | Security | Pass | 本页 §3 | `pnpm security:audit-deps`：relevant risks 0，review gate Pass |
 

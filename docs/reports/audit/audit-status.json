@@ -10,5 +10,5 @@
     "uiOpenBlockers": 0,
     "uiFindingsPendingReverify": 0,
     "updatedAt": "2026-12-12",
-    "notes": "周审计：B01/B02 复验 verified；W05 焦点环对比度修复并复验；U5 全宽阅读为例外待产品确认（UI-W09）；编辑器 1440 横向溢出 126px 登记 follow-up（UI-W10）；安全 high+ blocking 0，4 条 medium Dependabot 随常规升级。"
+    "notes": "周审计：B01/B02 复验 verified；W05 焦点环修复并复验；UI-W09 按 owner 决策关闭（U5 改为随内容列铺满，不再以 65ch 判据）；UI-W10 修复并复验（1440/1280/1024/768/375 页面横向溢出 0）；安全 high+ blocking 0，4 条 medium Dependabot 随常规升级。"
 }

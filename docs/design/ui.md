@@ -101,7 +101,7 @@ caomei-ui 的控件自带宽度上限（`Select` / `MultiSelect` / `AutoComplete
 -   **`Select` 的 attrs 落点（1.7.0 起统一）**：`CaomeiSelect` 自 1.7.0 起与 `MultiSelect` / `AutoComplete` / `Input` / `Textarea` / `DatePicker` 一致，`class` / `style` 落在自身限宽根（Select 为字段外层 `.caomei-select__field`）；宽度 / `min-width` 类可直接写在组件上。`id` 仍落触发器，`label for` 关联不变。字段家族仍默认受 `--caomei-select-max-width: 20rem` 等上限约束，需要真正全宽时覆盖对应 `*-max-width` token；上游交付与回归见 [1.7.0 升级记录](./governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 -   **组合控件必须用 `CaomeiInputGroup`**：输入框 + 图标按钮 / 单位后缀一律走 `InputGroup`，禁止手写 flex + 独立边框 + 单独圆角（会出现断裂边框与圆角不一致）。组内图标按钮使用 `variant="secondary"`（outlined，自带边框与白底）；**不要用 `ghost`**——ghost 是透明边框，放进组合会像「无边框图标悬在输入框外」，也不要靠全局 CSS 给 ghost 补边框（2026-12-09 已按变体语义收敛）。
 -   **页面根节点撑满内容列**：`layouts/default.vue` 主区是 flex 列，页面根节点若用 `margin: 0 auto` 居中会被自动外边距压成内容宽度；根节点必须 `width: 100%`，再由自身 `max-width` 居中。
--   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。
+-   **阅读宽度随容器**：文章正文与摘要默认铺满内容列，不再用固定 `65ch` 封顶；需要控制行长时改布局列宽，不单独卡正文。U5 自检按此口径，不以字符数 / `65ch` 判红。
 -   **长列表限高滚动**：分类 / 标签等数量无上界的勾选区，必须设 `max-height` + `overflow-y: auto`（分类 20rem、标签 12rem 起步），避免整页被拉长。
 -   **顶栏通知面板限量**：只展示近 30 天、最多 10 条（`NOTIFICATION_PANEL_LIMIT` / `NOTIFICATION_MAX_AGE_DAYS`），完整历史进通知设置页；长文本必须 `overflow-wrap: anywhere`，防止撑出横向滚动条。
 -   **预览与正文同源**：编辑器预览必须复用文章正文的 markdown-it 管线（`applyMarkdownRendererPlugins`：容器块 / GitHub 警报 / emoji / KaTeX / 代码组）与同一套排版规则（`styles/_rendering.scss` 的 `:is(.markdown-body, .md-editor .md-editor-preview)`）；不得在编辑器内另起一套预览样式。
