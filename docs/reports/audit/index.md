@@ -18,15 +18,16 @@
 
 | 日期 | 类型 | 结论 | 摘要 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-04 | UI baseline | Reject（审计时）→ blocker 已修复，待复验 | [2026-12-04-ui-baseline.md](./2026-12-04-ui-baseline.md) | 2 个 blocker 已由 `4d4988f5`、`7387725d` 修复；复验由下一次周审计补齐 |
+| 2026-12-12 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归）；2 项 UI warning | [2026-12-12-weekly.md](./2026-12-12-weekly.md) | B01/B02 `verified`；W05 焦点环修复并复验；UI-W09（U5 例外，待产品确认）与 UI-W10（编辑器 1440 溢出）登记 follow-up |
+| 2026-12-04 | UI baseline | Reject（审计时）→ blocker 已复验 | [2026-12-04-ui-baseline.md](./2026-12-04-ui-baseline.md) | 2 个 blocker 已由 `4d4988f5`、`7387725d` 修复；2026-12-12 周审计完成 before/after 复验（见上） |
 | 2026-12-05 | Security | Pass | 本页 §3 | `pnpm security:audit-deps`：relevant risks 0，review gate Pass |
 
 ## 3. 最近一次安全记录
 
--   日期：2026-12-05
--   数据源：`pnpm audit`（release policy）
--   结果：relevant risks 0，review gate Pass；allowlist 0 expired / 0 due soon / 6 scheduled / 0 missing
--   未覆盖：Dependabot / Code Scanning 的完整告警源由 `pnpm security:alerts` 与每日 workflow 覆盖；本记录不替代该门禁。
+-   日期：2026-12-12
+-   数据源：`pnpm security:alerts`（GitHub API）+ `pnpm audit`（release policy，registry.npmjs.org）
+-   结果：high+ blocking 0（alerts total 9 / open 4 medium / dismissed 5）；relevant risks 0；allowlist 0 expired / 0 due soon / 6 scheduled / 0 missing
+-   未覆盖：线上部署实际依赖版本；Dependabot 数据源依赖 GitHub API 权限。
 
 ## 4. 调度
 

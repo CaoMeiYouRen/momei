@@ -4,11 +4,11 @@
     "externalExposure": "public-web",
     "securityCadenceDays": 7,
     "uiCadenceDays": 7,
-    "lastSecurityAudit": "2026-12-05",
-    "lastUiAudit": "2026-12-04",
-    "lastUiAuditSummary": "docs/reports/audit/2026-12-04-ui-baseline.md",
+    "lastSecurityAudit": "2026-12-12",
+    "lastUiAudit": "2026-12-12",
+    "lastUiAuditSummary": "docs/reports/audit/2026-12-12-weekly.md",
     "uiOpenBlockers": 0,
-    "uiFindingsPendingReverify": 2,
-    "updatedAt": "2026-12-05",
-    "notes": "UI blocker 修复已落地（4d4988f5、7387725d），before/after 复验由下一次周审计补齐；安全依赖门禁于 2026-12-05 复跑通过。"
+    "uiFindingsPendingReverify": 0,
+    "updatedAt": "2026-12-12",
+    "notes": "周审计：B01/B02 复验 verified；W05 焦点环对比度修复并复验；U5 全宽阅读为例外待产品确认（UI-W09）；编辑器 1440 横向溢出 126px 登记 follow-up（UI-W10）；安全 high+ blocking 0，4 条 medium Dependabot 随常规升级。"
 }

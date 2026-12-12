@@ -17,7 +17,7 @@
 - `todo-archive.md`: `43` 行（`docs:check:line-count` 口径），**0 个近线归档块**，深度归档索引覆盖 **17 个 todo 分片**（`todo-archive-phases-01-10.md` ~ `todo-archive-phases-81-95.md`）。
 - `backlog.md`: `94` 行（`docs:check:line-count` 口径），短期候选 7 条 + 周期回归入口 + 待跟踪项；长期主线拆至 `backlog-long-term.md`。
 - `todo.md`: `36` 行（`wc -l` 口径；未纳入 `docs:check:line-count` 目标），当前无进行中阶段（第九十五阶段已于 2026-12-10 归档）。
-- `docs/reports/regression/current.md`: `112` 行（`docs:check:line-count` 口径），**8 条记录 + 固定说明节**（`entryCount = 8`，已达 `maxEntries = 8`）。条数与长度阈值分别以 `scripts/regression/run-periodic-regression.mjs` 与 `scripts/docs/check-line-count.mjs` 为单点。
+- `docs/reports/regression/current.md`: `111` 行（`docs:check:line-count` 口径），**8 条记录 + 固定说明节**（`entryCount = 8`，已达 `maxEntries = 8`）。条数与长度阈值分别以 `scripts/regression/run-periodic-regression.mjs` 与 `scripts/docs/check-line-count.mjs` 为单点。
 
 ## 3. 阈值定义
 
