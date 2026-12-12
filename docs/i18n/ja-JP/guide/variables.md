@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-30
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -9,6 +9,18 @@ translation_tier: summary-sync
 ::: warning Translation Notice
 このページは [中国語原文](../../../guide/variables.md) を基準にした要約です。完全なマッピング表は原文を参照してください。
 :::
+
+## 0. よく使う設定（まずここを見る）
+
+| シナリオ | 変数 | 説明 |
+| :--- | :--- | :--- |
+| 認証とデプロイ | `AUTH_SECRET` | 本番環境では必須。ランダムな長い文字列で、複数インスタンスでは同一値にする |
+| 公開アドレス | `NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL` | 最終的な公開ドメインを使い、プロトコルを揃える |
+| データベース | `DATABASE_URL` | `sqlite:` / `mysql:` / `postgres:`。Serverless では外部データベースが必須 |
+| オブジェクトストレージ | `STORAGE_TYPE`、`ASSET_PUBLIC_BASE_URL` | Serverless では `local` を使わない。CDN 切替時は公開アドレスも同期する |
+| AI テキストとクォータ | `AI_ENABLED`、`AI_PROVIDER`、`AI_API_KEY`、`AI_MODEL`、`AI_QUOTA_ENABLED` | タイトル、要約、タグ付け、翻訳と利用量ガバナンス |
+| 定期タスク | `CRON_SECRET`、`TASKS_TOKEN`、`WEBHOOK_SECRET` | いずれか 1 つを選び、トリガー方式と一致させる |
+| メールと購読 | `EMAIL_*`、`LISTMONK_*` | ニュースレターと通知配信 |
 
 ## 1. 基本原則
 

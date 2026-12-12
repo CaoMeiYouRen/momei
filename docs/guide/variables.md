@@ -1,7 +1,18 @@
 # 环境配置与系统设置映射 (Variables & Settings Mapping)
 
-本页详细列出了墨梅博客中所有的环境变量与其对应的系统内部设置键名（`SettingKey`）、权限等级及脱敏机制。
+本页是环境变量与系统设置映射的完整事实源。只想先把站点跑起来时，先看下面的“常用配置”，再按需查完整映射表；任务型步骤见[快速开始](./quick-start.md)、[部署指南](./deploy.md)与[排障指引](./troubleshooting.md)。
 
+## 0. 常用配置（先看这里）
+
+| 场景 | 变量 | 说明 |
+| :--- | :--- | :--- |
+| 认证与部署 | `AUTH_SECRET` | 正式环境必填；随机长字符串，多实例必须一致 |
+| 公开地址 | `NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL` | 使用最终公开域名，协议保持一致 |
+| 数据库 | `DATABASE_URL` | `sqlite:` / `mysql:` / `postgres:`；Serverless 必须外部数据库 |
+| 对象存储 | `STORAGE_TYPE`、`ASSET_PUBLIC_BASE_URL` | Serverless 不用 `local`；切换 CDN 时同步公共地址 |
+| AI 文本与配额 | `AI_ENABLED`、`AI_PROVIDER`、`AI_API_KEY`、`AI_MODEL`、`AI_QUOTA_ENABLED` | 标题、摘要、打标、翻译与额度治理 |
+| 定时任务 | `CRON_SECRET`、`TASKS_TOKEN`、`WEBHOOK_SECRET` | 三选一，必须与触发方式一致 |
+| 邮件与订阅 | `EMAIL_*`、`LISTMONK_*` | Newsletter 与通知投递 |
 ## 1. 核心概念说明
 
 ### 1.1 配置来源优先级

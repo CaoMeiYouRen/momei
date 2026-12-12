@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-30
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -11,6 +11,18 @@ This document has been translated from Chinese. In case of any discrepancy, the 
 :::
 
 This page lists the environment variables used by Momei and their corresponding internal settings keys (`SettingKey`), visibility levels, and masking rules.
+
+## 0. Common Configuration (Start Here)
+
+| Scenario | Variables | Notes |
+| :--- | :--- | :--- |
+| Auth & deployment | `AUTH_SECRET` | Required in production; a long random string, identical across instances |
+| Public URLs | `NUXT_PUBLIC_SITE_URL`, `NUXT_PUBLIC_AUTH_BASE_URL` | Use the final public domain with a consistent protocol |
+| Database | `DATABASE_URL` | `sqlite:` / `mysql:` / `postgres:`; serverless deployments require an external database |
+| Object storage | `STORAGE_TYPE`, `ASSET_PUBLIC_BASE_URL` | Do not use `local` on serverless; update the public base URL when switching CDN |
+| AI text & quota | `AI_ENABLED`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_QUOTA_ENABLED` | Titles, summaries, tagging, translation, and quota governance |
+| Scheduled tasks | `CRON_SECRET`, `TASKS_TOKEN`, `WEBHOOK_SECRET` | Pick one and keep it consistent with the trigger method |
+| Email & subscriptions | `EMAIL_*`, `LISTMONK_*` | Newsletter and notification delivery |
 
 ## 1. Core Concepts
 

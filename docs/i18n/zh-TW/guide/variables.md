@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-30
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -11,6 +11,18 @@ translation_tier: summary-sync
 :::
 
 本頁用來說明墨梅中的環境變數、系統設定鍵名（`SettingKey`）、可見等級與脫敏策略之間的關係。理解這套映射，能幫助你更安全地配置部署環境，也能避免在後台誤以為某些欄位可以熱修改。
+
+## 0. 常用配置（先看這裡）
+
+| 場景 | 變數 | 說明 |
+| :--- | :--- | :--- |
+| 認證與部署 | `AUTH_SECRET` | 正式環境必填；隨機長字串，多實例必須一致 |
+| 公開位址 | `NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL` | 使用最終公開網域，協定保持一致 |
+| 資料庫 | `DATABASE_URL` | `sqlite:` / `mysql:` / `postgres:`；Serverless 必須使用外部資料庫 |
+| 物件儲存 | `STORAGE_TYPE`、`ASSET_PUBLIC_BASE_URL` | Serverless 不要使用 `local`；切換 CDN 時同步公開位址 |
+| AI 文字與配額 | `AI_ENABLED`、`AI_PROVIDER`、`AI_API_KEY`、`AI_MODEL`、`AI_QUOTA_ENABLED` | 標題、摘要、標籤、翻譯與額度治理 |
+| 定時任務 | `CRON_SECRET`、`TASKS_TOKEN`、`WEBHOOK_SECRET` | 三選一，必須與觸發方式一致 |
+| 郵件與訂閱 | `EMAIL_*`、`LISTMONK_*` | Newsletter 與通知投遞 |
 
 ## 1. 核心概念
 

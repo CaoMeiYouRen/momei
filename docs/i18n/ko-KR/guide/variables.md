@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-30
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -11,6 +11,18 @@ translation_tier: summary-sync
 :::
 
 이 문서는 환경 변수, `SettingKey`, 노출 등급, 마스킹 규칙이 어떻게 연결되는지를 설명합니다. 배포 설정과 관리자 화면을 함께 다루는 프로젝트이기 때문에 이 매핑을 이해하는 것이 중요합니다.
+
+## 0. 자주 쓰는 설정 (먼저 보기)
+
+| 상황 | 변수 | 설명 |
+| :--- | :--- | :--- |
+| 인증과 배포 | `AUTH_SECRET` | 운영 환경 필수. 무작위 긴 문자열이며 다중 인스턴스에서 동일해야 합니다 |
+| 공개 주소 | `NUXT_PUBLIC_SITE_URL`, `NUXT_PUBLIC_AUTH_BASE_URL` | 최종 공개 도메인을 사용하고 프로토콜을 일치시킵니다 |
+| 데이터베이스 | `DATABASE_URL` | `sqlite:` / `mysql:` / `postgres:`; Serverless는 외부 데이터베이스 필수 |
+| 객체 스토리지 | `STORAGE_TYPE`, `ASSET_PUBLIC_BASE_URL` | Serverless에서 `local` 사용 금지; CDN 전환 시 공개 주소를 동기화합니다 |
+| AI 텍스트와 쿼터 | `AI_ENABLED`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_QUOTA_ENABLED` | 제목, 요약, 태그, 번역과 쿼터 거버넌스 |
+| 예약 작업 | `CRON_SECRET`, `TASKS_TOKEN`, `WEBHOOK_SECRET` | 셋 중 하나를 선택하며 트리거 방식과 일치해야 합니다 |
+| 메일과 구독 | `EMAIL_*`, `LISTMONK_*` | Newsletter와 알림 발송 |
 
 ## 1. 설정 우선순위
 
