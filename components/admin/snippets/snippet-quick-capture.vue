@@ -236,7 +236,8 @@ const saveSnippet = async () => {
                     box-shadow: none;
 
                     &:focus-visible {
-                        box-shadow: 0 0 0 2px color-mix(in srgb, var(--caomei-color-primary) 45%, transparent);
+                        /* 焦点环需满足非文本对比度 ≥ 3:1；45% 混合在浅色面仅 1.82:1，改用实色主色（约 4.76:1）。 */
+                        box-shadow: 0 0 0 2px var(--caomei-color-primary);
                     }
                 }
             }
