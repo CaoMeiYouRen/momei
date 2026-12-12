@@ -1,6 +1,6 @@
 # 第九十六阶段候选草案
 
-> **状态**: **待准入（候选评估中，未立项）**。本文件是 [项目规划规范 §4.5 Step 7](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论，只落到「候选主线 / ROI 与风险」层，**不写入** `todo.md` 或 `roadmap.md`；用户确认组合后才执行文末的立项落盘清单。
+> **状态**: **组合戊已选定（2026-12-13）**。本文件是 [项目规划规范 §4.5 Step 7](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；用户选定候选 H（文档前门与分层）为第九十六阶段，A–G 顺延第九十七阶段候选。立项落盘见 `roadmap.md` / `todo.md`。
 
 - 起草日期: 2026-12-10
 - 上一阶段: 第九十五阶段已于 2026-12-10 审计归档（4 条闭环 + 95.3 按用户指示延后），归档结论见 [项目计划](../../plan/roadmap.md)
@@ -103,6 +103,16 @@
 - **风险**: 依赖 Vercel 侧配置与费用，且收益须用 `pg_stat_statements` / 函数日志复核，无法在仓库内闭环。
 - **评分**: 不单独计分（**需用户决策**：基础设施与成本口径未定，本阶段只登记，不上收）。
 
+### 候选 H：文档前门与分层（2026-12-13 增补，issue #1178）
+
+- **来源**: 上游提案 [cmyr-skills-agents 2026-12-13-momei-docs-front-door](https://github.com/CaoMeiYouRen/cmyr-skills-agents/blob/a0a3ddc/docs/proposals/2026-12-13-momei-docs-front-door.md)，对应 issue #1178；设计工件见 [文档前门与分层设计](./2026-12-13-docs-front-door)。
+- **范围**: ① 前门：README 5 语 ≤180、文档首页 5 语 ≤80、quick-start 5 语 ≤120（首代码块 ≤25）、root 导航 5 项 + GitHub；② 分层：guide 侧栏拆「使用 / 开发 / 参考」，内部文档收进折叠「项目」，新增 `docs/project/index.md` 与四个 how-to（写文章与发布、AI 翻译、从 Hexo 迁移、排障）；③ 门禁：`docs/index.md` / `docs/project/index.md` 纳入 `check-line-count`，README 180/240、quick-start 120/160；④ 同批同步受影响的 4 语镜像与 `roadmap` 镜像。
+- **验收**: 前门行数与首代码块达标；首页无内部卡片；侧栏 4 组且 `legal-templates` 入参考组；`docs:build` / `source-of-truth` / `line-count` / `links` / `markers` / `planning-docs` / `i18n` / `lint-md` / `governance:check:index:strict` 全绿；1440 / 375 浏览器核验通过。
+- **不做**: 不物理迁移内部文档；不移动 guide 三页；不新增 `check:front-door` 脚本；不批量标 `source-only`；不改运行时、部署配置、数据库或 i18n 键。
+- **风险**: 中低。主要风险是镜像 freshness 联动面（23 个翻译镜像 + 4 个 README 镜像）与 5 个 README 的同批修剪；按「先源页面、后镜像、逐项跑 source-of-truth」执行。
+- **容量**: 3 大条目 / 8 小条目 / 约 9 commits（按源页面 + 镜像拆批，单 commit ≤10 文件 / ≤800 新增行）。
+- **评分**: Value 4 / Alignment 4 / Difficulty 2 / Risk 1 → **Score 2.67**；双轴 重要 4 / 紧急 3 / 建议 排期（2026-12-13）。
+
 ## 三、组合建议（供审批）
 
 | 组合 | 内容 | 说明 |
@@ -111,14 +121,15 @@
 | 乙 | A + B + C + D | 再加规则债第十五批；4 大条目 / 6 小条目，D 为 1.5 边界档，需用户确认切片 |
 | 丙 | A + B | 最小组合；2 大条目 / 3 小条目，只做质量线，i18n 退回 backlog #5 |
 | 丁 | A + B + C + E | 再加 UI 非字阶；4 大条目 / 6 小条目，E 为 1.4 受控档且**前置需设计确认**，未确认前不可开工 |
+| **戊（已选定）** | H | 文档前门与分层；3 大条目 / 8 小条目，前门整改与镜像同步同批完成。2026-12-13 用户确认以本组合立项为第九十六阶段，A–G 顺延第九十七阶段候选 |
 
-> 排除项：候选 F（Score 0.75，保留预研）、候选 G（需用户决策的基础设施，仅登记）。`duplicate-code` 0.28% 受认证页骨架暂停约束，本阶段不上收。
+> 排除项：候选 F（Score 0.75，保留预研）、候选 G（需用户决策的基础设施，仅登记）。`duplicate-code` 0.28% 受认证页骨架暂停约束，本阶段不上收。候选 H 已于 2026-12-13 按组合戊立项，A–G 不在本阶段范围。
 
-## 四、立项落盘清单（待审批后执行）
+## 四、立项落盘清单（组合戊执行记录）
 
-1. `docs/plan/roadmap.md`: 写入第九十六阶段标题、组合、容量基线、执行顺序、「不做范围」、kill-switch 与回滚边界；若含 D / E，标注档位、纳入理由与各自 kill-switch。
+1. `docs/plan/roadmap.md`: 写入第九十六阶段标题、组合、容量基线、执行顺序、「不做范围」、kill-switch 与回滚边界。
 2. `docs/plan/todo.md`: 写入当前进行中阶段进度表与逐条验收点，替换「暂无进行中阶段」。
-3. `docs/plan/backlog.md`: 按所选组合实际包含的候选更新对应主线的「最近一次上收阶段」与「下一次可切片方向」——A / B → #1、C → #5、D → #10、E → #11；不更新未纳入组合的主线。
+3. `docs/plan/backlog.md`: 候选 H 的 P2 后续切片（`check:front-door`、guide 目录迁移、翻译范围收敛）登记为短期候选，不重复候选正文。
 4. `docs/i18n/{en-US,zh-TW,ko-KR,ja-JP}/plan/roadmap.md`: 同步阶段状态与摘要。
 5. 本候选草案留在 `docs/design/governance/`（已在 [治理索引](./index.md) 登记），阶段归档时不再迁入 `docs/plan/archive/`。
 

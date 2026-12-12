@@ -62,7 +62,8 @@
 - **[API 测试分层规则](./api-test-layering)**: 固化 API 测试文件的目录归属，消除 `tests/server/api/` 与 `server/api/**/*.test.ts` 双轨并存。
 - **[Nuxt 4.5.0 `$fetch` mock 失效与修复工作流](./2026-07-23-nuxt-450-fetch-mock)**: 测试规范 §9 / §10 的事实源；记录 auto-import 变更导致 `vi.stubGlobal` 失效的排查路径与「最小复现 → 定向 subset → 批量修复 → CI 裁决」工作流。
 - **[Session Wisdom 蒸馏机制](./session-wisdom-distillation)**: `.session/wisdom.md` 的临时知识点提纯规则与永久落点。
-- **[第九十六阶段候选草案](./2026-12-10-phase96-candidates)**: 下一阶段闸门的前置盘点（CI / PR / issue / 安全 / 覆盖率 / 复用 / i18n / 字号 / 包体 / 规则债）与候选 A–G 的范围、验收、风险、评分和组合建议；未立项，待用户选定组合。候选草案自本阶段起统一落 `docs/design/governance/`。
+- **[文档前门与分层设计（momei 试点）](./2026-12-13-docs-front-door)**: 第九十六阶段设计工件；定义人类前门与项目治理的分层、README / 首页 / quick-start / 导航合同、行数门禁接线与 P2 后续切片。上游来源为 issue #1178。
+- **[第九十六阶段候选草案](./2026-12-10-phase96-candidates)**: 下一阶段闸门的前置盘点（CI / PR / issue / 安全 / 覆盖率 / 复用 / i18n / 字号 / 包体 / 规则债）与候选 A–H 的范围、验收、风险、评分和组合建议；候选 H 为文档前门，已按组合戊立项为第九十六阶段，A–G 顺延第九十七阶段候选。候选草案自本阶段起统一落 `docs/design/governance/`。
 
 ## 内容分发、订阅与执行态补充
 
