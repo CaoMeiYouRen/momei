@@ -3,7 +3,7 @@
 layout: home
 
 source_branch: master
-last_sync: 2026-09-04
+last_sync: 2026-12-13
 translation_tier: must-sync
 
 hero:
@@ -13,43 +13,44 @@ hero:
     actions:
         - theme: brand
           text: Get Started
-          link: /en-US/plan/roadmap
+          link: /en-US/guide/quick-start
         - theme: alt
           text: GitHub
           link: https://github.com/CaoMeiYouRen/momei
 
 features:
     - title: Quick Start
-      details: "Choose the smallest viable local, Vercel, or Docker path before enabling AI, storage, scheduled tasks, and outbound integrations."
+      details: Get one minimal local, Vercel, or Docker path running first.
       link: /en-US/guide/quick-start
     - title: Deployment Guide
-      details: "Review the current deployment contract, required environment variables, storage choices, and Cloudflare runtime boundaries."
+      details: Core variables, database, object storage, and platform runtime boundaries.
       link: /en-US/guide/deploy
-    - title: Translation Governance
-      details: "See locale readiness, document freshness tiers, blocker rules, and when a page intentionally falls back to the Chinese source of truth."
-      link: /en-US/guide/translation-governance
-    - title: Roadmap Summary
-      details: "Track completed stages and the current phase without having to read the full Chinese planning corpus first."
-      link: /en-US/plan/roadmap
-    - title: Variables & Settings
-      details: "Map environment variables to internal settings keys before changing storage, AI, sync, or task behavior."
-      link: /en-US/guide/variables
-    - title: Development Guide
-      details: "Set up the workspace, use the fixed regression entries, and understand how review-gate browser evidence is captured."
-      link: /en-US/guide/development
-    - title: Planning Standards
-      details: "Review the intake gate, phase transition gate, archive order, and fixed regression entries that control scope."
-      link: /en-US/standards/planning
-    - title: Documentation Standards
-      details: "See the docs/i18n path contract, module-vs-governance layering, and the translation freshness tiers."
-      link: /en-US/standards/documentation
-    - title: Security Standards
-      details: "Check the permission authority source, secrets rules, and CLI automation safety boundaries before changing sensitive flows."
-      link: /en-US/standards/security
-    - title: Testing Standards
-      details: "Learn the browser critical baseline, coverage targets, and command budgets used by the current review gate."
-      link: /en-US/standards/testing
-    - title: Chinese Todo Source
-      details: "The active todo remains Chinese-only. Use the source planning page for the latest execution checkpoints."
-      link: /plan/todo
+    - title: Features
+      details: AI authoring, internationalization, subscription distribution, and reading experience.
+      link: /en-US/guide/features
+    - title: Authoring & Publishing
+      details: Editor, scheduled publishing, translation clusters, and multi-platform distribution. (Chinese source for now)
+      link: /guide/authoring
+    - title: AI Translation
+      details: One-click full-text translation, terminology and quota governance, and failure triage. (Chinese source for now)
+      link: /guide/ai-translation
+    - title: Migrating from Hexo
+      details: CLI article import, legacy link governance, and image upload. (Chinese source for now)
+      link: /guide/hexo-migration
 ---
+
+## Three Paths
+
+| I want to | Start here |
+| :--- | :--- |
+| See it in action | [Features](guide/features.md) · [Comparison](guide/comparison.md) · [Online Demo](https://demo.momei.app/) |
+| Deploy it | [Quick Start](guide/quick-start.md) · [Deployment Guide](guide/deploy.md) · [Variables & Settings](guide/variables.md) |
+| Contribute | [Development Guide](guide/development.md) · [AI-Assisted Development](guide/ai-development.md) · [Project Overview](../../project/index.md) |
+
+## More Entry Points
+
+- [Enhanced Pack](guide/enhanced-pack.md): batch translation orchestration, multi-platform distribution tracking, and unified content asset management.
+- [Troubleshooting](../../guide/troubleshooting.md) (Chinese): deployment failures, database, `AUTH_SECRET`, uploads, and scheduled tasks.
+- [Legal Policy Templates](../../guide/legal-templates.md) (Chinese): default templates for terms of service and privacy policy.
+
+Internal planning, standards, design, and audit records are collected under the [Project Overview](../../project/index.md); the home page keeps user entry points only.

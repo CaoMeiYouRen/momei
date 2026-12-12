@@ -1,6 +1,7 @@
 ---
 source_branch: master
-last_sync: 2026-09-04
+last_sync: 2026-12-13
+translation_tier: summary-sync
 ---
 
 # クイックスタート
@@ -9,63 +10,40 @@ last_sync: 2026-09-04
 このページは [中国語原文](../../../guide/quick-start.md) を基準に翻訳しています。差異がある場合は原文を優先してください。
 :::
 
-このガイドでは、Momei を最短で起動して公開する方法をまとめます。
+このページの目的は 1 つだけです。最小限の設定で墨梅を起動するか、公開まで持っていくことです。変数の全体像は[環境変数と設定](./variables.md)、プラットフォーム固有の詳細とトラブルシューティングは[デプロイガイド](./deploy.md)を参照してください。
 
-## 0. 最小構成での起動パス
+## 0. まずパスを 1 つ選ぶ
 
-最初のデプロイでは、AI、ストレージ、メール、通知を一度に全部設定しようとしないでください。まずは 1 本の最小パスを通し、その後で段階的に広げる方が安全です。
+| パス | 選ぶ場面 | 初回起動前に最低限確認すること |
+| :--- | :--- | :--- |
+| ローカル開発 | まず動きを見たい、コードを触りたい、機能を検証したい | `pnpm install`、`pnpm dev`。開発環境は一時的な `AUTH_SECRET` を自動生成し、データベースは既定でローカル SQLite にフォールバックします |
+| Vercel | 最速で公開サイトを立ち上げたい | `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`、外部 `DATABASE_URL` |
+| Docker / 自己ホスト Node | より強い制御、ローカルディスク、独自の運用が必要 | 上記と同じ。SQLite は `./database` と `./uploads` をマウントし、Serverless 経路では `STORAGE_TYPE=local` を使わない |
 
-| パス | 向いているケース | 初回起動前に最低限確認すること | 後回しにできるもの |
-| :--- | :--- | :--- | :--- |
-| ローカル開発 | まず画面を見たい、コードを触りたい、機能確認をしたい | `pnpm install`、`pnpm dev`。開発モードでは一時的な `AUTH_SECRET` とローカル SQLite が自動補完されます | AI、オブジェクトストレージ、メール、定期実行 |
-| Vercel | 最速で公開サイトを立ち上げたい | `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`、外部 `DATABASE_URL` | AI、オブジェクトストレージ、メール、分析 |
-| Docker / 自己ホスト Node | ディスクや運用制御を持ちたい | `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`。SQLite を使う場合は DB パスやマウントが永続化されること | AI、オブジェクトストレージ、メール、分析 |
+## 1. ローカル開発（ゼロコンフィグ）
 
-初回起動前の確認ポイント:
+```bash
+git clone https://github.com/CaoMeiYouRen/momei.git
+cd momei
+pnpm install
+pnpm dev
+```
 
-1. 本番ではまず `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL` を先に埋めます。
-2. Vercel などの Serverless では既定の SQLite を使い続けないでください。Cloudflare Pages / Workers はアプリ本体の実行先としてまだ未対応です。
-3. Serverless で `STORAGE_TYPE=local` を残すと、後でアップロードやメディア処理が失敗します。
-4. インストールウィザードに blocker が出たら、[デプロイガイド](./deploy.md) と中国語原文の [環境変数と設定の対応表](../../../guide/variables.md) を先に照合してください。
+<http://localhost:3000> にアクセスします。開発環境ではローカル SQLite と開発用 `AUTH_SECRET` が自動で使われるため、事前に `.env` を用意する必要はありません。
 
-## 1. Vercel にワンクリックでデプロイ
+> この「ゼロコンフィグ」はローカル開発専用です。公開、OAuth 接続、公開リンクの生成に進む前に、上の表へ戻ってコア変数を補ってください。
+
+## 2. Vercel へのデプロイ（推奨）
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCaoMeiYouRen%2Fmomei)
 
-1. 上のボタンをクリックします。
-2. GitHub リポジトリを作成または選択します。
-3. 少なくとも `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`、外部 `DATABASE_URL` を設定します。
-4. `Deploy` を実行します。
+1. 上のボタンをクリックし、Vercel の案内に従って GitHub リポジトリを作成または選択します。
+2. 少なくとも `AUTH_SECRET`、`NUXT_PUBLIC_SITE_URL`、`NUXT_PUBLIC_AUTH_BASE_URL`、外部 `DATABASE_URL` を設定します。
+3. **Deploy** をクリックします。初回起動後はインストールウィザードで管理者アカウントを作成し、`/admin` にアクセスしてログインします。
 
-## 2. Docker ですばやく起動する
-
-### 2.1 単体起動
-
-```bash
-docker run -d -p 3000:3000 \
-    -e HOST=0.0.0.0 \
-    -e NITRO_HOST=0.0.0.0 \
-    caomeiyouren/momei
-```
-
-本番用途では少なくとも次を追加してください。
-
-```bash
-docker run -d -p 3000:3000 \
-    -e HOST=0.0.0.0 \
-    -e NITRO_HOST=0.0.0.0 \
-    -e AUTH_SECRET=your-random-secret \
-    -e NUXT_PUBLIC_SITE_URL=https://blog.example.com \
-    -e NUXT_PUBLIC_AUTH_BASE_URL=https://blog.example.com \
-    caomeiyouren/momei
-```
-
-### 2.2 Docker Compose
-
-ローカルで `docker-compose.yml` を作成します。
+## 3. Docker / 自己ホスト
 
 ```yaml
-version: "3.8"
 services:
     momei:
         image: caomeiyouren/momei
@@ -75,66 +53,34 @@ services:
             - NODE_ENV=production
             - HOST=0.0.0.0
             - NITRO_HOST=0.0.0.0
-            - AUTH_SECRET=your-random-secret-key # 本番環境では必須
+            - AUTH_SECRET=your-random-secret
+            - NUXT_PUBLIC_SITE_URL=https://blog.example.com
+            - NUXT_PUBLIC_AUTH_BASE_URL=https://blog.example.com
         volumes:
-            - ./database:/app/database # SQLite データを永続化
-            - ./uploads:/app/public/uploads # アップロードを永続化
+            - ./database:/app/database
+            - ./uploads:/app/public/uploads
 ```
 
-```bash
-docker-compose up -d
-```
+`docker-compose.yml` として保存し、`docker compose up -d` を実行します。リバースプロキシ、外向き通信のセキュリティ、定期タスクが必要な場合は[デプロイガイド](./deploy.md)を読み進めてください。
 
-## 3. Cloudflare 周辺機能の活用
+## 4. 公開前に必須の設定
 
-現行バージョンでは、アプリ本体を Cloudflare Pages / Workers に完全デプロイすることは推奨していません。TypeORM と Node ランタイム依存があるためです。
+- `AUTH_SECRET`: 認証署名の鍵です。本番環境ではランダムな長い文字列を使ってください。
+- `NUXT_PUBLIC_SITE_URL` / `NUXT_PUBLIC_AUTH_BASE_URL`: どちらも最終的な公開ドメインを使い、プロトコルを揃えます。
+- `DATABASE_URL`: Vercel / Netlify などの Serverless 経路では外部 MySQL または PostgreSQL が必須です。
+- `STORAGE_TYPE`: Serverless 経路で `local` を残さないでください。S3 / R2 などのオブジェクトストレージを使い、公開アドレスを設定します。
 
-Cloudflare を使う場合は、現時点では次の周辺機能に限定するのが安全です。
+Cloudflare は現時点で R2、Scheduled Events など周辺機能の接続のみを推奨しており、サイト本体のデプロイには対応していません。境界は[デプロイガイド](./deploy.md)を参照してください。
 
-- Cloudflare R2 をオブジェクトストレージとして利用する
-- Scheduled Events まわりの統合設計を外周機能として評価する
-- CDN、WAF、DNS など、アプリ本体ランタイムと切り離せるエッジ機能を使う
+## 5. 次のステップ
 
-アプリ本体は Vercel、Docker、または自己ホストの Node 環境に配置し、必要に応じて [デプロイガイド](./deploy.md) を参照してください。
-
-## 4. ローカル開発
-
-```bash
-git clone https://github.com/CaoMeiYouRen/momei.git
-cd momei
-pnpm install
-pnpm dev
-```
-
-開発モードでは Zero-Config 起動を優先しており、ローカル SQLite と開発用 `AUTH_SECRET` が自動で補われます。
-
-- ローカル SQLite を自動利用します
-- 開発用 `AUTH_SECRET` を自動生成します
-- `.env` を用意しなくても起動できます
-
-ただし、この zero-config はローカル開発専用です。公開デプロイ、OAuth コールバック、絶対公開 URL が必要になった時点で、上の最小パスに戻ってコア変数を明示してください。
-
-完全な機能を有効にする場合は `.env.full.example` をベースに設定し、特に `AI_QUOTA_ENABLED`、`AI_QUOTA_POLICIES`、`ASSET_PUBLIC_BASE_URL`、`MEMOS_INSTANCE_URL`、`MEMOS_ACCESS_TOKEN`、`LISTMONK_INSTANCE_URL`、`LISTMONK_ACCESS_TOKEN` などを確認してください。
-
-ブラウザで `http://localhost:3000` を開くと確認できます。
-
-## 5. 次にやること
-
-- **管理画面に入る**: `/admin` にアクセスして管理画面へログインします。新規インストール時はコンソールログの初期アカウント情報を確認してください。
-- **AI アシスタントを有効化する**: `.env` に `AI_API_KEY` を設定すると、タイトル生成やワンクリック翻訳を利用できます。
-- **Memos 同期を有効化する**: `MEMOS_ENABLED=true`、`MEMOS_INSTANCE_URL`、`MEMOS_ACCESS_TOKEN` を設定します。
-- **listmonk 配信を有効化する**: システム設定 -> サードパーティ統合で `listmonk` を有効にし、インスタンス URL、管理者ユーザー名、Access Token、既定のリスト ID またはカテゴリ / タグ対応を設定します。
-- **Demo モードを試す**: `NUXT_PUBLIC_DEMO_MODE=true` を設定すると、データを保存せずに管理画面の主要機能を体験できます。
-
-Newsletter の最小外部分発フローを確認したい場合は、次の順で操作してください。
-
-1. 管理画面で `LISTMONK_*` を設定し、少なくともインスタンス URL、ユーザー名、Access Token、既定リスト ID を補います。
-2. 記事の再配信または Marketing Campaign の送信操作を 1 回実行します。
-3. 同じ Campaign を再度送ると、システムは既存の遠端 Campaign ID を優先して再利用し、重複作成を避けます。
-4. 「通知配信監査」を開き、`listmonk` チャンネルで直近の配信結果、失敗理由、手動対応の提案を確認します。
-
----
+- **管理画面に入る**: 初回起動時にインストールウィザードで管理者アカウントを作成し、`/admin` にアクセスしてログインします。
+- **最初の記事を書く**: [記事の執筆と公開](../../../guide/authoring.md)。
+- **AI を有効化する**: `AI_API_KEY` を設定すると、タイトル、要約、翻訳を利用できます。[AI 翻訳](../../../guide/ai-translation.md)を参照してください。
+- **Hexo から移行する**: [移行ガイド](../../../guide/hexo-migration.md)。
+- **エラーが出た場合**: [トラブルシューティング](../../../guide/troubleshooting.md)。
+- **全機能を試す**: `.env.full.example` を基に設定し、設定サービスのマッピングに従います。[環境変数と設定](./variables.md)が全変数の単一の情報源です。
 
 ::: tip ヒント
-より詳しい設定や機能説明は [デプロイガイド](./deploy.md) を参照してください。
+より詳しいプラットフォーム設定、データベース選定、デプロイ時のトラブルシューティングは[デプロイガイド](./deploy.md)、機能の全体像は[機能概要](./features.md)を参照してください。
 :::
