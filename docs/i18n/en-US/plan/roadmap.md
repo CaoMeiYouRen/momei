@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-10
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -18,10 +18,9 @@ Momei is an AI-driven, natively internationalized blog platform for developers. 
 
 ## 2. Latest Status
 
-- **Stage 95 archived (2026-12-10)**: rule-debt assertion-surface closeout (`explicit-module-boundary-types` assertion surface 11 → **13 directories**, `no-unsafe-*` residuals cleared), governance-index strict gate promoted to weekly / PR blocking, branch coverage **81.26%** (target ≥81.4% deferred by the user), non-scale `font-size` **90 → 85** with tokens **376 / 463 (81.21%)**, and i18n duplicate groups **48 → 40** (90 keys / 17 cross-module). 4 of 5 items closed; 95.3 deferred.
-- **Stage 94 archived (2026-12-09)**: first-screen performance closure (CLS **0.204 → 0.014**, desktop Performance **61 → 81**, LCP **2.41s → 1.67s**), `no-unsafe-return` and `explicit-module-boundary-types` server-surface zeroing, branch coverage **81.03%**.
-- **Stage 93 archived (2026-12-07)**: `caomei-ui` ^1.6.0, `transition: all` 22 → 0, font-size tokens **80.09%**, functions **88.31%**.
-- **No stage in progress**: the next stage is at the admission gate; candidates are registered under the Chinese [governance index](../../../design/governance/index.md).
+- **Phase 96 in progress**: "Documentation Front Door & Layering" (started 2026-12-13, combination 戊 / Wu). The goal is to converge the README / docs home / quick-start / navigation front door, split the guide into usage / development / reference layers, and ship the project portal plus four how-tos. Execution: [todo](../../../plan/todo.md); design artifact: [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md).
+- **Previous phase**: Phase 95 was audited and archived on 2026-12-10 (4 items closed; 95.3 deferred per user instruction).
+- **Next phase**: after Phase 96 is archived, re-evaluate the Phase 97 combination against candidates A–G in the [Phase 96 candidate draft](../../../design/governance/2026-12-10-phase96-candidates.md).
 
 ## 3. Where to Read More
 
