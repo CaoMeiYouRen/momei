@@ -27,20 +27,40 @@ async function globalSetup(config: FullConfig) {
     }
 
     try {
-        // 等待服务器就绪
+        // 等待服务器就绪。注意：这里不能先 goto('/')——首页会在测试种子落库前请求
+        // /api/posts/home，把空列表写入 60s runtime 缓存，后续视觉用例整段重试都拿到空列表。
         console.info('[Global Setup] Waiting for server to be ready...')
-        await page.goto('/', { timeout: 60000 })
-        console.info('[Global Setup] Server is ready')
+        const maxServerAttempts = 120
+        let serverReady = false
+        for (let i = 0; i < maxServerAttempts; i++) {
+            try {
+                const response = await page.request.get(`${baseURL}/api/install/status`, { timeout: 5000 })
+                if (response.ok()) {
+                    serverReady = true
+                    break
+                }
+            } catch {
+                // 服务器尚未监听 / 请求超时，继续等
+            }
+            await page.waitForTimeout(500)
+        }
+        console.info(serverReady ? '[Global Setup] Server is ready' : '[Global Setup] Server not ready after timeout')
 
         // 测试模式下会通过 seed-test 插件异步预置数据，这里给其预留就绪时间
-        const maxInstallCheckAttempts = 20
+        const maxInstallCheckAttempts = 60
+        let installed = false
         for (let i = 0; i < maxInstallCheckAttempts; i++) {
-            const installStatusResponse = await page.request.get(`${baseURL}/api/install/status`)
-            const installStatus = await installStatusResponse.json()
+            try {
+                const installStatusResponse = await page.request.get(`${baseURL}/api/install/status`, { timeout: 5000 })
+                const installStatus = await installStatusResponse.json()
 
-            if (installStatus.data?.installed) {
-                console.info('[Global Setup] System already installed')
-                break
+                if (installStatus.data?.installed) {
+                    installed = true
+                    console.info('[Global Setup] System already installed')
+                    break
+                }
+            } catch {
+                // 单次探测失败按未就绪处理，继续轮询
             }
 
             if (i === 0) {
@@ -49,6 +69,28 @@ async function globalSetup(config: FullConfig) {
 
             await page.waitForTimeout(500)
         }
+        if (!installed) {
+            console.info('[Global Setup] System not installed after timeout')
+        }
+
+        /* installed 标记在测试文章落库前就会写入；必须等种子文章可读，否则首个首页请求
+         * 会把空列表写入 60s runtime 缓存。用公开文章详情端点做锚点，避免触碰首页缓存。 */
+        console.info('[Global Setup] Waiting for test seed data...')
+        const maxSeedAttempts = 60
+        let seedReady = false
+        for (let i = 0; i < maxSeedAttempts; i++) {
+            try {
+                const postResponse = await page.request.get(`${baseURL}/api/posts/slug/hello-momei-test?language=zh-CN`, { timeout: 5000 })
+                if (postResponse.ok()) {
+                    seedReady = true
+                    break
+                }
+            } catch {
+                // 单次探测失败按未就绪处理，继续轮询
+            }
+            await page.waitForTimeout(500)
+        }
+        console.info(seedReady ? '[Global Setup] Test seed data is ready' : '[Global Setup] Test seed data not ready after timeout')
 
         // 保存登录状态以供后续测试使用
         console.info('[Global Setup] Logging in to save authentication state...')
