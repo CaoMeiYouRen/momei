@@ -16,6 +16,9 @@
             :toolbars="mdToolbars"
             :uploader="uploader"
             :label="label"
+            :no-katex="true"
+            :code-theme="'github'"
+            :preview-component="MarkdownEditorPreview"
         />
     </div>
 </template>
@@ -28,6 +31,7 @@ import type { MarkdownIt } from 'markdown-it'
 import { applyMarkdownRendererPlugins, type MarkdownRendererInstance } from '@/utils/shared/markdown'
 import { disableLinkShortener } from '@/utils/web/admin-markdown-editor-config'
 import { useUpload, UploadType } from '@/composables/use-upload'
+import MarkdownEditorPreview from './markdown-editor-preview.vue'
 
 /**
  * 管理端 Markdown 编辑器适配层。
@@ -86,6 +90,14 @@ config({
     markdownItConfig(md) {
         applyMarkdownRendererPlugins(md as unknown as MarkdownRendererInstance, { html: true })
         return md as unknown as MarkdownIt
+    },
+    /**
+     * 过滤 md-editor-v3 内置的 code / katex 插件：两者会覆盖站点 markdown-it 管线的
+     * fence / math 渲染器，导致预览代码块样式与正文不一致、数学公式出现额外 `<$>` 标签。
+     * 过滤后由站点管线（`applyMarkdownRendererPlugins`）负责渲染。
+     */
+    markdownItPlugins(plugins) {
+        return plugins.filter((plugin) => plugin.type !== 'code' && plugin.type !== 'katex')
     },
     /* 图片 / 长链接默认展示完整地址，避免内置 linkShortener 把 URL 缩略成 `...`。 */
     codeMirrorExtensions(extensions) {

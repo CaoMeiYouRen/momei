@@ -207,19 +207,12 @@
 
   .katex-display {
     margin: 1.25rem 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    /*
+     * 不要用 `overflow-y: hidden`：KaTeX 的积分上下限 / 根号等会超出行盒，
+     * 隐藏会把公式上下裁掉；宽度由外层正文与公式自身换行处理。
+     */
+    overflow: visible;
     padding: 0.5rem 0;
-
-    // Better scrolling for mobile
-    &::-webkit-scrollbar {
-        height: 4px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background-color: var(--m-surface-300);
-        border-radius: 2px;
-    }
   }
 
   // Dark mode specific adjustments for KaTeX

@@ -83,6 +83,67 @@ test.describe('UI 对齐约束', () => {
         expect(geometry.barOverflow).toBeLessThanOrEqual(1)
     })
 
+    test('编辑器预览复用正文管线：代码组页签、无数学占位标签、公式不裁剪', async ({ page }) => {
+        const content = [
+            '$$',
+            String.raw`I = \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}`,
+            '$$',
+            '',
+            '::: code-group',
+            '',
+            '```js [hello.js]',
+            'console.log(\'Hello\')',
+            '```',
+            '',
+            '```ts [hello.ts]',
+            'console.log(\'Hello from TS\')',
+            '```',
+            '',
+            ':::',
+        ].join('\n')
+
+        await page.goto('/admin/posts/new', { waitUntil: 'domcontentloaded' })
+        const editor = page.locator('.admin-markdown-editor')
+        await editor.locator('.cm-content').waitFor({ state: 'visible', timeout: 60000 })
+        await editor.locator('.cm-content').fill(content)
+        await page.waitForTimeout(800)
+
+        await editor.locator('[title="预览"]').first().click()
+        const preview = page.locator('.markdown-editor-preview')
+        await expect(preview).toBeVisible({ timeout: 15000 })
+        await page.waitForTimeout(500)
+
+        const previewHtml = await preview.innerHTML()
+        expect(previewHtml).not.toContain('<$')
+        expect(previewHtml).not.toContain('data-processed')
+
+        const tabs = page.locator('.markdown-editor-preview .code-group-tabs button')
+        await expect(tabs).toHaveCount(2)
+        await expect(tabs.nth(0)).toHaveText('hello.js')
+        await expect(tabs.nth(1)).toHaveText('hello.ts')
+
+        const math = page.locator('.markdown-editor-preview .katex-display').first()
+        await expect(math).toBeVisible({ timeout: 10000 })
+        const geometry = await math.evaluate((element) => {
+            const katex = element.querySelector('.katex')
+            const displayRect = element.getBoundingClientRect()
+            const katexRect = katex?.getBoundingClientRect()
+            return {
+                overflowY: getComputedStyle(element).overflowY,
+                displayTop: displayRect.top,
+                displayBottom: displayRect.bottom,
+                katexTop: katexRect?.top ?? null,
+                katexBottom: katexRect?.bottom ?? null,
+            }
+        })
+        /* 预览与正文共用 CSS：不再用 overflow-y: hidden 裁剪积分上下限。 */
+        expect(geometry.overflowY).toBe('visible')
+        if (geometry.katexTop !== null && geometry.katexBottom !== null) {
+            expect(geometry.katexTop).toBeGreaterThanOrEqual(geometry.displayTop - 2)
+            expect(geometry.katexBottom).toBeLessThanOrEqual(geometry.displayBottom + 2)
+        }
+    })
+
     test('分发主弹窗内的预览弹窗层级高于主弹窗', async ({ page }) => {
         const postResponse = await page.request.get('/api/posts/slug/hello-momei-test?language=zh-CN')
         const postPayload = await postResponse.json()
