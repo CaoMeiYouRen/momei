@@ -1,6 +1,7 @@
 ---
 source_branch: master
-last_sync: 2026-11-02
+last_sync: 2026-12-13
+translation_tier: summary-sync
 ---
 
 # 기능 소개
@@ -69,3 +70,7 @@ last_sync: 2026-11-02
 - 외부 발행용 API Key 기반 인터페이스
 - 메모리 DB 기반 Demo 모드 (`NUXT_PUBLIC_DEMO_MODE`; 컨테이너 배포 시 시작 시점에 주입, 접두사 없는 `DEMO_MODE`는 빌드 타임에만 적용)
 - 예약 발행, 유지보수 작업, 외부 배포 작업을 처리하는 작업 엔진
+
+## 8. 기술 기반
+
+- **현대적 풀스택 기반**: Nuxt 4, Vue 3, TypeScript로 구축되며, 프런트엔드 스타일은 SCSS + BEM, 컴포넌트 라이브러리는 caomei-ui를 사용합니다. SSR, SSG와 관리자 화면을 하나의 흐름으로 지원합니다.

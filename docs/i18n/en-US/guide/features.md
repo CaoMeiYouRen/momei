@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-02
+last_sync: 2026-12-13
 translation_tier: summary-sync
 ---
 
@@ -90,7 +90,7 @@ Momei treats subscription and external delivery as part of the same operating su
 
 ## 10. Engineering Foundation & Runtime Boundaries
 
--   **Modern Full-stack Base**: Built on Nuxt 4, Vue 3, and TypeScript, with SCSS + PrimeVue styling, covering SSR, SSG, and the admin panel in one codebase.
+-   **Modern Full-stack Base**: Built on Nuxt 4, Vue 3, and TypeScript, with SCSS + BEM styling and caomei-ui as the component library, covering SSR, SSG, and the admin panel in one codebase.
 -   **Database & Auth Baseline**: SQLite for local / demo runs; MySQL or PostgreSQL recommended for production. Auth is built on Better Auth, covering Credentials and third-party OAuth.
 -   **Clear Deployment Boundaries**: The main app targets Vercel, Docker, and self-hosted VPS. Cloudflare R2 and Scheduled Events can be integrated as peripheral capabilities, but the main app does not claim full Cloudflare runtime deployment due to TypeORM and Node runtime dependencies.
 

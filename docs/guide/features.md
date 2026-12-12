@@ -80,7 +80,7 @@
 
 ## 10. 工程基础与运行边界
 
--   **现代化全栈基础**: 基于 Nuxt 4、Vue 3 与 TypeScript 构建，前端样式采用 SCSS + PrimeVue，兼顾 SSR、SSG 与后台管理端的一体化演进。
+-   **现代化全栈基础**: 基于 Nuxt 4、Vue 3 与 TypeScript 构建，前端样式采用 SCSS + BEM，组件库使用 caomei-ui，兼顾 SSR、SSG 与后台管理端的一体化演进。
 -   **数据库与认证基线**: 支持 SQLite 本地 / Demo 运行，生产侧推荐 MySQL 或 PostgreSQL；认证层采用 Better Auth，统一承载 Credentials 与第三方 OAuth 能力。
 -   **部署边界明确**: 当前主应用支持 Vercel、Docker 与 VPS 自托管；Cloudflare R2、Scheduled Events 等外围能力可接入，但受 TypeORM 与 Node 运行时依赖限制，主应用仍不宣称支持 Cloudflare 运行时完整部署。
 

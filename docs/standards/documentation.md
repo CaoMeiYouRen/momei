@@ -30,7 +30,7 @@
 
 ### 3.2 语言与风格 (Style & Tone)
 
--   **专业且简洁**: 使用中性、专业的技术语言。避免冗长描述，优先使用列表和表格。
+-   **专业且简洁**: 使用中性、专业的技术语言。参考类页面（映射表、规范、索引）优先用列表与表格；任务类页面（tutorial / how-to、排障）保留步骤因果、验证点与失败回链，不用清单替代操作叙述。
 -   **术语统一**: 确保在全站文档中对同一概念使用相同的专业术语（如：Slug, i18n, Nitro, Auth）。
 -   **中英文混排**: 在中文文档中，英文术语与中文之间建议保留一个空格。
 
@@ -94,7 +94,7 @@
 | 目录/文件 | 翻译要求 | 策略说明 |
 | :-- | :-- | :-- |
 | `README.md` (根目录) | **强制全部** | 至少生成 `README.en-US.md`；其他通过准入的语言可按阶段补充 `README.<locale>.md`。 |
-| `docs/guide/` | **强制全部** | 用户手册（快速开始、部署、特性）必须保持双语。 |
+| `docs/guide/` | **按脚本 tier 表同步** | 用户入口页可为 `must-sync` 或 `summary-sync`，以 `scripts/docs/check-source-of-truth.mjs` 的 `resolveTranslationTier` 为准；新增任务型 how-to 允许中文先行，补镜像前先登记 tier。 |
 | `docs/standards/` | **高度推荐** | 开发规范相对稳定，应提供翻译以指导全球参与者。 |
 | `docs/design/` | **高层翻译** | 仅翻译全局设计（UI、数据库、API），不深入模块。 |
 | `docs/design/modules/` | **暂不翻译** | 模块总设计变动频繁，保持中文原文。 |
@@ -107,7 +107,7 @@
 ### 4.3.1 freshness 分层与 locale 范围
 
 - **三层语义**：`must-sync`（操作等价翻译，覆盖真实入口）、`summary-sync`（摘要 + 中文回链）、`source-only`（locale URL 保留页，声明中文优先）。
-- **单点**：每个 tier 的软上限天数、locale × 路径的 tier 归属与 fallback 链，全部由 `scripts/docs/check-source-of-truth.mjs` 的 `TRANSLATION_TIER_RULES` / `inferTier` 定义；本文档不复述矩阵，改配置即改判定。
+- **单点**：每个 tier 的软上限天数、locale × 路径的 tier 归属与 fallback 链，全部由 `scripts/docs/check-source-of-truth.mjs` 的 `TRANSLATION_TIER_RULES` / `resolveTranslationTier` 定义；本文档不复述矩阵，改配置即改判定。
 - **判定结果**：由 `pnpm docs:check:source-of-truth` 输出，语义见 §6.3；候选 profile 仅作评估 baseline。
 
 ### 4.4 翻译件规范 (Standard for Translated Docs)
@@ -165,13 +165,13 @@
 5.  **读写压力触发归档**: 当活动窗口越过 [规划规范 §4.4](./planning.md#44-归档管理-archive-management) 指向的机检阈值时，必须先滚动归档再继续追加新记录。
 6.  **管理文档引用**: 文档规范、规划规范、测试规范与阶段审计文档应统一引用 `docs/reports/regression/index.md`，避免再把新记录入口散落到多个位置。
 
-根目录 `README.md` 与 `README.<locale>.md` 作为门户摘要：`<= 300` 行健康、`301 - 400` 行 warning、超过 `400` 行须先把细节回收到 `docs/` 专题页；其余规划主文档（`roadmap.md` / `backlog.md` / `todo-archive.md` / `regression/current.md`）的行数阈值见 [规划规范 §4.4 归档管理](./planning.md#44-归档管理-archive-management)（`roadmap.md` / `todo-archive.md` 的细分口径另见 [深度归档治理 §3](../plan/archive/index.md)），机检口径统一为 `scripts/docs/check-line-count.mjs`。
+根目录 `README.md` / `README.<locale>.md`、文档首页与 quick-start 的门户摘要阈值，以 `scripts/docs/check-line-count.mjs` 为单点；前门页面合同（行数、首代码块、导航与内部卡片）见 [文档前门与分层设计](../design/governance/2026-12-13-docs-front-door.md)。其余规划主文档（`roadmap.md` / `backlog.md` / `todo-archive.md` / `regression/current.md`）的行数阈值见 [规划规范 §4.4 归档管理](./planning.md#44-归档管理-archive-management)（`roadmap.md` / `todo-archive.md` 的细分口径另见 [深度归档治理 §3](../plan/archive/index.md)），机检口径统一为 `scripts/docs/check-line-count.mjs`。
 
-检测面覆盖根 README、`docs/plan/` 主文档、`docs/design/` 总览与索引、`docs/standards/` 与 `docs/guide/` 全量文档、活动回归窗口；清单与阈值以 `scripts/docs/check-line-count.mjs` 为单点。阈值由 `pnpm docs:check:line-count` 执行：warning 区间输出治理提示，超过 error 线直接阻断 `docs:build`、发版前回归、阶段归档前回归与文档类 Review Gate，不得依赖人工目测；规划文档结构一致性由 `pnpm docs:check:planning-docs` 另行检查，口径见 [规划文档模型 v1](./planning-docs.md)。
+检测面以 `scripts/docs/check-line-count.mjs` 的 `BASE_TARGETS` 为准，覆盖根 README、文档前门、规划主文档、设计总览与索引、规范与指南全量文档、活动回归窗口；正文不复述具体文件清单与阈值。阈值由 `pnpm docs:check:line-count` 执行：warning 区间输出治理提示，超过 error 线直接阻断 `docs:build`、发版前回归、阶段归档前回归与文档类 Review Gate，不得依赖人工目测；规划文档结构一致性由 `pnpm docs:check:planning-docs` 另行检查，口径见 [规划文档模型 v1](./planning-docs.md)。
 
 ### 5.2 根目录 README 多语言镜像
 
-作为 `README.md` 的对等镜像，必须包含项目简介与核心价值主张、特性列表 (Features)、技术栈 (Tech Stack)，以及快速上手链接（指向对应语言文档站，未开放时显式说明范围）；顶部增加互跳链接，至少覆盖中文与英文，其他已发布语言一并加入。README 只保留门户型摘要、核心卖点与导航入口，实现细节、治理细则与长篇阶段记录必须回链到 `docs/` 事实源页面。
+作为 `README.md` 的对等镜像，必须包含项目简介与核心价值主张、核心特性、快速开始与部署入口，以及与根 README 一致的语言互跳（至少覆盖中文与英文，其他已发布语言一并加入）；技术栈只保留一行指针，细节回链[开发规范](./development.md)。README 只保留门户型摘要、核心卖点与导航入口，实现细节、治理细则与长篇阶段记录必须回链到 `docs/` 事实源页面。镜像结构、行数与「快速开始 / 部署命令在前 80 行」等前门口径以 [文档前门与分层设计](../design/governance/2026-12-13-docs-front-door.md) 与 `scripts/docs/check-line-count.mjs` 为单点。
 
 ### 5.3 项目规划文档 (Plan Docs)
 

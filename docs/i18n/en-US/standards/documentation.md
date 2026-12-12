@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-10
+last_sync: 2026-12-13
 translation_tier: summary-sync
 source_origin: docs/standards/documentation.md
 ---
@@ -46,7 +46,7 @@ Additional rules:
 
 ### 3.2 Style & Tone
 
-- Professional, concise technical language; prefer lists and tables.
+- Professional, concise technical language. Reference-type pages (mapping tables, standards, indexes) prefer lists and tables; task-type pages (tutorials / how-tos, troubleshooting) keep step causality, verification points, and failure back-links — do not replace operational narrative with checklists.
 - Keep terminology consistent across the site (e.g. Slug, i18n, Nitro, Auth).
 
 ### 3.3 Links & References
@@ -109,7 +109,7 @@ The Chinese originals (`docs/`) remain the single source of truth; `ja-JP` and `
 | Directory / File | Translation requirement | Strategy |
 | :-- | :-- | :-- |
 | `README.md` (root) | **Full, mandatory** | At least generate `README.en-US.md`; other approved locales may add `README.<locale>.md` phase by phase. |
-| `docs/guide/` | **Full, mandatory** | User manual (Quick Start, deploy, features) must stay bilingual. |
+| `docs/guide/` | **User entry pages: must-sync** | Entry pages such as Quick Start, deploy, and features stay in sync per the script tier table; new task how-tos may start in Chinese and are mirrored in governance batches. |
 | `docs/standards/` | **Highly recommended** | Relatively stable; translate to guide global contributors. |
 | `docs/design/` | **High-level only** | Translate global designs (UI, database, API), not module internals. |
 | `docs/design/modules/` | **Not translated** | Module designs change frequently; keep Chinese. |
@@ -179,17 +179,19 @@ Current locale scope matrix:
 Regression records are managed under `docs/reports/regression/` instead of `docs/plan/`:
 
 1. `docs/reports/regression/index.md` is the management and index entry explaining the current window, archive layering, and migration state.
-2. New regression bodies go to `docs/reports/regression/current.md`, keeping only the last 1-2 phases or 6-8 full records.
+2. New regression bodies go to `docs/reports/regression/current.md`; the window record and line thresholds are single-sourced in `LOG_WINDOW_LIMITS` / `check-line-count.mjs`.
 3. Historical records are split into `docs/reports/regression/archive/` module/date shards; split further by year or half-year when they grow.
 4. Planning docs only keep summaries and migration notes, not full regression bodies.
-5. When the active window exceeds 500-700 lines or 6-8 full records, rotate archives before appending new records.
+5. When the active window exceeds the machine-check threshold referenced by [Planning Standards §4.4](./planning.md#44-archive-management), rotate archives before appending new records.
 6. Standards and audit docs reference `docs/reports/regression/index.md` as the single entry.
 
-Deep-archive thresholds (enforced by `pnpm docs:check:line-count`): root `README*` `<= 300` lines healthy; `roadmap.md` `<= 800`; `backlog.md` / `todo-archive.md` / `docs/reports/regression/current.md` `<= 500`; warning bands and error lines are encoded in the check script, which blocks `docs:build` and release/phase-close gates when exceeded.
+Portal summary thresholds for the root `README.md` / `README.<locale>.md`, the docs home, and quick-start are single-sourced in `scripts/docs/check-line-count.mjs`; the front-door page contract (line counts, first code block, navigation, and in-page cards) is defined in the [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md). Line thresholds for the remaining planning documents (`roadmap.md` / `backlog.md` / `todo-archive.md` / `regression/current.md`) follow [Planning Standards §4.4 Archive Management](./planning.md#44-archive-management) (see also [Deep Archive Governance §3](../../../plan/archive/index.md) for `roadmap.md` / `todo-archive.md`); the machine check is always `scripts/docs/check-line-count.mjs`.
+
+The check covers the root README, `docs/index.md`, `docs/project/index.md`, the main `docs/plan/` documents, `docs/design/` overviews and indexes, all `docs/standards/` and `docs/guide/` documents, and the active regression window; the list and thresholds are single-sourced in `scripts/docs/check-line-count.mjs`. `pnpm docs:check:line-count` runs the check: values in the warning band print governance hints, while exceeding the error line blocks `docs:build`, pre-release regression, pre-archive regression, and documentation Review Gates — do not rely on manual eyeballing. Planning document structure consistency is checked separately by `pnpm docs:check:planning-docs`, defined in [Planning Document Model v1](../../../standards/planning-docs.md).
 
 ### 5.2 Root README Multi-language Mirrors
 
-Each `README.<locale>.md` mirror must include: project intro and core value proposition, feature list, tech stack, quick-start links (to the matching locale docs site), and cross-links at the top covering at least Chinese and English. READMEs keep only portal-style summaries; implementation details and long phase records must link back to the source-of-truth pages under `docs/`.
+Each `README.<locale>.md` mirror of `README.md` must include the project intro and core value proposition, core features, quick-start and deployment entries, and language cross-links consistent with the root README (at least Chinese and English, plus other published locales); the tech stack keeps only a one-line pointer, with details linking back to the [Development Standards](./development.md). READMEs keep only portal-style summaries, core selling points, and navigation entries; implementation details, governance rules, and long phase records must link back to the source-of-truth pages under `docs/`. Mirror structure, line counts, and front-door rules such as "quick start and deployment commands within the first 80 lines" are single-sourced in the [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md) and `scripts/docs/check-line-count.mjs`.
 
 ### 5.3 Plan Docs
 

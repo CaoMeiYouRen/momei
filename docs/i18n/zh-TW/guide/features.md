@@ -1,6 +1,7 @@
 ---
 source_branch: master
-last_sync: 2026-11-02
+last_sync: 2026-12-13
+translation_tier: summary-sync
 ---
 
 # 功能特色
@@ -81,6 +82,10 @@ last_sync: 2026-11-02
 
 - **定時任務引擎**：支援文章定時發佈、快取清理、外部分發相關任務與其他後台維護流程。
 - **安全驗證機制**：可透過 `CRON_SECRET`、`WEBHOOK_SECRET`、`TASKS_TOKEN` 等方式保護任務端點。
+
+## 9. 工程基礎
+
+- **現代化全端基礎**：基於 Nuxt 4、Vue 3 與 TypeScript 建構，前端樣式採用 SCSS + BEM，元件庫使用 caomei-ui，兼顧 SSR、SSG 與後台管理端的一體化演進。
 
 ---
 
