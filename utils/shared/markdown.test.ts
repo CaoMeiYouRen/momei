@@ -39,6 +39,22 @@ describe('createMarkdownRenderer', () => {
         expect(result).toContain('language-js')
     })
 
+    it('should restore site code block structure when highlight returns a full <pre>', () => {
+        const editorLike = createMarkdownRenderer({ html: true })
+        /* md-editor-v3 会覆盖 options.highlight 并返回完整 `<pre><code>`。 */
+        editorLike.set({
+            highlight: (str: string, lang: string) => `<pre><code class="language-${lang}" language="${lang}">${editorLike.utils.escapeHtml(str)}</code></pre>`,
+        })
+
+        const result = editorLike.render('::: code-group\n```js [hello.js]\nconsole.log(1)\n```\n:::')
+
+        /* 代码组页签依赖 data-title，不能被外层 pre 透传吞掉。 */
+        expect(result).toContain('data-title="hello.js"')
+        expect(result).toContain('<pre class="hljs" data-title="hello.js">')
+        expect(result).toContain('copy-code-wrapper')
+        expect(result).not.toContain('<pre><code')
+    })
+
     it('should support custom title in tip container', () => {
         const content = '::: tip 提示名称\n内容\n:::'
         const result = md.render(content)

@@ -106,6 +106,18 @@ function mergeAllowedAttributes(tag: string, attributes: string[]) {
     return Array.from(new Set([...baseAttributes, ...attributes]))
 }
 
+/**
+ * 从 `<pre><code>…</code></pre>` 高亮结果中抽出内层代码 HTML。
+ *
+ * 站点管线自身的 highlight 只返回内层高亮片段；第三方编辑器（md-editor-v3）会覆盖
+ * `options.highlight` 并返回完整 `<pre>`。识别失败时返回 `null`，由调用方保持原样透传，
+ * 避免误伤其它自定义 highlight 输出。
+ */
+function extractHighlightedPreInnerCode(highlightedHtml: string): string | null {
+    const match = /^<pre\b[^>]*>\s*<code\b[^>]*>([\s\S]*)<\/code>\s*<\/pre>\s*$/.exec(highlightedHtml)
+    return match?.[1] ?? null
+}
+
 const markdownSanitizeOptions: sanitizeHtml.IOptions = {
     allowedTags: Array.from(new Set([
         ...defaultAllowedTags,
@@ -268,7 +280,14 @@ export function applyMarkdownRendererPlugins(md: MarkdownRendererInstance, mdOpt
 
         // 如果 highlight 返回的结果已经包含了 <pre，则直接使用
         if (highlighted.startsWith('<pre')) {
-            return `${highlighted}\n`
+            // 但编辑器（md-editor-v3）会用自己的 highlight 覆盖 options.highlight 并返回完整
+            // `<pre><code>`；直接透传会丢掉站点的代码块结构与 data-title，代码组页签只剩语言名。
+            // 能识别这种结构时抽出内层代码，按站点结构重新包裹。
+            const innerCode = extractHighlightedPreInnerCode(highlighted)
+            if (innerCode === null) {
+                return `${highlighted}\n`
+            }
+            highlighted = innerCode
         }
 
         const titleAttr = title ? ` data-title="${md.utils.escapeHtml(title)}"` : ''
