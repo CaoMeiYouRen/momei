@@ -82,7 +82,8 @@ describe('check-bundle-budget main（fixture 产物）', () => {
     })
 
     it('关键 CSS 超预算时 mode=error 直接退出', async () => {
-        await createNuxtFixture({ entryCssBytes: 20_000 })
+        /* 40,000 随机字节的 base64 产物 gzip 后约 40KB，稳定超过当前 24KB 的 keyCss 配额。 */
+        await createNuxtFixture({ entryCssBytes: 40_000 })
         process.argv = ['node', 'check-bundle-budget.mjs', '--mode=error', '--output=report.json', '--baseline=missing.json']
         const exitSpy = vi.spyOn(process, 'exit').mockImplementation(((code?: number) => {
             throw new Error(`EXIT:${code ?? 0}`)
