@@ -208,6 +208,10 @@ test.describe('UI 对齐约束', () => {
         expect(layers.preview?.zIndex).toBe('1003')
         expect(layers.main?.zIndex).toBe('1001')
         expect(layers.topLayer).toBe('preview')
+
+        /* 最终投递源码面板使用明确的代码块样式，标题不再重复「最终投递内容」。 */
+        await expect(page.locator('.post-distribution-preview-dialog__panel--code')).toBeVisible()
+        await expect(page.locator('.post-distribution-preview-dialog__code-surface')).toBeVisible()
     })
 
     test('订阅与通知的勾选区长列表限高滚动', async ({ page }) => {

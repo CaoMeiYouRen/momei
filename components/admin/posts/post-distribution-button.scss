@@ -393,9 +393,14 @@
     &__cover-image {
         display: block;
         width: 100%;
+        aspect-ratio: 16 / 9;
         max-height: 12rem;
-        object-fit: cover;
+        overflow: hidden;
         background: color-mix(in srgb, var(--m-surface-0) 92%, var(--m-surface-100) 8%);
+
+        :deep(.caomei-image__img) {
+            object-fit: cover;
+        }
     }
 
     &__tailnote-surface {
@@ -432,8 +437,12 @@
     }
 
     &__code-surface {
-        padding: 1rem;
-        background: color-mix(in srgb, var(--m-surface-0) 92%, var(--m-surface-100) 8%);
+        padding: 0.75rem 1rem;
+        background: color-mix(in srgb, var(--m-surface-0) 88%, var(--m-surface-100) 12%);
+        border: 1px solid var(--m-surface-200);
+        border-radius: 8px;
+        color: var(--caomei-color-text);
+        font-size: var(--m-font-size-sm);
         overflow: auto;
     }
 }

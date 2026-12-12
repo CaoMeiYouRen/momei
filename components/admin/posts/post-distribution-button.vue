@@ -49,11 +49,13 @@
                     <div class="post-distribution-preview-dialog__meta-card post-distribution-preview-dialog__meta-card--cover">
                         <span class="post-distribution-preview-dialog__meta-label">{{ $t('pages.admin.posts.distribution.preview.cover') }}</span>
                         <div v-if="expandedPreview.coverUrl" class="post-distribution-preview-dialog__cover-media">
-                            <img
+                            <CaomeiImage
                                 :src="expandedPreview.coverUrl"
                                 :alt="renderPreviewValue(expandedPreview.articleTitle)"
+                                preview
+                                fit="cover"
                                 class="post-distribution-preview-dialog__cover-image"
-                            >
+                            />
                             <a
                                 :href="expandedPreview.coverUrl"
                                 target="_blank"
@@ -93,10 +95,10 @@
                         />
                         <!-- eslint-enable vue/no-v-html -->
                     </section>
-                    <section class="post-distribution-preview-dialog__panel">
+                    <section class="post-distribution-preview-dialog__panel post-distribution-preview-dialog__panel--code">
                         <div class="post-distribution-preview-dialog__panel-header">
                             <h4>{{ $t('pages.admin.posts.distribution.preview.final_markdown') }}</h4>
-                            <span>{{ $t('pages.admin.posts.distribution.preview.final_markdown') }}</span>
+                            <span>Markdown</span>
                         </div>
                         <pre class="post-distribution-dialog__preview-code post-distribution-preview-dialog__code-surface">{{ renderPreviewValue(expandedPreview.finalMarkdown) }}</pre>
                     </section>

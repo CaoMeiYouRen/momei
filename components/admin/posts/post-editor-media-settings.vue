@@ -175,12 +175,13 @@
                     />
                     <small class="form-hint">秒数: {{ audioDurationModel || 0 }}s</small>
                 </div>
-                <div class="form-group">
+                <div class="audio-metadata-row__size form-group">
                     <label for="audioSize" class="form-label">{{ $t('pages.admin.posts.podcast.size') }}</label>
                     <CaomeiInputNumber
                         id="audioSize"
                         v-model="audioSizeModel"
                         :min="0"
+                        :controls="false"
                     />
                     <small class="form-hint">{{ readableSize }}</small>
                 </div>
@@ -603,6 +604,13 @@ const probeAudio = async (input?: string | Event | null) => {
 
 .audio-metadata-row {
     @include admin-detail-grid;
+
+    /* 字节数可能很长（如 2,332,170），在窄侧栏中独占一行并允许换行，避免被步进按钮挤压。 */
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+
+    &__size {
+        grid-column: 1 / -1;
+    }
 }
 
 .form-label {

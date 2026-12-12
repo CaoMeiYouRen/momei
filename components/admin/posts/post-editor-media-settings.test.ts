@@ -441,4 +441,41 @@ describe('PostEditorMediaSettings', () => {
             }),
         ]))
     })
+
+    it('音频大小输入关闭步进并独占一行，避免大字节数被按钮遮挡', async () => {
+        const post = reactive(createPost({
+            metadata: {
+                audio: {
+                    url: '/audio/test.mp3',
+                    size: 2_332_170,
+                },
+            },
+            audioUrl: '/audio/test.mp3',
+        }))
+        const wrapper = await mountSuspended(PostEditorMediaSettings, {
+            props: { post },
+            global: {
+                mocks: {
+                    $t: (key: string) => key,
+                },
+                stubs: {
+                    Divider: true,
+                    Button: true,
+                    Image: true,
+                    InputText: true,
+                    InputNumber: true,
+                    AppUploader: AppUploaderStub,
+                    AdminPostsAiImageGenerator: AiImageGeneratorStub,
+                    AdminPostsPostTtsDialog: PostTtsDialogStub,
+                },
+            },
+        })
+        await flushPromises()
+
+        const sizeField = wrapper.find('.audio-metadata-row__size')
+        expect(sizeField.exists()).toBe(true)
+        const sizeInput = sizeField.findComponent({ name: 'CaomeiInputNumber' })
+        expect(sizeInput.exists()).toBe(true)
+        expect(sizeInput.props('controls')).toBe(false)
+    })
 })
