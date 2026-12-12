@@ -1,5 +1,62 @@
 # momei
 
+# [1.34.0](https://github.com/CaoMeiYouRen/momei/compare/v1.33.0...v1.34.0) (2026-12-12)
+
+
+### ⚡ 性能优化
+
+* **budget:** 重定标 keyCss 到 24KB 以解除 Release 阻断 ([6599385](https://github.com/CaoMeiYouRen/momei/commit/6599385)), closes [#8](https://github.com/CaoMeiYouRen/momei/issues/8)
+* **home:** 修复首屏 CLS 并校正 CWV 演示采集口径 ([f7a7805](https://github.com/CaoMeiYouRen/momei/commit/f7a7805))
+* **nitro:** 预压缩静态资源以收敛首屏 LCP ([e618e30](https://github.com/CaoMeiYouRen/momei/commit/e618e30))
+
+
+### ✨ 新功能
+
+* **docs:** 行数门禁覆盖规划、设计、规范与指南全量文档 ([8ec0c19](https://github.com/CaoMeiYouRen/momei/commit/8ec0c19))
+* **governance:** 新增管理端表单对齐扫描并登记候选 ([ce741e9](https://github.com/CaoMeiYouRen/momei/commit/ce741e9)), closes [#11](https://github.com/CaoMeiYouRen/momei/issues/11)
+* **governance:** 治理目录索引升为阻断门禁并补录 5 份文档 ([fe58763](https://github.com/CaoMeiYouRen/momei/commit/fe58763))
+* **settings:** 分类与标签订阅区限高滚动 ([039ffe6](https://github.com/CaoMeiYouRen/momei/commit/039ffe6))
+* **settings:** 分类与标签订阅支持搜索筛选 ([70ba1d7](https://github.com/CaoMeiYouRen/momei/commit/70ba1d7))
+* **settings:** 头像支持点击放大预览 ([1e10d82](https://github.com/CaoMeiYouRen/momei/commit/1e10d82))
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 提高片段采集焦点环对比度 ([33c056b](https://github.com/CaoMeiYouRen/momei/commit/33c056b))
+* **admin:** 圆角大小改用 InputGroup 组合 ([0fb6ef8](https://github.com/CaoMeiYouRen/momei/commit/0fb6ef8))
+* **admin:** 对齐通知投递审计的筛选表单宽度 ([c6c77b7](https://github.com/CaoMeiYouRen/momei/commit/c6c77b7))
+* **admin:** 社交/打赏平台弹窗表单控件等宽 ([5a3fb29](https://github.com/CaoMeiYouRen/momei/commit/5a3fb29))
+* **admin:** 预览复用正文排版并统一设置栏控件宽度 ([99ca43a](https://github.com/CaoMeiYouRen/momei/commit/99ca43a))
+* **deps:** 回退 @nuxtjs/i18n 至 10.7.x 以恢复 i18n 单测 ([6a69972](https://github.com/CaoMeiYouRen/momei/commit/6a69972))
+* **docs:** 注释避免 TODO-to-Issue 触发词 ([ce75fc6](https://github.com/CaoMeiYouRen/momei/commit/ce75fc6))
+* **editor:** 修复文章编辑器顶栏在 1440 下的横向溢出 ([62e6049](https://github.com/CaoMeiYouRen/momei/commit/62e6049))
+* **editor:** 预览复用正文渲染管线与排版 ([4f1df8c](https://github.com/CaoMeiYouRen/momei/commit/4f1df8c))
+* **editor:** 默认展示 Markdown 长 URL 完整地址 ([6c71f06](https://github.com/CaoMeiYouRen/momei/commit/6c71f06))
+* **layout:** 页面根节点占满内容列宽 ([01bcaa3](https://github.com/CaoMeiYouRen/momei/commit/01bcaa3))
+* **lint:** 修正失效的 eslint-disable 落点并移除多余可选链 ([070905a](https://github.com/CaoMeiYouRen/momei/commit/070905a))
+* **notifications:** 顶栏通知只保留近期条目并限制条数 ([5080142](https://github.com/CaoMeiYouRen/momei/commit/5080142))
+* **post:** 正文与摘要占满可用列宽 ([cd7a146](https://github.com/CaoMeiYouRen/momei/commit/cd7a146))
+* **post:** 草稿状态提示只保留一个警告图标 ([bdb25cf](https://github.com/CaoMeiYouRen/momei/commit/bdb25cf))
+* **styles:** 协议弹窗字段铺满并清零表单扫描候选 ([64422e4](https://github.com/CaoMeiYouRen/momei/commit/64422e4)), closes [#11](https://github.com/CaoMeiYouRen/momei/issues/11)
+* **styles:** 表单字段内控件统一铺满 ([4c3da87](https://github.com/CaoMeiYouRen/momei/commit/4c3da87))
+* **styles:** 输入组合内图标按钮补边框并扩展字段容器 ([fdce202](https://github.com/CaoMeiYouRen/momei/commit/fdce202))
+* **test:** 通知用例改用近期时间戳以匹配保留期过滤 ([62d299a](https://github.com/CaoMeiYouRen/momei/commit/62d299a))
+* **types:** 补齐 AI 与版本服务显式类型导入 ([039693c](https://github.com/CaoMeiYouRen/momei/commit/039693c))
+* **ui:** 输入组合的图标按钮改用 secondary 变体 ([63cac2d](https://github.com/CaoMeiYouRen/momei/commit/63cac2d))
+* **visual:** 首页 parity 在空列表时刷新重试 ([3b58eb5](https://github.com/CaoMeiYouRen/momei/commit/3b58eb5))
+* **visual:** 首页 parity 等待 latest 数据就绪 ([b7ac5e3](https://github.com/CaoMeiYouRen/momei/commit/b7ac5e3))
+
+
+### 📦 代码重构
+
+* **editor:** 重命名 linkShortener 配置 helper ([5f3e0c9](https://github.com/CaoMeiYouRen/momei/commit/5f3e0c9))
+* **i18n:** 收敛 8 组重复文案并复用既有 key ([256c9a6](https://github.com/CaoMeiYouRen/momei/commit/256c9a6))
+* **types:** 收口断言面外 3 命中与 lib 类型余量 ([affa991](https://github.com/CaoMeiYouRen/momei/commit/affa991))
+* **types:** 清零 typed 五目录 no-unsafe-return ([3cca2ad](https://github.com/CaoMeiYouRen/momei/commit/3cca2ad))
+* **types:** 清零 utils/web 与 lib 的导出边界类型 ([deb3a8b](https://github.com/CaoMeiYouRen/momei/commit/deb3a8b))
+* **types:** 补全服务端五目录导出边界类型 ([d5fa89f](https://github.com/CaoMeiYouRen/momei/commit/d5fa89f))
+* 收口 93.2 规则债与 93.4 覆盖率 ([#1146](https://github.com/CaoMeiYouRen/momei/issues/1146)) ([4e3919a](https://github.com/CaoMeiYouRen/momei/commit/4e3919a)), closes [#262](https://github.com/CaoMeiYouRen/momei/issues/262)
+
 # [1.33.0](https://github.com/CaoMeiYouRen/momei/compare/v1.32.0...v1.33.0) (2026-12-05)
 
 
