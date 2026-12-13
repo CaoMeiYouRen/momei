@@ -18,7 +18,7 @@ Momei is an AI-driven, natively internationalized blog platform for developers. 
 
 ## 2. Latest Status
 
-- **Phase 97 in progress (2026-12-13)**: "Quality Continuation" picks combination A (candidates A + B + C) — coverage close-out to branches ≥81.4%, the `use-asr-direct` `stop()` hang while `CONNECTING`, and duplicate message groups 40 → ≥32. Plan: [todo](../../../plan/todo.md); evaluation: [Phase 96 candidate draft](../../../design/governance/2026-12-10-phase96-candidates.md).
+- **Phase 97 archived (2026-12-13)**: "Quality Continuation" closed 3/3 — branches **81.43%** (22,969 / 28,208), the `use-asr-direct` `stop()` hang while `CONNECTING` fixed, and duplicate message groups **40 → 32** (74 keys / 17 cross-module). Archive: [todo shard](../../../plan/archive/todo-archive-phases-97.md); coverage recalc: [gap note](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6.
 - **Phase 96 archived (2026-12-13)**: "Documentation Front Door & Layering" closed 3/3 — README / docs home / quick-start in five languages, four sidebar groups (usage / development / reference / project), project portal, and four how-tos; docs gates and 1440 / 375 checks passed. Archive: [todo shard](../../../plan/archive/todo-archive-phases-96.md); design artifact: [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md).
 - **Next phase**: after Phase 97, re-evaluate the remaining candidates D–G (D / E need user confirmation; F / G are not recommended or need a user decision).
 

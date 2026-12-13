@@ -17,7 +17,7 @@ last_sync: 2026-12-13
 
 ## 2. 當前狀態
 
-- **進行中階段**：第九十七階段「品質續航（覆蓋率、語音直連修復與 i18n 收斂）」於 2026-12-13 立項（組合甲 = 候選 A + B + C）：branches ≥81.4% 覆蓋率收口、`use-asr-direct` 在 `CONNECTING` 階段 `stop()` 的懸掛修復、重複訊息組 40 → ≥32。執行面見[待辦](../../../plan/todo.md)，評估見[第九十六階段候選草案](../../../design/governance/2026-12-10-phase96-candidates.md)。
+- **已歸檔階段**：第九十七階段「品質續航（覆蓋率、語音直連修復與 i18n 收斂）」已於 2026-12-13 審計歸檔（3/3 大條目閉環）：branches **81.43%**（22,969 / 28,208）、`use-asr-direct` 在 `CONNECTING` 階段 `stop()` 的懸掛修復、重複訊息組 **40 → 32**（74 keys / 17 跨模組）。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-97.md)，覆蓋率複算見[缺口記錄](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6。
 - **已歸檔階段**：第九十六階段「文檔前門與分層」已於 2026-12-13 審計歸檔（3/3 大條目閉環）：README / 文檔首頁 / quick-start 五語收斂、側欄使用 / 開發 / 參考 / 項目四組、專案門戶與四個 how-to；docs 門禁與 1440 / 375 核驗通過。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-96.md)，設計工件見[文檔前門與分層設計](../../../design/governance/2026-12-13-docs-front-door.md)。
 - **下一階段**：第九十七階段歸檔後，重新評估剩餘候選 D–G（D / E 需使用者確認，F / G 不建議或需使用者決策）。
 - **候選與積壓**：短期候選與長期主線見[長期規劃與積壓項](../../../plan/backlog.md) 與[長期主線](../../../plan/backlog-long-term.md)。

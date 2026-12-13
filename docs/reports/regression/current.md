@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-13 -->
+## 2026-12-13 第九十七阶段收口（人工回填）
+
+- 执行入口: `pnpm lint` / `pnpm typecheck` / 定向 `vitest`（TTS / ASR 守卫 59 例 + i18n 组件 46 例）/ 干净全量 `pnpm test:coverage` / `i18n:audit:{duplicates:gate,missing}` / `i18n:check-sync` / `docs:check:{line-count,planning-docs,archive-index,links,markers,i18n,source-of-truth}` / `governance:check:index:strict`
+- 证据 artifact: `artifacts/coverage-run-2026-12-13-phase97.log`、`coverage/coverage-final.json`、`artifacts/review-gate/2026-12-13-phase97-item{1,2,3}-*.md`、[95.3 缺口记录](../../design/governance/2026-12-09-phase95-coverage-gap.md) §6
+- 结果摘要: **Pass**（3/3 大条目闭环）。干净全量 **713 文件 / 6,874 例（+1 跳过）EXIT 0**；branches **81.43%**（22,969 / 28,208，目标 ≥81.4% 达成）、statements **91.00%**（37,290 / 40,980）、functions 88.43%；`ai/tts` 222 → 239/246、ASR 179 → 195/199；`use-asr-direct` `CONNECTING` 阶段 `stop()` 悬挂修复；i18n 重复组 **40 → 32**（74 keys / 17 跨模块）；`lint` 0 error / `typecheck` 0；docs 机检与治理索引全绿
+- 回归窗口: 本条写入前把最旧 2026-12-03 第九十阶段与 2026-12-04 第九十一阶段窗口迁入 `archive/2026-12-03-phase90-close.md` / `archive/2026-12-04-phase91-close.md`，活动窗口维持 7 条（≤8 上限）
+- Review Gate: 97.1 R1 Reject → R2 Pass；97.2 R1 Pass；97.3 R1 Reject → R2 Pass；归档文档 R1 Pass
+- 未覆盖边界: `use-post-editor-voice` 卸载竞态仍可能回退代理 WS；`.vue` 模板分支与 `post-distribution.ts` 未纳入；`/admin/notifications` 未做浏览器级核验；TTS 直连余 24 条结构性 / 迟到守卫分支
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-13 -->
+
 <!-- regression-window:start:periodic-regression:weekly:2026-12-12 -->
 ## 2026-12-12 周级周期性回归（自动回填）
 
@@ -84,27 +96,3 @@
 - 未覆盖边界: `test:visual:parity` 未在本机复跑（同上环境漂移）；CI run `47482954275` 的 Visual Regression 已确认暗色 hero / 阅读宽度变更后的视觉基线与 parity allowlist 全绿
 
 <!-- regression-window:end:item-close:ui-audit:2026-12-05 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-12-04 -->
-## 2026-12-04 第九十一阶段收口（人工回填）
-
-- 执行入口: `pnpm test:coverage`（干净全量 final6）/ `pnpm typecheck` / `test:perf:budget:strict` / `duplicate-code:check:strict` / `i18n:audit:missing` / `i18n:audit:duplicates:gate` / `i18n:check-sync` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `47144786258`
-- 证据 artifact: CI runs `47144786258` / `47144779715` / `47144786293` / `47144786302`；`artifacts/review-gate/2026-12-03-phase91-coverage-final6.log`、`...-security-alerts.json`
-- 结果摘要: **Pass**。全量 696 文件 / 6,648 例通过（+1 跳过）EXIT 0；branches **80.31%**（22,453 / 27,956）、functions 87.80%、statements 90.34%、lines 90.48%；`pnpm typecheck` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 287.17 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.91 / 14KB）；`duplicate-code:check:strict` 0.31%（37 clones / 537 行）Pass；i18n gate / missing / sync 通过；docs 六项全绿；CI Test / CodeQL / Pages / Docker / TODO 全 success
-- 回归窗口: 本条写入前把最旧 2026-11-26 workflow pre-check 迁入 `archive/2026-11-26-workflow-precheck.md`，维持 8 条上限
-- Review Gate: 91.1 R1 Pass；91.2 R1 Reject → R2 Pass；91.3 R1 Reject → R2 Pass；91.4 R1 Reject → R2 Pass；归档文档 R1 Reject（断链 / 索引矛盾 / EOF）→ R2 Pass
-- 未覆盖边界: `.vue` / `packages/*` 不在 typed 断言面；nuxt 4.7 构建内存回归按重开条件跟踪；i18n 仍有 56 组 allowlist（25 组跨模块）；`install-security` 的 `?token=`、`fed mapper` 的 `buildOutboxCollection`、agreements PUT 的少数字段回退分支未覆盖
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-12-04 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-12-03 -->
-## 2026-12-03 第九十阶段收口（人工回填）
-
-- 执行入口: `pnpm lint` / `pnpm typecheck` / 干净全量 `pnpm exec vitest run --coverage --maxWorkers=2` / `pnpm build` / `test:perf:budget:strict` / `governance:check:unnecessary-condition` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `47053013019`
-- 证据 artifact: CI run `47053013019`（Visual Regression / parity / E2E / Coverage 全绿）、本地 lint/typecheck/coverage/build/perf 日志与会话内 Review Gate 轮次
-- 结果摘要: **Pass**。lint / typecheck 0 error；全量 690 文件 / 6,605 例通过（+1 跳过）；收口同源 statements **90.29%**（36,617 / 40,553，90.3.1 出口为 90.33% / +322，期末因移除 mavon 覆盖行回落 0.04pp，仍高于 90.0 硬门槛）；`pnpm build` EXIT 0；`test:perf:budget:strict` Pass（`coreEntryJs` 287.17 / 310KB、`keyCss` 10.91 / 14KB）；`governance:check:unnecessary-condition` 0 命中；新增编辑器视觉基线 11 项与 parity 参考态按 CI 刷新
-- 回归窗口: 本条写入前已把最旧 2026-11-25 第八十四阶段窗口迁入 `archive/2026-11-25-phase84-close.md`，维持 8 条上限
-- Review Gate: 90.1 R3 Pass / 90.3 R1 Pass / 90.4 R2 Pass / 90.5 R3 Pass；归档文档 R1 Reject → R2 Pass；阶段收口以 CI 全绿与本地门禁为裁决
-- 未覆盖边界: `no-unnecessary-condition` 仅 typed 五目录；nuxt 4.7 构建内存回归未解决（90.2 阻塞）；编辑器原生 HTML / KaTeX CDN 能力偏差；图表 POC 未启动
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-12-03 -->
