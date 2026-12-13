@@ -29,8 +29,7 @@
                         "recipient": "篩選接收者 / 電子郵件 / ID",
                         "reset": "重設",
                         "start_date": "開始時間",
-                        "status": "投遞結果",
-                        "type": "通知類型"
+                        "status": "投遞結果"
                     },
                     "recipient": {
                         "copy_id": "複製使用者 ID",

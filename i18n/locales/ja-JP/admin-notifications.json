@@ -29,8 +29,7 @@
                         "recipient": "受信者 / メール / ID で絞り込み",
                         "reset": "リセット",
                         "start_date": "開始日",
-                        "status": "配信結果",
-                        "type": "通知種別"
+                        "status": "配信結果"
                     },
                     "recipient": {
                         "copy_id": "ユーザー ID をコピー",

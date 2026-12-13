@@ -29,8 +29,7 @@
                         "recipient": "수신자 / 이메일 / ID로 필터링",
                         "reset": "초기화",
                         "start_date": "시작 날짜",
-                        "status": "전달 결과",
-                        "type": "알림 유형"
+                        "status": "전달 결과"
                     },
                     "recipient": {
                         "copy_id": "사용자 ID 복사",

@@ -36,7 +36,7 @@
                 :options="notificationTypeOptions"
                 option-label="label"
                 option-value="value"
-                :placeholder="$t('pages.admin.notifications.delivery_logs.filters.type')"
+                :placeholder="$t('pages.admin.notifications.delivery_logs.columns.type')"
                 show-clear
             />
 

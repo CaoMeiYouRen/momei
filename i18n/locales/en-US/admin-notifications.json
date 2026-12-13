@@ -29,8 +29,7 @@
                         "recipient": "Filter by recipient / email / ID",
                         "reset": "Reset",
                         "start_date": "Start date",
-                        "status": "Delivery result",
-                        "type": "Notification type"
+                        "status": "Delivery result"
                     },
                     "recipient": {
                         "copy_id": "Copy user ID",

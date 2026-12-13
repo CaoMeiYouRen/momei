@@ -29,8 +29,7 @@
                         "recipient": "筛选接收者 / 邮箱 / ID",
                         "reset": "重置",
                         "start_date": "开始时间",
-                        "status": "投递结果",
-                        "type": "通知类型"
+                        "status": "投递结果"
                     },
                     "recipient": {
                         "copy_id": "复制用户 ID",
