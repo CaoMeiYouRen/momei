@@ -48,8 +48,8 @@
 
 - **目标**: 统一文档分层边界、膨胀阈值与 freshness；`docs:check:source-of-truth` / `line-count` / `archive-index` 可通过，不靠临时补 `last_sync`。
 - **状态**: 观察中。
-- **当前基线（2026-12-10）**: 治理索引 strict 未登记 0（74 文档 / 72 索引 / 2 allowlist）；`source-of-truth` 仅 2 条 soft warning（en-US `index.md`、`guide/quick-start.md` 97 天）；规划文档已改为「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
-- **下一次可切片方向**: 剩余翻译 freshness 逐篇核对；`docs:check:line-count:candidate` 独立 baseline 是否并入门禁。
+- **当前基线（2026-12-13 复跑）**: 治理索引 strict 未登记 0（77 文档 / 75 索引 / 2 allowlist）；`source-of-truth` 0 条 warning（第九十六阶段已跟进 en-US `index.md` 与 `guide/quick-start.md`）；规划文档维持「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
+- **下一次可切片方向**: `docs:check:line-count:candidate` 独立 baseline 是否并入门禁。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #6；[归档治理](./archive/index.md)。
 
 ## 7. Windows 本地 Dev / Build 性能治理
