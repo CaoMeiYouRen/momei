@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-- **进行中阶段**：第九十七阶段「质量续航（覆盖率、语音直连修复与 i18n 收敛）」（2026-12-13 立项，组合甲 = 候选 A + B + C）。目标为 branches ≥81.4% 的覆盖率收口、`use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 的悬挂修复、重复消息组 40 → ≥32；执行面见 [待办事项](./todo.md)，候选评估见 [第九十六阶段候选草案](../design/governance/2026-12-10-phase96-candidates.md)。
-- **上一阶段**：第九十六阶段「文档前门与分层」已于 2026-12-13 审计归档（3 条大条目闭环）。
-- **下一阶段**：第九十七阶段归档后，按候选草案的 A–G 剩余项（D / E 需用户确认，F / G 不推荐或需用户决策）重新评估。
+- **无进行中阶段**：第九十七阶段「质量续航（覆盖率、语音直连修复与 i18n 收敛）」已于 2026-12-13 审计归档（3 条大条目闭环）。
+- **上一阶段**：第九十七阶段完成 branches 81.43% 覆盖率收口、`use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 的悬挂修复、重复消息组 40 → 32。
+- **下一阶段**：按 [第九十六阶段候选草案](../design/governance/2026-12-10-phase96-candidates.md) 的 A–G 剩余项（D / E 需用户确认，F / G 不推荐或需用户决策）重新评估。
 - **候选与积压**：短期候选与长期主线见 [长期规划与积压项](./backlog.md) 与 [长期主线](./backlog-long-term.md)。
 
 ## 项目概况
@@ -26,6 +26,7 @@
 
 | 阶段 | 主题 | 结果摘要 | 归档 |
 | :--- | :--- | :--- | :--- |
+| 97 | 质量续航：覆盖率、语音直连修复与 i18n 收敛 | 3/3 闭环：branches 81.43%、ASR `CONNECTING` 悬挂修复、重复组 40 → 32 | [97](./archive/todo-archive-phases-97.md) |
 | 96 | 文档前门与分层（momei 试点） | 3/3 闭环：README / 首页 / quick-start 五语收敛、侧栏 4 组、项目门户与 4 个 how-to；docs 门禁 + 1440/375 核验 | [96](./archive/todo-archive-phases-96.md) |
 | 95 | 规则债面外收口、治理索引断言化与覆盖率续推 | 4/5 闭环：`explicit-module-boundary-types` 断言面 13 目录、治理索引 strict 必过；branches 81.26%（目标 ≥81.4% 延后）；字号非字阶 90 → 85；i18n 重复组 48 → 40 | [81-95](./archive/todo-archive-phases-81-95.md) |
 | 94 | 首屏性能、规则债续航与覆盖率有效性 | 4/4 闭环：CLS 0.204 → 0.014、桌面 Perf 61 → 81；`no-unsafe-return` 与 `explicit-module-boundary-types` 服务端面清零；branches 81.03% | [81-95](./archive/todo-archive-phases-81-95.md) |

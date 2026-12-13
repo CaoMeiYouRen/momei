@@ -56,3 +56,18 @@
   - 业务分支（可测，留给下一批）：`ai/tts` 80 / 128 / 140 / 152 / 158 / 160 / 173 / 196 / 250 / 251 / 302 / 317 / 325 / 342 / 346 / 446 / 450 / 452 / 458 / 470 / 552 / 565 / 575 / 610 / 658 / 662 / 666 / 669 / 670 / 672 / 681 / 713 / 750 / 767（含计费回滚、podcast 检查点、成本估算兜底）。
 
 - 已知边界（非本批引入，未修复）：`use-asr-direct` 在 socket `CONNECTING` 阶段调用 `stop()` 会先把 `ws` 置空，随后的 close 事件被判为旧 socket，`connect()` Promise 不 settle；`composables/use-post-editor-voice.ts` 的 `await connect()` 可能悬挂。已在 [backlog #1](../../plan/backlog.md) 遗留治理项登记。
+
+## 6. 第九十七阶段 97.1 复算与收口（2026-12-13）
+
+| 指标 | 95.3 收口（2026-12-09） | 96 阶段后基线（2026-12-12） | 97.1 收口（2026-12-13） | 目标 |
+| :--- | :--- | :--- | :--- | :--- |
+| statements | 90.96% | 90.99% | **91.00%**（37,290 / 40,980） | ≥90.96% |
+| branches | 81.26%（22,903 / 28,184） | 81.38%（22,957 / 28,208） | **81.43%**（22,969 / 28,208） | ≥81.4% |
+| functions | 88.43% | 88.42% | **88.43%** | 不采用 |
+| 测试规模 | 709 文件 / 6,822 例 | 713 文件 / 6,856 例 | **713 文件 / 6,874 例（+1 跳过）EXIT 0** | — |
+
+- 展示口径：百分比按四舍五入保留两位；vitest 文本报告按截断显示（81.42% / 90.99% / 88.42%），两者差异为 0.01pp，门禁以「覆盖数 / 总数」复算。
+- 分支增量：`server/services/ai/tts.ts` 222 → **239 / 246**、`use-asr-direct` 179 → **195 / 199**；分母 +4 来自 97.2 的 `onclose` 早退收敛。
+- 新增用例：`server/services/ai/tts.branches.test.ts` 新增 10 例（对象/空载荷、缺省分类与服务商、waived 结算、非 Error 流错误、通知失败、post 元数据空 provider、空分片与配额回退、复算缺失回退、wav mime）；`use-asr-direct.branches.test.ts` 新增 14 例（就绪状态、取消竞态、错误文案回退、gzip 依赖缺失、临时用户回落等）。
+- 未覆盖余量：`ai/tts` **7**（`startedAt`/`model` 防御回落、空分片进度、podcast 结果合并等不可达或结构性分支）、`use-tts-volcengine-direct` **24**（空载荷 base64 兜底与迟到事件守卫）、`use-asr-direct` **4**（结构性）。证据：`artifacts/coverage-run-2026-12-13-phase97.log`、`coverage/coverage-final.json`。
+- 97.2 遗留已修复：`use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 现在令 `connect()` 立即 reject，迟到事件不重连；调用方在卸载竞态下仍可能回退代理 WS，登记为未覆盖边界。
