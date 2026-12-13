@@ -61,6 +61,7 @@
 
 ### 门禁与回归
 
+- **ASR 取消后的调用方回退**: `use-asr-direct` 在 `CONNECTING` 阶段被 `stop()` 取消后，`use-post-editor-voice` 的 catch 仍可能回落代理 WS（97.2 遗留 warning）。重开条件：语音相关条目开工，或出现卸载竞态下的代理连接残留。
 - **`networkidle` 依赖外网可达性**: 结论为**保留**（CI 为最终裁决，本地走 `stable: 'lenient'` 等降级路径）。重开条件：CI 出现 `networkidle` 超时类失败连续 2 次，或 `lenient` 豁免面 > 3 条。详见 [处置结论](../design/governance/2026-11-18-test-flake-waiting-and-networkidle.md)。
 - **vitest 转换缓存导致本地模块解析失败**: 干净全量跑前移走 `node_modules/.vitest-cache`；CI 未复现。重开条件：本地 `--no-cache` / 隔离缓存目录方案被证实可行，或 CI 出现同类失败。以 CI 为裁决。
 
