@@ -125,7 +125,7 @@ describe('PostEditorConsolidatedReviewPanel', () => {
                 reason: '理由',
             }],
         })
-        expect(perspectiveWrapper.text()).toContain('pages.admin.posts.ai.perspective_major')
+        expect(perspectiveWrapper.text()).toContain('pages.admin.posts.ai.review_major')
         expect(perspectiveWrapper.text()).toContain('pages.admin.posts.ai.perspective_type_emotion')
     })
 

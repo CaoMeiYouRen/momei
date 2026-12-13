@@ -238,8 +238,8 @@ const typeLabel = (type: AIReviewSuggestion['type']) => {
 const perspectiveSeverityLabel = (severity: PerspectiveCheckItem['severity']) => {
     const map: Record<PerspectiveCheckItem['severity'], string> = {
         info: t('pages.admin.posts.ai.perspective_info'),
-        minor: t('pages.admin.posts.ai.perspective_minor'),
-        major: t('pages.admin.posts.ai.perspective_major'),
+        minor: t('pages.admin.posts.ai.review_minor'),
+        major: t('pages.admin.posts.ai.review_major'),
     }
     return map[severity]
 }

@@ -47,7 +47,7 @@
                         <p>{{ renderPreviewValue(expandedPreview.tagLine) }}</p>
                     </div>
                     <div class="post-distribution-preview-dialog__meta-card post-distribution-preview-dialog__meta-card--cover">
-                        <span class="post-distribution-preview-dialog__meta-label">{{ $t('pages.admin.posts.distribution.preview.cover') }}</span>
+                        <span class="post-distribution-preview-dialog__meta-label">{{ $t('pages.admin.posts.cover_column') }}</span>
                         <div v-if="expandedPreview.coverUrl" class="post-distribution-preview-dialog__cover-media">
                             <CaomeiImage
                                 :src="expandedPreview.coverUrl"
