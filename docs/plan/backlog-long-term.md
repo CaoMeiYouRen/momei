@@ -7,9 +7,9 @@
 ## 1. 测试覆盖率与有效性治理
 
 - **目标**: 覆盖率分批推进至 `90%+`（每批 1–2 个百分点），以失败 / 边界断言为主，不做低价值铺量。
-- **状态**: 进行中。
-- **当前基线（2026-12-09 95.3 收口）**: statements **90.96%**（37,232 / 40,929）、branches **81.26%**（22,903 / 28,184）、functions 88.43%、lines 91.1%；干净全量 709 文件 / 6,822 例（+1 跳过）EXIT 0。目标 branches ≥81.4% 差 **39**。
-- **下一次可切片方向**: `server/services/ai/tts.ts` 未覆盖业务分支 37（计费回滚 / podcast 检查点 / 成本估算兜底）+ TTS / ASR 守卫型分支 18；`post-distribution.ts`（45 条）与 `.vue` 模板分支另立批次。遗留：`use-asr-direct` 在 socket `CONNECTING` 阶段 `stop()` 会令 `connect()` 悬挂（`composables/use-post-editor-voice.ts` 的 `await connect()` 可能卡住）。
+- **状态**: 进行中（第九十七阶段 97.1 抽取 `ai/tts` 业务分支与 TTS / ASR 守卫分支）。
+- **当前基线（2026-12-12 复算）**: statements **90.97%**、branches **81.31%**（22,918 / 28,186）、functions 88.44%；目标 branches ≥81.4% 按当次分母需 **22,944**（本快照差 **26**）。前值 95.3 收口为 branches 81.26%（22,903 / 28,184）。
+- **下一次可切片方向**: 97.1 收口后重算；`post-distribution.ts`（45 条）与 `.vue` 模板分支另立批次。97.2 已覆盖 ASR `CONNECTING` 阶段 `stop()` 的悬挂遗留项。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #1；候选与缺口明细见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)。
 
 ## 2. 结构复用治理：重复代码与纯函数收敛
@@ -39,9 +39,9 @@
 ## 5. 国际化运行时加载与文案复用治理
 
 - **目标**: 建立「字段定义 → locale 注册 → 路由动态加载 → 运行时命中 → 回退 → 重复键审计」闭环；复用只在职责、语义与模块归属稳定一致时上收。
-- **状态**: 进行中。
+- **状态**: 进行中（第九十七阶段 97.3 抽取重复组第四轮）。
 - **当前基线（2026-12-10）**: `i18n:audit:duplicates` **40 组 / 90 keys / 17 组跨模块**；`missing` 0；`check-sync` 五语一致；原文级重复键 0。
-- **下一次可切片方向**: 剩余 40 组中模块内同义串（如 `listmonk_access_token` / `memos_access_token`），跨模块 key 合并须先确认目标路由加载该模块。待跟踪：`@sentry/nuxt` orchestrion 注入与 `server/middleware/i18n.ts` 的 ALS 上下文缺陷（均已按 kill-switch 处置，重开条件见流水）。
+- **下一次可切片方向**: 97.3 收敛 ≥8 组后复算；剩余模块内同义串（如 `listmonk_access_token` / `memos_access_token`），跨模块 key 合并须先确认目标路由加载该模块。待跟踪：`@sentry/nuxt` orchestrion 注入与 `server/middleware/i18n.ts` 的 ALS 上下文缺陷（均已按 kill-switch 处置，重开条件见流水）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #5。
 
 ## 6. 文档事实源、翻译与分层归档治理
