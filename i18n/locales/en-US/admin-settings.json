@@ -536,8 +536,7 @@
                         "eyebrow": "Setup Follow-up",
                         "sections": {
                             "ai": {
-                                "description": "Check models, quotas, and cost display to ensure a consistent creation experience.",
-                                "title": "AI Services"
+                                "description": "Check models, quotas, and cost display to ensure a consistent creation experience."
                             },
                             "auth": {
                                 "description": "Confirm registration policies, CAPTCHA, and the first administrator recovery path.",

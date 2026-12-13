@@ -88,7 +88,7 @@ const suggestedTabs: Array<{
     {
         tab: 'ai',
         icon: Sparkles,
-        titleKey: 'pages.admin.settings.system.setup_follow_up.sections.ai.title',
+        titleKey: 'pages.admin.settings.system.tabs.ai',
         descriptionKey: 'pages.admin.settings.system.setup_follow_up.sections.ai.description',
     },
     {

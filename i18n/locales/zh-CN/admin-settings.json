@@ -536,8 +536,7 @@
                         "eyebrow": "首配续接",
                         "sections": {
                             "ai": {
-                                "description": "检查模型、额度和成本展示，保证创作体验一致。",
-                                "title": "AI 服务"
+                                "description": "检查模型、额度和成本展示，保证创作体验一致。"
                             },
                             "auth": {
                                 "description": "确认注册策略、验证码和首个管理员恢复路径。",

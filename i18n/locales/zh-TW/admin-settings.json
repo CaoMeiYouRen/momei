@@ -536,8 +536,7 @@
                         "eyebrow": "首配續接",
                         "sections": {
                             "ai": {
-                                "description": "檢查模型、額度與成本顯示，確保創作體驗一致。",
-                                "title": "AI 服務"
+                                "description": "檢查模型、額度與成本顯示，確保創作體驗一致。"
                             },
                             "auth": {
                                 "description": "確認註冊策略、驗證碼與首位管理員的恢復路徑。",
