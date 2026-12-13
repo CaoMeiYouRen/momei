@@ -1,7 +1,7 @@
 {
-    "reviewedAt": "2026-12-10",
+    "reviewedAt": "2026-12-13",
     "reviewDueAt": "2027-06-03",
-    "summary": "入口收敛后剩余 40 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason（2026-12-09 第九十五阶段 95.5：收敛 users 状态/角色 4 组、dashboard 标题、link-governance 重定向列、AI 评审「原文」1 组、分类/标签「同步多语言」1 组，共 8 组；`role_user` 因目标路由不加载 admin-users 模块保留）。",
+    "summary": "入口收敛后剩余 32 组；按动态拼接 / 模块内字段语义 / 跨模块对象语义分类，明细见各组 reason。（2026-12-13 第九十七阶段 97.3：收敛 admin-ad 校验文案、admin-ai 告警用量、通知类型、AI 严重度标签、封面列、AI 服务标题、版权声明标题共 8 组；动态 key 拼接组保留独立 key。）",
     "groups": [
         {
             "id": "g-00673deca495",
@@ -34,16 +34,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-114968cd0078",
-            "keys": [
-                "pages.admin.ad.campaigns.messages.name_required",
-                "pages.admin.ad.placements.messages.name_required"
-            ],
-            "referenceValue": "名称不能为空",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-11f2177be455",
             "keys": [
                 "pages.admin.posts.ai.cover_generator.dimensions.text",
@@ -51,26 +41,6 @@
             ],
             "referenceValue": "文本",
             "reason": "跨模块同文案但对象/字段语义不同（角色、范围或业务含义不同）；按语义保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-1afff35feb19",
-            "keys": [
-                "pages.admin.ai.alerts.details.cost_usage",
-                "pages.admin.ai.alerts.details.quota_usage"
-            ],
-            "referenceValue": "已用 {used} / 上限 {limit}",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-2171c326ef53",
-            "keys": [
-                "pages.admin.settings.system.setup_follow_up.sections.ai.title",
-                "pages.admin.settings.system.tabs.ai"
-            ],
-            "referenceValue": "AI 服务",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -178,16 +148,6 @@
             "reviewAt": "2027-06-03"
         },
         {
-            "id": "g-69e2ac7fd20e",
-            "keys": [
-                "pages.admin.posts.cover_column",
-                "pages.admin.posts.distribution.preview.cover"
-            ],
-            "referenceValue": "封面",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
             "id": "g-79651f87b754",
             "keys": [
                 "common.tags",
@@ -208,26 +168,6 @@
             ],
             "referenceValue": "已失败",
             "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-a10cd6f94096",
-            "keys": [
-                "pages.admin.notifications.delivery_logs.columns.type",
-                "pages.admin.notifications.delivery_logs.filters.type"
-            ],
-            "referenceValue": "通知类型",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-a8bf479e1abb",
-            "keys": [
-                "components.post.copyright.license_title",
-                "components.post.copyright.title"
-            ],
-            "referenceValue": "版权声明",
-            "reason": "`license_title` 被 `utils/shared/post-copyright.ts:119-126` 以消息对象字段名读取（`rawMessages.license_title`），与页面标题 `title` 解耦；合并需同改工具字段与类型。",
             "reviewAt": "2027-06-03"
         },
         {
@@ -351,26 +291,6 @@
             ],
             "referenceValue": "无",
             "reason": "跨模块同文案但对象/字段语义不同（角色、范围或业务含义不同）；按语义保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-eeabc576ea1b",
-            "keys": [
-                "pages.admin.posts.ai.perspective_major",
-                "pages.admin.posts.ai.review_major"
-            ],
-            "referenceValue": "重要",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
-            "reviewAt": "2027-06-03"
-        },
-        {
-            "id": "g-efa4610c28bb",
-            "keys": [
-                "pages.admin.posts.ai.perspective_minor",
-                "pages.admin.posts.ai.review_minor"
-            ],
-            "referenceValue": "轻微",
-            "reason": "同一模块内不同字段复用同文案，字段语义不同；保留独立 key。",
             "reviewAt": "2027-06-03"
         },
         {

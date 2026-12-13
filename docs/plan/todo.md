@@ -30,7 +30,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 97.1 覆盖率有效性收口 | 2/2 | 已闭环 | 待提交 | R1 Reject → R2 Pass | 3 → 2 |
 | 97.2 ASR 直连 CONNECTING 悬挂修复 | 1/1 | 已闭环 | 待提交 | R1 Pass | 1 → 1 |
-| 97.3 国际化重复组第四轮 | 0/1 | 未开始 | 待提交 | — | 2 → — |
+| 97.3 国际化重复组第四轮 | 1/1 | 已闭环 | 待提交 | R1 Reject → R2 Pass | 2 → 7 |
 
 - [x] **97.1 覆盖率有效性收口**
     - **目标**: branches 达到 ≥81.4%（按当次分母重算），statements 不低于 90.96%，新增用例覆盖真实失败 / 边界路径。
@@ -53,7 +53,7 @@
     - **交付物**: composable 早退分支修复 + 2 个定向用例。
     - **风险**: 早退 reject 可能吞掉真实连接错误的归因；只在 `!settled` 时 reject，`ws === socket` 的正常路径语义不变。
     - [x] 97.2.1 CONNECTING stop 悬挂修复与用例（目标：connect 立即 reject；验收：上述两条语义 + 定向测试通过；交付物：`use-asr-direct.ts` + 测试；依赖：无）
-- [ ] **97.3 国际化重复组第四轮**
+- [x] **97.3 国际化重复组第四轮**
     - **目标**: `i18n:audit:duplicates` 重复组 40 → ≥32（收敛 ≥8 组），同步五语与 allowlist。
     - **优先级**: P1。
     - **范围**: 模块内对象语义一致的字段（如 `admin-settings` 的 `listmonk_access_token` / `memos_access_token`）；`scripts/i18n/duplicate-group-allowlist.json` 复核。
@@ -62,7 +62,7 @@
     - **依赖**: 无。
     - **交付物**: 五语 locale 调整、allowlist 复核、重复组记录。
     - **风险**: 语义判断与五语同步成本；逐组核对模块归属与路由加载面。
-    - [ ] 97.3.1 收敛 ≥8 组并同步五语与 allowlist（目标：≤32 组；验收：gate / sync / missing 三项通过；交付物：locale + allowlist；依赖：无）
+    - [x] 97.3.1 收敛 ≥8 组并同步五语与 allowlist（目标：≤32 组；验收：gate / sync / missing 三项通过；交付物：locale + allowlist；依赖：无）
 
 ## 相关文档
 
