@@ -12,7 +12,6 @@
                         "delete_failed": "광고 캠페인 삭제에 실패했습니다",
                         "delete_success": "광고 캠페인이 삭제되었습니다",
                         "load_failed": "광고 캠페인을 불러오지 못했습니다",
-                        "name_required": "이름은 필수입니다",
                         "save_failed": "광고 캠페인 저장에 실패했습니다",
                         "update_success": "광고 캠페인이 업데이트되었습니다"
                     },
@@ -24,6 +23,9 @@
                         "paused": "일시 중지"
                     },
                     "title": "광고 캠페인"
+                },
+                "messages": {
+                    "name_required": "이름은 필수입니다"
                 },
                 "placements": {
                     "actions": {
@@ -61,7 +63,6 @@
                         "format_required": "형식은 필수입니다",
                         "load_failed": "광고 지면을 불러오지 못했습니다",
                         "location_required": "위치는 필수입니다",
-                        "name_required": "이름은 필수입니다",
                         "save_failed": "광고 지면 저장에 실패했습니다",
                         "update_failed": "광고 지면 업데이트에 실패했습니다",
                         "update_success": "광고 지면이 업데이트되었습니다"

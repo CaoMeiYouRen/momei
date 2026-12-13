@@ -250,7 +250,7 @@ async function save() {
     resetErrors()
 
     if (!formData.name) {
-        errors.name = t('pages.admin.ad.campaigns.messages.name_required')
+        errors.name = t('pages.admin.ad.messages.name_required')
     }
 
     if (Object.keys(errors).length > 0) {

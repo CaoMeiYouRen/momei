@@ -12,7 +12,6 @@
                         "delete_failed": "広告キャンペーンの削除に失敗しました",
                         "delete_success": "広告キャンペーンを削除しました",
                         "load_failed": "広告キャンペーンの読み込みに失敗しました",
-                        "name_required": "名称は必須です",
                         "save_failed": "広告キャンペーンの保存に失敗しました",
                         "update_success": "広告キャンペーンを更新しました"
                     },
@@ -24,6 +23,9 @@
                         "paused": "一時停止"
                     },
                     "title": "広告キャンペーン"
+                },
+                "messages": {
+                    "name_required": "名称は必須です"
                 },
                 "placements": {
                     "actions": {
@@ -61,7 +63,6 @@
                         "format_required": "形式は必須です",
                         "load_failed": "広告枠の読み込みに失敗しました",
                         "location_required": "配置位置は必須です",
-                        "name_required": "名称は必須です",
                         "save_failed": "広告枠の保存に失敗しました",
                         "update_failed": "広告枠の更新に失敗しました",
                         "update_success": "広告枠を更新しました"

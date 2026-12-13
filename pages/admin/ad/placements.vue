@@ -325,7 +325,7 @@ async function save() {
     resetErrors()
 
     if (!formData.name) {
-        errors.name = t('pages.admin.ad.placements.messages.name_required')
+        errors.name = t('pages.admin.ad.messages.name_required')
     }
     if (!formData.location) {
         errors.location = t('pages.admin.ad.placements.messages.location_required')

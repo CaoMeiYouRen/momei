@@ -12,7 +12,6 @@
                         "delete_failed": "Failed to delete ad campaign",
                         "delete_success": "Ad campaign deleted successfully",
                         "load_failed": "Failed to load ad campaigns",
-                        "name_required": "Name is required",
                         "save_failed": "Failed to save ad campaign",
                         "update_success": "Ad campaign updated successfully"
                     },
@@ -24,6 +23,9 @@
                         "paused": "Paused"
                     },
                     "title": "Ad Campaigns"
+                },
+                "messages": {
+                    "name_required": "Name is required"
                 },
                 "placements": {
                     "actions": {
@@ -61,7 +63,6 @@
                         "format_required": "Format is required",
                         "load_failed": "Failed to load ad placements",
                         "location_required": "Location is required",
-                        "name_required": "Name is required",
                         "save_failed": "Failed to save ad placement",
                         "update_failed": "Failed to update ad placement",
                         "update_success": "Ad placement updated successfully"

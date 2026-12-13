@@ -12,7 +12,6 @@
                         "delete_failed": "删除广告活动失败",
                         "delete_success": "广告活动删除成功",
                         "load_failed": "加载广告活动失败",
-                        "name_required": "名称不能为空",
                         "save_failed": "保存广告活动失败",
                         "update_success": "广告活动更新成功"
                     },
@@ -24,6 +23,9 @@
                         "paused": "已暂停"
                     },
                     "title": "广告活动"
+                },
+                "messages": {
+                    "name_required": "名称不能为空"
                 },
                 "placements": {
                     "actions": {
@@ -61,7 +63,6 @@
                         "format_required": "格式不能为空",
                         "load_failed": "加载广告位失败",
                         "location_required": "位置不能为空",
-                        "name_required": "名称不能为空",
                         "save_failed": "保存广告位失败",
                         "update_failed": "更新广告位失败",
                         "update_success": "广告位更新成功"

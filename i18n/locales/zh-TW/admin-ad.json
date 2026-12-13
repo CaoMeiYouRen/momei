@@ -12,7 +12,6 @@
                         "delete_failed": "刪除廣告活動失敗",
                         "delete_success": "廣告活動刪除成功",
                         "load_failed": "載入廣告活動失敗",
-                        "name_required": "名稱不得為空",
                         "save_failed": "儲存廣告活動失敗",
                         "update_success": "廣告活動更新成功"
                     },
@@ -24,6 +23,9 @@
                         "paused": "已暫停"
                     },
                     "title": "廣告活動"
+                },
+                "messages": {
+                    "name_required": "名稱不得為空"
                 },
                 "placements": {
                     "actions": {
@@ -61,7 +63,6 @@
                         "format_required": "格式不得為空",
                         "load_failed": "載入廣告版位失敗",
                         "location_required": "位置不得為空",
-                        "name_required": "名稱不得為空",
                         "save_failed": "儲存廣告版位失敗",
                         "update_failed": "更新廣告版位失敗",
                         "update_success": "廣告版位更新成功"
