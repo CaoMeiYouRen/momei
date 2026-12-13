@@ -123,6 +123,7 @@ describe('useASRDirect - 连接守卫与凭据回退', () => {
     })
 
     afterEach(() => {
+        vi.useRealTimers()
         vi.unstubAllGlobals()
         vi.restoreAllMocks()
     })
@@ -315,6 +316,7 @@ describe('useASRDirect - 重连并发与发送失败', () => {
     })
 
     afterEach(() => {
+        vi.useRealTimers()
         vi.unstubAllGlobals()
         vi.restoreAllMocks()
     })
@@ -444,3 +446,327 @@ describe('useASRDirect - 重连并发与发送失败', () => {
         expect(call.body.get('language')).toBe('zh')
     })
 })
+
+describe('useASRDirect - 就绪状态与取消竞态', () => {
+    beforeEach(() => {
+        MockWebSocket.instances = []
+        fetchMock.mockReset()
+        vi.stubGlobal('WebSocket', MockWebSocket)
+    })
+
+    afterEach(() => {
+        vi.useRealTimers()
+        vi.unstubAllGlobals()
+        vi.restoreAllMocks()
+    })
+
+    it('isReady 随连接与处理状态切换', async () => {
+        fetchMock
+            .mockResolvedValueOnce({ code: 200, data: createBatchCredentials('ready', 'key') })
+            .mockImplementationOnce(() => new Promise(() => undefined))
+
+        const asr = useASRDirect({ provider: 'siliconflow', mode: 'batch' })
+        expect(asr.isReady.value).toBe(false)
+
+        await asr.connect()
+        expect(asr.isReady.value).toBe(true)
+
+        void asr.transcribeBatch(new Blob(['audio'])).catch(() => undefined)
+        await flushPromises()
+        expect(asr.isReady.value).toBe(false)
+    })
+
+    it('凭据等待期间 stop 会取消重连且不建立新 socket', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('first', { expiresAt: Date.now() + 45_000, expiresInMs: 45_000 }) })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const firstSocket = MockWebSocket.instances[0]!
+        firstSocket.open()
+        await connectPromise
+
+        let resolveCredentials: ((value: unknown) => void) | undefined
+        fetchMock.mockImplementationOnce(() => new Promise((resolve) => {
+            resolveCredentials = resolve
+        }))
+
+        firstSocket.onmessage?.({
+            data: buildErrorPacket('token expired'),
+        })
+        await flushPromises()
+        expect(MockWebSocket.instances).toHaveLength(1)
+
+        asr.stop()
+        resolveCredentials?.({ code: 200, data: createStreamCredentials('second') })
+        await flushPromises()
+
+        expect(MockWebSocket.instances).toHaveLength(1)
+        expect(asr.isConnected.value).toBe(false)
+    })
+
+    it('重连 socket open 后 stop 会关闭迟到连接', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('first') })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const firstSocket = MockWebSocket.instances[0]!
+        firstSocket.open()
+        await connectPromise
+
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('second') })
+        firstSocket.emitClose()
+        await flushPromises()
+
+        const secondSocket = MockWebSocket.instances[1]!
+        secondSocket.open()
+        asr.stop()
+        await flushPromises()
+
+        expect(secondSocket.readyState).toBe(MockWebSocket.CLOSED)
+        expect(asr.isConnected.value).toBe(false)
+    })
+
+    it('缺少临时用户标识时生成回落标识', async () => {
+        fetchMock.mockResolvedValueOnce({
+            code: 200,
+            data: createStreamCredentials('anonymous', { temporaryUserId: '' }),
+        })
+
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+
+        await expect(connectPromise).resolves.toBeUndefined()
+        expect(socket.sent).toHaveLength(1)
+
+        const frame = socket.sent[0] as ArrayBuffer
+        const frameView = new DataView(frame)
+        const payloadSize = frameView.getUint32(8, false)
+        const payload = JSON.parse(new TextDecoder().decode(new Uint8Array(frame, 12, payloadSize))) as {
+            user?: { uid?: string }
+        }
+        expect(payload.user?.uid).toBeTruthy()
+        expect(payload.user?.uid).not.toBe('')
+    })
+
+    it('连接失败且错误信息为空时回退 connection_failed', async () => {
+        fetchMock.mockRejectedValueOnce(new Error(''))
+
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+
+        await expect(asr.connect()).rejects.toBeInstanceOf(Error)
+        expect(asr.error.value).toBe('connection_failed')
+    })
+
+    it('发送音频失败且错误信息为空时回退 audio_send_failed', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('send') })
+
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+        await connectPromise
+
+        socket.send = () => {
+            throw new Error('')
+        }
+        asr.sendAudio(new Float32Array([0.1]))
+
+        expect(asr.error.value).toBe('audio_send_failed')
+    })
+
+    it('停止流式识别发送失败且错误信息为空时回退 stream_stop_failed', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('stop') })
+
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+        await connectPromise
+
+        socket.send = () => {
+            throw new Error('')
+        }
+        asr.stop()
+
+        expect(asr.error.value).toBe('stream_stop_failed')
+    })
+
+    it('批量转录失败且响应无错误文案时回退 transcription_failed', async () => {
+        fetchMock
+            .mockResolvedValueOnce({ code: 200, data: createBatchCredentials('batch', 'key') })
+            .mockRejectedValueOnce({ status: 500 })
+
+        const asr = useASRDirect({ provider: 'siliconflow', mode: 'batch' })
+
+        await expect(asr.transcribeBatch(new Blob(['x']))).rejects.toEqual({ status: 500 })
+        expect(asr.error.value).toBe('transcription_failed')
+    })
+
+    it('重连期间凭据请求失败且错误信息为空时回退 connection_failed', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('first', { expiresAt: Date.now() + 20_000, expiresInMs: 20_000 }) })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const firstSocket = MockWebSocket.instances[0]!
+        firstSocket.open()
+        await connectPromise
+
+        fetchMock.mockRejectedValueOnce(new Error(''))
+        firstSocket.onmessage?.({
+            data: buildErrorPacket('auth token expired'),
+        })
+        await flushPromises()
+
+        expect(asr.error.value).toBe('connection_failed')
+        expect(MockWebSocket.instances).toHaveLength(1)
+    })
+})
+
+function buildErrorPacket(message: string): ArrayBuffer {
+    const encoded = new TextEncoder().encode(message)
+    const packet = new Uint8Array(12 + encoded.length)
+    const view = new DataView(packet.buffer)
+    packet[0] = 0x11
+    packet[1] = 0b1111 << 4
+    packet[2] = 0
+    view.setUint32(4, 45000000, false)
+    view.setUint32(8, encoded.length, false)
+    packet.set(encoded, 12)
+    return packet.buffer
+}
+
+describe('useASRDirect - 手动取消与错误回退', () => {
+    beforeEach(() => {
+        MockWebSocket.instances = []
+        fetchMock.mockReset()
+        vi.stubGlobal('WebSocket', MockWebSocket)
+    })
+
+    afterEach(() => {
+        vi.useRealTimers()
+        vi.unstubAllGlobals()
+        vi.restoreAllMocks()
+    })
+
+    it('手动停止后发送音频不会触发重连', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('manual') })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+        await connectPromise
+
+        vi.useFakeTimers()
+        asr.stop()
+        await vi.advanceTimersByTimeAsync(800)
+        fetchMock.mockClear()
+        asr.sendAudio(new Float32Array([0.1]))
+        await vi.advanceTimersByTimeAsync(0)
+
+        expect(fetchMock).not.toHaveBeenCalled()
+        expect(MockWebSocket.instances).toHaveLength(1)
+        vi.useRealTimers()
+    })
+
+    it('首次连接进行中时发送音频不会并发重连', async () => {
+        let resolveCredentials: ((value: unknown) => void) | undefined
+        fetchMock.mockImplementationOnce(() => new Promise((resolve) => {
+            resolveCredentials = resolve
+        }))
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+
+        asr.sendAudio(new Float32Array([0.1]))
+        await flushPromises()
+
+        resolveCredentials?.({ code: 200, data: createStreamCredentials('first') })
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+        await connectPromise
+
+        expect(MockWebSocket.instances).toHaveLength(1)
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+
+    it('批量转录重试失败且无错误文案时回退 transcription_failed', async () => {
+        fetchMock
+            .mockResolvedValueOnce({ code: 200, data: createBatchCredentials('first', 'key-1') })
+            .mockRejectedValueOnce({ status: 401, data: { error: { message: 'token expired' } } })
+            .mockResolvedValueOnce({ code: 200, data: createBatchCredentials('second', 'key-2') })
+            .mockRejectedValueOnce({ status: 500 })
+
+        const asr = useASRDirect({ provider: 'siliconflow', mode: 'batch' })
+
+        await expect(asr.transcribeBatch(new Blob(['x']))).rejects.toEqual({ status: 500 })
+        expect(asr.error.value).toBe('transcription_failed')
+    })
+
+    it('停止后 800ms 内重建连接不会清空新 socket', async () => {
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('first') })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const firstSocket = MockWebSocket.instances[0]!
+        firstSocket.open()
+        await connectPromise
+
+        vi.useFakeTimers()
+        asr.stop()
+
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('second') })
+        const reconnectPromise = asr.connect()
+        await Promise.resolve()
+        await Promise.resolve()
+        const secondSocket = MockWebSocket.instances[1]!
+        secondSocket.open()
+        await reconnectPromise
+
+        await vi.advanceTimersByTimeAsync(800)
+        const sentBeforeAudio = secondSocket.sent.length
+        const fetchCallsBeforeAudio = fetchMock.mock.calls.length
+
+        asr.sendAudio(new Float32Array([0.1]))
+        await vi.advanceTimersByTimeAsync(0)
+
+        expect(secondSocket.readyState).toBe(MockWebSocket.OPEN)
+        expect(secondSocket.sent.length).toBeGreaterThan(sentBeforeAudio)
+        expect(MockWebSocket.instances).toHaveLength(2)
+        expect(fetchMock.mock.calls.length).toBe(fetchCallsBeforeAudio)
+    })
+
+    it('解压依赖缺失时记录 gzip_response_not_supported', async () => {
+        vi.stubGlobal('DecompressionStream', undefined)
+        fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('gzip') })
+        const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
+        const connectPromise = asr.connect()
+        await flushPromises()
+        const socket = MockWebSocket.instances[0]!
+        socket.open()
+        await connectPromise
+
+        socket.onmessage?.({ data: buildGzipResponsePacket() })
+        await flushPromises()
+
+        expect(asr.error.value).toBe('gzip_response_not_supported')
+    })
+})
+
+function buildGzipResponsePacket(): ArrayBuffer {
+    const payload = new Uint8Array([31, 139, 8, 0])
+    const packet = new Uint8Array(12 + payload.length)
+    const view = new DataView(packet.buffer)
+    packet[0] = 0x11
+    packet[1] = 0b1001 << 4
+    packet[2] = (1 << 4) | 1
+    view.setUint32(8, payload.length, false)
+    packet.set(payload, 12)
+    return packet.buffer
+}
