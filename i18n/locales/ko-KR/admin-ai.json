@@ -5,9 +5,8 @@
                 "actual_cost": "실제 비용",
                 "alerts": {
                     "details": {
-                        "cost_usage": "사용량 {used} / 상한 {limit}",
                         "failure_burst": "{window}분 창에서 임계값 {limit}",
-                        "quota_usage": "사용량 {used} / 상한 {limit}"
+                        "usage": "사용량 {used} / 상한 {limit}"
                     },
                     "messages": {
                         "cost_usage": "{name} 항목이 {period} {scope} 비용 상한의 {percent}에 도달했습니다",

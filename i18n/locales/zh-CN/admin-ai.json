@@ -5,9 +5,8 @@
                 "actual_cost": "实际成本",
                 "alerts": {
                     "details": {
-                        "cost_usage": "已用 {used} / 上限 {limit}",
                         "failure_burst": "窗口阈值 {limit}，统计范围 {window} 分钟",
-                        "quota_usage": "已用 {used} / 上限 {limit}"
+                        "usage": "已用 {used} / 上限 {limit}"
                     },
                     "messages": {
                         "cost_usage": "{name} 已达到 {period}{scope}成本上限的 {percent}",

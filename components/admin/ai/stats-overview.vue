@@ -274,7 +274,7 @@ const formatAlertMessage = (alert: AIUsageAlert) => {
 
 const formatAlertDetail = (alert: AIUsageAlert) => {
     if (alert.kind === 'cost_usage') {
-        return t('pages.admin.ai.alerts.details.cost_usage', {
+        return t('pages.admin.ai.alerts.details.usage', {
             used: formatMoney(alert.usedValue),
             limit: formatMoney(alert.limitValue),
         })
@@ -287,7 +287,7 @@ const formatAlertDetail = (alert: AIUsageAlert) => {
         })
     }
 
-    return t('pages.admin.ai.alerts.details.quota_usage', {
+    return t('pages.admin.ai.alerts.details.usage', {
         used: formatDecimal(alert.usedValue),
         limit: formatDecimal(alert.limitValue),
     })

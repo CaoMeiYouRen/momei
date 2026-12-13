@@ -5,9 +5,8 @@
                 "actual_cost": "Actual Cost",
                 "alerts": {
                     "details": {
-                        "cost_usage": "Used {used} / Limit {limit}",
                         "failure_burst": "Threshold {limit}, Range {window} min",
-                        "quota_usage": "Used {used} / Limit {limit}"
+                        "usage": "Used {used} / Limit {limit}"
                     },
                     "messages": {
                         "cost_usage": "{name} has reached {percent} of the {period}{scope} cost limit",

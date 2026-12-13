@@ -5,9 +5,8 @@
                 "actual_cost": "実際コスト",
                 "alerts": {
                     "details": {
-                        "cost_usage": "使用済み {used} / 上限 {limit}",
                         "failure_burst": "ウィンドウ閾値 {limit}、集計範囲 {window} 分",
-                        "quota_usage": "使用済み {used} / 上限 {limit}"
+                        "usage": "使用済み {used} / 上限 {limit}"
                     },
                     "messages": {
                         "cost_usage": "{name} は {period}{scope}コスト上限の {percent} に到達しました",

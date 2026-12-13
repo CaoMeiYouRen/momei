@@ -3,7 +3,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import StatsOverview from './stats-overview.vue'
 
 const translate = (key: string, params?: Record<string, string | number>) => {
-    if (key === 'pages.admin.ai.alerts.details.cost_usage') {
+    if (key === 'pages.admin.ai.alerts.details.usage') {
         return `${params?.used}/${params?.limit}`
     }
 
@@ -84,5 +84,68 @@ describe('StatsOverview', () => {
         expect(wrapper.text()).toContain('¥8.00/¥10.00')
         /* 审计 B1：告警卡图标走 #extra，避免 #title 宽度塌缩导致无法右对齐。 */
         expect(wrapper.find('.ai-alert-card .caomei-card__extra svg').exists()).toBe(true)
+    })
+})
+
+describe('StatsOverview - quota alerts', () => {
+    it('renders quota usage with the shared detail key', async () => {
+        const wrapper = await mountSuspended(StatsOverview, {
+            props: {
+                loading: false,
+                costDisplay: {
+                    currencyCode: 'CNY',
+                    currencySymbol: '¥',
+                    quotaUnitPrice: 0.1,
+                },
+                stats: {
+                    overview: {
+                        totalTasks: 1,
+                        estimatedCost: 0,
+                        actualCost: 0,
+                        estimatedQuotaUnits: 0,
+                        quotaUnits: 0,
+                        avgDurationMs: 0,
+                        successRate: 0,
+                        failureRate: 0,
+                    },
+                    statusStats: [],
+                    typeStats: [],
+                    categoryStats: [],
+                    chargeStatusStats: [],
+                    failureStageStats: [],
+                    modelStats: [],
+                    topUsers: [],
+                    dailyTrend: [],
+                    alerts: [{
+                        dedupeKey: 'quota_usage:user-1:all:month:0.5',
+                        kind: 'quota_usage',
+                        severity: 'warning',
+                        period: 'month',
+                        scope: 'all',
+                        subjectType: 'user',
+                        subjectValue: 'user-1',
+                        threshold: 0.5,
+                        usedValue: 25,
+                        limitValue: 50,
+                    }],
+                    costDisplay: {
+                        currencyCode: 'CNY',
+                        currencySymbol: '¥',
+                        quotaUnitPrice: 0.1,
+                    },
+                },
+            },
+            global: {
+                mocks: {
+                    $t: translate,
+                },
+                stubs: {
+                    Card: { template: '<div><slot name="title" /><slot name="content" /></div>' },
+                    Tag: { props: ['value'], template: '<span>{{ value }}</span>' },
+                },
+            },
+        })
+
+        expect(wrapper.text()).toContain('25.00/50.00')
     })
 })
