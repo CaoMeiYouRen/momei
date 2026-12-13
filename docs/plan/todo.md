@@ -29,7 +29,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 97.1 覆盖率有效性收口 | 0/2 | 未开始 | 待提交 | — | 3 → — |
-| 97.2 ASR 直连 CONNECTING 悬挂修复 | 0/1 | 未开始 | 待提交 | — | 1 → — |
+| 97.2 ASR 直连 CONNECTING 悬挂修复 | 1/1 | 已闭环 | 待提交 | R1 Pass | 1 → 1 |
 | 97.3 国际化重复组第四轮 | 0/1 | 未开始 | 待提交 | — | 2 → — |
 
 - [ ] **97.1 覆盖率有效性收口**
@@ -43,7 +43,7 @@
     - **风险**: 为凑分支写「能跑到但无断言价值」的用例；坚持失败 / 边界优先，未达目标按 kill-switch 保留基线并回写 backlog。
     - [ ] 97.1.1 `ai/tts` 业务分支补测（目标：37 条业务分支；验收：计费回滚 / 检查点 / 成本兜底有断言、定向测试通过；交付物：`tts.test.ts` 用例；依赖：无）
     - [ ] 97.1.2 TTS / ASR 守卫分支补测与全量复算（目标：守卫型分支 + 全量 ≥81.4%；验收：迟到事件 / 关闭竞态有断言、干净全量 EXIT 0；交付物：定向用例 + 复算记录；依赖：97.2 修复）
-- [ ] **97.2 ASR 直连 CONNECTING 悬挂修复**
+- [x] **97.2 ASR 直连 CONNECTING 悬挂修复**
     - **目标**: `stop()` 在 socket `CONNECTING` 阶段令 `connect()` 立即 reject，迟到事件不触发重连，`use-post-editor-voice` 的 `await connect()` 不再悬挂。
     - **优先级**: P0。
     - **范围**: `composables/use-asr-direct.ts` 的 `onopen` / `onerror` / `onclose` 早退分支与 settle 守卫；`use-asr-direct.branches.test.ts` 的已知边界用例。
@@ -52,7 +52,7 @@
     - **依赖**: 无。
     - **交付物**: composable 早退分支修复 + 2 个定向用例。
     - **风险**: 早退 reject 可能吞掉真实连接错误的归因；只在 `!settled` 时 reject，`ws === socket` 的正常路径语义不变。
-    - [ ] 97.2.1 CONNECTING stop 悬挂修复与用例（目标：connect 立即 reject；验收：上述两条语义 + 定向测试通过；交付物：`use-asr-direct.ts` + 测试；依赖：无）
+    - [x] 97.2.1 CONNECTING stop 悬挂修复与用例（目标：connect 立即 reject；验收：上述两条语义 + 定向测试通过；交付物：`use-asr-direct.ts` + 测试；依赖：无）
 - [ ] **97.3 国际化重复组第四轮**
     - **目标**: `i18n:audit:duplicates` 重复组 40 → ≥32（收敛 ≥8 组），同步五语与 allowlist。
     - **优先级**: P1。

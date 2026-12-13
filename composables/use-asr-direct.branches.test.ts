@@ -160,7 +160,7 @@ describe('useASRDirect - 连接守卫与凭据回退', () => {
         expect(MockWebSocket.instances).toHaveLength(0)
     })
 
-    it('socket 尚未 open 时 stop 直接关闭连接', async () => {
+    it('socket 尚未 open 时 stop 会立即 reject 悬挂的 connect 且不重连', async () => {
         fetchMock.mockResolvedValueOnce({ code: 200, data: createStreamCredentials('connecting') })
 
         const asr = useASRDirect({ provider: 'volcengine', mode: 'stream' })
@@ -170,12 +170,18 @@ describe('useASRDirect - 连接守卫与凭据回退', () => {
         const socket = MockWebSocket.instances[0]!
         asr.stop()
 
-        // 已知边界：stop 在 CONNECTING 阶段先把 ws 置空，随后的 close 事件被判定为旧 socket，
-        // 因此 connect Promise 不会被 settle；此处只断言连接状态与 socket 已关闭。
+        await expect(connectPromise).rejects.toThrow('WebSocket connection cancelled')
         expect(socket.readyState).toBe(MockWebSocket.CLOSED)
         expect(asr.isConnected.value).toBe(false)
         expect(asr.isConnecting.value).toBe(false)
-        void connectPromise
+
+        // 迟到事件已被取消：不再取新凭据、不再建立第二个 socket
+        socket.onopen?.()
+        socket.onclose?.()
+        await flushPromises()
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+        expect(MockWebSocket.instances).toHaveLength(1)
+        expect(asr.error.value).toBe('WebSocket connection cancelled')
     })
 
     it('socket 在初始化前关闭时 connect 拒绝', async () => {

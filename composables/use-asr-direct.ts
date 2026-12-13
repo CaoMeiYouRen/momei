@@ -270,19 +270,21 @@ function createUseASRDirect(options: ASRDirectOptions) {
         }
 
         socket.onclose = () => {
-            if (ws !== socket) {
-                return
+            const isActiveSocket = ws === socket
+            if (isActiveSocket) {
+                isConnected.value = false
+                ws = null
             }
-
-            isConnected.value = false
-            ws = null
 
             if (!settled) {
-                rejectOnce(new Error('WebSocket closed before initialization'))
+                // stop() 在 CONNECTING 阶段已把 ws 置空，迟到 close 也必须 settle，否则 connect() 悬挂
+                rejectOnce(new Error(isActiveSocket
+                    ? 'WebSocket closed before initialization'
+                    : 'WebSocket connection cancelled'))
                 return
             }
 
-            if (!manualDisconnect) {
+            if (isActiveSocket && !manualDisconnect) {
                 void reconnectStreamConnection()
             }
         }
@@ -414,7 +416,6 @@ function createUseASRDirect(options: ASRDirectOptions) {
     const stop = () => {
         manualDisconnect = true
         reconnectVersion += 1
-
         if (options.mode === 'stream' && options.provider === 'volcengine' && ws) {
             const activeSocket = ws
 
