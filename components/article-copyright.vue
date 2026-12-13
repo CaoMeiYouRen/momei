@@ -19,7 +19,7 @@
                 </span>
             </div>
             <div class="article-copyright__item">
-                <span class="article-copyright__label">{{ $t('components.post.copyright.license_title') }}:</span>
+                <span class="article-copyright__label">{{ $t('components.post.copyright.title') }}:</span>
                 <span class="article-copyright__value">
                     <template v-if="licenseKey === 'all-rights-reserved'">
                         <strong class="license-name">{{ licenseName }}</strong>

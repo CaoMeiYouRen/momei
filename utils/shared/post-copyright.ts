@@ -14,7 +14,7 @@ interface CopyrightMessages {
     author: string
     unknown_author: string
     link: string
-    license_title: string
+    title: string
     license_pre: string
     license_post: string
     default_license: string
@@ -123,7 +123,7 @@ function resolveCopyrightMessages(localeMessages: ComponentsLocaleSchema): Copyr
         author: unwrapLocaleString(rawMessages.author),
         unknown_author: unwrapLocaleString(rawMessages.unknown_author),
         link: unwrapLocaleString(rawMessages.link),
-        license_title: unwrapLocaleString(rawMessages.license_title),
+        title: unwrapLocaleString(rawMessages.title),
         license_pre: unwrapLocaleString(rawMessages.license_pre),
         license_post: unwrapLocaleString(rawMessages.license_post),
         default_license: unwrapLocaleString(rawMessages.default_license),
@@ -197,7 +197,7 @@ export function buildPostCopyrightNotice(options: PostCopyrightNoticeOptions): P
     const lines = [
         `${messages.author}: ${authorName}`,
         `${messages.link}: ${articleUrl}`,
-        `${messages.license_title}: ${licenseStatement}`,
+        `${messages.title}: ${licenseStatement}`,
     ]
     const markdownLicenseStatement = licenseKey === 'all-rights-reserved'
         ? licenseName
@@ -205,7 +205,7 @@ export function buildPostCopyrightNotice(options: PostCopyrightNoticeOptions): P
     const markdownLines = [
         `${messages.author}: ${authorName}`,
         `${messages.link}: ${renderMarkdownLink(articleUrl, articleUrl)}`,
-        `${messages.license_title}: ${markdownLicenseStatement}`,
+        `${messages.title}: ${markdownLicenseStatement}`,
     ]
 
     const text = `${separator}\n${lines.join('\n')}`

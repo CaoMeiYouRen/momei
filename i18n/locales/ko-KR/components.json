@@ -66,7 +66,6 @@
         "author": "작성자",
         "unknown_author": "알 수 없는 작성자",
         "link": "원문 링크",
-        "license_title": "저작권 안내",
         "license_pre": "별도 안내가 없는 한 이 블로그의 모든 글은 ",
         "license_post": " 라이선스를 따릅니다. 재게시 시 출처를 밝혀 주세요!",
         "default_license": "all-rights-reserved",
