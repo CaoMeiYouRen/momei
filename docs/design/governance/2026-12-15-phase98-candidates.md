@@ -1,11 +1,11 @@
 # 第九十八阶段候选草案
 
-> **状态**: **待用户确认（2026-12-15）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论，只含候选与组合建议，尚未写入 `todo.md` / `roadmap.md`。
+> **状态**: **组合己已选定（2026-12-15）**。用户在候选页选择丙并备注 `BCDF`，按自定义组合己（候选 B + C + D + F）立项为第九十八阶段，含受控档 B（1.5 边界）与 C（1.4，需设计确认；经用户确认纳入）；A / E / G 与观察项顺延。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论。
 
 - 起草日期: 2026-12-15
 - 上一阶段: 第九十七阶段已于 2026-12-13 审计归档（3/3 大条目闭环），见 [项目计划](../../plan/roadmap.md)
 - 当前执行面（2026-12-15 02:00 快照）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `2b01f70a`
-- 阶段主题建议: 按选定组合定名（候选主线为质量续航、组件库消费对齐与文档 / 性能基座）
+- 阶段主题: **治理续航（规则债、组件库对齐与 UI / 文档收口）**（组合己 = 候选 B + C + D + F）
 
 ## 一、前置盘点（2026-12-15）
 
@@ -14,7 +14,7 @@
 | 工作区与远端同步 | `git status` 干净；`HEAD` 与 `@{u}` 同为 `2b01f70a`（fetch 后 0/0）；无未提交改动 | 基座干净，可直接进入候选评估 |
 | 远端 CI | `2b01f70a` 的 Test / CodeQL / Deploy VitePress / TODO-to-Issue / Publish Docker 全部 success；前序 `69353a0f` 的 Test 失败为 `archive-index` 自述行数漂移，已在 `2b01f70a` 修复 | 无需先修 CI；本批规划不承接 CI 修复 |
 | open PR | 0 | 无 PR 待处置 |
-| open issue | #1178（OWNER，2026-12-13 已回写建议关闭，无新活动；P2 余项在 [backlog 短期候选 #5](../../plan/backlog.md)）；#262（bot，ESLint 规则债跟踪，最后活动 2026-12-09） | 不重复评论；#1178 是否关闭需用户决定；#262 继续承接规则债候选 |
+| open issue | #1178（OWNER，2026-12-13 已回写建议关闭；2026-12-15 用户确认关闭，P2 余项在 [backlog 短期候选 #5](../../plan/backlog.md)）；#262（bot，ESLint 规则债跟踪，最后活动 2026-12-09） | 不重复评论；#1178 已关闭；#262 继续承接规则债候选（98.1） |
 | 依赖安全 | `security:alerts` Pass（2026-12-14 复跑：high+ blocking 0；4 条 medium Dependabot 随 `mjml / cheerio / glob` 升级链；Code Scanning #43 为 dismissed false-positive）；`security:audit-deps` Pass（0 relevant risks；allowlist 6 scheduled / 0 expired / 0 due soon） | 无安全插队项；medium 不纳入本阶段 |
 | 审计节奏 | [audit-status.json](../../reports/audit/audit-status.json)：最近安全 / UI 审计 2026-12-12；`uiOpenBlockers = 0`、`uiFindingsPendingReverify = 0` | 无发版阻断；UI 候选不承接未复验项 |
 | 工作区清洁（Step 8） | `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth,i18n}` 与 `governance:check:index:strict` 全绿；planning-docs 进度表 0/0、归档索引 19/19 分片、v1 块 17；治理索引 77 文档 / 75 已索引 / 2 allowlist / 未登记 0（本草案落盘前快照；落盘后 78 / 76 / 2 / 0）；links 453 / markers 402（落盘后 454 / 403） | 新阶段闸门 Step 8 通过，无阻塞基座问题 |
@@ -125,14 +125,15 @@
 | 丙 | B + C | 2 / 4 / 7-10 | 治理双项：规则债（1.5）+ UI 非字阶与暗色 tint（1.4，需设计确认）；对应第九十六阶段未决的候选 D / E（本文件候选 B / C） |
 | 丁 | A + D + E + F | 4 / 8 / 10-14 | 再加性能基线与包体校准（1.4 受控档，含 keyCss 归因与 CWV 重采，保留 kill-switch） |
 | 戊 | A + D + F + G | 5 / 10 / 13-18 | 再加文档前门 P2（1.4 受控档，2 大条目；短期候选双轴 重要 3 / 紧急 2 / 建议 延后） |
+| **己（已选定）** | B + C + D + F | 4 / 8 / 11-16 | 用户 2026-12-15 选择（候选页选丙并备注 `BCDF`）：规则债第十五批（1.5 边界档）+ UI 非字阶与暗色 tint（1.4 受控档）+ caomei-ui 1.7.0 消费对齐（2.0）+ 文档体量压缩与 line-count candidate 并入门禁（2.0） |
 
-> 排除项：候选 C / E / G 为受控档，未获用户明确确认不纳入；若只要求分析则停留在本候选层，不写入 `todo.md` / `roadmap.md`。
+> 排除项：候选 E / G 为受控档，未获用户明确确认不纳入；候选 A 顺延长期主线 #1；观察项不纳入。
 
-## 四、立项落盘清单（待用户选定组合后执行）
+## 四、立项落盘清单（组合己执行记录）
 
-1. `docs/plan/roadmap.md`: 写入第九十八阶段标题、组合、容量基线、执行顺序、「不做范围」、kill-switch 与回滚边界；若纳入候选 G，补一行 `双轴: 重要 3 / 紧急 2 / 建议 延后（2026-12-15）`。
+1. `docs/plan/roadmap.md`: 写入第九十八阶段标题、组合、容量基线、执行顺序、「不做范围」、kill-switch 与回滚边界。
 2. `docs/plan/todo.md`: 写入当前进行中阶段进度表与逐条验收点，替换「暂无进行中阶段」。
-3. `docs/plan/backlog.md` / `backlog-long-term.md`: 候选 G 上收后删除短期候选 #5；被抽取的长期主线只更新「状态 / 当前基线 / 下一次切片方向」各一行，不堆叠流水；候选 D 对应待跟踪项按实际采用结果清空或保留边界。
+3. `docs/plan/backlog.md` / `backlog-long-term.md`: 被抽取的长期主线 #6 / #10 / #11 只更新「状态 / 当前基线 / 下一次切片方向」各一行，不堆叠流水；候选 D 对应的 1.7.0 待跟踪项改写为已上收至 98.3。
 4. `docs/i18n/{en-US,zh-TW,ko-KR,ja-JP}/plan/roadmap.md`: 同步阶段状态与摘要。
 5. 本候选草案留在 `docs/design/governance/`（已在 [治理索引](./index.md) 登记），阶段归档时不再迁入 `docs/plan/archive/`。
 

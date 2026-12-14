@@ -47,9 +47,9 @@
 ## 6. 文档事实源、翻译与分层归档治理
 
 - **目标**: 统一文档分层边界、膨胀阈值与 freshness；`docs:check:source-of-truth` / `line-count` / `archive-index` 可通过，不靠临时补 `last_sync`。
-- **状态**: 观察中。
-- **当前基线（2026-12-13 复跑）**: 治理索引 strict 未登记 0（77 文档 / 75 索引 / 2 allowlist）；`source-of-truth` 0 条 warning（第九十六阶段已跟进 en-US `index.md` 与 `guide/quick-start.md`）；规划文档维持「摘要 + 索引」模型（todo-archive 索引化、roadmap 摘要表、backlog 拆分）。
-- **下一次可切片方向**: `docs:check:line-count:candidate` 独立 baseline 是否并入门禁。
+- **状态**: 观察中（第九十八阶段 98.4 抽取文档规范体量压缩与 line-count candidate 并入门禁）。
+- **当前基线（2026-12-15 复跑）**: 治理索引 strict 未登记 0（78 文档 / 76 索引 / 2 allowlist）；`source-of-truth` 0 条 warning；规划文档维持「摘要 + 索引」模型；`docs:check:line-count:candidate` 2 warning（`testing.md` 413、`development.md` 615）。
+- **下一次可切片方向**: 98.4 收口后复算；`line-count` candidate 阈值并入默认门禁后评估其它规范文档。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #6；[归档治理](./archive/index.md)。
 
 ## 7. Windows 本地 Dev / Build 性能治理
@@ -80,17 +80,17 @@
 ## 10. 依赖与静态规则债治理
 
 - **目标**: Dependabot / Code Scanning 告警与 ESLint 未覆盖规则按「命中数 × 目录」分批清零，不为变绿放宽门禁；无补丁项进受控台账。
-- **状态**: 进行中。
-- **当前基线（2026-12-10）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；未开工的非千级规则为 `no-unsafe-call`，`unbound-method` / `no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 已在生产 TS 面 `[1]`；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`。
-- **下一次可切片方向**: `no-unsafe-call` 复算清零 + 已开规则面外余量收口与升 `[2]`；`no-unnecessary-condition` 从脚本提级固化为配置层（issue #262 跟踪）。
+- **状态**: 进行中（第九十八阶段 98.1 抽取规则升档与面外余量）。
+- **当前基线（2026-12-13 artifact）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；`no-unsafe-call` 在 2026-12-04 inventory 为 0 命中（`[0]`）；`unbound-method` / `no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 生产 TS 面 `[1]`；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`。
+- **下一次可切片方向**: 98.1 收口后复算；千级项维持 `[0]`，下一批按复算结果选取小切片（issue #262 跟踪）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #10；[typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)。
 
 ## 11. UI 视觉质量与界面自检治理
 
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
-- **状态**: 进行中。
-- **当前基线（2026-12-10）**: 463 条 `font-size:` / token 化 **376（81.21%）** / 可等价替换 0 / 非字阶 85（63 档待设计确认）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；管理端表单对齐静态候选 25 → 0。
-- **下一次可切片方向**: 63 档非字阶逐档设计判定（须用户 / 设计确认）、暗色 tint、U1–U6 扩展评估。
+- **状态**: 进行中（第九十八阶段 98.2 抽取非字阶逐档判定与暗色 tint）。
+- **当前基线（2026-12-15 复算）**: 464 条 `font-size:` / token 化 **377（81.25%）** / 可等价替换 0 / off-scale 85（63 档待设计确认）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；管理端表单对齐静态候选 25 → 0。
+- **下一次可切片方向**: 98.2 收口后复算；暗色 tint 随 98.2 核验，U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）

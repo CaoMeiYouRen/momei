@@ -80,12 +80,9 @@
 
 > 2026-12-12：已升级至 `caomei-ui@^1.7.0`，`Select` 的 `class` / `style` 落点（A 方案）与下列 adoption 项均已随 1.7.0 发布；升级与视觉归因见 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 
-**1.7.0 可用、待按需采用**
+**1.7.0 消费对齐**
 
-- **`Avatar` 档位与图片 attrs**: 1.7.0 已新增 `xlarge`（64px / 20px，`3ed9c030`）并把 `loading` / `decoding` / `crossorigin` / `referrerpolicy` 落到内部 `<img>`（`7b2b333e`）。待把 `AppAvatar` 的 `xlarge` 映射从 `lg` + 64px 盒改为 `xlarge`，并把图片 attrs 显式转给 `CaomeiAvatar`（当前落在包装 `span`，未到 `<img>`）。
-- **`lazy` 只关分页**: 1.7.0 已提供 `manualSorting`（`3e947fff`），`lazy` 仍只映射 `manualPagination`。待在 `/admin/users` 等服务端排序消费处显式传 `manualSorting`，再同步 `use-admin-list.ts`。
-- **`DataTable` 列最小宽 / 选择列 prop**: 1.7.0 已提供列 `minWidth`（`9fbba548`）与 `selectionColumnWidth`（`2b5a30de`）。待用 `selectionColumnWidth="52px"` 对齐 `/admin/posts` 选择列，`minWidth` 承载列的 `15rem` 类声明。
-- **`DataTable` 表级 `#header` / `#footer`**: 1.7.0 已提供（`800613f8`）。两槽位于横向滚动容器内、宽度等于可视区；未提供时不渲染容器。工具条需在滚动区外全宽时仍保留外层包装。
+- 已上收至第九十八阶段 98.3（2026-12-15）；四项范围与验收见 [待办事项](./todo.md)（`Avatar` `xlarge` 与图片 attrs、`manualSorting`、`minWidth` / `selectionColumnWidth`、DataTable 表级插槽）。
 
 **已关闭**
 
