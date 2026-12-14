@@ -1,8 +1,14 @@
 import type { Router } from 'vue-router'
+import { resolveTracesSampleRate, SENTRY_TRACES_SAMPLE_RATE_DEFAULTS } from './sentry-sampling'
 
 export interface SentryPublicConfig {
     dsn?: string
     environment?: string
+    /**
+     * 客户端 trace 采样率。构建期来自 `NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` 字符串，
+     * 运行期覆盖由 destr 解析为 number，两种形态都接受；缺省 0.1。
+     */
+    tracesSampleRate?: number | string
 }
 
 interface SentryErrorContext {
@@ -88,7 +94,10 @@ export async function initializeSentryClient(
             replayIntegration(),
         ],
         // Performance Monitoring
-        tracesSampleRate: 1.0,
+        tracesSampleRate: resolveTracesSampleRate(
+            config.tracesSampleRate,
+            SENTRY_TRACES_SAMPLE_RATE_DEFAULTS.client,
+        ),
         // Session Replay
         replaysSessionSampleRate: 0.1,
         replaysOnErrorSampleRate: 1.0,

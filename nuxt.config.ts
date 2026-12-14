@@ -142,6 +142,7 @@ export default defineNuxtConfig({
                 dsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
                 environment:
                     process.env.NUXT_PUBLIC_SENTRY_ENVIRONMENT || 'development',
+                tracesSampleRate: process.env.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
             },
             authCaptcha: {
                 provider: process.env.NUXT_PUBLIC_AUTH_CAPTCHA_PROVIDER,

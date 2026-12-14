@@ -48,11 +48,37 @@ describe('initializeSentryClient', () => {
             ],
             replaysOnErrorSampleRate: 1.0,
             replaysSessionSampleRate: 0.1,
-            tracesSampleRate: 1.0,
+            tracesSampleRate: 0.1,
         }))
         expect(sentryMocks.browserTracingIntegration).toHaveBeenCalledWith({ router, routeLabel: 'path' })
         expect(hooks.has('vue:error')).toBe(true)
         expect(hooks.has('app:error')).toBe(true)
+    })
+
+    it('允许通过配置覆盖 tracesSampleRate', async () => {
+        const { nuxtApp } = createNuxtApp()
+
+        await initializeSentryClient(nuxtApp, {
+            dsn: 'https://example.com/1',
+            tracesSampleRate: 0.25,
+        }, {} as Router)
+
+        expect(sentryMocks.init).toHaveBeenCalledWith(expect.objectContaining({
+            tracesSampleRate: 0.25,
+        }))
+    })
+
+    it('接受字符串形态的 tracesSampleRate（runtimeConfig 与 destr 两种来源）', async () => {
+        const { nuxtApp } = createNuxtApp()
+
+        await initializeSentryClient(nuxtApp, {
+            dsn: 'https://example.com/1',
+            tracesSampleRate: '0.35',
+        }, {} as Router)
+
+        expect(sentryMocks.init).toHaveBeenCalledWith(expect.objectContaining({
+            tracesSampleRate: 0.35,
+        }))
     })
 
     it('初始化完成前的错误先缓冲，SDK 就绪后补报', async () => {
