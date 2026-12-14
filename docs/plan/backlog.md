@@ -72,6 +72,10 @@
 - **`CAOMEI_UI_ROUTE_PREFIXES` 前缀语义缺口**: 公开页前缀下非 `index.vue` 子路由与子树仍靠逐批清单发现。重开条件：出现漏检导致的择库残留。
 - **守卫「在册族零残留」扫描口径**: 扫描剥离 `<script>` / `<style>`，脚本内字符串形式的旧标签名不计入；改动口径前须复核。
 
+### 第三方运行时脚本
+
+- **Live2D 看板娘 `hitTest` 空值异常**: `components/live2d-widget.vue` 从 unpkg 加载 `live2d-widgets@1.0.0`；包内 `dist/chunk/index.js` 的 `live2DMgr?.model.hitTest(...)` 与 `dist/chunk/index2.js` 的 `_models.at(0).hitTest(...)` 均未保护模型未加载/已释放的情况，点击挂件会抛出 `TypeError: Cannot read properties of null (reading 'hitTest')` 并被客户端 Sentry 采集（2026-12-06 至 12-13 已观测；本站客户端产物与依赖中均无该属性访问，1.0.1 仍保留同样写法）。处置方向：自托管补丁版（`model?.hitTest`、`_models.at(0)?.hitTest`，补丁落点为 `dist/chunk/` 产物）或向上游 [stevenjoezhang/live2d-widget](https://github.com/stevenjoezhang/live2d-widget) 提 issue。重开条件：该项显著占用 Sentry 事件预算、用户要求修复，或上游发布修复版本。当前仅登记，不修改。
+
 ### 上游组件库反馈（caomei-ui）
 
 > 2026-12-12：已升级至 `caomei-ui@^1.7.0`，`Select` 的 `class` / `style` 落点（A 方案）与下列 adoption 项均已随 1.7.0 发布；升级与视觉归因见 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
