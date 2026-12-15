@@ -1,26 +1,5 @@
 <template>
     <div class="marketing-campaign-list">
-        <!-- 迁移前本行位于 PrimeVue `DataTable` 的 `#header` 插槽（表格容器内）；
-             caomei `DataTable` **无** `#header` 插槽（插槽面为 `cell-*` / `header-*` / `empty` /
-             `groupheader` / `expansion`），故同一结构改置于表格之上——上游反馈清单 §2.8 的第 2 个使用者。 -->
-        <div class="marketing-campaign-list__header">
-            <h3 class="marketing-campaign-list__title">
-                {{ $t('pages.admin.marketing.campaign_list') }}
-            </h3>
-            <CaomeiButton
-                icon-only
-                variant="ghost"
-                tone="neutral"
-                rounded
-                :label="$t('common.refresh')"
-                @click="loadData"
-            >
-                <template #icon>
-                    <RefreshCw :size="16" />
-                </template>
-            </CaomeiButton>
-        </div>
-
         <!-- `:value` → `:data`；`@page` 载荷由 0 基切为 1 基（caomei 语义），故改受控 `:page`，
              下方的 `onPage` 不再做 `+1` 抬升（与其余路由的 `pageIndexBase: 1` 同口径）。 -->
         <CaomeiDataTable
@@ -35,6 +14,27 @@
             class="marketing-campaign-list__table"
             @page="onPage($event)"
         >
+            <!-- 1.7.0 起 `DataTable` 提供表级 `#header` 插槽，标题行与刷新按钮回迁表格容器内。 -->
+            <template #header>
+                <div class="marketing-campaign-list__header">
+                    <h3 class="marketing-campaign-list__title">
+                        {{ $t('pages.admin.marketing.campaign_list') }}
+                    </h3>
+                    <CaomeiButton
+                        icon-only
+                        variant="ghost"
+                        tone="neutral"
+                        rounded
+                        :label="$t('common.refresh')"
+                        @click="loadData"
+                    >
+                        <template #icon>
+                            <RefreshCw :size="16" />
+                        </template>
+                    </CaomeiButton>
+                </div>
+            </template>
+
             <template #cell-status="{row}">
                 <div class="marketing-campaign-list__status">
                     <CaomeiTag v-if="row.status === 'COMPLETED'" tone="success">
@@ -366,7 +366,7 @@ defineExpose({ refresh: loadData })
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: $spacing-sm;
+        width: 100%;
     }
 
     &__title {

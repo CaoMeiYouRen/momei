@@ -72,6 +72,7 @@ export const CaomeiDataTableStub = defineComponent({
             }
 
             return h('div', { class: 'datatable caomei-data-table' }, [
+                slots.header ? h('div', { class: 'stub-header' }, slots.header()) : null,
                 h('div', { class: 'stub-headers' }, columns.map((column) => h('span', {
                     class: 'stub-th',
                     'data-key': column.key,
@@ -81,6 +82,7 @@ export const CaomeiDataTableStub = defineComponent({
                 }, column.header))),
                 ...rows.map((row, index) => h('div', { class: 'stub-row' }, columns.map((column) => renderCell(row, index, column)))),
                 rows.length === 0 ? h('div', { class: 'stub-empty' }, slots.empty?.()) : null,
+                slots.footer ? h('div', { class: 'stub-footer' }, slots.footer()) : null,
                 h('button', {
                     class: 'stub-next-page',
                     onClick: () => emit('page', { page: 2, rows: props.rows, first: props.rows, pageCount: 3 }),

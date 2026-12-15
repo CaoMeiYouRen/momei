@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 98.1 规则债第十五批 | 0/2 | 未开始 | 待提交 | — | 4 → — |
 | 98.2 UI 非字阶 85 条判定与暗色 tint | 0/2 | 未开始 | 待提交 | — | 5 → — |
-| 98.3 caomei-ui 1.7.0 消费对齐 | 1/2 | 进行中 | 待提交 | R1 Pass | 3 → — |
+| 98.3 caomei-ui 1.7.0 消费对齐 | 2/2 | 已闭环 | 待提交 | R1 Pass | 3 → 5 |
 | 98.4 文档规范压缩与 line-count candidate 并入 | 0/2 | 未开始 | 待提交 | — | 3 → — |
 
 - [ ] **98.1 规则债第十五批（规则升档与面外余量收口）**
@@ -56,7 +56,7 @@
     - **风险**: 档位涉及设计判断，`.section__title` 改动会改变首屏版式；本机字体栅格化漂移，parity 以 CI 为裁决；受控档（Score 1.4，经用户 2026-12-15 确认纳入）。**kill-switch**: 任一改动页 parity 差异无法逐条归因，或非字阶数量未下降 → 停止替换并回退该批。
     - [ ] 98.2.1 63 档非字阶逐档判定与暗色 tint 核验（目标：产出逐档结论与暗色 tint 核验结果并取得用户确认；验收：63 档无遗漏、确认范围落盘、S2 结论有证据；交付物：治理文档 + 确认清单；依赖：无）
     - [ ] 98.2.2 按确认清单实施替换与视觉验证（目标：仅替换已确认档位并收敛 off-scale；验收：改动页视觉 / parity 通过或逐条归因、`lint:css` 通过、off-scale 复算下降；交付物：样式改动 + 视觉证据；依赖：98.2.1 用户确认）
-- [ ] **98.3 caomei-ui 1.7.0 消费对齐（四项）**
+- [x] **98.3 caomei-ui 1.7.0 消费对齐（四项）**
     - **目标**: 消费 1.7.0 已发布的 Avatar / DataTable 能力四项，清空 backlog 待跟踪项。
     - **优先级**: P1。
     - **范围**: `AppAvatar` `xlarge` 档位与图片 attrs（`loading` / `decoding` / `crossorigin` / `referrerpolicy`）；`/admin/users` 等传 `manualSorting` 并同步 `use-admin-list.ts`；DataTable 列 `minWidth` 与 `selectionColumnWidth="52px"`；表级 `#header` / `#footer` 评估与采用（保留工具条外层全宽包装）。
@@ -66,7 +66,7 @@
     - **交付物**: `AppAvatar` / `DataTable` / `use-admin-list` / 消费页改动与测试。
     - **风险**: 低；主要是表格列宽 / 表级插槽视觉回归与 `use-admin-list` 行为回归，用现有视觉门禁与定向用例兜底。回滚边界：单批异常可 revert 对应提交，不改依赖版本。
     - [x] 98.3.1 `AppAvatar` `xlarge` 与图片 attrs 透传（目标：`xlarge` 走 1.7.0 原生档位、图片 attrs 落到内部 `<img>`；验收：组件测试断言尺寸与 attrs、`pnpm lint` / `typecheck` 通过；交付物：`components/app-avatar.vue` + 测试；依赖：无）
-    - [ ] 98.3.2 DataTable 1.7.0 props / 表级插槽消费（目标：`manualSorting` / `minWidth` / `selectionColumnWidth` / `#header` / `#footer` 按需采用并同步 `use-admin-list`；验收：`/admin/users` 等服务端排序行为正确、`/admin/posts` 选择列对齐、受影响页视觉探针通过；交付物：表格消费页 + composable + 测试；依赖：无）
+    - [x] 98.3.2 DataTable 1.7.0 props / 表级插槽消费（目标：`manualSorting` / `minWidth` / `selectionColumnWidth` / `#header` / `#footer` 按需采用并同步 `use-admin-list`；验收：`/admin/users` 等服务端排序行为正确、`/admin/posts` 选择列对齐、受影响页视觉探针通过；交付物：表格消费页 + composable + 测试；依赖：无）
 - [ ] **98.4 文档规范体量压缩与 line-count candidate 并入门禁**
     - **目标**: 压缩 `testing.md` / `development.md` 至 candidate 阈值内，并将 candidate 阈值并入默认 `docs:check:line-count` 门禁。
     - **优先级**: P2。

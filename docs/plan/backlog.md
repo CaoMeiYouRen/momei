@@ -80,13 +80,10 @@
 
 > 2026-12-12：已升级至 `caomei-ui@^1.7.0`，`Select` 的 `class` / `style` 落点（A 方案）与下列 adoption 项均已随 1.7.0 发布；升级与视觉归因见 [1.7.0 升级记录](../design/governance/2026-12-12-caomei-ui-1.7.0-upgrade.md)。
 
-**1.7.0 消费对齐**
-
-- 已上收至第九十八阶段 98.3（2026-12-15）；四项范围与验收见 [待办事项](./todo.md)（`Avatar` `xlarge` 与图片 attrs、`manualSorting`、`minWidth` / `selectionColumnWidth`、DataTable 表级插槽）。
-
 **已关闭**
 
 - **`Select` 的 `class` / `style` 落触发器**: 1.7.0 随 A 方案（`bd9da8c`）改落字段外层，与其他字段家族一致；momei 源码注释与设计文档已同步，现有包装写法保留。重开条件：上游在 1.7.x 回退该落点，或字段家族出现新的 attrs 透传缺口。
+- **1.7.0 消费对齐（Avatar / DataTable）**: 2026-12-15 第九十八阶段 98.3 完成消费——`Avatar` `xlarge` 与图片 attrs、`manualSorting`（含 `use-admin-list` 同步）、列 `minWidth`、`selectionColumnWidth="52px"`、表级 `#header` 回迁；完成记录见 [待办归档](./todo-archive.md)。重开条件：上游在 1.7.x 破坏上述契约。
 
 ## 相关文档
 

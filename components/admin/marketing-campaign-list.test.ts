@@ -11,7 +11,7 @@ import { createLegacyToastApi, createLegacyConfirmApi } from '@/tests/helpers/ca
  *
  * 覆盖「迁移不改语义」的落点：列定义与迁移前 `Column` 一一对应、`@page` 由 0 基切 1 基后的
  * 受控分页与请求参数、状态 `Tag` 的 tone 与可见文案、图标由 primeicons 换成 lucide、
- * 行内动作按钮的形态与可访问名、刷新按钮由 `#header` 插槽移到表格之上、空态。
+ * 行内动作按钮的形态与可访问名、表级 `#header` 插槽刷新入口、空态。
  */
 
 /* `vi.hoisted`：`vi.mock` 工厂在静态 import 之前执行，顶层 `const` 此刻尚未初始化。 */
@@ -178,20 +178,18 @@ describe('MarketingCampaignList', () => {
         expect(buttonsOf(1)[0]?.attributes('data-tone')).toBe('warning')
     })
 
-    it('刷新按钮：caomei `DataTable` 无 `#header` 插槽，改置于表格之上且补可访问名', async () => {
+    it('刷新按钮：位于 DataTable `#header` 插槽并补可访问名', async () => {
         const wrapper = await mountList()
         const { $t } = wrapper.vm as unknown as { $t: (key: string) => string }
-        const refresh = wrapper.find('.marketing-campaign-list__header .caomei-button')
+        const refresh = wrapper.find('.stub-header .marketing-campaign-list__header .caomei-button')
 
         expect(refresh.exists()).toBe(true)
         expect(refresh.attributes('data-label')).toBe($t('common.refresh'))
         expect(refresh.attributes('data-icon-only')).toBe('true')
         expect(refresh.attributes('data-variant')).toBe('ghost')
-        // 表格之上（DOM 顺序在 DataTable 之前）——该插槽在 caomei 侧不存在，须避免静默丢失入口。
-        const html = wrapper.html()
-        expect(html.indexOf('marketing-campaign-list__header')).toBeLessThan(html.indexOf('caomei-data-table'))
-        // 表头带内**唯一**一个刷新入口（迁移前由 `#header` 插槽承载）。
-        expect(wrapper.findAll('.marketing-campaign-list__header .caomei-button')).toHaveLength(1)
+        // 表头带内**唯一**一个刷新入口（1.7.0 表级 `#header` 插槽承载）。
+        expect(wrapper.findAll('.stub-header .marketing-campaign-list__header .caomei-button')).toHaveLength(1)
+        expect(wrapper.find('.caomei-data-table > .marketing-campaign-list__header').exists()).toBe(false)
     })
 
     it('发送 / 取消 / 删除：三条写路径的请求与 `changed` 事件接线', async () => {

@@ -177,16 +177,16 @@ describe('AdminAiTaskList', () => {
         expect(filterButtons[0]?.attributes('data-label')).toBe((wrapper.vm as unknown as { $t: (key: string) => string }).$t('common.delete'))
     })
 
-    it('刷新按钮：caomei `DataTable` 无 `#header` 插槽，改置于表格之上且仍为单个右对齐图标按钮', async () => {
+    it('刷新按钮：回迁 DataTable `#header` 插槽，仍为单个右对齐图标按钮', async () => {
         const { wrapper } = await mountList()
 
-        const refresh = wrapper.find('.table-header .caomei-button')
+        const refresh = wrapper.find('.stub-header .table-header .caomei-button')
 
         expect(refresh.exists()).toBe(true)
         expect(refresh.attributes('data-label')).toBe((wrapper.vm as unknown as { $t: (key: string) => string }).$t('common.refresh'))
-        // 表格之上（DOM 顺序在 DataTable 之前）——`#header` 插槽在 caomei 侧不存在，须避免静默丢失入口。
-        const html = wrapper.html()
-        expect(html.indexOf('table-header')).toBeLessThan(html.indexOf('caomei-data-table'))
+        // 位于 DataTable 表头插槽内（桩以 `.stub-header` 承载），且全仓仅一个刷新入口。
+        expect(wrapper.findAll('.stub-header .table-header .caomei-button')).toHaveLength(1)
+        expect(wrapper.find('.caomei-data-table > .table-header').exists()).toBe(false)
     })
 
     it('筛选区：`CaomeiInput` 承接搜索（`#prefix` 图标）+ 两个 `CaomeiSelect`（`show-clear`）', async () => {

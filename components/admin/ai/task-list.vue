@@ -54,24 +54,6 @@
         <!-- 懒加载服务端分页 + 行多选：`page` / `@page` 为 1 基受控值（由宿主 composable 归一），
              `selection-mode="multiple"` 由 `CaomeiDataTable` 内建首列（迁移前为 PrimeVue 选择列
              + `data-key="id"` → `row-key="id"`）。 -->
-        <!-- 迁移前刷新按钮在 PrimeVue `DataTable` 的 `#header` 插槽内（表格容器内的右上角一行）；
-             caomei `DataTable` **无** `#header` 插槽（插槽面为 `cell-*` / `header-*` / `empty` / `groupheader` /
-             `expansion`），故同一 `.table-header` 结构改置于表格之上，保持「右对齐的单个刷新按钮」这一观感意图。 -->
-        <div class="table-header">
-            <CaomeiButton
-                icon-only
-                variant="ghost"
-                tone="neutral"
-                rounded
-                :label="$t('common.refresh')"
-                @click="$emit('refresh')"
-            >
-                <template #icon>
-                    <RefreshCw :size="16" />
-                </template>
-            </CaomeiButton>
-        </div>
-
         <CaomeiDataTable
             v-model:selection="selection"
             :data="tasks"
@@ -88,6 +70,25 @@
             class="task-list__table"
             @page="$emit('page-change', $event)"
         >
+            <!-- 1.7.0 起 `DataTable` 提供表级 `#header` 插槽，刷新按钮回迁表格容器内；
+                 仍包一层 `.table-header` 保持「右对齐的单个刷新按钮」这一全宽带布局。 -->
+            <template #header>
+                <div class="table-header">
+                    <CaomeiButton
+                        icon-only
+                        variant="ghost"
+                        tone="neutral"
+                        rounded
+                        :label="$t('common.refresh')"
+                        @click="$emit('refresh')"
+                    >
+                        <template #icon>
+                            <RefreshCw :size="16" />
+                        </template>
+                    </CaomeiButton>
+                </div>
+            </template>
+
             <template #cell-category="{row}">
                 <CaomeiTag v-if="row.category" tone="neutral">
                     {{ $t(`pages.admin.ai.types.${row.category}`) }}
@@ -379,5 +380,6 @@ const columns = computed<DataTableColumn<AIAdminTaskListItem>[]>(() => [
 .table-header {
     display: flex;
     justify-content: flex-end;
+    width: 100%;
 }
 </style>

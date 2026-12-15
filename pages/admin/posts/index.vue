@@ -744,6 +744,13 @@ async function handleReAudit() {
         min-width: 80rem;
     }
 
+    // 选择列：1.7.0 的 `selectionColumnWidth` 下发布局变量，但表内多列声明了 `minWidth`、
+    // 表格总宽已按 min-content 展开时，浏览器会把仅 `width` 的选择列压回内容宽（34px）；
+    // 以同一变量作为 `min-width` 下限，使其与 PrimeVue 实测 52px 对齐。
+    :deep(.caomei-data-table__select-cell) {
+        min-width: var(--caomei-data-table-selection-column-width, 1%);
+    }
+
     // 标题列：单行省略并保留 tooltip 全文；避免窄屏下末字符被直接裁掉。
     :deep(.admin-posts__title-cell .caomei-data-table__text) {
         display: block;
