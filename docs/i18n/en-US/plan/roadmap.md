@@ -18,10 +18,10 @@ Momei is an AI-driven, natively internationalized blog platform for developers. 
 
 ## 2. Latest Status
 
-- **Phase 98 in progress (2026-12-15)**: "Governance Continuation" picks user-confirmed combination B + C + D + F — ESLint rule debt batch 15 (promotion and assertion hardening), UI off-scale adjudication and dark tint, caomei-ui 1.7.0 adoption, and standards compression + line-count candidate gate. Plan: [todo](../../../plan/todo.md); evaluation: [Phase 98 candidate draft](../../../design/governance/2026-12-15-phase98-candidates.md).
+- **Phase 98 archived (2026-12-15)**: "Governance Continuation" closed 4/4 big items — ESLint rule debt batch 15 (assertion hardening + three rules raised to error), UI off-scale 85 → 64 (token 85.78%, 9 values pending manual review + dark tint S2 registered), caomei-ui 1.7.0 adoption (Avatar / DataTable), and standards compression + line-count candidate gate merged. Archive: [todo shard](../../../plan/archive/todo-archive-phases-98.md); evaluation: [Phase 98 candidate draft](../../../design/governance/2026-12-15-phase98-candidates.md).
 - **Phase 97 archived (2026-12-13)**: "Quality Continuation" closed 3/3 — branches **81.43%** (22,969 / 28,208), the `use-asr-direct` `stop()` hang while `CONNECTING` fixed, and duplicate message groups **40 → 32** (74 keys / 17 cross-module). Archive: [todo shard](../../../plan/archive/todo-archive-phases-97.md); coverage recalc: [gap note](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6.
 - **Phase 96 archived (2026-12-13)**: "Documentation Front Door & Layering" closed 3/3 — README / docs home / quick-start in five languages, four sidebar groups (usage / development / reference / project), project portal, and four how-tos; docs gates and 1440 / 375 checks passed. Archive: [todo shard](../../../plan/archive/todo-archive-phases-96.md); design artifact: [Documentation Front Door & Layering design](../../../design/governance/2026-12-13-docs-front-door.md).
-- **Next phase**: after Phase 98, re-evaluate the remaining candidates A / E / G (A / E stay long-term slices; G stays short-term candidate #5).
+- **Next phase**: after Phase 98 is archived, re-evaluate the remaining candidates A / E / G (A / E stay long-term slices; G stays short-term candidate #5).
 
 ## 3. Where to Read More
 
