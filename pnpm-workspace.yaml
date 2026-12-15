@@ -49,6 +49,12 @@ overrides:
   preact: "^10.28.2"
   vite: "8.1.6"
   esbuild: "^0.28.1"
+  # GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff（medium）：
+  # css-what 6.x/7.x 受影响，唯一补丁版本为 8.1.0；8.1.0 为 ESM-only，但项目运行时固定
+  # Node 26.x（支持 require(esm)），且 css-select@5/6、cheerio、juice、mjml 均已在
+  # 临时环境用它完成渲染冒烟；先统一抬到 8.1.0 消除 3 条告警并让 Dependabot 不再因
+  # 「security_update_not_possible」失败。若上游链后续需要 CJS，可改为按路径定向覆盖。
+  css-what: "^8.1.0"
   # GHSA-25mm-r35j-6hgm：node-pre-gyp 链上的 tar < 8 存在高危解压问题；仅构建期使用。
   # GHSA-ghv9-86vm-4v8m：cross-spawn < 7.1.0 命令注入，transitive（eslint / execa 链）。
   conventional-changelog-cmyr-config: "^3.1.2"
