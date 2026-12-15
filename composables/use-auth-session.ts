@@ -142,16 +142,21 @@ async function fetchRouteSession() {
         }
     }
 
-    const { data, error } = await authClient.useSession((url, options) => useFetch(url, {
-        ...options,
-        key: ROUTE_SESSION_FETCH_KEY,
-        dedupe: 'defer',
-        headers: {
-            // eslint-disable-next-line @typescript-eslint/no-misused-spread -- HeadersInit 可能为数组形态，展开仅用于合并请求头
-            ...options.headers,
-            ...useRequestHeaders(['cookie']),
-        },
-    }))
+    const { data, error } = await authClient.useSession((url, options) => {
+        const headers = new Headers(options.headers)
+        const requestCookies = useRequestHeaders(['cookie'])
+
+        for (const [key, value] of Object.entries(requestCookies)) {
+            headers.set(key, value)
+        }
+
+        return useFetch(url, {
+            ...options,
+            key: ROUTE_SESSION_FETCH_KEY,
+            dedupe: 'defer',
+            headers,
+        })
+    })
 
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- 运行期 API 响应可能缺省，类型层未声明可空
     if (error.value) {

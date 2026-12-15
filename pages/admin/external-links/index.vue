@@ -331,12 +331,12 @@ function openDialog(item?: any) {
         })
     }
 
-    Object.keys(errors).forEach((key) => delete errors[key])
+    Object.keys(errors).forEach((key) => Reflect.deleteProperty(errors, key))
     dialogVisible.value = true
 }
 
 async function save() {
-    Object.keys(errors).forEach((key) => delete errors[key])
+    Object.keys(errors).forEach((key) => Reflect.deleteProperty(errors, key))
 
     if (!formData.originalUrl) {
         errors.originalUrl = t('pages.admin.external_links.messages.url_required')

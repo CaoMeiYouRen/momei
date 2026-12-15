@@ -290,7 +290,7 @@ function handleInputUpdate(nextValue?: string) {
         if (normalizedList.length > 0) {
             nextLocalizedValue.locales[activeLocale.value] = normalizedList
         } else {
-            delete nextLocalizedValue.locales[activeLocale.value]
+            Reflect.deleteProperty(nextLocalizedValue.locales, activeLocale.value)
         }
 
         normalizedValue.value = nextLocalizedValue
@@ -308,7 +308,7 @@ function handleInputUpdate(nextValue?: string) {
     if (safeNextValue.trim().length > 0) {
         nextLocalizedValue.locales[activeLocale.value] = safeNextValue
     } else {
-        delete nextLocalizedValue.locales[activeLocale.value]
+        Reflect.deleteProperty(nextLocalizedValue.locales, activeLocale.value)
     }
 
     normalizedValue.value = nextLocalizedValue

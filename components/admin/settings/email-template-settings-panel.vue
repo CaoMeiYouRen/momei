@@ -298,7 +298,7 @@ function setFieldValue(fieldId: EmailTemplateFieldId, nextValue?: unknown) {
     } else if (typeof nextValue === 'string') {
         currentFields[fieldId] = createEmptyLocalizedSettingValue('localized-text', nextValue) as LocalizedSettingValueV1<string>
     } else {
-        delete currentFields[fieldId]
+        Reflect.deleteProperty(currentFields, fieldId)
     }
 
     model.value = updateEmailTemplateCustomConfig(normalizedConfig.value, selectedTemplateId.value, {
