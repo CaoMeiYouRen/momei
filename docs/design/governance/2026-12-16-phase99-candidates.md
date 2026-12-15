@@ -3,7 +3,7 @@
 > **状态**: 起草（2026-12-16，待用户选定组合）。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估与组合建议，不写入 `todo.md` / `roadmap.md`，立项须用户选定组合后另行落盘。
 
 - 起草日期: 2026-12-16
-- 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../plan/archive/todo-archive-phases-98.md)
+- 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../../plan/archive/todo-archive-phases-98.md)
 - 当前执行面（2026-12-16 快照）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `29d2e799`（wisdom 蒸馏提交）；上一提交 `f1250d38` 的 CI 五个 workflow 全 success；`29d2e799` CI 运行中（上游状态见 [Actions](https://github.com/CaoMeiYouRen/momei/actions)）
 - 阶段主题建议: **质量与性能续航**（待组合选定后定名）
 
@@ -127,7 +127,7 @@
 ## 四、下一步
 
 1. 用户从组合表选定一个组合（可增删候选），并确认受控档的前置条件（如选 C 需给出暗色 tint 与 9 档字号设计口径）。
-2. 选定后按 [项目规划规范 §4.5 Step 4](./../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 写入 `roadmap.md` / `todo.md` / `backlog*.md` 与四语 roadmap 镜像；本候选草案留在 `docs/design/governance/` 并在 [治理索引](./index.md) 登记，不迁入 `docs/plan/archive/`。
+2. 选定后按 [项目规划规范 §4.5 Step 4](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 写入 `roadmap.md` / `todo.md` / `backlog*.md` 与四语 roadmap 镜像；本候选草案留在 `docs/design/governance/` 并在 [治理索引](./index.md) 登记，不迁入 `docs/plan/archive/`。
 
 ## 相关文档
 
