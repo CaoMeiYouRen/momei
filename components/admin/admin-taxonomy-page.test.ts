@@ -92,7 +92,7 @@ const mountPage = (options: { keepReal?: string[] } = {}) => {
     const activeStubs: Record<string, unknown> = { ...stubs }
 
     for (const name of options.keepReal ?? []) {
-        delete activeStubs[name]
+        Reflect.deleteProperty(activeStubs, name)
     }
 
     return mountSuspended(AdminTaxonomyPage, {

@@ -192,10 +192,10 @@ describe('ASR Credentials Utility', () => {
 
         it('should return correct status when only SiliconFlow is configured', () => {
             const settingsWithoutVolcengine = { ...mockSettings }
-            delete settingsWithoutVolcengine[SettingKey.ASR_VOLCENGINE_APP_ID]
-            delete settingsWithoutVolcengine[SettingKey.ASR_VOLCENGINE_ACCESS_KEY]
-            delete settingsWithoutVolcengine[SettingKey.VOLCENGINE_APP_ID]
-            delete settingsWithoutVolcengine[SettingKey.VOLCENGINE_ACCESS_KEY]
+            Reflect.deleteProperty(settingsWithoutVolcengine, SettingKey.ASR_VOLCENGINE_APP_ID)
+            Reflect.deleteProperty(settingsWithoutVolcengine, SettingKey.ASR_VOLCENGINE_ACCESS_KEY)
+            Reflect.deleteProperty(settingsWithoutVolcengine, SettingKey.VOLCENGINE_APP_ID)
+            Reflect.deleteProperty(settingsWithoutVolcengine, SettingKey.VOLCENGINE_ACCESS_KEY)
 
             const status = getASRConfigStatus(settingsWithoutVolcengine)
 
@@ -206,8 +206,8 @@ describe('ASR Credentials Utility', () => {
 
         it('should fallback to generic Volcengine keys', () => {
             const settingsOnlyGenericVolcengine = { ...mockSettings }
-            delete settingsOnlyGenericVolcengine[SettingKey.ASR_VOLCENGINE_APP_ID]
-            delete settingsOnlyGenericVolcengine[SettingKey.ASR_VOLCENGINE_ACCESS_KEY]
+            Reflect.deleteProperty(settingsOnlyGenericVolcengine, SettingKey.ASR_VOLCENGINE_APP_ID)
+            Reflect.deleteProperty(settingsOnlyGenericVolcengine, SettingKey.ASR_VOLCENGINE_ACCESS_KEY)
 
             const status = getASRConfigStatus(settingsOnlyGenericVolcengine)
 

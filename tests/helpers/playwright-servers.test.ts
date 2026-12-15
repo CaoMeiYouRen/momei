@@ -9,7 +9,7 @@ async function loadServers(env: Record<string, string | undefined> = {}) {
 
     // shell 里真实导出的被测键必须显式删除，否则「默认值」用例会读到宿主环境
     for (const key of MANAGED_ENV_KEYS) {
-        delete process.env[key]
+        Reflect.deleteProperty(process.env, key)
     }
 
     for (const [key, value] of Object.entries(env)) {
@@ -25,7 +25,7 @@ afterEach(() => {
     for (const key of MANAGED_ENV_KEYS) {
         const value = originalEnv[key]
         if (value === undefined) {
-            delete process.env[key]
+            Reflect.deleteProperty(process.env, key)
         } else {
             process.env[key] = value
         }

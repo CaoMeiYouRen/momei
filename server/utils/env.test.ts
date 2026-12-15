@@ -7,7 +7,7 @@ describe('env utils', () => {
         // Reset environment variables before each test
         Object.keys(process.env).forEach((key) => {
             if (key !== 'NODE_ENV') {
-                delete process.env[key]
+                Reflect.deleteProperty(process.env, key)
             }
         })
     })
@@ -15,7 +15,7 @@ describe('env utils', () => {
     afterAll(() => {
         // Restore original environment
         Object.keys(process.env).forEach((key) => {
-            delete process.env[key]
+            Reflect.deleteProperty(process.env, key)
         })
         Object.assign(process.env, originalEnv)
     })

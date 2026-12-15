@@ -52,7 +52,7 @@ const originalTokenEnv = new Map<string, string | undefined>()
 beforeEach(() => {
     for (const key of TOKEN_ENV_KEYS) {
         originalTokenEnv.set(key, process.env[key])
-        delete process.env[key]
+        Reflect.deleteProperty(process.env, key)
     }
 })
 
@@ -61,7 +61,7 @@ afterEach(() => {
         const original = originalTokenEnv.get(key)
 
         if (original === undefined) {
-            delete process.env[key]
+            Reflect.deleteProperty(process.env, key)
             continue
         }
 

@@ -120,7 +120,7 @@ describe('security-alert-gate-shared - resolveGitHubToken', () => {
         // 开发机常驻 GH_TOKEN：先保存原值再清空，保证用例不依赖宿主环境，也不污染后续用例。
         for (const key of keys) {
             originalValues.set(key, process.env[key])
-            delete process.env[key]
+            Reflect.deleteProperty(process.env, key)
         }
     })
 
@@ -129,7 +129,7 @@ describe('security-alert-gate-shared - resolveGitHubToken', () => {
             const original = originalValues.get(key)
 
             if (original === undefined) {
-                delete process.env[key]
+                Reflect.deleteProperty(process.env, key)
                 continue
             }
 

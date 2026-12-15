@@ -47,7 +47,7 @@ describe('settingService database fallbacks', () => {
 
     const isolatedEnv = { ...originalEnv }
     for (const key of ENV_KEYS_UNDER_TEST) {
-        delete isolatedEnv[key]
+        Reflect.deleteProperty(isolatedEnv, key)
     }
 
     beforeEach(() => {
