@@ -17,7 +17,7 @@ last_sync: 2026-12-15
 
 ## 2. 當前狀態
 
-- **已歸檔階段**：第九十八階段「治理續航（規則債、組件庫對齊與 UI / 文檔收口）」已於 2026-12-15 審計歸檔（4/4 大條目閉環）：規則債第十五批（斷言固化與三條規則升 error）、UI 非字階 85 → 64（token 85.78%，9 檔待人工審查 + 暗色 tint S2 登記）、caomei-ui 1.7.0 消費對齊、文檔壓縮與 line-count 門禁併入。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-98.md)，評估見[第九十八階段候選草案](../../../design/governance/2026-12-15-phase98-candidates.md)。
+- **已歸檔階段**：第九十八階段「治理續航（規則債、組件庫對齊與 UI / 文檔收口）」已於 2026-12-15 審計歸檔（4/4 大條目閉環）：規則債第十五批（斷言固化與三條規則升 error）、UI 非字階 85 → 65（token 85.56%，1 條 feedback 視覺回退，9 檔待人工審查 + 暗色 tint S2 登記）、caomei-ui 1.7.0 消費對齊、文檔壓縮與 line-count 門禁併入。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-98.md)，評估見[第九十八階段候選草案](../../../design/governance/2026-12-15-phase98-candidates.md)。
 - **已歸檔階段**：第九十七階段「品質續航（覆蓋率、語音直連修復與 i18n 收斂）」已於 2026-12-13 審計歸檔（3/3 大條目閉環）：branches **81.43%**（22,969 / 28,208）、`use-asr-direct` 在 `CONNECTING` 階段 `stop()` 的懸掛修復、重複訊息組 **40 → 32**（74 keys / 17 跨模組）。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-97.md)，覆蓋率複算見[缺口記錄](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6。
 - **已歸檔階段**：第九十六階段「文檔前門與分層」已於 2026-12-13 審計歸檔（3/3 大條目閉環）：README / 文檔首頁 / quick-start 五語收斂、側欄使用 / 開發 / 參考 / 項目四組、專案門戶與四個 how-to；docs 門禁與 1440 / 375 核驗通過。歸檔見[待辦分片](../../../plan/archive/todo-archive-phases-96.md)，設計工件見[文檔前門與分層設計](../../../design/governance/2026-12-13-docs-front-door.md)。
 - **下一階段**：第九十八階段歸檔後，依候選草案剩餘項重新評估：A / E 保留長期主線切片，G 保留短期候選 #5。

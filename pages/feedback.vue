@@ -140,7 +140,7 @@ useHead({
 
     &__eyebrow {
         margin: 0;
-        font-size: var(--m-font-size-xs-wide);
+        font-size: 0.8rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;

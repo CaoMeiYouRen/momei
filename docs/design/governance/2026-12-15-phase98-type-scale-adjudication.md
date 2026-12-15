@@ -1,6 +1,6 @@
 # 第九十八阶段 98.2.1 非字阶字号逐档判定与暗色 tint 核验（2026-12-15）
 
-> 对应 98.2.1：对 [字体字号 inventory](../../../artifacts/governance/font-sizes-inventory-latest.md)（2026-12-14 复跑：声明 464 / token 377（81.25%）/ off-scale 85 / scss 变量 2）中的 **63 条待设计确认非字阶声明**逐档判定；并按 UI 自检 S2 核验暗色 tint（`primary-50/100`、`surface-0`）。正式目标见 [项目计划](../../plan/roadmap.md) 与 [待办](../../plan/todo.md) 98.2。
+> 对应 98.2.1：对 `artifacts/governance/font-sizes-inventory-latest.md`（2026-12-14 复跑：声明 464 / token 377（81.25%）/ off-scale 85 / scss 变量 2）中的 **63 条待设计确认非字阶声明**逐档判定；并按 UI 自检 S2 核验暗色 tint（`primary-50/100`、`surface-0`）。正式目标见 [项目计划](../../plan/roadmap.md) 与 [待办](../../plan/todo.md) 98.2。
 > 事实源：`pnpm governance:inventory:font-sizes`；字号字阶单点为 `styles/main.scss` 的 `--m-font-size-*`。
 
 ## 1. 判定口径
@@ -16,7 +16,7 @@
 | :--- | ---: | :--- | :--- | :--- |
 | `0.65rem` | 1 | `components/admin/calendar/calendar-view.vue:406` | 登记例外（保留原值） | 低于最小档 xs（0.75rem），属徽标级微字；替换为 xs 会 +1.6px（约 +15%），不替换 |
 | `0.7rem` | 10 | `components/app-footer.vue:272`、`components/travellings-link.vue:106`、`components/admin/admin-taxonomy-page.vue:879`、`components/admin/calendar/calendar-view.vue:374`、`components/admin/calendar/calendar-view.vue:386`、`components/admin/calendar/kanban-view.vue:202`、`components/admin/posts/post-editor-header.vue:644`、`components/admin/posts/post-media-preview-cell.vue:235`、`pages/admin/posts/index.vue:797`、`styles/_layout.scss:75` | 登记例外（保留原值） | 低于最小档 xs；10 处角标 / 页脚微字，替换为 xs 会 +0.8px，保留 |
-| `0.8rem` | 11 | `components/app-notifications.vue:318`、`components/article-sponsor.vue:281`、`components/article-sponsor.vue:290`、`components/admin/calendar/calendar-view.vue:331`、`components/admin/calendar/kanban-view.vue:216`、`components/admin/posts/post-audit-dialog.scss:17`、`components/admin/posts/post-audit-dialog.scss:67`、`pages/installation.vue:638`、`pages/feedback.vue:143`、`pages/friend-links.vue:771`、`styles/pages/_admin-dashboard.scss:30` | 归入 `--m-font-size-xs-wide`（已批准，98.2.2 替换） | 0.8125rem 与 0.8rem 差 +0.2px（≤0.4px 阈值） |
+| `0.8rem` | 11 | `components/app-notifications.vue:318`、`components/article-sponsor.vue:281`、`components/article-sponsor.vue:290`、`components/admin/calendar/calendar-view.vue:331`、`components/admin/calendar/kanban-view.vue:216`、`components/admin/posts/post-audit-dialog.scss:17`、`components/admin/posts/post-audit-dialog.scss:67`、`pages/installation.vue:638`、`pages/feedback.vue:143`、`pages/friend-links.vue:771`、`styles/pages/_admin-dashboard.scss:30` | 归入 `--m-font-size-xs-wide`（10 条已替换；`pages/feedback.vue:143` 回退保留 `0.8rem`） | 0.8125rem 与 0.8rem 差 +0.2px（≤0.4px 阈值）；`feedback.vue` 因 parity 超预算回退（见 §6） |
 | `0.9rem` | 9 | `components/app-notifications.vue:306`、`components/article-sponsor.vue:325`、`components/admin/ai/stats-overview.vue:348`、`components/admin/calendar/kanban-view.vue:158`、`components/admin/settings/ai-quota-policies-editor.vue:556`、`components/admin/settings/ai-cost-factors-editor.vue:272`、`components/admin/settings/ai-alert-thresholds-editor.vue:338`、`pages/goto/[code].vue:198`、`pages/admin/index.vue:458` | 归入 `--m-font-size-sm`（已批准，98.2.2 替换） | 0.875rem 与 0.9rem 差 -0.4px（≤0.4px 阈值边界） |
 | `0.92rem` | 1 | `pages/installation.vue:351` | 待人工审查（保留原值） | 距最近档 sm-relaxed（0.95rem）差 +0.48px，超 0.4px 阈值；发布安装页标题，改版式风险 |
 | `1.05rem` | 1 | `pages/posts/post-detail.scss:355` | 待人工审查（保留原值） | 距 md（1rem）差 -0.8px / md-wide（1.1rem）差 +0.8px；正文摘要，超阈值 |
@@ -32,7 +32,7 @@
 | `3.5rem` | 1 | `pages/index.vue:324` | 登记例外（保留原值） | 高于最大档 4xl，展示型标题档位，保留 |
 | `3.75rem` | 1 | `pages/about.vue:253` | 登记例外（保留原值） | 高于最大档 4xl，展示型标题档位，保留 |
 - 合计核对：`1+10+11+9+1+1+1+2+2+1+3+1+8+6+4+1+1 = 63`。
-- 汇总：**归入既有字阶 3 个取值 / 21 条**（`0.8rem` 11、`0.9rem` 9、`1.15rem` 1）；**登记例外 5 个取值 / 17 条**（`0.65rem` 1、`0.7rem` 10、`3rem` 4、`3.5rem` 1、`3.75rem` 1）；**待人工审查 9 个取值 / 25 条**（`0.92rem` 1、`1.05rem` 1、`1.2rem` 2、`1.35rem` 2、`1.4rem` 1、`1.75rem` 3、`1.8rem` 1、`2rem` 8、`2.5rem` 6）。
+- 汇总：**归入既有字阶 3 个取值 / 计划 21 条、实替换 20 条（`feedback.vue:143` 回退）**（`0.8rem` 10、`0.9rem` 9、`1.15rem` 1）；**登记例外 5 个取值 / 17 条**（`0.65rem` 1、`0.7rem` 10、`3rem` 4、`3.5rem` 1、`3.75rem` 1）；**待人工审查 9 个取值 / 25 条**（`0.92rem` 1、`1.05rem` 1、`1.2rem` 2、`1.35rem` 2、`1.4rem` 1、`1.75rem` 3、`1.8rem` 1、`2rem` 8、`2.5rem` 6）。
 
 ## 3. 用户确认记录
 
@@ -62,8 +62,9 @@
 
 ## 6. 98.2.2 按确认清单替换与视觉验证（2026-12-15）
 
-- 替换范围：仅本文件 §2 已批准的三档 —— `0.8rem`（11 条）→ `var(--m-font-size-xs-wide)`、`0.9rem`（9 条）→ `var(--m-font-size-sm)`、`1.15rem`（1 条）→ `var(--m-font-size-lg)`，共 21 条；未替换任何例外 / 待人工审查档位，未改设计令牌数值与暗色 tint token。
-- 复算（`pnpm governance:inventory:font-sizes`，2026-12-15）：声明 464 / token **398（85.78%，原 377 / 81.25%）** / off-scale **64（原 85）** / scss 变量 2；`0.8rem` / `0.9rem` / `1.15rem` 字面量清零。
+- 替换范围：仅本文件 §2 已批准的三档 —— `0.8rem`（计划 11 条，实际 10 条；`pages/feedback.vue:143` 回退）→ `var(--m-font-size-xs-wide)`、`0.9rem`（9 条）→ `var(--m-font-size-sm)`、`1.15rem`（1 条）→ `var(--m-font-size-lg)`，实际替换 20 条；未替换任何例外 / 待人工审查档位，未改设计令牌数值与暗色 tint token。
+- 复算（`pnpm governance:inventory:font-sizes`，2026-12-15）：声明 464 / token **397（85.56%，原 377 / 81.25%）** / off-scale **65（原 85）** / scss 变量 2；`0.9rem` / `1.15rem` 字面量清零，`0.8rem` 仅余 1 条（`pages/feedback.vue:143` 回退项）。
+- **视觉回退（kill-switch）**：98.2.2 推送后 CI 首轮（run `49576428266`）`Visual Screenshots` 通过，但 `feedback-light` / `feedback-dark` parity 差异 6,289 / 6,518px 超 reader 预算 2,000px（根因：`feedback-page__eyebrow` 12.8px → 13px 引起 hero 行盒与下方卡片亚像素位移）；按用户「视觉变化过大则回退」约束，仅回退 `pages/feedback.vue:143` 一条并保持 `0.8rem` 原值，其余已替换页无超差；回退后复算 token 85.56% / off-scale 65。
 - 浏览器探针（`artifacts/review-gate/2026-12-15-phase98-98.2.2-font-probe.json`，截图 `artifacts/review-gate/2026-12-15-phase98-982-*-light.png`）：首页 / 日历 / 反馈 / 管理后台 / 设置 / 友链等 7 页计算的 13px / 14px / 18px 命中符合 token 映射（如 `calendar-view__weekday` 13px、`feedback-page__eyebrow` 13px、日历页签 14px、首页说明 18px）；页面级横向溢出均为 false，无换行 / 溢出 / 布局位移（`admin/settings` 与 `/settings` 的 2 处内部滚动为既有 `caomei-tabs__list` / 隐藏 file input，不是本次字号导致）。变化幅度 ≤0.4px，不触发「视觉变化过大回退」。
 - 验证：`pnpm lint:css` / `pnpm lint`（0 error）/ `pnpm typecheck` 通过；定向 11 套件 46 例通过。本机 visual / parity 存在环境级字体漂移，最终视觉以 CI 裁决；若 CI 出现无法归因差异，按用户约束回退对应值批次并在此登记。
 - 未替换项：5 个例外取值（17 条）与 9 个待人工审查取值（25 条）保持原值；S2 暗色 tint 遗留问题保持登记待人工审查。
