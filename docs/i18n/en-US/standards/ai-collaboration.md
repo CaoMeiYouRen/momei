@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-09
+last_sync: 2026-12-16
 ---
 
 # AI Collaboration Standards
@@ -146,3 +146,5 @@ Verify every claimed commit message against git history (a partial claim is fals
 - **Professional & Concise**: Stay impersonal and professional.
 - **Evidence-based**: Cite specific file paths or doc segments when proposing solutions.
 - **Transparency**: Show the expected scope of changes before major modifications.
+
+> Sync note (2026-12-16): §4.3 adds scheduled-task / inspection conventions (docs checks + index strict + security snapshot before candidate drafts; candidate facts with source/date; pushing small docs-ahead commits and monitoring CI; reverting todo hunks for un-reviewed items during multi-item audits).

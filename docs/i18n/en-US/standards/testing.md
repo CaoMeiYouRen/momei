@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-15
+last_sync: 2026-12-16
 translation_tier: summary-sync
 ---
 
@@ -232,3 +232,5 @@ Fix tasks follow the "minimal reproduction test → targeted subset → batch fi
 > Sync note (2026-11-18): §7.2 adds the `pnpm prune:parity-allowlist -- --dry-run` entry and a clearing step in the reference refresh flow; it distinguishes "green after recapture" from "green absorbed within budget" and requires the latter to be registered in the visual-parity deviation register.
 
 > Sync note (2026-12-15): §7.2 compresses the visual parity command/reference/report details into five points and links to the governance docs; thresholds of `testing.md` (380/460) joined the default line-count gate.
+
+> Sync note (2026-12-16): §2.1 updates the full coverage timing estimate to 8–14 minutes as test files grow.
