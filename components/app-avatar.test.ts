@@ -34,6 +34,10 @@ const CaomeiAvatarStub = defineComponent({
         fallback: { type: String, default: undefined },
         size: { type: String, default: 'md' },
         shape: { type: String, default: 'circle' },
+        loading: { type: String, default: undefined },
+        decoding: { type: String, default: undefined },
+        crossorigin: { type: String, default: undefined },
+        referrerpolicy: { type: String, default: undefined },
     },
     setup(props) {
         return () => h('span', {
@@ -43,6 +47,10 @@ const CaomeiAvatarStub = defineComponent({
             'data-fallback': props.fallback === undefined ? '<unset>' : props.fallback,
             'data-size': props.size,
             'data-shape': props.shape,
+            'data-loading': props.loading,
+            'data-decoding': props.decoding,
+            'data-crossorigin': props.crossorigin,
+            'data-referrerpolicy': props.referrerpolicy,
         })
     },
 })
@@ -95,12 +103,12 @@ describe('AppAvatar', () => {
         const cases: [string | undefined, string, string][] = [
             ['normal', 'md', '32px'],
             ['large', 'lg', '48px'],
-            ['xlarge', 'lg', '64px'],
+            ['xlarge', 'xlarge', '64px'],
             // PrimeVue 不存在的档位（实测被忽略并回落默认 2rem）→ 与 PrimeVue 行为一致
             ['small', 'md', '32px'],
             ['unknown', 'md', '32px'],
             [undefined, 'md', '32px'],
-            // 已传入 caomei 档位时原样透传，边框盒取档位自身尺寸（24 / 32 / 40px）
+            // 已传入 caomei 档位时原样透传，边框盒取档位自身尺寸（24 / 32 / 40px；xlarge 同上已覆盖）
             ['sm', 'sm', '24px'],
             ['md', 'md', '32px'],
             ['lg', 'lg', '40px'],
@@ -145,13 +153,36 @@ describe('AppAvatar', () => {
     })
 
     it('自有包装元素是唯一根节点，`$attrs` 与尺寸钩子不依赖隐式 fallthrough', async () => {
-        const wrapper = await mountAvatar({ name: 'Ada', 'data-testid': 'avatar', loading: 'lazy' })
+        const wrapper = await mountAvatar({ name: 'Ada', 'data-testid': 'avatar', title: 'avatar title' })
 
         const root = wrapper.element as HTMLElement
         expect(root.tagName).toBe('SPAN')
         expect(root.classList.contains('app-avatar')).toBe(true)
         expect(root.getAttribute('data-testid')).toBe('avatar')
-        expect(root.getAttribute('loading')).toBe('lazy')
+        expect(root.getAttribute('title')).toBe('avatar title')
         expect(root.style.getPropertyValue('--app-avatar-box')).toBe('32px')
+    })
+
+    it('图片加载属性作为显式 props 透传给 CaomeiAvatar，不落到包装元素上', async () => {
+        const wrapper = await mountAvatar({
+            name: 'Ada',
+            image: 'https://cdn.example.com/a.png',
+            loading: 'lazy',
+            decoding: 'async',
+            crossorigin: 'anonymous',
+            referrerpolicy: 'no-referrer',
+        })
+
+        const caomei = wrapper.find('.caomei-avatar')
+        expect(caomei.attributes('data-loading')).toBe('lazy')
+        expect(caomei.attributes('data-decoding')).toBe('async')
+        expect(caomei.attributes('data-crossorigin')).toBe('anonymous')
+        expect(caomei.attributes('data-referrerpolicy')).toBe('no-referrer')
+
+        const root = wrapper.element as HTMLElement
+        expect(root.hasAttribute('loading')).toBe(false)
+        expect(root.hasAttribute('decoding')).toBe(false)
+        expect(root.hasAttribute('crossorigin')).toBe(false)
+        expect(root.hasAttribute('referrerpolicy')).toBe(false)
     })
 })

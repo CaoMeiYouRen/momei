@@ -10,6 +10,10 @@
             :fallback="fallbackText"
             :size="avatarSize.size"
             :shape="shape"
+            :loading="loading"
+            :decoding="decoding"
+            :crossorigin="crossorigin"
+            :referrerpolicy="referrerpolicy"
         />
     </span>
 </template>
@@ -23,9 +27,11 @@ import { computed } from 'vue'
  *
  * 与已删除的 V1（PrimeVue `Avatar`）的差异（均为有意，见迁移方案 §6.2 与上游反馈 §2.1）：
  * - **尺寸档位映射（边框盒尺寸保真）**：PrimeVue 有效档位为 `normal`(32px) / `large`(48px) / `xlarge`(64px)，
- *   caomei 为 `sm`(24) / `md`(32) / `lg`(40)。`normal` 映射到 `md`（同尺寸）；`large` / `xlarge`
- *   无对应档位，按上游 §2.1 的口径在 `lg` 之上把边框盒覆盖回 48 / 64px。
+ *   caomei 1.7.0 为 `sm`(24) / `md`(32) / `lg`(40) / `xlarge`(64)。`normal` 映射到 `md`（同尺寸）；
+ *   `xlarge` 走 1.7.0 原生 `xlarge` 档位（64px）；`large` 无对应档位，仍在 `lg` 之上把边框盒覆盖回 48px。
  *   缺省与非法档位一律回落 `md`（32px）。
+ * - **图片加载属性**：`loading` / `decoding` / `crossorigin` / `referrerpolicy` 作为显式 props 透传给
+ *   `CaomeiAvatar`（其内部转发到 `<img>` 与预加载），不再作为 `$attrs` 落到包装元素上。
  * - **回退文案**：caomei 由 `fallback` 承载首字母；无姓名时传 `undefined` 以回退到 `alt` 首字母。
  * - **`alt` 可访问名**：以「姓名 → 邮箱」补 `alt`。
  *
@@ -48,10 +54,18 @@ const props = withDefaults(defineProps<{
     email?: string | null
     emailHash?: string | null
     name?: string | null
-    /** 档位：caomei 档位（`sm` / `md` / `lg`）或 PrimeVue 风格档位（`normal` / `large` / `xlarge`，含历史遗留的非法值 `small`）。 */
+    /** 档位：caomei 档位（`sm` / `md` / `lg` / `xlarge`）或 PrimeVue 风格档位（`normal` / `large` / `xlarge`，含历史遗留的非法值 `small`）。 */
     size?: string | null
     /** 形状；默认取 PrimeVue 的默认值 `square`，使两版缺省表现一致。 */
     shape?: 'circle' | 'square'
+    /** 图片加载策略，透传给 `CaomeiAvatar` 内部 `<img>`。 */
+    loading?: 'eager' | 'lazy'
+    /** 图片解码策略，透传给 `CaomeiAvatar` 内部 `<img>`。 */
+    decoding?: 'sync' | 'async' | 'auto'
+    /** `crossorigin` 属性，透传给 `CaomeiAvatar` 内部 `<img>`。 */
+    crossorigin?: 'anonymous' | 'use-credentials' | ''
+    /** `referrerpolicy` 属性，透传给 `CaomeiAvatar` 内部 `<img>` 与预加载。 */
+    referrerpolicy?: '' | 'no-referrer' | 'no-referrer-when-downgrade' | 'origin' | 'origin-when-cross-origin' | 'same-origin' | 'strict-origin' | 'strict-origin-when-cross-origin' | 'unsafe-url'
 }>(), {
     // PrimeVue `Avatar` 的 `shape` 默认值为 `square`；caomei 默认为 `circle`。
     // 在组件内显式补齐，避免「消费处不传 shape」时与迁移前表现分叉。
@@ -69,9 +83,9 @@ const altText = computed(() => props.name || props.email || '')
 // 传空串会关闭该默认能力。
 const fallbackText = computed(() => props.name?.charAt(0)?.toUpperCase() || undefined)
 
-const CAOMEI_AVATAR_SIZES = new Set(['sm', 'md', 'lg'])
+const CAOMEI_AVATAR_SIZES = new Set(['sm', 'md', 'lg', 'xlarge'])
 
-type CaomeiAvatarSize = 'sm' | 'md' | 'lg'
+type CaomeiAvatarSize = 'sm' | 'md' | 'lg' | 'xlarge'
 
 /**
  * PrimeVue 档位 → caomei 档位 + 边框盒尺寸。
@@ -80,14 +94,14 @@ type CaomeiAvatarSize = 'sm' | 'md' | 'lg'
  * `xlarge`（`4rem` = 64px）；`small` 等非法值会被忽略并回落默认 `2rem`（实测：`size="small"` 与
  * `size="normal"` 渲染出完全相同的类名）。
  *
- * caomei 档位为 `sm`(24) / `md`(32) / `lg`(40)，因此 `large` / `xlarge` **没有对应档位**，必须按
- * 上游反馈 §2.1 的口径把边框盒覆盖回 48 / 64px；否则头像会从 48 / 64px 缩到 40px，属未登记的
- * 几何回归（`settings/profile` 的 `xlarge` 即为此类）。
+ * caomei 1.7.0 新增 `xlarge`(64px)，与 PrimeVue `xlarge` 同尺寸，直接走原生档位；
+ * `large` 仍无对应档位，按上游反馈 §2.1 的口径在 `lg` 之上把边框盒覆盖回 48px，否则头像会从
+ * 48px 缩到 40px，属未登记的几何回归。
  */
 const PRIMEVUE_AVATAR_SIZE_MAP: Record<string, { size: CaomeiAvatarSize, box: string }> = {
     normal: { size: 'md', box: '32px' },
     large: { size: 'lg', box: '48px' },
-    xlarge: { size: 'lg', box: '64px' },
+    xlarge: { size: 'xlarge', box: '64px' },
 }
 
 /** 缺省与非法档位的回落值（PrimeVue 默认 `2rem`）。 */
@@ -98,6 +112,7 @@ const CAOMEI_AVATAR_BOX_MAP: Record<CaomeiAvatarSize, string> = {
     sm: '24px',
     md: '32px',
     lg: '40px',
+    xlarge: '64px',
 }
 
 /**

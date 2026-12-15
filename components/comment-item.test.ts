@@ -42,8 +42,8 @@ describe('CommentItem', () => {
             },
         })
 
-        // Check avatar
-        const avatarImg = wrapper.find('.comment-item__avatar-img')
+        // Check avatar（图片属性经 AppAvatar 显式 props 透传到 CaomeiAvatar 内部 <img>）
+        const avatarImg = wrapper.find('.comment-item__avatar img')
         expect(avatarImg.exists()).toBe(true)
         expect(avatarImg.attributes('loading')).toBe('lazy')
         expect(avatarImg.attributes('decoding')).toBe('async')
