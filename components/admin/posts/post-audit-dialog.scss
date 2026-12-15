@@ -14,7 +14,7 @@
 
 .audit-pending-text {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--m-font-size-xs-wide);
     color: var(--caomei-color-text-muted);
 }
 
@@ -64,7 +64,7 @@
 }
 
 .audit-detail-msg {
-    font-size: 0.8rem;
+    font-size: var(--m-font-size-xs-wide);
     color: var(--caomei-color-text-muted);
 }
 

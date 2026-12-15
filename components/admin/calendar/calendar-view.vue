@@ -328,7 +328,7 @@ function truncate(str: string, max: number): string {
         padding: 0.5rem;
         text-align: center;
         font-weight: 600;
-        font-size: 0.8rem;
+        font-size: var(--m-font-size-xs-wide);
         background: var(--m-surface-100);
         border-bottom: 1px solid var(--caomei-color-border);
     }

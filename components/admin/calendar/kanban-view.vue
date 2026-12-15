@@ -155,7 +155,7 @@ function onDragEnd() {
 
     &__column-title {
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: var(--m-font-size-sm);
     }
 
     &__column-cards {
@@ -213,7 +213,7 @@ function onDragEnd() {
         text-align: center;
         padding: 2rem 0.5rem;
         color: var(--caomei-color-text-muted);
-        font-size: 0.8rem;
+        font-size: var(--m-font-size-xs-wide);
     }
 }
 </style>

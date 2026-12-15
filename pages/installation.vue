@@ -635,7 +635,7 @@ const handleDatabaseNext = () => {
         small {
             margin-top: 0.3rem;
             color: var(--caomei-color-text-muted);
-            font-size: 0.8rem;
+            font-size: var(--m-font-size-xs-wide);
         }
     }
 

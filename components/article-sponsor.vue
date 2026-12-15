@@ -278,7 +278,7 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
   }
 
   &__toggle {
-    font-size: 0.8rem;
+    font-size: var(--m-font-size-xs-wide);
     color: var(--m-surface-400);
   }
 
@@ -287,7 +287,7 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
   }
 
   &__section-title {
-    font-size: 0.8rem;
+    font-size: var(--m-font-size-xs-wide);
     color: var(--m-surface-500);
     margin-bottom: $spacing-md;
     text-transform: uppercase;
@@ -322,7 +322,7 @@ const showQR = (link: DonationLink | SocialLink, type: 'social' | 'donation') =>
     border-radius: var(--caomei-radius-md);
     background-color: var(--caomei-color-bg);
     color: var(--caomei-button-text);
-    font-size: 0.9rem;
+    font-size: var(--m-font-size-sm);
     font-weight: 500;
     text-decoration: none;
     transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;

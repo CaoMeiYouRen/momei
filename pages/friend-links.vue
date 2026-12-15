@@ -768,7 +768,7 @@ const handleSubmit = async () => {
     &__feed-meta {
         display: flex;
         gap: 1rem;
-        font-size: 0.8rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--caomei-color-text-muted);
     }
 

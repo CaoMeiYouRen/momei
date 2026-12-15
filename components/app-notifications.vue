@@ -303,7 +303,7 @@ const resolveNotificationTarget = (link: string | null) => {
 
     .item-title {
         display: block;
-        font-size: 0.9rem;
+        font-size: var(--m-font-size-sm);
         color: var(--caomei-color-text);
         margin-bottom: 4px;
         text-decoration: none;
@@ -315,7 +315,7 @@ const resolveNotificationTarget = (link: string | null) => {
     }
 
     .item-text {
-        font-size: 0.8rem;
+        font-size: var(--m-font-size-xs-wide);
         color: var(--caomei-color-text-muted);
         margin: 0 0 4px;
         display: -webkit-box;
