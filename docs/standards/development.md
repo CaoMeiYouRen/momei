@@ -124,115 +124,28 @@ AI 在生成代码时应严格遵守以下约定：
 
 #### `@extend` 使用规范
 
-项目 stylelint 规则 `scss/at-extend-no-missing-placeholder`（来自 `stylelint-scss@1.0.0+`）要求 `@extend` 必须使用 placeholder selector（`%placeholder`），不能使用普通类选择器。
+项目 stylelint 规则 `scss/at-extend-no-missing-placeholder`（来自 `stylelint-scss@1.0.0+`）要求 `@extend` 必须使用 placeholder selector（`%placeholder`），不能使用普通类选择器：类选择器配合 `@extend` 通常生成更多 CSS；placeholder 不编译进最终 CSS，只作模板。
 
-**原因**：
-1. 使用类选择器（`.class`）配合 `@extend` 通常会生成更多 CSS 代码
-2. Sass 专门引入了 placeholder selector（`%placeholder`）就是为了与 `@extend` 配合使用
-3. Placeholder selector 不会被编译到最终 CSS 中，只作为模板存在
-
-**正确示例**：
 ```scss
-// 定义共享样式（使用 %placeholder）
-%auth-card {
-    width: 100%;
-    max-width: 400px;
-    background: var(--p-surface-card);
-    border: 1px solid var(--p-surface-border);
-}
-
-// 使用共享样式（@extend %placeholder）
-.login-card {
-    @extend %auth-card;
-}
-```
-
-**错误示例**：
-```scss
-// ❌ 错误：使用普通类选择器
-.auth-card {
-    width: 100%;
-    max-width: 400px;
-}
-
-.login-card {
-    @extend .auth-card;  // stylelint 会报错
-}
+%auth-card { width: 100%; max-width: 400px; }
+.login-card { @extend %auth-card; } // 正确：@extend %placeholder
+// 错误：.auth-card { ... } .login-card { @extend .auth-card; }（stylelint 报错）
 ```
 
 #### `%placeholder` 嵌套禁止
 
-**禁止将 `%placeholder` 嵌套在另一个 `%placeholder` 内部。**
+禁止将 `%placeholder` 嵌套在另一个 `%placeholder` 内部：Sass 会将其编译为复合选择器（如 `%parent %child`），组件独立 `@extend %child` 时无法匹配，样式**静默不输出**（无构建警告、无运行时错误）。所有 `%placeholder` 必须保持顶层平坦，页面组件分别 `@extend` 各自需要的顶层 placeholder。
 
-嵌套时，Sass 会将内部 placeholder 编译为**复合选择器**（如 `%parent %child`），导致组件以 `.component__child` 独立调用 `@extend %child` 时无法匹配，样式**静默不输出**（无构建警告、无运行时错误）。
-
-**错误示例**（本项目中真实出现的 BUG）：
 ```scss
-// ❌ 错误：%auth-card-header 嵌套在 %auth-card 内部
-%auth-card {
-    width: 100%;
-    // ...
-    
-    %auth-card-header {          // → 编译为 %auth-card %auth-card-header
-        display: flex;
-        align-items: center;
-    }
-}
-
-// 页面组件尝试使用：
-.login-card__header {
-    @extend %auth-card-header;   // ❌ 无法匹配复合选择器，样式静默不生效
-}
-```
-
-**正确示例**：
-```scss
-// ✅ 正确：所有 %placeholder 保持顶层平坦
-%auth-card {
-    width: 100%;
-    // ...
-}
-
-%auth-card-header {
-    display: flex;
-    align-items: center;
-}
-
-// 页面组件分别 extend：
-.login-card {
-    @extend %auth-card;
-}
-
-.login-card__header {
-    @extend %auth-card-header;   // ✅ 正确匹配
-}
+%auth-card { width: 100%; }
+%auth-card-header { display: flex; align-items: center; }
+.login-card { @extend %auth-card; }
+.login-card__header { @extend %auth-card-header; } // 顶层平坦才能匹配
 ```
 
 #### 样式重复治理策略
 
-当多个组件共享相同时式时，应按以下优先级选择治理方案：
-
-1. **提取共享 SCSS 文件**（推荐）
-   - 创建 `styles/components/_component-name.scss` 或 `styles/pages/_page-name.scss`
-   - 使用 `%placeholder` 定义共享样式
-   - 在组件中使用 `@use` 导入并 `@extend`
-
-2. **使用 Mixin**（适用于需要参数化的场景）
-   ```scss
-   @mixin button-base($padding: 0.75rem 1.5rem) {
-       padding: $padding;
-       border: none;
-       border-radius: 0.5rem;
-   }
-   ```
-
-3. **使用 CSS 自定义属性**（适用于主题变量）
-   ```scss
-   :root {
-       --spacing-sm: 0.5rem;
-       --spacing-md: 1rem;
-   }
-   ```
+多个组件共享相同样式时，按优先级选择：① **提取共享 SCSS 文件**（推荐，`styles/components/_component-name.scss` 或 `styles/pages/_page-name.scss`，以 `%placeholder` 定义并在组件中 `@use` 导入后 `@extend`）；② **MixIn**（需要参数化时）；③ **CSS 自定义属性**（主题变量用 `:root { --spacing-sm: 0.5rem; --spacing-md: 1rem; }`）。
 
 ### 2.5.2 语言标识规范 （Locale Identifier Standard）
 

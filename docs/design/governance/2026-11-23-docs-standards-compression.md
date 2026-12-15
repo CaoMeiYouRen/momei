@@ -25,3 +25,11 @@
 - 失效面只有一类：依赖 §5.4 正文逐条阅读的读者，需改为阅读陷阱清单；锚点仍在，跨文档引用不需要改写。
 - 未处理项：`docs/guide/deploy.md`（候选 warn 线 255，现 274）属指南类文档压缩，另立切片。
 - en-US 镜像（`summary-sync`）本轮新增内容只保留 `last_sync` 与本说明回链，存量 Sync note 按后续批次收敛；ko-KR / zh-TW 镜像为 `source-only`，不做同步承诺。
+## 4. 第九十八阶段 98.4 规范压缩（2026-12-15）
+
+| 规范 | 压缩前（countLines） | 压缩后（countLines） | 处理 | 条款映射 |
+| :--- | :--- | :--- | :--- | :--- |
+| `docs/standards/testing.md` | 413 | 374 | §7.2 视觉一致性门禁的命令表 / 参考态流程 / 报告口径压缩为 5 条要点并回链治理文档；§1–§7.1、§7.3、§8–§11 保留 | `review-checklist.md` §4.7 界面质量检查 / §5 验证与证据链 / §4.8 文档结构模型与规范去重；参考态与偏差处置细节由 [视觉一致性门禁](./2026-10-13-visual-parity-gate.md) 与 [偏差处置表](./visual-parity-deviation-register.md) 承接，无条款删除 |
+| `docs/standards/development.md` | 615 | 528 | §2.5.1 SCSS 样式治理保留三节规则与最小示例骨架，压缩冗长代码块与重复说明；其余章节保留 | `review-checklist.md` §4.8 规范去重 / §4 结构边界与可维护性；`@extend` placeholder、`%placeholder` 顶层平坦、重复治理三优先级（共享文件 / Mixin / CSS 变量）全部保留 |
+
+**门禁联动（98.4.2）**：上述候选阈值（`testing.md` warn 380 / error 460、`development.md` warn 580 / error 700）并入 `scripts/docs/check-line-count.mjs` 默认 `BASE_TARGETS`，随 `docs:build`、`release:check` 与 `regression:weekly` 默认执行；`candidate` profile 保留为同源兼容别名（`CANDIDATE_TARGETS = []`）。当前默认 `pnpm docs:check:line-count` 0 warning / 0 error。

@@ -301,52 +301,13 @@ pnpm run test:coverage
 
 ### 7.2 视觉一致性门禁 (Visual Parity Gate)
 
-逐路由校验「当前渲染 vs CI 复采参考态」的门禁层，与基线层（§7.1）职责分离、产物隔离；参考态由 ubuntu runner 的刷新工作流生成，CI 产物为唯一判定依据。
+逐路由校验「当前渲染 vs CI 复采参考态」的门禁层，与基线层（§7.1）职责分离、产物隔离；参考态由 ubuntu runner 刷新工作流生成，CI 产物为唯一判定依据。
 
-**命令**
-
-| 命令 | 用途 |
-|:---|:---|
-| `pnpm test:visual:parity` | 比对「当前渲染 ↔ CI 复采参考态」，按分级预算 + 允许清单判定（CI / Review Gate 用，阻断） |
-| `pnpm test:visual:parity -- --grep=<testName>` | 定向运行单个 / 一组用例。脚本会剔除 pnpm 透传的 `--` 分隔符后再转发（不带 `--` 的 `pnpm test:visual:parity --grep=<testName>` 亦可）；等价直连命令为 `pnpm exec playwright test --config=playwright.visual-parity.config.ts --grep=<testName>` |
-| `pnpm test:visual:reference -- --force-all` | 忽略已有参考态保护，按当前 HEAD 全量重采 82 张参考态（CI 刷新工作流使用） |
-| `pnpm test:visual:reference -- --revert=<迁移提交> --only=<route-name>` | 采集指定历史迁移提交的「迁移前」参考态（`git worktree` 检出 + 回退该提交源码到父提交 + 构建），用于历史取证 |
-| `pnpm prune:parity-allowlist -- --dry-run` | 列出重采后待清零的 `allowlist` 条目；去掉 `--dry-run` 落盘（追加 note 历史，不改预算） |
-
-> 定向运行注意：若直接对 Playwright 传入 `-- --grep=...`（即 `pnpm exec playwright test --config=playwright.visual-parity.config.ts -- --grep=...`），Playwright 会把 `--` 当作选项终止符，忽略其后的 `--grep` 并运行全部用例；应省略 `--` 或走上面的脚本入口。
-
-**分层与分级口径**
-
-- 基线层：`tests/visual/*.visual.test.ts` + `playwright.visual.config.ts`，对比仓库自提交的 `<name>.png`。
-- 移动基线层：`tests/visual/mobile/*.mobile-visual.test.ts` + `playwright.visual-mobile.config.ts`，`390×844`（DPR 3，`scale: 'css'` 按 1× CSS 像素比对）、chromium、覆盖 12 条 reader 路由 × 明暗两主题；命令 `pnpm test:visual:mobile` / `pnpm test:visual:mobile:update`，产物隔离到 `tests/visual/mobile/__screenshots__/<project>/` 与 `test-results/visual-mobile/`。
-    - 预算按路由分档于 `tests/visual/mobile/parity-budget.json`（reader 档 200px 绝对上限；未登记路由直接失败，不回退到更宽阈值）；比例阈值在 390×844 下恒不先触发，不入表；
-    - 每个用例落 `test-results/visual-mobile/report/<name>.json`（覆盖导航 / 就绪 / 截图断言全阶段）并打印 `[mobile-visual] 路由 | 主题 | 档位 | 预算 | 结果` 行；失败时同目录下的 `*-diff.png` / `*-actual.png` 即区域归因依据；
-    - CI 将视觉三层拆成并行 job：`Visual Screenshots`（基线层）、`Visual Parity (1/2)`~`(2/2)`（桌面 parity 分片）、`Visual Mobile`（移动门禁），三者均为阻断步骤，产物分别随 `visual-screenshots-artifacts` / `visual-parity-artifacts-*` / `visual-mobile-artifacts` 上传；汇总 job 保留 `Visual Regression` 名称供分支保护与 Mergify 断言；移动基线随仓库提交，CI 回执用于确认 runner 渲染与基线一致。
-- 门禁层：`tests/visual/parity/*.visual-parity.test.ts` + `playwright.visual-parity.config.ts`，对比 `<name>.reference.png`。
-- 分级：`reader`（面向读者 / 公开页）布局必须基本不变、极小容差；`admin`（面向管理员）容许一定偏差但需「看起来差不多」。口径声明于 `tests/visual/parity-budget.json` 的 `tiers`，逐 testName 覆盖于 `entries`。
-
-**预算与允许清单（`tests/visual/parity-budget.json`）**
-
-- `entries[<testName>] = { tier, maxDiffPixels, maxDiffPixelRatio, allowlist, note }`；两者同时生效时**任一超限即失败**（与 Playwright 取严语义一致）。
-- `allowlist[] = { region, pixels, reason, owner }`：按区域扣减差异像素，扣减上限为条目 `pixels`；**超出声明值即视为偏差增长并触发失败**。每一处已接受的偏差都必须登记区域 + 像素量 + 归因 + 责任人。
-- 预算不得为了让门禁变绿而放宽；调整须附实测依据（`note` 注明校准时点与样值），并同步 `docs/design/governance/visual-parity-deviation-register.md`。
-- 偏差解决通道优先级：① `--caomei-*` token 覆盖（`styles/main.scss` 桥接）→ ② caomei 具名预设（`theme` 选项）→ ③ 组件外层包装 + 选择器级覆盖（迁移方案 §5.7 约束 2，须逐条留理由）→ ④ 上游反馈（issue 草稿：现象 / 最小复现 / 期望 token / 影响面）。
-
-**参考态采集与更新流程**
-
-1. 当前基线刷新：运行 `Refresh Visual Reference` 工作流（`gh workflow run visual-reference-refresh.yml --ref master`），在 ubuntu runner 构建后以 `--force-all` 重采全部参考态，下载 artifact 覆盖 `tests/visual/parity/reference/` 与 `reference-manifest.json`，并把 `parity-budget.json` 的 allowlist 按实测归零或重取；CI 产物是门禁唯一判定依据。
-2. 允许清单清零：重采落地后运行 `pnpm prune:parity-allowlist --dry-run` 核对，再去掉 `--dry-run` 落盘（按 testName 清零 `allowlist`，只在 `note` 追加清零记录）；随后复跑 `pnpm test:visual:parity`。**「重采后的绿」**指参考态与当前态同源、`allowlist` 为 0 且未归因差异在预算内；**「预算内吸收的绿」**指仍有 `allowlist` 扣减或 tier 预算吞下差异，后者必须登记到 [视觉一致性偏差处置表](../design/governance/visual-parity-deviation-register.md)，不得以「门禁通过」代替归因。清零失败时回退方式：`git checkout -- tests/visual/parity-budget.json` 后用 `--test-name` 逐条重试，禁止手改 note 历史。
-3. 历史取证：已迁移路由如需复现「迁移前」原貌，用 `--revert=<迁移提交> --only=<route-name>`（脚本以 `git worktree` 检出 HEAD、按当前锁文件安装依赖、把该迁移提交的源码改动回退到父提交、构建后采集）；`--ref=<历史 ref>` 直接检出模式仍保留，但部分历史 ref 会因依赖子路径导出缺失而构建崩溃。
-4. 参考态与基线层 `<name>.png` 并存、互不覆盖；参考快照随仓库提交（`.gitignore` 已放行 `tests/visual/parity/reference/**/*.png`）。
-5. 环境元数据（浏览器版本、playwright 版本、node、平台、视口、locale、时区、DSF、动画 / 光标、pixel threshold）记录于 `tests/visual/parity/reference-manifest.json`；跨环境渲染差异以 CI 产物为准。
-
-**报告**
-
-- 每个用例无论通过与否都打印一行：`testName / tier / 预算 / 实测差异 / 允许清单命中 / 未归因差异 / 超差区域 / 结果`。
-- 机器可读行落盘 `test-results/visual-parity/report/<name>.json`，供 CI 工件与人工归因。
-- 差异算法内联实现（像素级 YIQ 距离，对齐 pixelmatch 口径），**不引入第三方图像依赖**。
-
-溯源与偏差处置表见 [视觉一致性门禁与偏差处置](../design/governance/2026-10-13-visual-parity-gate.md) 与 [偏差处置表](../design/governance/visual-parity-deviation-register.md)。
+- **分层**：基线层 `tests/visual/*.visual.test.ts` + `playwright.visual.config.ts`；移动基线层 `tests/visual/mobile/*.mobile-visual.test.ts` + `playwright.visual-mobile.config.ts`（`390×844` / DPR3 / chromium / 12 条 reader 路由 × 明暗两主题，预算见 `tests/visual/mobile/parity-budget.json`）；门禁层 `tests/visual/parity/*.visual-parity.test.ts` + `playwright.visual-parity.config.ts`（`<name>.reference.png`，产物 `test-results/visual-parity/report/<name>.json` 落盘）。
+- **分级**：`reader`（公开页）布局必须基本不变、极小容差，`admin`（管理页）容许一定偏差但需看起来差不多；口径在 `tests/visual/parity-budget.json` 的 `tiers` / `entries`（`maxDiffPixels` 与 `maxDiffPixelRatio` 同时配置时任一超限即失败；`allowlist` 按区域扣减、超声明值即失败；预算不得为绿灯放宽，调整须附实测依据并同步 [偏差处置表](../design/governance/visual-parity-deviation-register.md)）。偏差解决通道优先级：token 覆盖 → caomei 具名预设 → 外层包装 + 选择器级覆盖（逐条留理由）→ 上游反馈。
+- **命令**：`pnpm test:visual:parity`（阻断，支持 `--grep=<testName>`；等价直连 `pnpm exec playwright test --config=playwright.visual-parity.config.ts --grep=<testName>`，不要透传 `-- --grep`）、`pnpm test:visual:mobile`、`pnpm test:visual:reference -- --force-all`（CI 刷新工作流使用）/ `--revert=<迁移提交> --only=<route-name>`（历史取证）、`pnpm prune:parity-allowlist -- --dry-run`（重采后清零核对）。
+- **参考态更新**：`Refresh Visual Reference` 工作流复采 → 下载 artifact 覆盖 `tests/visual/parity/reference/` 与 `reference-manifest.json` → 按实测清零 / 重取 allowlist → 复跑 parity；环境元数据记录于 `reference-manifest.json`，跨环境渲染差异以 CI 为准。CI 将 `Visual Screenshots` / `Visual Parity (1/2~2/2)` / `Visual Mobile` 作为阻断并行 job，汇总 job 保留 `Visual Regression` 供分支保护与 Mergify 断言；差异算法内联（YIQ 像素距离），不引入第三方图像依赖。
+- 录制与排障流程、工作流输入、偏差归因见 [视觉一致性门禁与偏差处置](../design/governance/2026-10-13-visual-parity-gate.md) 与 [偏差处置表](../design/governance/visual-parity-deviation-register.md)。
 
 ### 7.3 迁移与守卫测试陷阱
 
