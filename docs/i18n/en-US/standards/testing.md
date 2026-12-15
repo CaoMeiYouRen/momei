@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-10
+last_sync: 2026-12-15
 translation_tier: summary-sync
 ---
 
@@ -230,3 +230,5 @@ Fix tasks follow the "minimal reproduction test → targeted subset → batch fi
 > Sync note (2026-11-18): §7.3 replaces the "admin list click flake" registration with a binding waiting rule: `tests/helpers/ui-interaction.ts` provides `settleUi()` (drain microtasks + render flush), `clickWhenReady()` (fail loudly when the target is missing) and `expectEventually()` (bounded wait for the final state); optional-chained triggers and `waitForTimeout` are forbidden. Conclusion and evidence live in `docs/design/governance/2026-11-18-test-flake-waiting-and-networkidle.md`.
 
 > Sync note (2026-11-18): §7.2 adds the `pnpm prune:parity-allowlist -- --dry-run` entry and a clearing step in the reference refresh flow; it distinguishes "green after recapture" from "green absorbed within budget" and requires the latter to be registered in the visual-parity deviation register.
+
+> Sync note (2026-12-15): §7.2 compresses the visual parity command/reference/report details into five points and links to the governance docs; thresholds of `testing.md` (380/460) joined the default line-count gate.

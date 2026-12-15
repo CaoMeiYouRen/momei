@@ -65,15 +65,29 @@
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：light 23277px / 1.796%。本路由是含数据行的列表页（parity 环境种子 1 篇文章），差异主体为表格 chrome（表头 / 行底色 / 边框 / 字号）+ 选择列 52px → 34px 使整表左移 18px + 行高收缩（表头 61.78px → 34.5px、数据行 145px → 125px；表格总高 263.78px → 204px）导致分页器上移。允许清单按 3 个非重叠功能带（筛选行 / 表格区 / 分页器与卡片下缘）+ 2 个头部区域登记，各带声明值 = 该带实测差异像素本身（求和 23277px = 全图实测值，无带外像素、无余量）。参考态取自迁移前 HEAD（`in-place`，2026-10-13 采集）。有效检出阈值：未归因差异 > 3000px（≈ 实测 +13%）即红。 2026-11-01 全量重校准：`pixels` 已按当次实测回填（含 rc.1 的 `control-border` / `-text` 增量），本 note 内旧实测总量为历史口径。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": { "x": 80, "y": 240, "width": 1320, "height": 240 },
+                    "pixels": 11289,
+                    "reason": "2026-12-15 第九十八阶段 98.3.2：/admin/posts 选择列按 1.7.0 selectionColumnWidth=52px 对齐 PrimeVue 实测（34px → 52px，整表宽 1656 → 1674px，其余列右移 18px）；实测 11,289px / 0.871%（CI run 49557952199）；待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：light 23277px / 1.796%。本路由是含数据行的列表页（parity 环境种子 1 篇文章），差异主体为表格 chrome（表头 / 行底色 / 边框 / 字号）+ 选择列 52px → 34px 使整表左移 18px + 行高收缩（表头 61.78px → 34.5px、数据行 145px → 125px；表格总高 263.78px → 204px）导致分页器上移。允许清单按 3 个非重叠功能带（筛选行 / 表格区 / 分页器与卡片下缘）+ 2 个头部区域登记，各带声明值 = 该带实测差异像素本身（求和 23277px = 全图实测值，无带外像素、无余量）。参考态取自迁移前 HEAD（`in-place`，2026-10-13 采集）。有效检出阈值：未归因差异 > 3000px（≈ 实测 +13%）即红。 2026-11-01 全量重校准：`pixels` 已按当次实测回填（含 rc.1 的 `control-border` / `-text` 增量），本 note 内旧实测总量为历史口径。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-15 允许清单】/admin/posts 选择列 34px→52px 对齐（98.3.2）：11,289px / 0.871%，待参考态刷新清零。"
         },
         "admin-posts-list-dark": {
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：dark 27886px / 2.152%（暗色下卡片下缘底色差更大，分页器带 1747 → 4313px）。本路由是含数据行的列表页（parity 环境种子 1 篇文章），差异主体为表格 chrome（表头 / 行底色 / 边框 / 字号）+ 选择列 52px → 34px 使整表左移 18px + 行高收缩（表头 61.78px → 34.5px、数据行 145px → 125px；表格总高 263.78px → 204px）导致分页器上移。允许清单按 3 个非重叠功能带（筛选行 / 表格区 / 分页器与卡片下缘）+ 2 个头部区域登记，各带声明值 = 该带实测差异像素本身（求和 27886px = 全图实测值，无带外像素、无余量）。参考态取自迁移前 HEAD（`in-place`，2026-10-13 采集）。有效检出阈值：未归因差异 > 3000px（≈ 实测 +11%）即红。 2026-11-01 全量重校准：`pixels` 已按当次实测回填（含 rc.1 的 `control-border` / `-text` 增量），本 note 内旧实测总量为历史口径。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": { "x": 80, "y": 240, "width": 1320, "height": 240 },
+                    "pixels": 11241,
+                    "reason": "2026-12-15 第九十八阶段 98.3.2：/admin/posts 选择列按 1.7.0 selectionColumnWidth=52px 对齐 PrimeVue 实测（34px → 52px，整表宽 1656 → 1674px，其余列右移 18px）；实测 11,241px / 0.867%（CI run 49557952199）；待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：dark 27886px / 2.152%（暗色下卡片下缘底色差更大，分页器带 1747 → 4313px）。本路由是含数据行的列表页（parity 环境种子 1 篇文章），差异主体为表格 chrome（表头 / 行底色 / 边框 / 字号）+ 选择列 52px → 34px 使整表左移 18px + 行高收缩（表头 61.78px → 34.5px、数据行 145px → 125px；表格总高 263.78px → 204px）导致分页器上移。允许清单按 3 个非重叠功能带（筛选行 / 表格区 / 分页器与卡片下缘）+ 2 个头部区域登记，各带声明值 = 该带实测差异像素本身（求和 27886px = 全图实测值，无带外像素、无余量）。参考态取自迁移前 HEAD（`in-place`，2026-10-13 采集）。有效检出阈值：未归因差异 > 3000px（≈ 实测 +11%）即红。 2026-11-01 全量重校准：`pixels` 已按当次实测回填（含 rc.1 的 `control-border` / `-text` 增量），本 note 内旧实测总量为历史口径。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-15 允许清单】/admin/posts 选择列 34px→52px 对齐（98.3.2）：11,241px / 0.867%，待参考态刷新清零。"
         },
         "admin-waitlist-list-light": {
             "tier": "admin",
@@ -219,15 +233,29 @@
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：light 20419px（1 个功能带，声明值 = 该带实测差异像素本身，无带外像素、无余量）。截图前激活「任务记录」页签（承载本批主要迁移面）。构成：`IconField` / `InputText` → `CaomeiInput`、`Select` → `CaomeiSelect`、`DataTable` + 11 `Column` → `CaomeiDataTable` + `columns`、刷新按钮由 PrimeVue `#header` 插槽移到表格之上，以及字段外壳 / 表头 / 空态渲染差异。有效检出阈值：未归因差异 > 3000px 即红。2026-11-01 复测（`caomei-ui@1.0.0-rc.1`）：归因探针实测控件边界贡献 3416px、状态文字角色贡献 251px（全图、未掩码口径）。 2026-11-01 全量重校准（`caomei-ui@1.0.0-rc.1`）：全图实测 23542px / 1.817%，带值与实测一致（无余量）；增长来自 `--caomei-color-control-border` 与 `-text` 角色。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": { "x": 40, "y": 320, "width": 1360, "height": 200 },
+                    "pixels": 10976,
+                    "reason": "2026-12-15 第九十八阶段 98.3.2：/admin/ai 任务记录刷新按钮回迁 DataTable 1.7.0 表级 #header 插槽（单行工具栏位置回到表格容器内，表格行随之下移/重排）；实测 10,976px / 0.847%（CI run 49557952199）；待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：light 20419px（1 个功能带，声明值 = 该带实测差异像素本身，无带外像素、无余量）。截图前激活「任务记录」页签（承载本批主要迁移面）。构成：`IconField` / `InputText` → `CaomeiInput`、`Select` → `CaomeiSelect`、`DataTable` + 11 `Column` → `CaomeiDataTable` + `columns`、刷新按钮由 PrimeVue `#header` 插槽移到表格之上，以及字段外壳 / 表头 / 空态渲染差异。有效检出阈值：未归因差异 > 3000px 即红。2026-11-01 复测（`caomei-ui@1.0.0-rc.1`）：归因探针实测控件边界贡献 3416px、状态文字角色贡献 251px（全图、未掩码口径）。 2026-11-01 全量重校准（`caomei-ui@1.0.0-rc.1`）：全图实测 23542px / 1.817%，带值与实测一致（无余量）；增长来自 `--caomei-color-control-border` 与 `-text` 角色。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-15 允许清单】/admin/ai 刷新按钮回迁表级 #header（98.3.2）：10,976px / 0.847%，待参考态刷新清零。"
         },
         "admin-ai-tasks-list-dark": {
             "tier": "admin",
             "maxDiffPixels": 3000,
             "maxDiffPixelRatio": 0.0035,
-            "allowlist": [],
-            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：dark 24039px（1 个功能带，声明值 = 该带实测差异像素本身）。截图前激活「任务记录」页签；构成同 light 口径（深色下表格 / 表头底色差异更大）。2026-11-01 复测（`caomei-ui@1.0.0-rc.1`）：归因探针实测控件边界贡献 3416px、状态文字角色贡献 259px。 2026-11-01 全量重校准（`caomei-ui@1.0.0-rc.1`）：全图实测 26961px / 2.080%，带值与实测一致（无余量）；增长来自 `--caomei-color-control-border` 与 `-text` 角色。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。"
+            "allowlist": [
+                {
+                    "region": { "x": 40, "y": 320, "width": 1360, "height": 200 },
+                    "pixels": 11211,
+                    "reason": "2026-12-15 第九十八阶段 98.3.2：/admin/ai 任务记录刷新按钮回迁 DataTable 1.7.0 表级 #header 插槽（单行工具栏位置回到表格容器内，表格行随之下移/重排）；实测 11,211px / 0.865%（CI run 49557952199）；待参考态刷新后清零。",
+                    "owner": "@full-stack-master"
+                }
+            ],
+            "note": "【历史校准记录；2026-11-12 参考态切换为 CI HEAD 同源后 allowlist 已归零】校准：2026-10-16 parity 实测（chromium，本机 Linux，1440x900 DSF1）。实测：dark 24039px（1 个功能带，声明值 = 该带实测差异像素本身）。截图前激活「任务记录」页签；构成同 light 口径（深色下表格 / 表头底色差异更大）。2026-11-01 复测（`caomei-ui@1.0.0-rc.1`）：归因探针实测控件边界贡献 3416px、状态文字角色贡献 259px。 2026-11-01 全量重校准（`caomei-ui@1.0.0-rc.1`）：全图实测 26961px / 2.080%，带值与实测一致（无余量）；增长来自 `--caomei-color-control-border` 与 `-text` 角色。 2026-11-07 B4-B 全局壳（AppHeader / FeedbackEntryButton）迁移：新增头部与公开页反馈入口允许清单，声明值 = 各路由实测差异像素本身（头部跨路由 5,870–6,201px 的分布来自路由头部元素显隐与图标字形）。 【2026-12-15 允许清单】/admin/ai 刷新按钮回迁表级 #header（98.3.2）：11,211px / 0.865%，待参考态刷新清零。"
         },
         "admin-marketing-overview-light": {
             "tier": "admin",
