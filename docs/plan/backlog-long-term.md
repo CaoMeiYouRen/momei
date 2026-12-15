@@ -80,9 +80,9 @@
 ## 10. 依赖与静态规则债治理
 
 - **目标**: Dependabot / Code Scanning 告警与 ESLint 未覆盖规则按「命中数 × 目录」分批清零，不为变绿放宽门禁；无补丁项进受控台账。
-- **状态**: 进行中（第九十八阶段 98.1 抽取规则升档与面外余量）。
-- **当前基线（2026-12-13 artifact）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；`no-unsafe-call` 在 2026-12-04 inventory 为 0 命中（`[0]`）；`unbound-method` / `no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 生产 TS 面 `[1]`；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`。
-- **下一次可切片方向**: 98.1 收口后复算；千级项维持 `[0]`，下一批按复算结果选取小切片（issue #262 跟踪）。
+- **状态**: 进行中（98.1 规则债第十五批已收口；下一批按复算选取小切片）。
+- **当前基线（2026-12-15 复算）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；`no-unsafe-call` 复算 0 命中并升 `error` + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` TS（`.vue` 仅前者）适用面升 `error` + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`、测试面 365 命中 / 72 文件登记为未覆盖边界；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`。
+- **下一次可切片方向**: 千级项维持 `[0]`；`unbound-method` 测试面若继续按目录拆分需先处理 72 文件存量；下一批按复算结果选取小切片（issue #262 跟踪）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #10；[typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)。
 
 ## 11. UI 视觉质量与界面自检治理

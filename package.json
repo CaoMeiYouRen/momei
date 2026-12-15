@@ -35,6 +35,7 @@
     "governance:check:unnecessary-condition": "node scripts/governance/check-unnecessary-condition.mjs",
     "governance:check:explicit-module-boundary-types": "node scripts/governance/check-explicit-module-boundary-types.mjs",
     "governance:check:restrict-template-expressions": "node scripts/governance/check-restrict-template-expressions.mjs",
+    "governance:check:strict-rule-faces": "node scripts/governance/check-strict-rule-faces.mjs",
     "governance:check:scripts": "node scripts/governance/check-script-governance.mjs --mode=warn --output=artifacts/governance/script-governance-latest.json",
     "governance:audit:simple-duplicates": "node scripts/governance/audit-simple-duplicates.mjs --output=artifacts/governance/simple-duplicates-latest.json",
     "governance:audit:eslint-debt": "node scripts/governance/audit-eslint-debt.mjs --output=artifacts/governance/eslint-debt-latest.json",

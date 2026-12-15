@@ -104,6 +104,7 @@ describe('run-periodic-regression', () => {
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',
+            'governance:check:strict-rule-faces',
             'governance:check:token-map',
             'probe:build-geometry',
         ])
@@ -117,8 +118,8 @@ describe('run-periodic-regression', () => {
         const governanceSteps = resolveRegressionProfile('weekly').steps
             .filter((step) => step.label.startsWith('governance:'))
 
-        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map、索引严格断言与七条规则断言。
-        // 七条规则断言是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」；
+        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map、索引严格断言与八条规则断言。
+        // 八条规则断言是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」；
         // `governance:check:index:strict` 承接「治理目录索引 0 未登记」的阻断口径。
         expect(governanceSteps.filter((step) => step.required !== false).map((step) => step.label)).toEqual([
             'governance:check:index:strict',
@@ -129,6 +130,7 @@ describe('run-periodic-regression', () => {
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',
+            'governance:check:strict-rule-faces',
             'governance:check:token-map',
         ])
         expect(governanceSteps.map((step) => step.label)).toEqual(expect.arrayContaining([

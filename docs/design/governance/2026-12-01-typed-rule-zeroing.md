@@ -17,6 +17,8 @@
 | `no-unsafe-assignment` | 0 命中 | 第八十九阶段 89.1.2（74 → 0） | `pnpm governance:check:unsafe-assignment` | 是 |
 | `no-unsafe-return` | 0 命中 | 第九十四阶段 94.2.1（6 → 0） | `pnpm governance:check:unsafe-return` | 是 |
 | `no-unsafe-call` | 0 命中（2026-12-15 复算） | 第九十八阶段 98.1.1（复算 0 → 生产 TS 升 `error` + 断言脚本） | `pnpm governance:check:unsafe-call` | 是 |
+| `no-misused-spread` | 0 命中 / 0 豁免（2026-12-15 复算） | 第九十八阶段 98.1.2（TS 全适用面升 `error`；移除 `use-auth-session.ts` 唯一 disable） | `pnpm governance:check:strict-rule-faces` | 是 |
+| `no-unnecessary-type-arguments` | 0 命中（2026-12-15 复算，含 `use-app-fetch.ts` 1 处修正） | 第九十八阶段 98.1.2（TS 全适用面升 `error`） | `pnpm governance:check:strict-rule-faces` | 是 |
 | `no-unnecessary-condition` | 0 命中 | 第九十阶段 90.4（328 → 0，19 批） | `pnpm governance:check:unnecessary-condition` | 是 |
 | `restrict-template-expressions` | 0 命中 | 第九十一阶段 91.2（显式关闭 `allowAny` / `allowNullish` 后 63 处修复） | `pnpm governance:check:restrict-template-expressions` | 是 |
 | `explicit-module-boundary-types` | 断言面 13 目录 0 命中 | 92.2.1（`server/services` + `composables` 约 223 → 0）、93.2（`server/utils` + `utils/shared`）、94.3（服务端五目录 20 → 0、`utils/web` 21 + `lib` 5 → 0）、95.1.1（`i18n/config` 2 + `plugins` 1 → 0，断言面扩到 13 目录） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
@@ -74,8 +76,9 @@ pnpm governance:check:unsafe-member-access
 pnpm governance:check:unsafe-assignment
 pnpm governance:check:unsafe-return
 pnpm governance:check:unsafe-call
+pnpm governance:check:strict-rule-faces
 pnpm governance:check:unnecessary-condition
 pnpm governance:check:explicit-module-boundary-types
 pnpm governance:check:restrict-template-expressions
-pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-unsafe-member-access.test.ts tests/scripts/check-unsafe-return.test.ts tests/scripts/check-unsafe-call.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
+pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-unsafe-member-access.test.ts tests/scripts/check-unsafe-return.test.ts tests/scripts/check-unsafe-call.test.ts tests/scripts/check-strict-rule-faces.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
 ```

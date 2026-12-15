@@ -114,6 +114,7 @@ export const PERIODIC_REGRESSION_PROFILES = {
             createPnpmStep('governance:check:unnecessary-condition', 'governance:check:unnecessary-condition', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:explicit-module-boundary-types', 'governance:check:explicit-module-boundary-types', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:restrict-template-expressions', 'governance:check:restrict-template-expressions', { timeoutBudget: '10m' }),
+            createPnpmStep('governance:check:strict-rule-faces', 'governance:check:strict-rule-faces', { timeoutBudget: '10m' }),
             createPnpmStep('governance:check:token-map', 'governance:check:token-map', { timeoutBudget: '5m' }),
             createPnpmStep('probe:build-geometry', 'probe:build-geometry', { required: false, timeoutBudget: '10m' }),
         ],

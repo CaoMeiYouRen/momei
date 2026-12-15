@@ -207,6 +207,21 @@
 | 豁免面按文件名前缀会误伤 | `PRODUCTION_TS_IGNORES` 的 `**/migration-*.ts` 会命中 `migration-link-governance` 等生产模块，使其不进入 error 面；收窄 ignore 前须评估共享该常量的其余规则新增命中。 |
 | 生产面升档与计数面口径 | inventory 的 hitCount 只统计生产扫描面（测试 / scripts 维持 `[0]`），与全量 `eslint .` 命中数不同；结论必须写明口径，避免把 24/14 与 26/15 混用。 |
 
+
+### 7.7 第九十八阶段（2026-12-15）：规则债第十五批（98.1 升档与面外余量）
+
+| 项 | 复算 / 处理 | 结论 |
+|:---|:---|:---|
+| `no-unsafe-call` | typed 五目录 0 命中 / 0 豁免；新增 `governance:check:unsafe-call` 断言并接入 weekly 必过步，生产 TS override 升 `error`；负向夹具 1 → EXIT 1、移除后 EXIT 0 | 已收口（98.1.1） |
+| `no-dynamic-delete` | 面外 21 命中（`.vue` 5：`email-template-settings-panel.vue` 1 / `localized-setting-editor.vue` 2 / `external-links/index.vue` 2；测试 16：`tests/` 12 + 同目录 `.test.ts` 4）清零，统一改 `Reflect.deleteProperty`；TS + `.vue` 升 `error` | 已收口（98.1.2） |
+| `no-misused-spread` | TS 全适用面 0 命中；清除 `composables/use-auth-session.ts` 唯一显式 disable（改用 `new Headers(...)` 合并 cookie 请求头）；TS 升 `error` | 已收口（98.1.2） |
+| `no-unnecessary-type-arguments` | 复算补出 1 处生产命中（`composables/use-app-fetch.ts` 的 `NuxtError<unknown>` → `NuxtError`），清零后 TS 全适用面 0 命中；升 `error` | 已收口（98.1.2） |
+| `unbound-method` | 面外测试余量 **365 命中 / 72 文件**（`tests/` 与同目录 `.test.ts` 的 `vi.mocked(obj.method)` / `expect(obj.method)` 方法引用），超 kill-switch（>60） | 保留生产 TS `[1]`，余量登记为未覆盖边界；未升 error / 未纳入断言 |
+| 断言 | 新增 `governance:check:strict-rule-faces`（TS + `.vue` 适用面强制 error，命中或显式豁免即失败），接入 `regression:weekly` 必过步；负向夹具 1 → EXIT 1、移除后 EXIT 0 | 已收口（98.1.2） |
+| `no-unnecessary-condition` | 评估配置层固化：根生产 TS 面复算仍有 6 命中（`lib/auth.ts` 3、`lib/auth-client.ts` 1、`lib/nuxt-dev-performance.ts` 1、`i18n/config/locale-registry.ts` 1，均在五目录断言面外），且 `.vue` / `packages/*` 不适用 typed 规则 | 维持主配置 `[0]` + `governance:check:unnecessary-condition` 五目录 weekly 断言；面外 6 命中与 `.vue` / `packages/*` 登记为未覆盖边界，本批不固化到配置层 |
+
+**回滚边界**：`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 的 error override 与 `governance:check:strict-rule-faces` weekly 步可独立撤下；`unbound-method` 生产 TS `[1]` 维持既有口径不动。
+
 ## 8. 证据落点
 
 - 实施结果与验证记录：`docs/reports/regression/current.md`

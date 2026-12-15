@@ -38,6 +38,30 @@ const lineRuleOverrides = [
 
 const strictTsRuleOverrides = [
     createRuleOverride({
+        // ESLint 严格规则第十五批（98.1.2）：无余量三条规则在适用面升 error。
+        // typed 规则不适用 .vue；no-dynamic-delete 是非 typed 规则，TS + .vue 一并覆盖。
+        // unbound-method 面外测试余量 365 命中 / 72 文件超过 kill-switch（>60），保留生产 TS [1]。
+        files: ['**/*.{ts,tsx,mts,cts}'],
+        ignores: ['nuxt.config.ts'],
+        plugins: {
+            '@typescript-eslint': tseslint.plugin,
+        },
+        rules: {
+            '@typescript-eslint/no-misused-spread': 'error',
+            '@typescript-eslint/no-unnecessary-type-arguments': 'error',
+        },
+    }),
+    createRuleOverride({
+        files: ['**/*.{ts,tsx,mts,cts,vue}'],
+        ignores: ['nuxt.config.ts'],
+        plugins: {
+            '@typescript-eslint': tseslint.plugin,
+        },
+        rules: {
+            '@typescript-eslint/no-dynamic-delete': 'error',
+        },
+    }),
+    createRuleOverride({
         // ESLint 严格规则第十五批：生产 TS 的 no-unsafe-call 复算 0 命中后升 error（断言见 governance:check:unsafe-call）。
         // typed 规则只覆盖 .ts 文件；测试 / 脚本 / 迁移 API / nuxt.config.ts 维持既有豁免。
         files: tsFiles,
