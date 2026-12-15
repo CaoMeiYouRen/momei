@@ -101,7 +101,7 @@ export function createTypedRuleAssertion({ ruleId, label }) {
             return { hits, passed: true }
         }
 
-        console.warn(`[${label}] ${hits.length} 命中（规则在主配置为 [0]，故 lint 不会提示）：`)
+        console.warn(`[${label}] ${hits.length} 命中（生产面断言）：`)
         for (const hit of hits) {
             console.warn(`- ${hit.path}:${hit.line}:${hit.column}`)
         }

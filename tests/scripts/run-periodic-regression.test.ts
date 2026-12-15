@@ -100,6 +100,7 @@ describe('run-periodic-regression', () => {
             'governance:check:unsafe-member-access',
             'governance:check:unsafe-assignment',
             'governance:check:unsafe-return',
+            'governance:check:unsafe-call',
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',
@@ -116,14 +117,15 @@ describe('run-periodic-regression', () => {
         const governanceSteps = resolveRegressionProfile('weekly').steps
             .filter((step) => step.label.startsWith('governance:'))
 
-        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map、索引严格断言与六条规则断言。
-        // 六条规则断言是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」；
+        // 报告型治理入口不得升为阻断；允许的阻断型只有 token-map、索引严格断言与七条规则断言。
+        // 七条规则断言是规则在 `[0]` 档位下唯一的机检断言，必须阻断才能守住「0 命中」；
         // `governance:check:index:strict` 承接「治理目录索引 0 未登记」的阻断口径。
         expect(governanceSteps.filter((step) => step.required !== false).map((step) => step.label)).toEqual([
             'governance:check:index:strict',
             'governance:check:unsafe-member-access',
             'governance:check:unsafe-assignment',
             'governance:check:unsafe-return',
+            'governance:check:unsafe-call',
             'governance:check:unnecessary-condition',
             'governance:check:explicit-module-boundary-types',
             'governance:check:restrict-template-expressions',

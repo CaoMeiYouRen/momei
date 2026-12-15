@@ -6,7 +6,7 @@
 ## 口径
 
 - 断言面固定为 `server` / `composables` / `utils` / `middleware` / `plugins`，排除测试文件。
-- 规则在主配置保持 `[0]`，`pnpm lint` 不会暴露新命中；「0 命中」由独立脚本用 ESLint Node API 临时提级规则求值，任一命中即 exit 1。
+- 规则在主配置大多保持 `[0]`（`no-unsafe-call` 等已清零规则已在生产 TS override 升 `error`），`pnpm lint` 不保证暴露测试 / 脚本面新命中；「0 命中」由独立脚本用 ESLint Node API 临时提级规则求值，任一命中即 exit 1。
 - 未覆盖面：`.vue` 不适用 typed 规则（vue-eslint-parser 无 project）；`packages/*` 为非 type-aware 配置；`lib/` 与 `types/` 不在 typed 五目录断言目标内（二者仅在 `restrict-template-expressions` 与 `explicit-module-boundary-types` 的断言面中，后者已含 `lib/`）。
 
 ## 进度
@@ -16,6 +16,7 @@
 | `no-unsafe-member-access` | 0 命中 | 第八十八阶段 88.2.1（五切片，234 → 0） | `pnpm governance:check:unsafe-member-access` | 是 |
 | `no-unsafe-assignment` | 0 命中 | 第八十九阶段 89.1.2（74 → 0） | `pnpm governance:check:unsafe-assignment` | 是 |
 | `no-unsafe-return` | 0 命中 | 第九十四阶段 94.2.1（6 → 0） | `pnpm governance:check:unsafe-return` | 是 |
+| `no-unsafe-call` | 0 命中（2026-12-15 复算） | 第九十八阶段 98.1.1（复算 0 → 生产 TS 升 `error` + 断言脚本） | `pnpm governance:check:unsafe-call` | 是 |
 | `no-unnecessary-condition` | 0 命中 | 第九十阶段 90.4（328 → 0，19 批） | `pnpm governance:check:unnecessary-condition` | 是 |
 | `restrict-template-expressions` | 0 命中 | 第九十一阶段 91.2（显式关闭 `allowAny` / `allowNullish` 后 63 处修复） | `pnpm governance:check:restrict-template-expressions` | 是 |
 | `explicit-module-boundary-types` | 断言面 13 目录 0 命中 | 92.2.1（`server/services` + `composables` 约 223 → 0）、93.2（`server/utils` + `utils/shared`）、94.3（服务端五目录 20 → 0、`utils/web` 21 + `lib` 5 → 0）、95.1.1（`i18n/config` 2 + `plugins` 1 → 0，断言面扩到 13 目录） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
@@ -72,8 +73,9 @@
 pnpm governance:check:unsafe-member-access
 pnpm governance:check:unsafe-assignment
 pnpm governance:check:unsafe-return
+pnpm governance:check:unsafe-call
 pnpm governance:check:unnecessary-condition
 pnpm governance:check:explicit-module-boundary-types
 pnpm governance:check:restrict-template-expressions
-pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-unsafe-member-access.test.ts tests/scripts/check-unsafe-return.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
+pnpm exec vitest run tests/scripts/check-unsafe-assignment.test.ts tests/scripts/check-unsafe-member-access.test.ts tests/scripts/check-unsafe-return.test.ts tests/scripts/check-unsafe-call.test.ts tests/scripts/check-explicit-module-boundary-types.test.ts tests/scripts/check-restrict-template-expressions.test.ts
 ```
