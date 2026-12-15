@@ -63,6 +63,7 @@
 - **momei 侧落地修正（2026-11-17，第七十八阶段条目 5）**：上述「内联 `--caomei-avatar-size`」在生产构建里**不生效**——`CaomeiAvatar` 以 Fragment 为根，组件 attrs 被 Vue 丢弃；且该变量声明在 `.caomei-avatar` 自身（`:where(.caomei-avatar--lg[data-v-*])`），祖辈继承值也压不过它。现改由 `AppAvatar` 自持包装元素承载 `$attrs` 与 `--app-avatar-box`，内层头像按 100% 填满；构建产物实测 `xlarge` 64px，`large` 48px 由档位单测锁定（全仓暂无 `large` 消费者）。**仍建议上游**：把 `CaomeiAvatar` 根改为单元素（便于 attrs 透传），并补 `xl` 档位与档位对照表。
 - **交付复核（2026-12-10，master）**：上游 Phase 57 M2 已交付 `xlarge`（64px / 20px，`3ed9c030`）与图片 `loading` / `decoding` / `crossorigin` / `referrerpolicy` 落到内部 `<img>`（`7b2b333e`）。
 - **交付复核（2026-12-12，`1.7.0`）**：上述两项已随 `1.7.0` 发布。momei 尚未切换（本轮只做升级与视觉回归）：后续可把 `AppAvatar` 的 `xlarge` 映射从 `lg` + 64px 盒改为 `xlarge`，并把图片 attrs 显式转给 `CaomeiAvatar`；包装元素仍用于承载消费处 `class`。
+- **交付复核（2026-12-15）**：`AppAvatar` 的 `xlarge` 已走原生档位（64px），图片 attrs 显式透传到内部 `<img>`；包装元素仍用于承载消费处 `class`。
 
 ### 2.2 `DataTable` 列的 `class` 与 scoped 样式
 
@@ -104,6 +105,7 @@
 - **上游处置**：**待上游确认**。momei 侧本批按「接受 + 登记」处置：保持与迁移前一致的**不绑定受控排序 prop** 形态（排序指示器初始态与迁移前相同），并把 `@sort` 载荷（caomei 字符串 `'asc' | 'desc' | ''` ↔ PrimeVue 数值 `1 | -1 | 0`）的归一收敛在共享 composable 内。
 - **交付复核（2026-12-10，master）**：上游 Phase 57 M1 已交付 `manualSorting`（`3e947fff`）；`lazy` 仍只映射 `manualPagination`（Phase 57 登记时保持既有语义）。
 - **交付复核（2026-12-12，`1.7.0`）**：`manualSorting` 已发布。本轮未切换 `/admin/users` 的「不绑定受控排序」形态；后续服务端排序消费处显式传 `manualSorting` 后再改受控。
+- **交付复核（2026-12-15）**：服务端排序消费页（`/admin/users`、`/admin/posts`、分类 / 标签页）已绑定 `manualSorting`，固定值由 `use-admin-list` 统一暴露；仍保持「不绑定受控排序 prop」形态。
 
 ### 2.7 `DataTable` 无「列最小宽」契约，且选择列宽度不可配置（1.2.0 前；1.2.0 起已有选择列 token）
 
@@ -113,6 +115,7 @@
 - **上游处置**：**待上游确认**。momei 侧本批按「接受 + 登记」处置——不引入选择列的魔法数字选择器覆盖，差异进允许清单（`/admin/posts` 表格带内整列位移）并登记于本清单 §2.7 与迁移方案 §6.2 执行提示。
 - **交付复核（2026-12-10，master）**：选择列 token `--caomei-data-table-selection-column-width` / `--caomei-data-table-selection-cell-padding-inline` **自 `1.2.0` 起已交付**；`selectionColumnWidth` prop（`2b5a30de`）与列 `minWidth`（`9fbba548`）是 Phase 57 M1 新增。
 - **交付复核（2026-12-12，`1.7.0`）**：`selectionColumnWidth` 与列 `minWidth` 已随 `1.7.0` 发布。本轮未切换 `/admin/posts` 的选择列写法（token `52px` 方案仍可用）；后续可用 `selectionColumnWidth="52px"` 承载，`minWidth` 承载原 `header-style="min-width: 15rem"` 类声明。
+- **交付复核（2026-12-15）**：`/admin/posts` 已改用 `selectionColumnWidth="52px"`；五个管理页的列最小宽已由 `headerStyle` / `bodyStyle` 收敛为列级 `minWidth`。
 
 ### 2.8 `DataTable` 缺 `#header` / `#footer` 插槽（表格容器内的工具条与页脚无落点）
 
@@ -129,6 +132,7 @@
 **交付复核（2026-12-10，master）**：上游 Phase 57 M1 已补表级 `#header` / `#footer`（`800613f8`）。两槽位于横向滚动容器内、宽度等于可视区，未提供时不渲染容器。
 
 **交付复核（2026-12-12，`1.7.0`）**：表级 `#header` / `#footer` 已发布。本轮未回迁 `/admin/ai` 与 `/admin/marketing` 的工具条；后续回迁时，若需在滚动区外全宽仍保留外层包装。
+- **交付复核（2026-12-15）**：`/admin/ai` 与 `/admin/marketing` 的标题 / 刷新工具条已回迁表级 `#header` 插槽，外层全宽包装（`.table-header` / `__header`）保留；筛选工具条仍在表格外全宽区域。
 
 ## 3. 非问题（已在库文档声明为有意差异，仅记录）
 
@@ -150,4 +154,5 @@
 - **交付复核**（2026-10-13，`caomei-ui@0.6.0`）：3 条真实缺口（1.3 / 1.4 / 1.5）**已在 `0.4.0` 全部交付**并在 `0.6.0` 产物中实测存在，momei 侧对应的行内补丁写法可从 B2 剩余页移除；2.x 文档 / 档位项未在本轮复核。
 - **2026-12-10 复核**：2.1 / 2.6 / 2.7 / 2.8 已在上游 `master` Phase 57 M1/M2 交付（2.7 的选择列 token 自 `1.2.0` 起已可用）；1.1 的根因修正为 `Select` 结构性差异（仅它未走 `useAttrForwarding`），上游倾向 A 方案，尚未实施。
 - **2026-12-12 收口**：`caomei-ui@1.7.0` 已发布并升级，1.1 与 2.1 / 2.6 / 2.7 / 2.8 的交付物全部可用；本轮只做升级与视觉回归，采用项（Avatar `xlarge`、`manualSorting`、`selectionColumnWidth`、DataTable 表级插槽）按 backlog 单独排期。证据与归因见 [1.7.0 升级记录](./2026-12-12-caomei-ui-1.7.0-upgrade.md)。
+- **2026-12-15 消费收口**：上述四项采用项已随第九十八阶段 98.3 全部落地（`Avatar` `xlarge` 与图片 attrs、`manualSorting`、列 `minWidth` / `selectionColumnWidth`、表级 `#header` 回迁）。
 - 上游落点记录：`caomei-ui` 仓库 [momei 上游反馈评估](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/design/governance/2026-09-25-momei-upstream-feedback-evaluation.md) 与 [docs/plan/backlog.md](https://github.com/CaoMeiYouRen/caomei-ui/blob/master/docs/plan/backlog.md) §1.1 / §1.6 / §3。
