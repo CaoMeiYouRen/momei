@@ -47,9 +47,9 @@
 ## 6. 文档事实源、翻译与分层归档治理
 
 - **目标**: 统一文档分层边界、膨胀阈值与 freshness；`docs:check:source-of-truth` / `line-count` / `archive-index` 可通过，不靠临时补 `last_sync`。
-- **状态**: 观察中（第九十八阶段 98.4 抽取文档规范体量压缩与 line-count candidate 并入门禁）。
-- **当前基线（2026-12-15 复跑）**: 治理索引 strict 未登记 0（78 文档 / 76 索引 / 2 allowlist）；`source-of-truth` 0 条 warning；规划文档维持「摘要 + 索引」模型；`docs:check:line-count:candidate` 2 warning（`testing.md` 413、`development.md` 615）。
-- **下一次可切片方向**: 98.4 收口后复算；`line-count` candidate 阈值并入默认门禁后评估其它规范文档。
+- **状态**: 观察中（第九十八阶段 98.4 已收口：规范压缩与 line-count candidate 阈值并入默认门禁）。
+- **当前基线（2026-12-15 复跑）**: 治理索引 strict 未登记 0（78 文档 / 76 索引 / 2 allowlist）；`source-of-truth` 0 条 warning；规划文档维持「摘要 + 索引」模型；默认 `docs:check:line-count` 0 warning / 0 error（`testing.md` 374、`development.md` 528，原 candidate 阈值已并入）。
+- **下一次可切片方向**: 评估其余规范文档继续压缩；保持默认门禁 0 warning。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #6；[归档治理](./archive/index.md)。
 
 ## 7. Windows 本地 Dev / Build 性能治理

@@ -56,8 +56,8 @@ export const DESIGN_TARGETS = docsTargets(DESIGN_RATIONALE, [
 ])
 
 export const STANDARDS_TARGETS = docsTargets(STANDARDS_RATIONALE, [
-    ['docs/standards/development.md', 620, 720],
-    ['docs/standards/testing.md', 430, 500],
+    ['docs/standards/development.md', 580, 700, '第九十八阶段 98.4 收敛：SCSS 重复治理示例压缩，候选线并入默认门禁。'],
+    ['docs/standards/testing.md', 380, 460, '第九十八阶段 98.4 收敛：视觉门禁细节回链治理文档，候选线并入默认门禁。'],
     ['docs/standards/planning.md', 365, 400],
     ['docs/standards/ai-collaboration.md', 320, 400],
     ['docs/standards/documentation.md', 285, 320],
@@ -112,20 +112,9 @@ export const BASE_TARGETS = [
     },
 ]
 
-export const CANDIDATE_TARGETS = [
-    {
-        file: 'docs/standards/testing.md',
-        warningLimit: 380,
-        errorLimit: 460,
-        rationale: '测试规范仍有压缩空间（覆盖率与方法论细节可继续指针化），先以 warning 观察再收紧。',
-    },
-    {
-        file: 'docs/standards/development.md',
-        warningLimit: 580,
-        errorLimit: 700,
-        rationale: '开发规范体量最大，SCSS 与示例章节可继续下沉，先以 warning 观察再收紧。',
-    },
-]
+// 第九十八阶段 98.4.2：原 candidate 阈值已并入 STANDARDS_TARGETS（默认门禁）；
+// 保留空数组与 candidate profile 仅作兼容外部脚本与历史命令，实际目标与默认 profile 同源。
+export const CANDIDATE_TARGETS = []
 
 export const LINE_COUNT_PROFILES = {
     candidate: [...BASE_TARGETS, ...CANDIDATE_TARGETS],

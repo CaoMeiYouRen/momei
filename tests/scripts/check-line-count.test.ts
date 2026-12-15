@@ -111,7 +111,7 @@ describe('check-line-count 目标覆盖面', () => {
         ['GUIDE_TARGETS', GUIDE_TARGETS],
     ] as const
 
-    it('默认 profile 包含各分组目标', () => {
+    it('默认 profile 包含各分组目标，且原 candidate 阈值已并入', () => {
         const files = BASE_TARGETS.map((target) => target.file)
 
         for (const [, targets] of groups) {
@@ -119,6 +119,10 @@ describe('check-line-count 目标覆盖面', () => {
                 expect(files).toContain(target.file)
             }
         }
+
+        const byFile = new Map(BASE_TARGETS.map((target) => [target.file, target]))
+        expect(byFile.get('docs/standards/testing.md')).toMatchObject({ warningLimit: 380, errorLimit: 460 })
+        expect(byFile.get('docs/standards/development.md')).toMatchObject({ warningLimit: 580, errorLimit: 700 })
     })
 
     it('每条目标的 warning 必须低于 error 且非负', () => {
@@ -204,10 +208,12 @@ describe('check-line-count 报告与 profile', () => {
         expect(report.warnings.every((item) => item.severity === 'warning')).toBe(true)
     })
 
-    it('candidate profile 额外覆盖规范候选文档', async () => {
+    it('candidate profile 与默认 profile 同源（兼容别名）', async () => {
         const report = await collectLineCountReport({ profile: 'candidate' })
+        const defaultReport = await collectLineCountReport()
 
-        expect(report.results.map((item) => item.file)).toContain('docs/standards/planning.md')
+        expect(report.results.map((item) => item.file)).toEqual(defaultReport.results.map((item) => item.file))
+        expect(report.results.map((item) => item.file)).toContain('docs/standards/testing.md')
     })
 
     it('未知 profile 回退到默认清单', async () => {
