@@ -92,6 +92,8 @@
                 :paginator="pagination.total > 0"
                 :rows-per-page-options="[5, 10, 20, 50]"
                 selection-mode="multiple"
+                selection-column-width="52px"
+                :manual-sorting="manualSorting"
                 row-key="id"
                 class="admin-posts__table"
                 @page="onPage"
@@ -331,6 +333,7 @@ const {
     onPage,
     onSort,
     onFilterChange,
+    manualSorting,
     refresh: load,
 } = useAdminList<Post, { search: string, status: string | null, aggregate: boolean }>({
     url: '/api/posts',

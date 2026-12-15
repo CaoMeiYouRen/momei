@@ -73,6 +73,7 @@ vi.mock('@/composables/use-admin-list', async () => {
                 onPage: onPageMock,
                 onSort: onSortMock,
                 onFilterChange: onFilterChangeMock,
+                manualSorting: true as const,
                 refresh: refreshMock,
             }
         },
@@ -227,6 +228,8 @@ const CaomeiDataTableStub = defineComponent({
         totalRecords: { type: Number, default: undefined },
         rowsPerPageOptions: { type: Array, default: () => [] },
         selectionMode: { type: String, default: undefined },
+        selectionColumnWidth: { type: [String, Number], default: undefined },
+        manualSorting: { type: Boolean, default: false },
         rowKey: { type: [String, Function], default: undefined },
         selection: { type: Array, default: undefined },
     },
@@ -260,6 +263,7 @@ const CaomeiDataTableStub = defineComponent({
             return h('div', {
                 class: 'datatable caomei-data-table',
                 'data-selection-mode': props.selectionMode ?? '',
+                'data-selection-column-width': props.selectionColumnWidth ?? '',
                 'data-row-key': String(props.rowKey ?? ''),
             }, [
                 h('div', { class: 'stub-headers' }, columns.map((column) => h('span', {
@@ -754,6 +758,8 @@ describe('AdminPostsPage', () => {
         const table = wrapper.findComponent(CaomeiDataTableStub)
         expect(table.attributes('data-selection-mode')).toBe('multiple')
         expect(table.attributes('data-row-key')).toBe('id')
+        expect(table.attributes('data-selection-column-width')).toBe('52px')
+        expect(table.props('manualSorting')).toBe(true)
         expect(table.props('lazy')).toBe(true)
         expect(table.props('paginator')).toBe(true)
         expect(table.props('page')).toBe(3)

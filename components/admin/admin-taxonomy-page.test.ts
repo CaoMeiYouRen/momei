@@ -50,6 +50,7 @@ vi.mock('@/composables/use-admin-list', async () => {
                 onPage: vi.fn(),
                 onSort: vi.fn(),
                 onFilterChange: vi.fn(),
+                manualSorting: true as const,
                 refresh: loadData,
             }
         },
@@ -177,6 +178,13 @@ describe('AdminTaxonomyPage', () => {
         expect((wrapper.find('input#name_zh-CN').element as HTMLInputElement).value).toBe('技术')
         expect((wrapper.find('input#slug_en-US').element as HTMLInputElement).value).toBe('tech')
         expect(wrapper.find('.taxonomy-dialog__sync-controls').exists()).toBe(false)
+    })
+
+    it('服务端排序：DataTable 绑定 composable 暴露的 manualSorting', async () => {
+        const wrapper = await mountPage()
+        const table = wrapper.findComponent(CaomeiDataTableStub)
+
+        expect(table.props('manualSorting')).toBe(true)
     })
 
     it('分页基准：向共享 composable 声明 pageIndexBase: 1（caomei @page 为 1 基）', async () => {

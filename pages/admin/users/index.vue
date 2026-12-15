@@ -33,6 +33,7 @@
                 :loading="loading"
                 lazy
                 paginator
+                :manual-sorting="manualSorting"
                 row-key="id"
                 :rows="pagination.limit"
                 :total-records="pagination.total"
@@ -215,6 +216,7 @@ const {
     onPage,
     onSort,
     onFilterChange,
+    manualSorting,
     refresh: fetchUsers,
 } = useAdminList<any, { searchValue: string, role: string | null, status: 'active' | 'banned' | null }>({
     fetchFn: async (params) => {

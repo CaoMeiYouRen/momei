@@ -51,6 +51,7 @@
                 :rows-per-page-options="[5, 10, 20, 50]"
                 row-key="id"
                 class="admin-taxonomy__table"
+                :manual-sorting="manualSorting"
                 @page="onPage"
                 @sort="onSort"
             >
@@ -395,6 +396,7 @@ const {
     onPage,
     onSort,
     onFilterChange,
+    manualSorting,
     refresh: loadData,
 } = useAdminList<TaxonomyItem, { search: string, aggregate: boolean }>({
     url: props.config.endpoint,

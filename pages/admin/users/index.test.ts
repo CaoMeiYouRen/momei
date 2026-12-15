@@ -63,6 +63,7 @@ vi.mock('@/composables/use-admin-list', async () => {
                 onPage: onPageMock,
                 onSort: onSortMock,
                 onFilterChange: onFilterChangeMock,
+                manualSorting: true as const,
                 refresh: refreshMock,
             }
         },
@@ -147,6 +148,7 @@ const CaomeiDataTableStub = defineComponent({
         lazy: { type: Boolean, default: false },
         page: { type: Number, default: undefined },
         totalRecords: { type: Number, default: undefined },
+        manualSorting: { type: Boolean, default: false },
         rowKey: { type: String, default: '' },
         // 声明受控排序 prop 以便断言「页面未绑定」（迁移前同样未绑定）
         sortField: { type: String, default: undefined },
@@ -508,6 +510,8 @@ describe('AdminUsers page', () => {
         expect(table.props('rows')).toBe(10)
         expect(table.props('totalRecords')).toBe(30)
         expect(table.props('rowKey')).toBe('id')
+        // 1.7.0 起服务端排序消费处显式传 manualSorting，避免组件对当前页再排一次
+        expect(table.props('manualSorting')).toBe(true)
         // 迁移前同样未绑定受控排序 prop（`initialSort` 只作用于请求参数），此处保持同一形态
         expect(table.props('sortField')).toBeUndefined()
         expect(table.props('sortOrder')).toBeUndefined()

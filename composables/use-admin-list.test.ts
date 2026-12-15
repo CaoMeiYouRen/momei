@@ -96,6 +96,13 @@ describe('useAdminList', () => {
         expect(list.error.value).toBeNull()
     })
 
+    it('向 caomei DataTable 暴露 manualSorting 固定值（服务端排序不本地重排）', async () => {
+        const fetchFn = vi.fn().mockResolvedValue({ data: [], total: 0 })
+        const list = await mountAdminList({ fetchFn })
+
+        expect(list.manualSorting).toBe(true)
+    })
+
     it('当内容语言为空且开启 aggregate 时应回退到当前 locale', async () => {
         mockLocale.value = 'ja-JP'
         mockContentLanguage.value = null

@@ -42,6 +42,8 @@ export const CaomeiDataTableStub = defineComponent({
         rowsPerPageOptions: { type: Array, default: () => [] },
         rowKey: { type: [String, Function], default: undefined },
         selectionMode: { type: String, default: undefined },
+        selectionColumnWidth: { type: [String, Number], default: undefined },
+        manualSorting: { type: Boolean, default: false },
         selection: { type: [Array, Object], default: undefined },
     },
     emits: ['page', 'sort', 'update:selection'],

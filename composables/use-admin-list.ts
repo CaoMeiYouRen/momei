@@ -94,6 +94,12 @@ interface UseAdminListReturn<T = unknown, F extends AdminListFilters = AdminList
     sort: Ref<{ field: string, order: 'asc' | 'desc' }>
     pagination: ComputedRef<{ page: number, limit: number, total: number }>
     refresh: () => Promise<void>
+    /**
+     * caomei-ui DataTable 1.7.0 `manualSorting` 的固定值：本 composable 已由服务端按
+     * `orderBy` / `order`（or `sortBy` / `sortDirection`）返回已排序数据，表格不得再对当前页本地重排
+     * （1.7.0 的 `lazy` 仍只映射分页）。服务端排序消费处统一绑定 `:manual-sorting="manualSorting"`。
+     */
+    manualSorting: true
     onPage: (event: AdminPageEvent) => void
     onSort: (event: AdminSortEvent) => void
     onFilterChange: () => void
@@ -231,6 +237,7 @@ function createUseAdminList<T = unknown, F extends AdminListFilters = AdminListF
         sort,
         pagination,
         refresh: load,
+        manualSorting: true,
         onPage,
         onSort,
         onFilterChange,
