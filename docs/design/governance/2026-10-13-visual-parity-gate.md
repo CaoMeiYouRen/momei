@@ -75,6 +75,9 @@ pnpm test:visual:reference -- --force-all
 - **种子数据必须用固定时间**：TEST_MODE 走 `:memory:` 库并在每次启动重新种子，`new Date()` 会让参考态里的日期文本随运行日漂移，被误判为组件差异；`server/utils/seed-test.ts` 统一固定为 `2026-11-06T04:00:00.000Z`（与参考态采集日一致）。
 - **排障先用独立截图脚本**：同一 TEST_MODE 种子 + 独立截图脚本约 4 分钟，远快于全量 parity（约 18 分钟）；可用于快速定位差异区域，但最终仍须用真实 parity 复跑确认，且截图来源必须与测试种子一致。
 
+- **CI 回执修复流程（2026-12-15 沉淀）**：本机 `test:visual` / parity 失败时先跑未改动页（如 `admin-comments-list`）证明环境漂移；视觉基线刷新只使用失败 CI run 的 `-actual.png`，不要用本机字体渲染覆盖；意图变更按「区域 + 实测像素 + 归因 + owner」登记 allowlist，并同步 [偏差处置表](./visual-parity-deviation-register.md)，待参考态刷新后清零。
+- **参考态时间窗口**：参考态若早于当日全局 UI 提交会出现大面积全失败（如 82/82）；先比对参考态生成时间与 master 提交窗口，再决定重采或归因。
+
 ## 6. 上游反馈（通道④）
 
 当偏差无法用通道 ①~③ 解决（例如缺少 token 钩子、组件结构不可配置）时，产出 issue 草稿，至少包含：

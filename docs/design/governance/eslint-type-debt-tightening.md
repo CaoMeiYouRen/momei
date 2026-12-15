@@ -220,6 +220,10 @@
 | 断言 | 新增 `governance:check:strict-rule-faces`（TS + `.vue` 适用面强制 error，命中或显式豁免即失败），接入 `regression:weekly` 必过步；负向夹具 1 → EXIT 1、移除后 EXIT 0 | 已收口（98.1.2） |
 | `no-unnecessary-condition` | 评估配置层固化：根生产 TS 面复算仍有 6 命中（`lib/auth.ts` 3、`lib/auth-client.ts` 1、`lib/nuxt-dev-performance.ts` 1、`i18n/config/locale-registry.ts` 1，均在五目录断言面外），且 `.vue` / `packages/*` 不适用 typed 规则 | 维持主配置 `[0]` + `governance:check:unnecessary-condition` 五目录 weekly 断言；面外 6 命中与 `.vue` / `packages/*` 登记为未覆盖边界，本批不固化到配置层 |
 
+- **执行耗时与环境抖动**：全量 `governance:audit:eslint-debt` 本机约 30–40 分钟，放后台跑并记录复跑时间；首跑偶发 ELIFECYCLE（无输出）重跑即恢复，按环境瞬时抖动处理。`governance:check:strict-rule-faces` 全适用面约 4m46s；ESLint `concurrency: 'auto'` 与 `overrideConfig` 内不可序列化的 plugin 对象不兼容（cannot be cloned），不要直接开启。
+- **规则是否开工的判定**：不能只看 issue 正文的 `[0]` 或主配置块，`eslint.config.js` 的 override 面（如生产 TS `[1]` / `[2]`）才是实际生效口径；候选切片按 override 面计数。
+- **断言覆盖边界**：`no-unsafe-call` 与三条严格规则的生产面已由 `governance:check:unsafe-call` / `governance:check:strict-rule-faces` 接入 weekly；`unbound-method` 测试面余量 365 命中 / 72 文件超 kill-switch（>60），保留生产 TS `[1]` 不强行全清。
+
 **回滚边界**：`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 的 error override 与 `governance:check:strict-rule-faces` weekly 步可独立撤下；`unbound-method` 生产 TS `[1]` 维持既有口径不动。
 
 ## 8. 证据落点

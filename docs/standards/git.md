@@ -85,6 +85,8 @@ git worktree add ../momei-feature-search feature/search-improvements
 
 > 背景与决策见 [2026-11-12 GitHub 协作边界与推送授权治理](../design/governance/2026-11-12-github-collaboration-and-push-authorization.md)。
 
+- 查询 issue / PR 的 `author_association` 改用 REST API：`gh api repos/<owner>/<repo>/issues/<number> --jq .author_association`（`gh issue list --json authorAssociation` 无该字段，会直接报错）；PR 同理用 `.../pulls/<number>`。
+
 ### 6.1 可信提交者
 
 - 允许合并的提交仅来自：项目所有者（`OWNER`）、项目贡献者（`MEMBER` / `COLLABORATOR`），以及本书登记的受信机器人：`dependabot[bot]`、`dependabot-preview[bot]`、`dependfix[bot]`。
@@ -142,6 +144,7 @@ git worktree add ../momei-feature-search feature/search-improvements
 - 一个完整条目完成后可以推送，但不作为默认动作；建议积累若干条改动后一次推送。
 - 推送前完成本地必要验证（`lint` / `typecheck` / 定向测试 / 相关构建），长耗时检查可跳过并登记。
 - 推送后监控 CI 状态；CI 失败时按 §7.1 处理。
+- 巡检发现本地领先 1 个 docs 提交时，`lint` + `typecheck` 通过即可按本节推送并跟踪 CI，不必等下一次待办任务；推送后必须轮询到该 sha 的全部 run 出结论再收口。
 
 ### 7.3 风险隔离分支
 

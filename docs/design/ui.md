@@ -31,6 +31,7 @@
 -   **点缀色 (Accent)**:
     -   用于强调、具有活力的交互元素。
     -   默认色值: Rose 500 (`#f43f5e`)。
+    -   文字型强调色走独立 token `--m-accent-text`（浅色 accent 70% + 文本色 30%，暗色 accent 72% + white 28%），不得直接把 `--m-accent-color` 当正文色。
 -   **表面色 (Surface)**:
     -   用于卡片、组件背景。
     -   浅色默认: `#ffffff`；深色默认: `#121212`。

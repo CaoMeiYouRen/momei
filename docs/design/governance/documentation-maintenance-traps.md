@@ -6,7 +6,7 @@
 | 陷阱 | 结论 |
 |:---|:---|
 | `regression-window` marker | `docs/reports/regression/current.md` 的 marker 必须成对（`start` + `## 标题` + 正文 + `end`，且 marker 日期与标题日期一致）；只写 `start` 会让下一轮自动回填把新块插进 marker 与标题之间，导致分组错乱。marker 成对也可能出现「start 在顶部、正文在底部」的 LIFO 形态，检查不会报错；归档时须整块归位并保持 newest-first。 |
-| 改 `roadmap.md` 连带翻译镜像 | `docs/i18n/{en-US,ja-JP,ko-KR,zh-TW}/plan/roadmap.md` 为 summary-sync tier，blocker 判据是「源文档自镜像 `last_sync` 起在 git 中有提交（**严格大于**日期）」；必须同一提交内更新镜像摘要并把 `last_sync` 提升到源提交日（同日不算 stale）。**提交前的 `docs:check:*` PASS 不能作为提交后证据。** |
+| 改 `roadmap.md` 连带翻译镜像 | `docs/i18n/{en-US,ja-JP,ko-KR,zh-TW}/plan/roadmap.md` 为 summary-sync tier，blocker 判据是「源文档自镜像 `last_sync` 起在 git 中有提交（**严格大于**日期）」；必须同一提交内更新镜像摘要并把 `last_sync` 提升到源提交日（同日不算 stale）。新增任务型 how-to 须先在 `resolveTranslationTier` 登记 tier，否则补镜像直接 error；提交前的 `docs:check:*` PASS 不能作为提交后证据。 |
 | 规划文档口径混写 | 「实测值」与「门禁配额」不可混写（如把 `keyCss` 配额当成迁移前实测值写进增长对比，会使算式自相矛盾）；写数值对比前先回读同节表格的三列口径。 |
 | 阈值类改动的同步点 | 改包体预算阈值时 `docs/standards/performance.md` 是第三处必同步点（与脚本 `BUDGETS`、基线 JSON 并列，规范中明写「三处同步」）；只改脚本 + 基线会被 Review Gate 判 blocker。 |
 | 阶段范围口径 | 确认「本阶段还剩哪些待办」只以 `todo.md` / `roadmap.md` 为准：迁移方案等文档的「分批执行计划」是**跨阶段批次表**，不是本阶段 todo（roadmap 明写「本阶段不提前落盘其原子条目」），不能据此直接开工。 |
@@ -30,3 +30,9 @@
 | 回归窗口脚本的插入锚点 | `upsertRegressionWindowContent` 取「首个 managed `start` 与首个日期标题中更靠前者」（`resolveManagedInsertionIndex` 的 `Math.min`）；只用日期标题会落在既有 `start` 之后产生嵌套，改脚本前先补「连续两次 upsert / 重 upsert 不嵌套」的单测。 |
 | 编辑历史 md 前先确认换行 | 对 CRLF 文件用脚本整文件写入会变成 LF 并产生全文件 diff；先 `file` 或用 git 确认换行，恢复后只保留语义行，规模审计才看得到真实改动。 |
 | 终态数字与收口时点 | 阶段摘要里的数字不能沿用**条目收口时点**的值（如路由登记数在后续条目继续增长）；写摘要前回到事实源复算，并在归档改完后做最后一轮 line-count 回写（合并章节会改变总行数）。 |
+| 提交规模证据 | 提交前用「逐 commit 文件清单 + `git show --numstat`」核对单提交 ≤10 文件 / ≤800 新增行；归档分片迁移后相对链接须整体 `../` 复核，避免超限或失效链接阻塞审计。 |
+| 新增治理文档与索引 | 新增治理文档必须与自身索引条目同提交；跨条目补录按「文档 + 自身条目先提交 → 其他条目后提交」，否则 `docs:check:links` 因目标尚未入库而在中间提交变红。 |
+| 归档基线自述 | 改 `docs/plan/archive/index.md` §2 的 roadmap / todo / current 行数与分片数自述时，必须同批按实际值回填（`docs:check:archive-index` 校验）；拆提交会产生红窗。 |
+| 规划文档拆分红窗 | `archive-index` 自述数字、分片相对链接与 `line-count` 阈值互相依赖时，应作为一次结构迁移提交并在提交说明写明「不可再拆」依据，不要强行拆成中间必然失败的小批。 |
+| JSON 行级删除 | 行级删 JSON 对象属性必须处理尾逗号（删最后一个 key 要回退上一行逗号），批量脚本须逐文件 `json.loads` 自检后再落盘。 |
+| 归档分片迁移与 untracked | 归档正文下迁一级目录时全部相对链接需多一层 `../`；`docs:check:links` 走 `git ls-files`，迁移后须先 `git add`/提交再复跑门禁。 |
