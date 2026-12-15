@@ -345,7 +345,7 @@ const formatAlertDetail = (alert: AIUsageAlert) => {
 
 .alert-meta {
     color: var(--text-color-secondary);
-    font-size: 0.9rem;
+    font-size: var(--m-font-size-sm);
 }
 
 .alert-tags {

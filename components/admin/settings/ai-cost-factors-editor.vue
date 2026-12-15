@@ -269,7 +269,7 @@ watch(costFactorForm, () => {
     }
 
     &__field-label {
-        font-size: 0.9rem;
+        font-size: var(--m-font-size-sm);
         font-weight: 600;
     }
 

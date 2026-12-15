@@ -455,7 +455,7 @@ const hasRankingData = computed(() => Boolean(
 
     &__trend-period {
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: var(--m-font-size-sm);
     }
 
     &__trend-count {

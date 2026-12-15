@@ -188,7 +188,7 @@ div.caomei-dialog__content.app-search-dialog {
         :deep(.caomei-input__control) {
             border: none;
             background: transparent;
-            font-size: 1.15rem;
+            font-size: var(--m-font-size-lg);
             padding: 0;
             box-shadow: none;
             height: auto;

@@ -59,3 +59,11 @@
 - [95.4 非字阶字号逐档判定（上一轮）](./2026-12-09-phase95-type-scale-adjudication.md)
 - [UI 自检清单](../ui-review-checklist.md)
 - [界面自检清单与视觉债治理计划](./2026-10-26-ui-review-checklist-plan.md)
+
+## 6. 98.2.2 按确认清单替换与视觉验证（2026-12-15）
+
+- 替换范围：仅本文件 §2 已批准的三档 —— `0.8rem`（11 条）→ `var(--m-font-size-xs-wide)`、`0.9rem`（9 条）→ `var(--m-font-size-sm)`、`1.15rem`（1 条）→ `var(--m-font-size-lg)`，共 21 条；未替换任何例外 / 待人工审查档位，未改设计令牌数值与暗色 tint token。
+- 复算（`pnpm governance:inventory:font-sizes`，2026-12-15）：声明 464 / token **398（85.78%，原 377 / 81.25%）** / off-scale **64（原 85）** / scss 变量 2；`0.8rem` / `0.9rem` / `1.15rem` 字面量清零。
+- 浏览器探针（`artifacts/review-gate/2026-12-15-phase98-98.2.2-font-probe.json`，截图 `artifacts/review-gate/2026-12-15-phase98-982-*-light.png`）：首页 / 日历 / 反馈 / 管理后台 / 设置 / 友链等 7 页计算的 13px / 14px / 18px 命中符合 token 映射（如 `calendar-view__weekday` 13px、`feedback-page__eyebrow` 13px、日历页签 14px、首页说明 18px）；页面级横向溢出均为 false，无换行 / 溢出 / 布局位移（`admin/settings` 与 `/settings` 的 2 处内部滚动为既有 `caomei-tabs__list` / 隐藏 file input，不是本次字号导致）。变化幅度 ≤0.4px，不触发「视觉变化过大回退」。
+- 验证：`pnpm lint:css` / `pnpm lint`（0 error）/ `pnpm typecheck` 通过；定向 11 套件 46 例通过。本机 visual / parity 存在环境级字体漂移，最终视觉以 CI 裁决；若 CI 出现无法归因差异，按用户约束回退对应值批次并在此登记。
+- 未替换项：5 个例外取值（17 条）与 9 个待人工审查取值（25 条）保持原值；S2 暗色 tint 遗留问题保持登记待人工审查。

@@ -195,7 +195,7 @@ onUnmounted(() => {
         .url {
             font-family: monospace;
             word-break: break-all;
-            font-size: 0.9rem;
+            font-size: var(--m-font-size-sm);
             color: var(--text-color);
         }
     }
