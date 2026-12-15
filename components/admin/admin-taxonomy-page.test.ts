@@ -215,15 +215,15 @@ describe('AdminTaxonomyPage', () => {
         const table = wrapper.findComponent(CaomeiDataTableStub)
 
         expect(table.props('columns')).toEqual([
-            { key: 'name', header: 'common.name', sortable: true, headerStyle: { minWidth: '10rem' } },
-            { key: 'slug', header: 'common.slug', sortable: true, headerStyle: { minWidth: '8rem' } },
-            { key: 'parent', accessor: 'parent.name', header: 'common.parent', headerStyle: { minWidth: '8rem' } },
+            { key: 'name', header: 'common.name', sortable: true, minWidth: '10rem' },
+            { key: 'slug', header: 'common.slug', sortable: true, minWidth: '8rem' },
+            { key: 'parent', accessor: 'parent.name', header: 'common.parent', minWidth: '8rem' },
             {
                 key: 'translations',
                 header: 'common.translation_status',
                 headerClass: 'text-center',
                 bodyClass: 'text-center',
-                headerStyle: { minWidth: '8rem' },
+                minWidth: '8rem',
             },
             {
                 key: 'description',
@@ -236,8 +236,7 @@ describe('AdminTaxonomyPage', () => {
                 header: 'common.actions',
                 headerClass: 'text-right',
                 bodyClass: 'text-right',
-                headerStyle: { minWidth: '8rem' },
-                bodyStyle: { minWidth: '8rem' },
+                minWidth: '8rem',
             },
         ])
     })

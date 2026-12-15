@@ -283,7 +283,7 @@ const statusOptions = computed(() => [
 
 // 列定义与迁移前 PrimeVue 列组件一一对应：默认取值的短码 / 原始链接 / 状态 / 点击次数 / 跳转页 / 动作。
 // 不新增显式 `width`；动作列沿用迁移前声明的 `text-right` + `min-width: 8rem`（PrimeVue 的 `class` / `style`
-// 同时落在表头与表体单元格，故此处以 `align: 'right'` + 双 style 等价还原，不改列宽与对齐）。
+// 同时落在表头与表体单元格，故此处以 `align: 'right'` + 列级 `minWidth` 等价还原，不改列宽与对齐）。
 const columns = computed<DataTableColumn<any>[]>(() => [
     { key: 'shortCode', header: t('pages.admin.external_links.short_code') },
     { key: 'originalUrl', header: t('pages.admin.external_links.original_url') },
@@ -294,8 +294,7 @@ const columns = computed<DataTableColumn<any>[]>(() => [
         key: 'actions',
         header: t('common.actions'),
         align: 'right',
-        headerStyle: { minWidth: '8rem' },
-        bodyStyle: { minWidth: '8rem' },
+        minWidth: '8rem',
     },
 ])
 

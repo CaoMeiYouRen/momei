@@ -468,7 +468,8 @@ const handleDialogFocusIn = () => {
 
 /**
  * 列定义与迁移前 PrimeVue 列组件一一对应（按 `config` 开关与聚合开关为 4~6 列）：
- * `style` / `class` 两侧镜像（PrimeVue `Column` 的二者同时落 `th` 与 `td`，与 `/admin/posts` 批次实测一致），
+ * `class` 两侧镜像、最小宽用列级 `minWidth`（PrimeVue `Column` 的 `style` 同时落 `th` 与 `td`，
+ * 1.7.0 起 `minWidth` 统一作用于两侧），
  * `parent.name` 用 `accessor` 承载；`hidden md:table-cell` 为已知幻影类，保留原声明并两侧镜像。
  */
 const columns = computed<DataTableColumn<TaxonomyItem>[]>(() => {
@@ -477,13 +478,13 @@ const columns = computed<DataTableColumn<TaxonomyItem>[]>(() => {
             key: 'name',
             header: t('common.name'),
             sortable: true,
-            headerStyle: { minWidth: '10rem' },
+            minWidth: '10rem',
         },
         {
             key: 'slug',
             header: t('common.slug'),
             sortable: true,
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
         },
     ]
 
@@ -492,7 +493,7 @@ const columns = computed<DataTableColumn<TaxonomyItem>[]>(() => {
             key: 'parent',
             accessor: 'parent.name',
             header: t('common.parent'),
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
         })
     }
 
@@ -502,7 +503,7 @@ const columns = computed<DataTableColumn<TaxonomyItem>[]>(() => {
             header: t('common.translation_status'),
             headerClass: 'text-center',
             bodyClass: 'text-center',
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
         })
     } else {
         list.push({
@@ -526,8 +527,7 @@ const columns = computed<DataTableColumn<TaxonomyItem>[]>(() => {
         header: t('common.actions'),
         headerClass: 'text-right',
         bodyClass: 'text-right',
-        headerStyle: { minWidth: '8rem' },
-        bodyStyle: { minWidth: '8rem' },
+        minWidth: '8rem',
     })
 
     return list

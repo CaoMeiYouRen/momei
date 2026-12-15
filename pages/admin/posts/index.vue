@@ -390,8 +390,9 @@ const statuses = computed(() => [
  *   用 `accessor` 承载（避免 `#cell-author.name` 这类含点号的插槽名）；
  *   无 `field` 的两列按插槽语义命名（`translations` / `audit`）。
  * - PrimeVue `Column` 的 `style` / `class` **同时落 `th` 与 `td`**（实测两态 inline style 与
- *   class 逐字一致），caomei 侧 `headerStyle` / `bodyStyle` 分别对应 `th` / `td`，
- *   故 `style` / `class` 一律两侧镜像，保持逐单元格声明等价。
+ *   class 逐字一致），caomei 侧 `headerStyle` / `bodyStyle` 分别对应 `th` / `td`；1.7.0 起
+ *   `minWidth` 统一作用于 `th` / `td` 并参与冻结列偏移，原 `headerStyle` / `bodyStyle` 的最小宽声明
+ *   改为列级 `minWidth`，其余样式仍两侧镜像。
  * - `header-class="text-center"` 在迁移前落 `th`（与 `body-class` 一起构成「表头 + 单元格居中对齐」），
  *   照原样映射为 `headerClass` / `bodyClass`。
  * - `class="hidden md:table-cell"`（响应式隐藏）在本仓**无任何可命中表格单元格的样式规则**
@@ -409,14 +410,14 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'title',
             header: t('common.title'),
             sortable: true,
-            headerStyle: { minWidth: '15rem' },
+            minWidth: '15rem',
             bodyClass: 'admin-posts__title-cell',
         },
         {
             key: 'author',
             accessor: 'author.name',
             header: t('common.author'),
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
             headerClass: 'hidden lg:table-cell',
             bodyClass: 'hidden lg:table-cell',
         },
@@ -424,7 +425,7 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'status',
             header: t('common.status_label'),
             sortable: true,
-            headerStyle: { minWidth: '7rem' },
+            minWidth: '7rem',
             headerClass: 'hidden md:table-cell',
             bodyClass: 'hidden md:table-cell',
         },
@@ -432,28 +433,28 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'isPinned',
             header: t('pages.admin.posts.pinned'),
             sortable: true,
-            headerStyle: { minWidth: '6rem' },
+            minWidth: '6rem',
             headerClass: 'text-center hidden md:table-cell',
             bodyClass: 'text-center hidden md:table-cell',
         },
         {
             key: 'coverImage',
             header: t('pages.admin.posts.cover_column'),
-            headerStyle: { minWidth: '7rem' },
+            minWidth: '7rem',
             headerClass: 'text-center',
             bodyClass: 'text-center',
         },
         {
             key: 'audioUrl',
             header: t('common.podcast'),
-            headerStyle: { minWidth: '14rem' },
+            minWidth: '14rem',
             headerClass: 'text-center',
             bodyClass: 'text-center',
         },
         {
             key: 'translations',
             header: t('common.translation_status'),
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
             headerClass: 'text-center',
             bodyClass: 'text-center',
         },
@@ -461,7 +462,7 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'category',
             accessor: 'category.name',
             header: t('common.category'),
-            headerStyle: { minWidth: '8rem' },
+            minWidth: '8rem',
             headerClass: 'hidden sm:table-cell',
             bodyClass: 'hidden sm:table-cell',
         },
@@ -490,12 +491,12 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'publishedAt',
             header: t('common.published_at'),
             sortable: true,
-            headerStyle: { minWidth: '9rem' },
+            minWidth: '9rem',
         },
         {
             key: 'audit',
             header: t('pages.admin.posts.audit.column_header'),
-            headerStyle: { minWidth: '7rem' },
+            minWidth: '7rem',
             headerClass: 'text-center',
             bodyClass: 'text-center',
         },
@@ -503,9 +504,8 @@ const columns = computed<DataTableColumn<Post>[]>(() => {
             key: 'actions',
             header: t('common.actions'),
             // 迁移前动作列为 `style="min-width: 8rem"` + `frozen` + `align-frozen="right"`；
-            // caomei 以 `frozen: 'right'` 承接冻结语义，`min-width` 两侧镜像（`th` / `td` 均实测生效）。
-            headerStyle: { minWidth: '8rem' },
-            bodyStyle: { minWidth: '8rem' },
+            // caomei 以 `frozen: 'right'` 承接冻结语义，最小宽由列级 `minWidth` 统一作用于 `th` / `td`。
+            minWidth: '8rem',
             frozen: 'right',
         },
     )

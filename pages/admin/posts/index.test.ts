@@ -236,7 +236,7 @@ const CaomeiDataTableStub = defineComponent({
     emits: ['page', 'sort', 'update:selection'],
     setup(props, { slots, emit }) {
         return () => {
-            const columns = props.columns as { key: string, header?: string, headerClass?: string, bodyClass?: string, frozen?: string, sortable?: boolean, accessor?: unknown }[]
+            const columns = props.columns as { key: string, header?: string, headerClass?: string, bodyClass?: string, frozen?: string, sortable?: boolean, accessor?: unknown, minWidth?: string | number }[]
             const rows = props.data as Record<string, unknown>[]
             const resolveAccessor = (row: Record<string, unknown>, column: { key: string, accessor?: unknown }) => {
                 const accessor = typeof column.accessor === 'string' ? column.accessor : column.key
@@ -272,6 +272,7 @@ const CaomeiDataTableStub = defineComponent({
                     'data-header-class': column.headerClass ?? '',
                     'data-body-class': column.bodyClass ?? '',
                     'data-frozen': column.frozen ?? '',
+                    'data-min-width': column.minWidth ?? '',
                     'data-sortable': String(Boolean(column.sortable)),
                 }, column.header))),
                 ...rows.map((row, index) => h('div', { class: 'stub-row' }, columns.map((column) => renderCell(row, index, column)))),
@@ -593,6 +594,9 @@ describe('AdminPostsPage', () => {
         expect(th('coverImage').attributes('data-header-class')).toBe('text-center')
         expect(th('coverImage').attributes('data-body-class')).toBe('text-center')
         expect(th('title').attributes('data-header-class')).toBe('')
+        // 1.7.0 起最小宽由列级 `minWidth` 承载（统一作用于 th / td）
+        expect(th('title').attributes('data-min-width')).toBe('15rem')
+        expect(th('actions').attributes('data-min-width')).toBe('8rem')
     })
 
     it('列插槽按 row 渲染：状态 / 置顶 Tag、语言 Tag、封面与播客预览、翻译徽标、审计徽标', async () => {
