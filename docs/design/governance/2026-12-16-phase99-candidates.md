@@ -108,7 +108,7 @@
 - **重复代码 ≤0.28%**: 认证页骨架暂停后结构性不可达。
 - **i18n 重复组 32 → 更低**: 剩余多为动态 key 与跨模块语义，边际收益递减。
 - **caomei-ui 图表 POC / Postgres Tier 3**: 前者保留预研；后者需用户决策基础设施与成本口径。
-- **依赖 medium 告警 / Dependabot Updates run `49557994321` failure**: 随上游升级链 / 非本批代码，不占阶段容量。
+- **依赖 medium 告警 / Dependabot Updates run `49557994321` failure**: 2026-12-16 已修复——`css-what` 通过 pnpm override 升至 8.1.0 关闭 3 条 medium 告警并恢复 Dependabot 更新；剩余 `glob` 7 链 1 条 medium 已在 dependabot.yml 登记受控 ignore（上游移除 glob 7 依赖后复核），不占阶段容量。
 - **`admin-taxonomy-page.vue` 917 行 max-lines warn**、**分类 / 标签弹窗初始焦点**、**Live2D** 等保留在 backlog 待跟踪。
 
 ## 三、组合建议（供审批）
