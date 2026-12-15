@@ -206,8 +206,8 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       google-libphonenumber:
-        specifier: ^3.2.48
-        version: 3.2.48
+        specifier: ^3.2.49
+        version: 3.2.49
       h3:
         specifier: ^1.15.11
         version: 1.15.11
@@ -7394,8 +7394,8 @@ packages:
     resolution: {integrity: sha512-c8B/VNLmxRcmqqenRA9t+9IyOjf9+V6lTxPaUJLqOCONdQkWZ0ETYgX0qbtJqPsgCNusT9MZ5Jeidw8Eb9tn2g==}
     engines: {node: '>=20'}
 
-  google-libphonenumber@3.2.48:
-    resolution: {integrity: sha512-x8Z8baHTiMchHIcQUsCU5HNwbCVA8UOoVkOMfGxOpCtkoUG6pAAp6jtjKILHgmhNzEb6t3t8i4UxAMIkNZr3DA==}
+  google-libphonenumber@3.2.49:
+    resolution: {integrity: sha512-AMsNSadwE/RXMsta/EJJXjMTR4ybsWr0TnWJ9cueEH9agdxPq/ssvufmo7xjUk/OUo8y0SVovq+OhQJauKjn2g==}
     engines: {node: '>=0.10'}
 
   gopd@1.2.0:
@@ -20045,7 +20045,7 @@ snapshots:
       slash: 5.1.0
       unicorn-magic: 0.4.1
 
-  google-libphonenumber@3.2.48: {}
+  google-libphonenumber@3.2.49: {}
 
   gopd@1.2.0: {}
 
