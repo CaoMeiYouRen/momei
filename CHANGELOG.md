@@ -1,5 +1,53 @@
 # momei
 
+# [1.35.0](https://github.com/CaoMeiYouRen/momei/compare/v1.34.0...v1.35.0) (2026-12-17)
+
+
+### ⚡ 性能优化
+
+* **budget:** 重定标 keyCss 到 32KB 并记录样式合并归因 ([e84e3e1](https://github.com/CaoMeiYouRen/momei/commit/e84e3e1))
+
+
+### ✨ 新功能
+
+* **admin:** 回迁 DataTable 表级 header 并对齐文章列表选择列宽 ([911e668](https://github.com/CaoMeiYouRen/momei/commit/911e668))
+* **admin:** 服务端排序表格显式声明 manualSorting ([17319f4](https://github.com/CaoMeiYouRen/momei/commit/17319f4))
+* **avatar:** 对齐 caomei-ui 1.7.0 xlarge 档位与图片属性透传 ([5782567](https://github.com/CaoMeiYouRen/momei/commit/5782567))
+
+
+### 🐛 Bug 修复
+
+* **asr:** 修复 CONNECTING 阶段 stop 导致 connect 悬挂 ([3010a0a](https://github.com/CaoMeiYouRen/momei/commit/3010a0a))
+* **ci:** 受控忽略 glob 14 跨主版本安全更新 ([eedb3d1](https://github.com/CaoMeiYouRen/momei/commit/eedb3d1))
+* **deps:** 升级 vite 至 8.1.7 修复 GHSA-p4f5-76q4-ffq7 ([51ba8d4](https://github.com/CaoMeiYouRen/momei/commit/51ba8d4))
+* **deps:** 强制 css-what 升至 8.1.0 修复安全告警 ([a0ecd6c](https://github.com/CaoMeiYouRen/momei/commit/a0ecd6c))
+* **editor:** 恢复预览代码组标题并统一代码块结构 ([21ab05f](https://github.com/CaoMeiYouRen/momei/commit/21ab05f))
+* **editor:** 预览复用正文渲染管线并修复公式裁剪 ([5b2753f](https://github.com/CaoMeiYouRen/momei/commit/5b2753f))
+* **editor:** 预览沿用站点 HTML 清洗以保留代码组标题 ([c6e4e38](https://github.com/CaoMeiYouRen/momei/commit/c6e4e38))
+* **lint:** 适配 typescript-eslint 8.76 与 eslint-config-cmyr 2.4.0 ([459309f](https://github.com/CaoMeiYouRen/momei/commit/459309f)), closes [#262](https://github.com/CaoMeiYouRen/momei/issues/262)
+* **nuxt:** 适配 Nuxt 4.7 测试环境并修复 vue-tsc 可空绑定 ([2377f9e](https://github.com/CaoMeiYouRen/momei/commit/2377f9e))
+* **security:** 加固出站请求的 IP 地址私网判定 ([2329d67](https://github.com/CaoMeiYouRen/momei/commit/2329d67))
+* **sentry:** 下调追踪采样并过滤高频噪声 span ([98d117e](https://github.com/CaoMeiYouRen/momei/commit/98d117e))
+* **ui:** 优化分发预览封面、源码面板与音频大小输入 ([202c436](https://github.com/CaoMeiYouRen/momei/commit/202c436))
+* **ui:** 修复嵌套浮层层级并补齐回归用例 ([f69f7a3](https://github.com/CaoMeiYouRen/momei/commit/f69f7a3))
+* **ui:** 加宽语音输入浮层并修复 AI 审校角标遮挡 ([ca5d498](https://github.com/CaoMeiYouRen/momei/commit/ca5d498))
+* **ui:** 回退 feedback 字号替换并修复文档链接 ([f1250d3](https://github.com/CaoMeiYouRen/momei/commit/f1250d3))
+* **visual:** 同步 98.3 视觉基线与文档镜像 ([f867a8c](https://github.com/CaoMeiYouRen/momei/commit/f867a8c))
+
+
+### 📦 代码重构
+
+* **admin:** 列最小宽改用 DataTable 列级 minWidth ([5cbbfeb](https://github.com/CaoMeiYouRen/momei/commit/5cbbfeb))
+* **api:** 将 zod 校验选项 message 迁移为 error ([43c49d8](https://github.com/CaoMeiYouRen/momei/commit/43c49d8))
+* **eslint:** 清零动态删除与多余类型参数生产命中 ([1b0df07](https://github.com/CaoMeiYouRen/momei/commit/1b0df07))
+* **i18n:** 合并版权声明标题字段 ([5d33e63](https://github.com/CaoMeiYouRen/momei/commit/5d33e63))
+* **i18n:** 收敛 AI 严重度与封面标签 ([c07d124](https://github.com/CaoMeiYouRen/momei/commit/c07d124))
+* **i18n:** 收敛 AI 告警用量文案 ([7dc40c9](https://github.com/CaoMeiYouRen/momei/commit/7dc40c9))
+* **i18n:** 收敛后台 AI 服务标题 ([ad82063](https://github.com/CaoMeiYouRen/momei/commit/ad82063))
+* **i18n:** 收敛广告模块校验文案 ([a4a9da5](https://github.com/CaoMeiYouRen/momei/commit/a4a9da5))
+* **i18n:** 收敛通知投递类型文案 ([84a5861](https://github.com/CaoMeiYouRen/momei/commit/84a5861))
+* **schemas:** 将 zod 校验选项 message 迁移为 error ([e467b7d](https://github.com/CaoMeiYouRen/momei/commit/e467b7d))
+
 # [1.34.0](https://github.com/CaoMeiYouRen/momei/compare/v1.33.0...v1.34.0) (2026-12-12)
 
 
