@@ -73,9 +73,13 @@ const BUDGETS = {
     // 2026-12-12 重定标：keyCss 实测 20,500 B（20.02KiB）/ 24KB 配额（余约 20%）；14KB 配额在
     // 1.7.0 升级批次已被 20,380–20,503 B 超出，先解除 Release 阻断，增长来源仍按 backlog 长期主线 #8
     // 跟踪。记录见 `docs/design/governance/2026-12-12-bundle-budget-recalibration.md`。
+    // 2026-12-17 重定标：Nuxt 4.7 / Vite 8.4 / Rolldown 1.5 升级后共享组件 CSS 合并进入口样式，
+    // keyCss 实测 27,973 B（27.32KiB）/ 32KB 配额（余约 17.1%）；总 CSS gzip 133,287→127,011 B，
+    // 首屏 JS 308,618→262,135 B，属产物归属变化而非样式增长。记录见
+    // `docs/design/governance/2026-12-17-bundle-budget-recalibration.md`。
     coreEntryJsGzipBytes: 310 * KB,
     maxAsyncChunkJsGzipBytes: 100 * KB,
-    keyCssGzipBytes: 24 * KB,
+    keyCssGzipBytes: 32 * KB,
     maxSharedChunkJsGzipBytes: 192 * KB,
     prIncrementJsGzipBytes: 20 * KB,
 }
