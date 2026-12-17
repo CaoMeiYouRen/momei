@@ -4,11 +4,11 @@
     "externalExposure": "public-web",
     "securityCadenceDays": 7,
     "uiCadenceDays": 7,
-    "lastSecurityAudit": "2026-12-12",
+    "lastSecurityAudit": "2026-12-17",
     "lastUiAudit": "2026-12-12",
     "lastUiAuditSummary": "docs/reports/audit/2026-12-12-weekly.md",
     "uiOpenBlockers": 0,
     "uiFindingsPendingReverify": 0,
-    "updatedAt": "2026-12-12",
-    "notes": "周审计：B01/B02 复验 verified；W05 焦点环修复并复验；UI-W09 按 owner 决策关闭（U5 改为随内容列铺满，不再以 65ch 判据）；UI-W10 修复并复验（1440/1280/1024/768/375 页面横向溢出 0）；安全 high+ blocking 0，4 条 medium Dependabot 随常规升级。"
+    "updatedAt": "2026-12-17",
+    "notes": "发版前安全审计 Pass：security:alerts open 0 / blocking 0（5 dismissed），audit-deps relevant risks 0，validate-overrides 通过，audit:release:check 通过；1 项私有安全告警已研判确证（high）并修复（2329d672），私有细节不公开；UI 沿用 2026-12-12 摘要（open blockers 0）。"
 }
