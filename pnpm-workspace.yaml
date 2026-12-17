@@ -47,7 +47,9 @@ overrides:
   "@smithy/types": "^4.13.1"
   file-type: "^21.3.2"
   preact: "^10.28.2"
-  vite: "8.1.6"
+  # GHSA-p4f5-76q4-ffq7（critical,CVE-2026-140097）：vite 8.0.0–8.1.6 开发服务器模块 ID
+  # 未转义导致 RCE，补丁为 8.1.7（依赖 rolldown >=1.1.7）；保持精确版本用于收敛单一实例。
+  vite: "8.1.7"
   esbuild: "^0.28.1"
   # GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff（medium）：
   # css-what 6.x/7.x 受影响，唯一补丁版本为 8.1.0；8.1.0 为 ESM-only，但项目运行时固定
