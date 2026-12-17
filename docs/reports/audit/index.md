@@ -18,7 +18,7 @@
 
 | 日期 | 类型 | 结论 | 摘要 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
-| 2026-12-17 | Release（安全） | Pass | [2026-12-17-release.md](./2026-12-17-release.md) | 发版前安全审计：alerts open 0 / blocking 0；audit-deps relevant risks 0；私有安全告警已确证并修复（2329d672，细节不公开） |
+| 2026-12-17 | Release（安全） | Pass | [2026-12-17-release.md](./2026-12-17-release.md) | 发版前安全审计：alerts open 0 / blocking 0；audit-deps relevant risks 0；`GHSA-5jjc-xf58-p4qh`（high）已修复并随 v1.35.0 发布，公告已公开、CVE 已申请 |
 | 2026-12-12 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归） | [2026-12-12-weekly.md](./2026-12-12-weekly.md) | B01/B02 `verified`；W05 焦点环修复复验；UI-W09 按 owner 决策关闭（U5 更新为随内容列）；UI-W10 修复并复验（5 个视口 overflow 0） |
 | 2026-12-04 | UI baseline | Reject（审计时）→ blocker 已复验 | [2026-12-04-ui-baseline.md](./2026-12-04-ui-baseline.md) | 2 个 blocker 已由 `4d4988f5`、`7387725d` 修复；2026-12-12 周审计完成 before/after 复验（见上） |
 | 2026-12-05 | Security | Pass | 本页 §3 | `pnpm security:audit-deps`：relevant risks 0，review gate Pass |
@@ -27,7 +27,7 @@
 
 -   日期：2026-12-17
 -   数据源：`pnpm security:alerts`（GitHub API）+ `pnpm audit`（release policy，registry.npmjs.org）+ `security:validate-overrides`
--   结果：high+ blocking 0（alerts total 5 / open 0 / dismissed 5）；relevant risks 0；allowlist 0 expired / 0 due soon / 6 scheduled / 0 missing；1 项私有安全告警已研判确证（high）并修复（2329d672，细节不公开）
+-   结果：high+ blocking 0（alerts total 5 / open 0 / dismissed 5）；relevant risks 0；allowlist 0 expired / 0 due soon / 6 scheduled / 0 missing；`GHSA-5jjc-xf58-p4qh`（high，CWE-918）已修复（2329d672）并随 v1.35.0 发布，公告已公开、CVE 已申请待分配
 -   未覆盖：线上部署实际依赖版本；Dependabot 数据源依赖 GitHub API 权限；DNS rebinding 既有边界。
 
 ## 4. 调度
