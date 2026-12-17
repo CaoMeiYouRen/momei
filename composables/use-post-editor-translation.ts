@@ -546,7 +546,7 @@ function createUsePostEditorTranslation(options: UsePostEditorTranslationOptions
         }
 
         if (scope === 'audio') {
-            return Boolean(getAudioState(options.post.value as PostEditorData & LegacyAudioCompat).metadataAudio?.url)
+            return Boolean(getAudioState(options.post.value).metadataAudio?.url)
         }
 
         return options.post.value.tags.length > 0

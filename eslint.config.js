@@ -405,6 +405,10 @@ export default withNuxt(
 
             '@typescript-eslint/no-dynamic-delete': [0], // 允许使用 delete 操作符删除对象的属性，即使该对象的类型不包含索引签名
             '@typescript-eslint/no-unnecessary-type-conversion': [0], // 禁止在表达式类型或值未发生变化时使用转换惯用法
+            // typescript-eslint 新版本在 strictTypeChecked 中自动启用的规则，按批次治理策略先保持关闭
+            '@typescript-eslint/no-meaningless-void-operator': [0], // 允许对 void 返回值使用 void 运算符
+            '@typescript-eslint/no-unsafe-enum-assignment': [0], // 允许将非枚举值赋给枚举类型
+            '@typescript-eslint/no-unsafe-class-instance-assignment': [0], // 允许将非构造函数实例赋给类实例类型
         },
     },
     ...strictTsRuleOverrides,

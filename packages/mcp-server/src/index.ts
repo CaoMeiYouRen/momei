@@ -71,7 +71,7 @@ export interface McpHttpServer {
  */
 export async function createMcpHttpServer(options: CreateMcpHttpServerOptions = {}): Promise<McpHttpServer> {
     const { WebStandardStreamableHTTPServerTransport: Transport } = await import(
-        '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js'
+        '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js',
     )
 
     const config: MomeiApiConfig = {

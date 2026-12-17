@@ -7,7 +7,7 @@ const { fetchMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 const mockLocale = ref('zh-CN')
 const mockContentLanguage = ref<string | null>('en-US')
@@ -122,7 +122,7 @@ describe('useAdminList', () => {
         })
 
         expect(fetchMock).toHaveBeenCalledWith('/api/admin/posts', {
-            params: expect.objectContaining({
+            query: expect.objectContaining({
                 language: 'ja-JP',
                 aggregate: true,
             }),

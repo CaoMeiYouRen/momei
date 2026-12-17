@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- 兼容性测试需断言旧 audio 字段 */
 import { flushPromises } from '@vue/test-utils'
 import { defineComponent, nextTick, reactive } from 'vue'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -13,7 +14,7 @@ const { mockFetch, mockShowErrorToast, mockShowSuccessToast } = vi.hoisted(() =>
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 const AppUploaderStub = defineComponent({
     name: 'AppUploader',

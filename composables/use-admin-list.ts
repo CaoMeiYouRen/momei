@@ -157,7 +157,7 @@ function createUseAdminList<T = unknown, F extends AdminListFilters = AdminListF
                 dataItems = result.data
                 dataTotal = result.total
             } else if (url) {
-                const response = await $fetch<ApiResponse<AdminListResponseData<T>>>(url, { params })
+                const response = await $fetch<ApiResponse<AdminListResponseData<T>>>(url, { query: params })
                 if (response.code === 200) {
                     dataItems = response.data.items || response.data.list || []
                     dataTotal = response.data.total

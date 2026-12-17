@@ -85,7 +85,7 @@ vi.mock('~/server/services/setting', () => ({
 
 vi.stubGlobal('useRuntimeConfig', useRuntimeConfigMock)
 
-// eslint-disable-next-line import/order
+// eslint-disable-next-line import-x/order
 import { getAIProvider, getAIProviderWithFallback } from './index'
 
 function createSettings(overrides: Record<string, string> = {}) {

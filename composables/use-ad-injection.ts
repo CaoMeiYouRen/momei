@@ -32,7 +32,7 @@ function createUseAdInjection() {
                     metadata: Record<string, unknown>
                 }[]
             }>('/api/ads/placements', {
-                params: {
+                query: {
                     location: 'content_middle', // 先获取中部广告
                     locale: locale.value,
                 },

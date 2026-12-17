@@ -157,8 +157,8 @@ describe('CommentItem', () => {
     it('keeps original content when translation request fails', async () => {
         registerEndpoint('/api/ai/comment-translation', () => {
             throw createError({
-                statusCode: 500,
-                statusMessage: 'Translation failed',
+                status: 500,
+                statusText: 'Translation failed',
             })
         })
 

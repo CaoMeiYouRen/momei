@@ -199,7 +199,7 @@ async function getConfiguredQuotaPolicies() {
 
     return {
         enabled: true,
-        policies: validation.data.map((policy) => normalizePolicy(policy as Record<string, unknown>)),
+        policies: validation.data.map((policy) => normalizePolicy(policy)),
     }
 }
 
