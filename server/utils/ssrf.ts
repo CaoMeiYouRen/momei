@@ -69,7 +69,7 @@ export async function assertSafeOutboundUrl(url: string): Promise<void> {
         return
     }
 
-    const addresses = await lookup(hostname, { all: true, verbatim: true })
+    const addresses = await lookup(hostname, { all: true, order: 'verbatim' })
 
     if (addresses.length === 0) {
         throw createUnsafeUrlError('无法解析目标主机')

@@ -222,16 +222,6 @@ updates:
       # 包体预算）保证；1.1.0 / 1.2.0 实测无 dev 期破坏面（0 个 prop 移除、0 个导出移除）。
       # 依据见 docs/design/governance/2026-09-18-primevue-to-caomei-ui-migration-plan.md §3.12 / §5.6。
 
-      # GHSA-c6wh-w8c3-cv3g（medium）：glob <=14.0.5 的 ignore 绕过问题，补丁在 >=14.0.6；
-      # 当前唯一受影响实例来自 commitizen@4.3.2 / rimraf@3 的 glob ^7 链，无法跨 major 升级
-      # （glob 14 移除/改变多个 CJS API，且 pnpm-workspace 已按 rimraf@3>glob 7.2.3 锁定该链）。
-      # 2026-12-16 登记：忽略 glob 14.x 及以上的安全更新尝试，避免 Dependabot 因
-      # security_update_not_possible 使整个 Updates workflow 失败；上游移除 glob 7 依赖后
-      # 移除本 ignore 并复核该 medium 告警。css-what 已通过 pnpm override 8.1.0 修复，无需 ignore。
-      - dependency-name: "glob"
-        versions:
-          - ">=14.0.0"
-
       # h3 v2 RC 与 Nuxt 4.x 运行时不兼容（Nuxt v5 才会统一使用 h3 v2）。
       # pnpm 解析到其他依赖的 h3 v2 RC 时，Nitro dev server 会生成
       # 调用 event.req.headers.get() 等 v2 风格 API 的代码，但运行时事件

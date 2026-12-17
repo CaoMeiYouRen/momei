@@ -33,7 +33,7 @@ overrides:
   # （依赖 PR 重解析留下的产物），保持区间不变的重解析不会自愈（实测产物逐字节不变）。
   # 精确版本会让不再满足的陈旧条目失效，从而强制收敛为单一实例——这正是
   # tests/modules/nuxt-kit-version-lockstep.test.ts 要求的「kit 单一实例」不变量。
-  "@nuxt/kit": "4.6.1"
+  "@nuxt/kit": "4.7.1"
   axios: "^1.20.0"
   js-cookie: "^3.0.7"
   basic-ftp: "^6.2.1"
@@ -47,9 +47,10 @@ overrides:
   "@smithy/types": "^4.13.1"
   file-type: "^21.3.2"
   preact: "^10.28.2"
-  # GHSA-p4f5-76q4-ffq7（critical,CVE-2026-140097）：vite 8.0.0–8.1.6 开发服务器模块 ID
-  # 未转义导致 RCE，补丁为 8.1.7（依赖 rolldown >=1.1.7）；保持精确版本用于收敛单一实例。
-  vite: "8.1.7"
+  # vitepress 1.6.4 仍声明 vite ^5.4.14（命中 GHSA-p4f5-76q4-ffq7 / GHSA-587h-7wmj-h5pm），
+  # 且需要让 Nuxt / Vitest / VitePress 共享同一 vite 8.x 实例；使用区间而非精确值，
+  # 以便 Dependabot 升级 package.json 的 vite 时锁文件仍可解析到新版本。
+  vite: "^8.4.4"
   esbuild: "^0.28.1"
   # GHSA-4x64-245j-54h4 / GHSA-2xp8-p559-r942 / GHSA-9j36-46c5-8qff（medium）：
   # css-what 6.x/7.x 受影响，唯一补丁版本为 8.1.0；8.1.0 为 ESM-only，但项目运行时固定
@@ -92,11 +93,7 @@ overrides:
   "workbox-build>glob": "^14.0.6"
   "zhlint>glob": "^14.0.6"
   "@lint-md/cli>glob": "^14.0.6"
-  # rimraf@3 的 glob ^7.1.3 在重解析时会回落到 7.2.0；定向保持 7.2.3 补丁位，
-  # 避免与本次 14.x 修复无关的降级。
-  "rimraf@3>glob": "^7.2.3"
   source-map-js: "^1.2.2"
-  html-minifier: "npm:html-minifier-terser@^7.2.0"
   handlebars: "^4.7.10"
   # node-forge 1.4.1 / 1.4.2 已发布，GHSA-86w9-cpqp-85rv 等 high 告警随之下线，
   # 原先登记的临时例外已从 dependency-risk-allowlist.json 移除；GHSA-w73w-hhm4-q25p（low）
@@ -113,19 +110,13 @@ overrides:
   # "does not provide an export named 'default'"；限定其继续使用 v4。
   "@rollup/plugin-yaml>js-yaml": "^4.3.2"
   "read-yaml-file>js-yaml": "^3.14.1"
-  tmp: "^0.2.7"
   debug: "^4.4.0"
-  undici: "^6.28.1"
   diff: "^9.0.0"
-  devalue: "^5.9.3"
-  defu: "6.1.5"
   unhead: "^3.2.2"
   qs: "^6.16.1"
   hono: "^4.12.27"
   # GHSA-qv5m-9pm6-hqp3 / GHSA-jpvv-r467-5p4w 的补丁版本为 2.1.6；抬地板防止未来解析落回受影响区间。
   "@hono/node-server": "^2.1.6"
-  uuid: "11.1.1"
-  "@nuxt/test-utils>h3-next": "npm:h3@^2.0.1-rc.18"
   seroval: "^1.4.1"
   # GHSA-x6jw-m9v5-85vh（critical）的补丁只在 simple-git 4.x 线提供（3.36.1 未发布），故跨大版本抬升。
   # simple-git 仅经 nuxt > @nuxt/devtools 在开发 / 构建期被触达，不进入生产运行时依赖图。
@@ -173,27 +164,25 @@ overrides:
   ip-address: "^10.1.1"
   form-data: "^4.0.6"
   ws: "^8.21.0"
-  typescript-eslint: "8.63.0"
   sharp: "^0.35.5"
   fast-uri: "^3.1.6"
-  "piscina": "^4.9.3"
-  "@babel/plugin-transform-modules-systemjs": "^7.29.4"
+  "piscina": "^5.1.4"
   launch-editor: "^2.14.2"
   # GHSA-83rm-6c8r-g728 / GHSA-9qc3-h48f-7h96：vue-i18n 的 escapeParameter 与
   # sanitizeTranslatedHtml 存在 XSS 绕过，11.x 线修复版本分别为 >=11.4.14 / >=11.4.19。
   # @nuxtjs/i18n@10.6.0（npm 最新版）声明 @intlify/core / vue-i18n 为 ^11.4.8，
-  # 锁文件若停留旧补丁会触发 high 风险。该 5 个包在 11.4.25 内部互相精确钉版
-  # （vue-i18n / @intlify/core 均要求 @intlify/core-base@11.4.25、@intlify/shared@11.4.25），
-  # 因此必须整体抬到同一次版本，只抬其中一个会残留旧实例。11.4.25 仍是同一 major，
-  # 供 @intlify/unplugin-vue-i18n 的 `~11.4.2` 与 @intlify/h3 的 ^11.1.12 区间消费。
+  # 锁文件若停留旧补丁会触发 high 风险。该 5 个包在 11.4.29 内部互相精确钉版
+  # （vue-i18n / @intlify/core 均要求 @intlify/core-base@11.4.29、@intlify/shared@11.4.29），
+  # 因此必须整体抬到同一次版本，只抬其中一个会残留旧实例。11.4.29 仍是同一 major，
+  # 供 @intlify/unplugin-vue-i18n 的 `~11.4.15` 与 @intlify/h3 的 ^11.1.12 区间消费。
   # 按 docs/standards/development.md §4.7，lockstep 族 override 必须写精确值：区间写法会让
   # 上游发布下一个补丁版后新依赖边解析到新版、旧条目仍停在当前值，重新分裂出多个补丁位。
   # 精确 override 会覆盖 package.json 的 devDependencies 区间，使 `--frozen-lockfile`
   # 不再暴露该 3 条声明与锁文件的差异；后续抬版时 override 与 package.json 必须在同一次
   # 原子变更中同步，否则「只改 package.json」的升级 PR 会被 override 静默吞掉。
-  vue-i18n: "11.4.25"
-  "@intlify/core": "11.4.25"
-  "@intlify/core-base": "11.4.25"
-  "@intlify/shared": "11.4.25"
-  "@intlify/message-compiler": "11.4.25"
+  vue-i18n: "11.4.29"
+  "@intlify/core": "11.4.29"
+  "@intlify/core-base": "11.4.29"
+  "@intlify/shared": "11.4.29"
+  "@intlify/message-compiler": "11.4.29"
   moment: ^2.31.0
