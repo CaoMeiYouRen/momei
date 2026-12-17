@@ -13,7 +13,7 @@ import { PostStatus } from '@/types/post'
 
 const postIdParamSchema = z.object({
     postId: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Post ID required',
+        error: 'Post ID required',
     }),
 })
 

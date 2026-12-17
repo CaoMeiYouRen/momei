@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
     const { id } = await getValidatedRouterParams(event, (params) =>
         z.object({
             id: z.string().trim().refine((value) => isSnowflakeId(value), {
-                message: 'Invalid waitlist entry id',
+                error: 'Invalid waitlist entry id',
             }),
         }).parse(params),
     )

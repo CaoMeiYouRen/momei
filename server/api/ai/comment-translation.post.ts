@@ -10,7 +10,7 @@ const COMMENT_TRANSLATION_VISITOR_COOKIE_NAME = 'momei_comment_translation_actor
 
 const commentTranslationBodySchema = z.object({
     commentId: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Invalid commentId',
+        error: 'Invalid commentId',
     }),
     targetLanguage: z.string().trim().min(2).max(16),
 })

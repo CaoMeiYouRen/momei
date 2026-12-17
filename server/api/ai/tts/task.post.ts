@@ -27,7 +27,7 @@ const TTSOptionsSchema = z.object({
 const TaskBodySchema = z.object({
     /** 文章 ID（不传则以纯文本合成）— 雪花 ID */
     postId: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Invalid snowflake ID',
+        error: 'Invalid snowflake ID',
     }).optional(),
     /** 合成文本（不传则从 postId 对应文章中读取 content） */
     text: z.string().optional(),

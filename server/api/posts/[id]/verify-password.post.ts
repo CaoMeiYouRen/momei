@@ -9,7 +9,7 @@ import { rememberUnlockedPost } from '@/server/utils/post-unlock'
 
 const postIdParamSchema = z.object({
     id: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'ID and Password required',
+        error: 'ID and Password required',
     }),
 })
 
