@@ -17,7 +17,17 @@ describe('isPrivateOrLoopbackIp', () => {
         'fc00::1',
         'fd12:3456::1',
         'fe80::1',
+        'fec0::1',
         '::ffff:127.0.0.1',
+        '::ffff:7f00:1',
+        '::ffff:a9fe:a9fe',
+        '::ffff:a00:1',
+        '::ffff:c0a8:1',
+        '::7f00:1',
+        '64:ff9b::7f00:1',
+        '64:ff9b:1::7f00:1',
+        '2002:7f00:1::',
+        '2001::1',
         'localhost',
     ])('treats %s as private/loopback', (ip) => {
         expect(isPrivateOrLoopbackIp(ip)).toBe(true)
@@ -27,6 +37,8 @@ describe('isPrivateOrLoopbackIp', () => {
         '8.8.8.8',
         '1.1.1.1',
         '2001:4860:4860::8888',
+        '::ffff:8.8.8.8',
+        '::ffff:808:808',
         'example.com',
         '',
     ])('treats %s as public/unknown', (ip) => {

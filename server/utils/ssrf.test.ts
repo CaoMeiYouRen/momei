@@ -36,6 +36,20 @@ describe('ssrf', () => {
         await expect(assertSafeOutboundUrl('http://[::1]/')).rejects.toMatchObject({ statusCode: 400 })
     })
 
+    it('rejects IPv4-mapped and embedded IPv6 literals after WHATWG URL normalization', async () => {
+        await expect(assertSafeOutboundUrl('http://[::ffff:127.0.0.1]:8080/')).rejects.toMatchObject({ statusCode: 400 })
+        await expect(assertSafeOutboundUrl('http://[::ffff:169.254.169.254]/latest/meta-data')).rejects.toMatchObject({ statusCode: 400 })
+        await expect(assertSafeOutboundUrl('http://[::ffff:10.0.0.1]/')).rejects.toMatchObject({ statusCode: 400 })
+        await expect(assertSafeOutboundUrl('http://[::7f00:1]/')).rejects.toMatchObject({ statusCode: 400 })
+        await expect(assertSafeOutboundUrl('http://[64:ff9b::7f00:1]/')).rejects.toMatchObject({ statusCode: 400 })
+        await expect(assertSafeOutboundUrl('http://[fec0::1]/')).rejects.toMatchObject({ statusCode: 400 })
+
+        const fetchMock = vi.fn()
+        vi.stubGlobal('fetch', fetchMock)
+        await expect(safeFetchOutbound('http://[::ffff:7f00:1]:8080/')).rejects.toMatchObject({ statusCode: 400 })
+        expect(fetchMock).not.toHaveBeenCalled()
+    })
+
     it('rejects non-http protocols and embedded credentials', async () => {
         await expect(assertSafeOutboundUrl('file:///etc/passwd')).rejects.toMatchObject({ statusCode: 400 })
         await expect(assertSafeOutboundUrl('http://user:pass@8.8.8.8/')).rejects.toMatchObject({ statusCode: 400 })
@@ -52,6 +66,14 @@ describe('ssrf', () => {
         })
         vi.stubGlobal('fetch', fetchMock)
 
+        await expect(safeFetchOutbound('http://8.8.8.8/')).rejects.toMatchObject({ statusCode: 400 })
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+
+        fetchMock.mockClear()
+        fetchMock.mockResolvedValue({
+            status: 302,
+            headers: new Headers({ location: 'http://[::ffff:7f00:1]/secret' }),
+        })
         await expect(safeFetchOutbound('http://8.8.8.8/')).rejects.toMatchObject({ statusCode: 400 })
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
