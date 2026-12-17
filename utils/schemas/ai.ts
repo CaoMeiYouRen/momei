@@ -6,7 +6,7 @@ import { isSnowflakeId } from '@/utils/shared/validate'
 const aiQuotaScopeSchema = z.string().trim().refine((value) => value === 'all'
     || ['text', 'image', 'asr', 'tts', 'podcast'].includes(value)
     || value.startsWith('type:'), {
-    message: 'Invalid AI quota scope',
+    error: 'Invalid AI quota scope',
 })
 
 const aiAlertRatioSchema = z.number().gt(0).lte(1)
@@ -212,7 +212,7 @@ export const aiTTSOptionsSchema = z.object({
 
 export const aiExternalTTSTaskSchema = z.object({
     postId: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Invalid snowflake ID',
+        error: 'Invalid snowflake ID',
     }).optional(),
     text: z.string().optional(),
     provider: z.string().max(50).optional(),
@@ -273,7 +273,7 @@ export const aiAdminTaskDeleteQuerySchema = z.object({
                 .filter(Boolean)
         },
         z.array(z.string().trim().refine((value) => isSnowflakeId(value), {
-            message: 'Invalid AI task id',
+            error: 'Invalid AI task id',
         })).min(1, 'No task IDs provided'),
     ),
 })

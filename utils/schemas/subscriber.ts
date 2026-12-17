@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { isSnowflakeId } from '../shared/validate'
 
 export const subscribeSchema = z.object({
-    email: z.email({ message: 'Invalid email address' }),
+    email: z.email({ error: 'Invalid email address' }),
     language: z.string().optional().default('zh-CN'),
 })
 
@@ -15,7 +15,7 @@ export const updateSubscriptionSchema = z.object({
 
 export const subscriberIdSchema = z.object({
     id: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Invalid subscriber id',
+        error: 'Invalid subscriber id',
     }),
 })
 
@@ -39,7 +39,7 @@ export const updateSubscriberSchema = z.object({
     isActive: z.boolean().optional(),
     language: z.string().trim().min(2).max(10).optional(),
     userId: z.string().trim().refine((value) => isSnowflakeId(value), {
-        message: 'Invalid userId',
+        error: 'Invalid userId',
     }).nullable().optional(),
 })
 

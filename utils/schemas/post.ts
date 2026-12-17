@@ -122,7 +122,7 @@ const postMetadataSchema = z.object({
                 .nullable()
                 .optional()
                 .refine((url) => isValidCustomUrl(url), {
-                    message: 'Cover image URL must be from a whitelisted domain or local path',
+                    error: 'Cover image URL must be from a whitelisted domain or local path',
                 }),
             source: z.enum(['ai', 'upload', 'manual']).nullable().optional(),
             prompt: z.string().max(2000).nullable().optional(),
@@ -148,7 +148,7 @@ const postMetadataSchema = z.object({
             .nullable()
             .optional()
             .refine((url) => isValidCustomUrl(url), {
-                message: 'Visual asset URL must be from a whitelisted domain or local path',
+                error: 'Visual asset URL must be from a whitelisted domain or local path',
             }),
         source: z.enum(['ai', 'upload', 'manual']).nullable().optional(),
         prompt: z.string().max(2000).nullable().optional(),
@@ -172,7 +172,7 @@ const postMetadataSchema = z.object({
                 .nullable()
                 .optional()
                 .refine((url) => isValidCustomUrl(url), {
-                    message: 'Audio URL must be from a whitelisted domain or local path',
+                    error: 'Audio URL must be from a whitelisted domain or local path',
                 }),
             duration: z.coerce.number().int().min(0).nullable().optional(),
             size: z.coerce.number().int().min(0).nullable().optional(),
@@ -242,7 +242,7 @@ const postTimestampsAndViews = {
 const sharedPostFields = {
     title: z.string().min(1).max(255),
     slug: z.string().min(1).max(255).refine((val) => !val || !isSnowflakeId(val), {
-        message: 'Slug cannot be in Snowflake ID format',
+        error: 'Slug cannot be in Snowflake ID format',
     }),
     content: z.string().min(1),
     summary: z.string().nullable().optional(),
@@ -251,14 +251,14 @@ const sharedPostFields = {
         .nullable()
         .optional()
         .refine((url) => isValidCustomUrl(url), {
-            message: 'Cover image URL must be from a whitelisted domain or local path',
+            error: 'Cover image URL must be from a whitelisted domain or local path',
         }),
     audioUrl: z
         .string()
         .nullable()
         .optional()
         .refine((url) => isValidCustomUrl(url), {
-            message: 'Audio URL must be from a whitelisted domain or local path',
+            error: 'Audio URL must be from a whitelisted domain or local path',
         }),
     audioDuration: z.coerce.number().int().min(0).nullable().optional(),
     audioSize: z.coerce.number().int().min(0).nullable().optional(),

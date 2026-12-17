@@ -15,15 +15,15 @@ export const themeUpdateSchema = z.object({
     themeDarkTextColor: z.string().optional().nullable(),
     themeBorderRadius: z.string().optional().nullable(),
     themeLogoUrl: z.string().optional().nullable().refine((val) => !val || isValidCustomUrl(val), {
-        message: 'Logo URL source is not in the whitelist',
+        error: 'Logo URL source is not in the whitelist',
     }),
     themeFaviconUrl: z.string().optional().nullable().refine((val) => !val || isValidCustomUrl(val), {
-        message: 'Favicon URL source is not in the whitelist',
+        error: 'Favicon URL source is not in the whitelist',
     }),
     themeMourningMode: z.union([z.boolean(), z.string()]).optional().nullable(),
     themeBackgroundType: z.string().optional().nullable(),
     themeBackgroundValue: z.string().optional().nullable().refine((val) => !val || isHexColor(val) || isValidCustomUrl(val), {
-        message: 'Background value must be a valid HEX color or a whitelisted URL',
+        error: 'Background value must be a valid HEX color or a whitelisted URL',
     }),
 })
 

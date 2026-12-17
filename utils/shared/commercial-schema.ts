@@ -5,10 +5,10 @@ function createCommercialLinkSchema() {
     return z.object({
         platform: z.string().min(1),
         url: z.string().max(512).optional().or(z.literal('')).refine((val) => !val || validateUrl(val), {
-            message: 'Invalid URL. Only http:// or https:// are allowed',
+            error: 'Invalid URL. Only http:// or https:// are allowed',
         }),
         image: z.string().max(512).optional().or(z.literal('')).refine((val) => !val || isValidCustomUrl(val), {
-            message: 'Invalid Image URL or not in whitelist. Please use local upload or whitelisted domains.',
+            error: 'Invalid Image URL or not in whitelist. Please use local upload or whitelisted domains.',
         }),
         label: z.string().max(50).optional(),
         locales: z.array(z.string()).optional(),

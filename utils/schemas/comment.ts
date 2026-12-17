@@ -41,7 +41,7 @@ export const commentListQuerySchema = paginationSchema.extend({
             return trimmed.length > 0 ? trimmed : undefined
         },
         z.string().refine((value) => isSnowflakeId(value), {
-            message: 'Invalid postId',
+            error: 'Invalid postId',
         }).optional(),
     ),
 })
@@ -57,7 +57,7 @@ export const commentBodySchema = z.object({
             return trimmed.length > 0 ? trimmed : undefined
         },
         z.string().refine((value) => isSnowflakeId(value), {
-            message: 'Invalid parentId',
+            error: 'Invalid parentId',
         }).optional(),
     ),
     content: z.string().trim().min(1).max(5000),

@@ -5,7 +5,7 @@ import { isSnowflakeId } from '../shared/validate'
 export const taxonomyNameAndSlug = {
     name: z.string().min(1).max(100),
     slug: z.string().min(1).max(100).refine((s) => !isSnowflakeId(s), {
-        message: 'Slug cannot be a Snowflake ID format',
+        error: 'Slug cannot be a Snowflake ID format',
     }),
 }
 

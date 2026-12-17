@@ -6,7 +6,7 @@ const localizedTextValueSchema = z.object({
     version: z.literal(1),
     type: z.literal('localized-text'),
     locales: z.record(z.string(), z.string()).refine((value) => Object.keys(value).every(isAppLocale), {
-        message: '包含了无效的语言标识',
+        error: '包含了无效的语言标识',
     }),
     legacyValue: z.string().nullable().optional(),
 })
@@ -15,14 +15,14 @@ const localizedStringListValueSchema = z.object({
     version: z.literal(1),
     type: z.literal('localized-string-list'),
     locales: z.record(z.string(), z.array(z.string())).refine((value) => Object.keys(value).every(isAppLocale), {
-        message: '包含了无效的语言标识',
+        error: '包含了无效的语言标识',
     }),
     legacyValue: z.array(z.string()).nullable().optional(),
 })
 
 export const siteConfigSchema = z.object({
     siteTitle: localizedTextValueSchema.refine((value) => Object.values(value.locales).some((item) => item.trim().length > 0) || Boolean(value.legacyValue?.trim().length), {
-        message: '站点标题不能为空',
+        error: '站点标题不能为空',
     }),
     siteDescription: localizedTextValueSchema,
     siteKeywords: localizedStringListValueSchema,
