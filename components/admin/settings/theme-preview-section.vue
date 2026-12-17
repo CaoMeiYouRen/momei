@@ -98,9 +98,10 @@
                 <div class="input-with-icon mt-2">
                     <ImageIcon :size="16" aria-hidden="true" />
                     <CaomeiInput
-                        v-model="settings.themeBackgroundValue"
+                        :model-value="settings.themeBackgroundValue ?? undefined"
                         placeholder="https://example.com/bg.jpg"
                         :disabled="isLocked('themeBackgroundValue')"
+                        @update:model-value="settings.themeBackgroundValue = $event"
                     />
                 </div>
             </div>

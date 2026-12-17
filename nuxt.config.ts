@@ -14,6 +14,11 @@ const PUBLIC_TEST_MODE =
 export default defineNuxtConfig({
     compatibilityDate: '2025-12-01',
     devtools: { enabled: false },
+    // Nuxt 4.7 的 deferPrefetchHints 在 Vitest 中会在用例结束后触发 idle 回调并访问 document，
+    // 造成未捕获异常；该预取优化在测试环境无意义，仅在非测试环境启用。
+    experimental: {
+        deferPrefetchHints: !process.env.VITEST,
+    },
     modules: [
         '@nuxt/eslint',
         process.env.VITEST && '@nuxt/test-utils/module',
