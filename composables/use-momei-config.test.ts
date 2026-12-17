@@ -9,7 +9,7 @@ const { mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 const mockT = vi.fn((key: string) => {
     const translations: Record<string, string> = {

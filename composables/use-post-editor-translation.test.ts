@@ -25,7 +25,7 @@ const { mockFetch, mockNavigateTo } = vi.hoisted(() => ({
 mockNuxtImport('navigateTo', () => mockNavigateTo)
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 beforeEach(() => {
     mockNavigateTo.mockReset()

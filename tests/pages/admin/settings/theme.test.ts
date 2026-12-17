@@ -14,10 +14,10 @@ const { mockFetch, mockToast, mockShowErrorToast, mockShowSuccessToast } = vi.ho
     mockShowSuccessToast: vi.fn(),
 }))
 
-// Mock ofetch and #build/fetch.mjs to intercept Nuxt 4.5.0+ auto-imported $fetch
+// Mock ofetch and #build/fetch to intercept Nuxt 4.5.0+ auto-imported $fetch
 // These must be outside vi.hoisted() but will be hoisted by Vitest's transform
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 const mockOpenFeedbackEntry = vi.fn()
 const mockFetchTheme = vi.fn().mockResolvedValue(undefined)

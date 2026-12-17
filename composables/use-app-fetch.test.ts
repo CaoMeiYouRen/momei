@@ -17,7 +17,7 @@ const { mockUseFetch, mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 mockNuxtImport('useI18n', () => () => ({
     locale: sharedLocale,

@@ -18,7 +18,7 @@ const { fetchMock, listRefresh } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 vi.stubGlobal('definePageMeta', vi.fn())
 vi.stubGlobal('useI18n', () => ({ t: (key: string) => key, locale: { value: 'zh-CN' } }))

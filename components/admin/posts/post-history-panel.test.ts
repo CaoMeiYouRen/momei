@@ -24,7 +24,7 @@ vi.mock('caomei-ui', async (importOriginal) => {
 })
 
 vi.mock('ofetch', () => ({ $fetch: mockAppFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockAppFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockAppFetch }))
 
 vi.mock('vue-i18n', async (importOriginal) => {
     const actual = await importOriginal<typeof import('vue-i18n')>()

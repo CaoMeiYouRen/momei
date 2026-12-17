@@ -6,7 +6,7 @@ const { mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 // Mock the url utility
 vi.mock('@/utils/shared/url', () => ({

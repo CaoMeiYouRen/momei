@@ -46,7 +46,7 @@ vi.mock('caomei-ui', async (importOriginal) => {
 })
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 function installDefaultFetchMock() {
     fetchMock.mockImplementation((url: string, options?: { method?: string, body?: unknown, query?: unknown }) => {

@@ -30,7 +30,7 @@ const { mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 // Mock browser fetch
 vi.stubGlobal('fetch', mockBrowserFetch)

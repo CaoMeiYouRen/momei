@@ -27,7 +27,7 @@ const { mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 vi.mock('caomei-ui', async (importOriginal) => {
     const actual = await importOriginal<any>()

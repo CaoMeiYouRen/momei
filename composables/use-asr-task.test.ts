@@ -11,7 +11,7 @@ const { intervalState, fetchMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 vi.mock('vue', async () => {
     const actual = await vi.importActual<typeof import('vue')>('vue')

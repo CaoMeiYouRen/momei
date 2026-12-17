@@ -19,7 +19,7 @@ const { mockFetch: hoistedMockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: hoistedMockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: hoistedMockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: hoistedMockFetch }))
 
 describe('TextService', () => {
     let mockRepo: any

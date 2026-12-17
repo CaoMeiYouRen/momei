@@ -38,7 +38,7 @@ vi.mock('@/utils/shared/content-processor', () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 const t = ((key: string) => key) as never
 const toErrorMessage = (error: unknown) => (error instanceof Error ? error.message : 'unknown')

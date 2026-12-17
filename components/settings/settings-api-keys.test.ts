@@ -111,7 +111,7 @@ async function mountComponent() {
 }
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 describe('SettingsApiKeys', () => {
     beforeEach(() => {

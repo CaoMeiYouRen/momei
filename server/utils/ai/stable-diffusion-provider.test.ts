@@ -5,7 +5,7 @@ const { mockFetch } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 vi.mock('@/utils/shared/url', () => ({
     stripTrailingSlash: (s: string) => s.replace(/\/+$/, ''),

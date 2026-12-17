@@ -48,7 +48,7 @@ vi.mock('@/composables/use-request-feedback', () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 // Mock Nuxt auto-imports（页面经 `useI18n()` 取 `t`，模板经全局 `$t` 取值）。
 vi.mock('#imports', async (importOriginal) => {

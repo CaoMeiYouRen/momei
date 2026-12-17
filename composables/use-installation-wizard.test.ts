@@ -58,7 +58,7 @@ vi.mock('@/utils/web/setup-journey', () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 
 function createInstallationStatus(overrides: Partial<Record<string, unknown>> = {}) {

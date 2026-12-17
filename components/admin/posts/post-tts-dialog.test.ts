@@ -64,7 +64,7 @@ mockNuxtImport('useRequestFeedback', () => () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockAppFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockAppFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockAppFetch }))
 
 /** caomei 按钮的可见文案走默认插槽（`label` 仅是可访问名），故按文本定位。 */
 function findButton(wrapper: { findAll: (selector: string) => DOMWrapper<Element>[] }, text: string): DOMWrapper<Element> {

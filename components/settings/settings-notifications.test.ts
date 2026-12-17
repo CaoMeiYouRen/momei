@@ -32,7 +32,7 @@ const {
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 mockNuxtImport('useI18n', () => () => ({
     t: (key: string) => key,

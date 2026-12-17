@@ -60,7 +60,7 @@ const { mockRefreshMeta, mockRefreshLinks, mockToastAdd, mockFetch, mockUsePageS
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 const mockAsyncDataMode = ref<'stub' | 'handler'>('stub')
 const mockSession = ref<{

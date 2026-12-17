@@ -7,7 +7,7 @@ const uploadFile = vi.hoisted(() => vi.fn())
 const toastShow = vi.hoisted(() => vi.fn())
 const fetchMock = vi.hoisted(() => vi.fn())
 
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 vi.mock('caomei-ui', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),

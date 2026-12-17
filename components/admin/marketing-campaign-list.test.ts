@@ -21,7 +21,7 @@ const { fetchMock, confirmRequire } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 vi.mock('caomei-ui', async (importOriginal) => {
     const actual = await importOriginal<any>()
 

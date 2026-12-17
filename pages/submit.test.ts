@@ -12,7 +12,7 @@ const { fetchMock, toastAddMock, usePageSeoMock, resetCaptchaMock } = vi.hoisted
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 const routeState = {
     query: {} as Record<string, unknown>,

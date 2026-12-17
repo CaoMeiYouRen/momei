@@ -16,7 +16,7 @@ const {
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockPostFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockPostFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockPostFetch }))
 
 const mockFetchPending = ref(false)
 const mockFetchError = ref<any>(null)

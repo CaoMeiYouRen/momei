@@ -24,7 +24,7 @@ const { directBatchMock, directStreamMock, useASRDirectMock, mockFetch } = vi.ho
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 vi.mock('./use-asr-direct', () => ({
     useASRDirect: useASRDirectMock,

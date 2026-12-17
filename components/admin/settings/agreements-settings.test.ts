@@ -140,7 +140,7 @@ vi.mock('vue-i18n', async (importOriginal) => {
 })
 
 vi.mock('ofetch', () => ({ $fetch: (...args: unknown[]) => (mockFetch as (...inner: unknown[]) => unknown)(...args) }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: (...args: unknown[]) => (mockFetch as (...inner: unknown[]) => unknown)(...args) }))
+vi.mock('#build/fetch', () => ({ $fetch: (...args: unknown[]) => (mockFetch as (...inner: unknown[]) => unknown)(...args) }))
 
 vi.mock('#imports', async (importOriginal) => {
     const actual = await importOriginal<typeof import('#imports')>()

@@ -18,7 +18,7 @@ const { fetchMock, toastAdd } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 vi.stubGlobal('useI18n', () => ({
     t: (key: string) => key,

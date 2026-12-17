@@ -36,7 +36,7 @@ const { fetchMock, addToast, loadData } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 // Mock Nuxt auto-imports
 vi.mock('#imports', async (importOriginal) => {

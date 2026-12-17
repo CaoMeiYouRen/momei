@@ -9,7 +9,7 @@ const fetchMock = vi.hoisted(() => vi.fn())
 const navigateToMock = vi.hoisted(() => vi.fn())
 const clipboardWrite = vi.hoisted(() => vi.fn())
 
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 vi.mock('#imports', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     navigateTo: navigateToMock,

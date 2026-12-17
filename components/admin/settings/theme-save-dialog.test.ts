@@ -33,7 +33,7 @@ vi.mock('dom-to-image-more', () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 const stubs = {
     CaomeiDialog: {

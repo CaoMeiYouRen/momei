@@ -113,7 +113,7 @@ const { apiFetchMock } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: apiFetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: apiFetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: apiFetchMock }))
 
 describe('usePostTranslationAI', () => {
     const fetchMock = vi.fn()

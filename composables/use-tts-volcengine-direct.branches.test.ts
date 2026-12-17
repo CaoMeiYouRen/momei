@@ -7,7 +7,7 @@ const { mockFetch, mockToastAdd, mockUploadFile } = vi.hoisted(() => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: mockFetch }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: mockFetch }))
+vi.mock('#build/fetch', () => ({ $fetch: mockFetch }))
 
 class MockWebSocket {
     static OPEN = 1

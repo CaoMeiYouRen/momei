@@ -64,7 +64,7 @@ vi.mock('@/composables/use-i18n-date', () => ({
 }))
 
 vi.mock('ofetch', () => ({ $fetch: fetchMock }))
-vi.mock('#build/fetch.mjs', () => ({ $fetch: fetchMock }))
+vi.mock('#build/fetch', () => ({ $fetch: fetchMock }))
 
 mockNuxtImport('useDebounceFn', () => (fn: (...args: unknown[]) => unknown) => fn)
 
