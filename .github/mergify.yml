@@ -1,11 +1,27 @@
 pull_request_rules:
   - name: automatic merge for Dependabot pull requests
     conditions:
+      - base=master
+      - -draft
+      - check-success=Build (deps)
+      - check-success=Build (Nuxt)
       - check-success=Test
       - check-success=Typecheck
       - check-success=Unit
+      - check-success=Coverage (1/2)
+      - check-success=Coverage (2/2)
       - check-success=Coverage
+      - check-success=E2E (1/6)
+      - check-success=E2E (2/6)
+      - check-success=E2E (3/6)
+      - check-success=E2E (4/6)
+      - check-success=E2E (5/6)
+      - check-success=E2E (6/6)
       - check-success=E2E Report
+      - check-success=Visual Screenshots
+      - check-success=Visual Parity (1/2)
+      - check-success=Visual Parity (2/2)
+      - check-success=Visual Mobile
       - check-success=Visual Regression
       - check-success=Build & Lighthouse
       - check-success=API Client Test
@@ -27,16 +43,33 @@ pull_request_rules:
       - -draft
       - author~=^(.+?\+)?dependfix\[bot\]$
       - label!=duplicate
+      # E2E Report 的 merge-reports 在测试失败时仍可能退出 0，故直接门禁 E2E 分片；
+      # Coverage / Visual Regression 汇总 job 已分别校验分片与视觉三层，保留汇总门禁。
+      - check-success=Build (deps)
+      - check-success=Build (Nuxt)
       - check-success=Test
       - check-success=Typecheck
       - check-success=Unit
+      - check-success=Coverage (1/2)
+      - check-success=Coverage (2/2)
       - check-success=Coverage
+      - check-success=E2E (1/6)
+      - check-success=E2E (2/6)
+      - check-success=E2E (3/6)
+      - check-success=E2E (4/6)
+      - check-success=E2E (5/6)
+      - check-success=E2E (6/6)
       - check-success=E2E Report
+      - check-success=Visual Screenshots
+      - check-success=Visual Parity (1/2)
+      - check-success=Visual Parity (2/2)
+      - check-success=Visual Mobile
       - check-success=Visual Regression
       - check-success=Build & Lighthouse
       - check-success=API Client Test
       - check-success=CLI Test
       - check-success=MCP Test
+      - check-success=Dependabot Major Guard
     actions:
       merge:
         method: rebase
