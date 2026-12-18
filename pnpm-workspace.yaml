@@ -186,3 +186,5 @@ overrides:
   "@intlify/shared": "11.4.29"
   "@intlify/message-compiler": "11.4.29"
   moment: ^2.31.0
+minimumReleaseAgeExclude:
+  - eslint-config-cmyr@3.0.0-beta.4
