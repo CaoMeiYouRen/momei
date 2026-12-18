@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort } from './tests/helpers/playwright-servers'
+import { buildServerReadyUrl, defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort } from './tests/helpers/playwright-servers'
 
 /**
  * 移动端视觉回归（截图识别层）独立工程配置。
@@ -99,7 +99,7 @@ export default defineConfig({
     webServer: [
         {
             command: visualServerCommand,
-            url: visualBaseURL,
+            url: buildServerReadyUrl(visualBaseURL),
             /* 与基线层共用 `E2E_PORT` 端口（默认 3001）：本地复用已运行实例，CI 为独立 runner。 */
             reuseExistingServer: !process.env.CI,
             timeout: 600000,

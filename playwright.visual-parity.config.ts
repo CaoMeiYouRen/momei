@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { buildInstallationServerCommand, defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort, installationBaseURL } from './tests/helpers/playwright-servers'
+import { buildInstallationServerCommand, buildServerReadyUrl, defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort, installationBaseURL } from './tests/helpers/playwright-servers'
 
 /**
  * 视觉一致性门禁（visual parity gate）独立工程配置。
@@ -113,7 +113,7 @@ export default defineConfig({
     webServer: [
         {
             command: visualServerCommand,
-            url: visualBaseURL,
+            url: buildServerReadyUrl(visualBaseURL),
             /* 采集参考态时（可能位于独立 git worktree）必须启用自己的 server，
              * 避免误复用 `e2ePort` 上其他工作树的实例。 */
             reuseExistingServer: !process.env.CI && !process.env.PARITY_ISOLATED_SERVER,
@@ -122,7 +122,7 @@ export default defineConfig({
         {
             command: buildInstallationServerCommand(visualAuthSecret),
             /* 用允许的安装态查询作为就绪探针（未安装态下该端点返回 200）。 */
-            url: `${installationBaseURL}/api/install/status`,
+            url: buildServerReadyUrl(installationBaseURL),
             reuseExistingServer: !process.env.CI && !process.env.PARITY_ISOLATED_SERVER,
             timeout: 600000,
         },

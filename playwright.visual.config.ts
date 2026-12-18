@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { buildInstallationServerCommand, defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort, installationBaseURL } from './tests/helpers/playwright-servers'
+import { buildInstallationServerCommand, buildServerReadyUrl, defaultAuthSecret, e2eHost as visualHost, e2ePort as visualPort, installationBaseURL } from './tests/helpers/playwright-servers'
 
 /**
  * 视觉回归（截图识别层）独立工程配置。
@@ -115,7 +115,7 @@ export default defineConfig({
     webServer: [
         {
             command: visualServerCommand,
-            url: visualBaseURL,
+            url: buildServerReadyUrl(visualBaseURL),
             /* 服务器由本 config 的 webServer 启动（workflow 只负责构建 / 下载产物）。
              * 与 e2e 共用 `e2ePort`（默认 3001）：CI 为独立 runner 无冲突；本地避免与 dev / e2e 并发运行。
              * 本地复用已运行服务；CI 不复用（与 playwright.config.ts 一致）。 */
@@ -124,7 +124,7 @@ export default defineConfig({
         },
         {
             command: buildInstallationServerCommand(visualAuthSecret),
-            url: `${installationBaseURL}/api/install/status`,
+            url: buildServerReadyUrl(installationBaseURL),
             reuseExistingServer: !process.env.CI,
             timeout: 600000,
         },

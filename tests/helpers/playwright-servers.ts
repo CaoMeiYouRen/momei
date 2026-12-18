@@ -45,6 +45,18 @@ export const e2eBaseURL = `http://${e2eHost}:${e2ePort}`
 export const installationPort = resolvePort(process.env.E2E_INSTALLATION_PORT, 3002)
 export const installationBaseURL = `http://${e2eHost}:${installationPort}`
 
+/**
+ * Playwright webServer 的主实例就绪探针地址。
+ *
+ * 不能直接用 baseURL（`/`）：首页配置了 `swr: 3600` 路由缓存，探针会在 TEST_MODE 种子落库前
+ * 触发一次首页 SSR，把「空文章列表」写进 1 小时缓存，后续首页 e2e / 视觉用例会持续拿到
+ * 空列表（表现为等待 `.article-card` 超时）。`/api/install/status` 仅探测服务与安装态，
+ * 不渲染首页，已安装 / 未安装两种实例都返回 200。
+ */
+export function buildServerReadyUrl(baseURL: string): string {
+    return `${baseURL}/api/install/status`
+}
+
 if (e2ePort === installationPort) {
     throw new Error(`[playwright-servers] E2E_PORT 与 E2E_INSTALLATION_PORT 不能相同（${e2ePort}）`)
 }

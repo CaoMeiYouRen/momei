@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test'
-import { buildInstallationServerCommand, defaultAuthSecret, e2eBaseURL, e2eHost, e2ePort, installationBaseURL } from './tests/helpers/playwright-servers'
+import { buildInstallationServerCommand, buildServerReadyUrl, defaultAuthSecret, e2eBaseURL, e2eHost, e2ePort, installationBaseURL } from './tests/helpers/playwright-servers'
 
 const e2eAuthSecret = defaultAuthSecret
 const mobileCriticalSpecPattern = /.*mobile-critical\.e2e\.test\.ts/
@@ -158,13 +158,13 @@ export default defineConfig({
     webServer: [
         {
             command: e2eServerCommand,
-            url: e2eBaseURL,
+            url: buildServerReadyUrl(e2eBaseURL),
             reuseExistingServer: !process.env.CI,
             timeout: 600000,
         },
         {
             command: buildInstallationServerCommand(e2eAuthSecret),
-            url: `${installationBaseURL}/api/install/status`,
+            url: buildServerReadyUrl(installationBaseURL),
             reuseExistingServer: !process.env.CI,
             timeout: 600000,
         },

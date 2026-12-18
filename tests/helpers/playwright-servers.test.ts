@@ -84,3 +84,12 @@ describe('playwright-servers 端口与主机解析', () => {
         await expect(loadServers({ E2E_HOST: value })).rejects.toThrow('只支持 loopback')
     })
 })
+
+describe('buildServerReadyUrl 就绪探针', () => {
+    it('使用安装态查询端点而不是首页，避免预热首页 SWR 缓存', async () => {
+        const { buildServerReadyUrl } = await loadServers()
+
+        expect(buildServerReadyUrl('http://127.0.0.1:3001')).toBe('http://127.0.0.1:3001/api/install/status')
+        expect(buildServerReadyUrl('http://localhost:3002')).toBe('http://localhost:3002/api/install/status')
+    })
+})
