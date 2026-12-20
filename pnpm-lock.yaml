@@ -20,7 +20,7 @@ overrides:
   vite: ^8.4.4
   esbuild: ^0.28.1
   css-what: ^8.1.0
-  conventional-changelog-cmyr-config: ^3.1.2
+  conventional-changelog-cmyr-config: ^3.1.3
   cross-spawn: ^7.1.0
   tar: ^8.0.5
   '@typescript-eslint/typescript-estree>minimatch': ^11.0.1
@@ -461,8 +461,8 @@ importers:
         specifier: ^26.0.2
         version: 26.0.2(supports-color@10.2.2)
       semantic-release-cmyr-config:
-        specifier: ^1.1.1
-        version: 1.1.1(semantic-release@26.0.2(supports-color@10.2.2))(supports-color@10.2.2)
+        specifier: ^1.1.2
+        version: 1.1.2(semantic-release@26.0.2(supports-color@10.2.2))(supports-color@10.2.2)
       stylelint:
         specifier: 18.2.0
         version: 18.2.0
@@ -5691,8 +5691,8 @@ packages:
     resolution: {integrity: sha512-sV9p9DTo6dC5dnzNaJfdGr+bn6FhIh2DDQJo5gEV8kgSnPNcKERrQj3hmx5lru37bANn3twXT+6qlAF9mUQ49Q==}
     engines: {node: '>=22'}
 
-  conventional-changelog-cmyr-config@3.1.2:
-    resolution: {integrity: sha512-9roTUAub9cFrBEK5KsKXlGabEIAC2BrhxRx0lq1r/f/CElob1KHI+MoZ41xKsuxLQbZqTWaPb7BiVX9C/PAVvQ==}
+  conventional-changelog-cmyr-config@3.1.3:
+    resolution: {integrity: sha512-C3EQtCqf8X5PrJhJyBzmCmfIbhD6I+3rO8p5Wj7I+UJuiTN181SxIduB9uiwvpCDua6CLwAFHRzhiiVfAFM3ag==}
     engines: {node: '>=18'}
 
   conventional-changelog-conventionalcommits@10.4.1:
@@ -9941,8 +9941,8 @@ packages:
   selderee@0.12.0:
     resolution: {integrity: sha512-b1YMh3+DHZp59DLna3qVwQ5iOla/nrI6mLBNW02XxU77M3046Df6VLkoaJyFz20VsGIG5kkp+FK0kg4K4HnUFw==}
 
-  semantic-release-cmyr-config@1.1.1:
-    resolution: {integrity: sha512-7iDUdbatxjX2cA0MEwJq3MP1VrVfkz9EywJoCFO3AxH1qjBJxfeDK/pOrBloiPikXG0PguQSr7G1KVG0bKWw6Q==}
+  semantic-release-cmyr-config@1.1.2:
+    resolution: {integrity: sha512-7lVbd7G7H7ISk4TnUYELSk3C0kS20BaiEwPtA9USZ/djLDBdZsoq9drgG+BNbOLYRMIDSHkgbaXbdaHTi6hBmQ==}
     engines: {node: ^22.22.2 || >=24.15}
     peerDependencies:
       semantic-release: '>=24'
@@ -17503,7 +17503,7 @@ snapshots:
     dependencies:
       '@conventional-changelog/template': 1.4.1
 
-  conventional-changelog-cmyr-config@3.1.2(supports-color@10.2.2):
+  conventional-changelog-cmyr-config@3.1.3(supports-color@10.2.2):
     dependencies:
       compare-func: 2.0.0
       debug: 4.4.3(supports-color@10.2.2)
@@ -22972,11 +22972,11 @@ snapshots:
     dependencies:
       parseley: 0.13.1
 
-  semantic-release-cmyr-config@1.1.1(semantic-release@26.0.2(supports-color@10.2.2))(supports-color@10.2.2):
+  semantic-release-cmyr-config@1.1.2(semantic-release@26.0.2(supports-color@10.2.2))(supports-color@10.2.2):
     dependencies:
       '@semantic-release/changelog': 7.0.0(semantic-release@26.0.2(supports-color@10.2.2))
       '@semantic-release/git': 11.0.1(semantic-release@26.0.2(supports-color@10.2.2))(supports-color@10.2.2)
-      conventional-changelog-cmyr-config: 3.1.2(supports-color@10.2.2)
+      conventional-changelog-cmyr-config: 3.1.3(supports-color@10.2.2)
       semantic-release: 26.0.2(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
