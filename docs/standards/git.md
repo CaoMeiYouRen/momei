@@ -108,8 +108,9 @@ git worktree add ../momei-feature-search feature/search-improvements
 
 - 无论来源，PR 都必须审查，并给出保留开放 / 关闭 / 合并的明确结论与依据。
 - 仅可信提交者的 PR 允许合并；合并前要求 CI 通过、无冲突、非 draft。
-- `dependabot[bot]` / `dependabot-preview[bot]` 的依赖升级 PR 在命中 [`.github/mergify.yml`](../../.github/mergify.yml) 规则（`Test` 与 `Dependabot Major Guard` 通过 + `dependencies` label + 受信作者 + 无 `semver-major` 标签）时走 Mergify 自动合并，依赖升级引入的风险由 CI 门禁承担；major 升级按 [major 自动合并门禁](../design/governance/2026-11-26-dependabot-major-merge-guard.md) 转人工复核。
-- 未命中 Mergify 规则的机器人 PR（含 `dependfix[bot]` 及其余机器人）按常规 PR 审查、修复（rebase / 锁文件重解析）后合并。
+- `dependabot[bot]` / `dependabot-preview[bot]` 的依赖升级 PR 在命中 [`.github/mergify.yml`](../../.github/mergify.yml) 规则（`base=master`、非 draft、全部 PR 检查 job 通过（含 `Dependabot Major Guard`）+ `dependencies` label + 受信作者 + 无 `semver-major` 标签）时走 Mergify 自动合并（`method: rebase`），依赖升级引入的风险由 CI 门禁承担；major 升级按 [major 自动合并门禁](../design/governance/2026-11-26-dependabot-major-merge-guard.md) 转人工复核。
+- `dependfix[bot]`（及带 `+` 后缀的 App 作者名）的依赖修复 PR 在命中同配置的 dependfix 规则（`base=master`、非 draft、`label!=duplicate`、全部 PR 检查 job 通过，含 `Dependabot Major Guard`）时走 Mergify 自动合并（`method: rebase`）；dependfix 默认 `allowMajorUpgrade=false`，跨 major 默认跳过，无法从标题可靠区分 major / breaking，风险由 `-draft` / 仓库配置 / 人工 gate 控制。
+- 未命中 Mergify 规则的机器人 PR（其余机器人或未满足条件的 PR）按常规 PR 审查、修复（rebase / 锁文件重解析）后合并。
 - 对可信提交者的 PR，允许为解决冲突或修正明显错误做简单修改后合并；复杂修改回到常规流程（短生命周期分支 + 审查 + CI）。
 - 不可信来源 PR 的改动不得以直接 cherry-pick / 重新提交的方式绕过合并门槛；需由可信提交者重新提交并重走 review。
 - 关闭 PR 必须写明理由：已由 `master` 覆盖 / 重复 / 无效 / 需重新提交。

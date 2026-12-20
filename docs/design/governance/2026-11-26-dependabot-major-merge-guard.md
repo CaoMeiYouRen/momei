@@ -21,6 +21,7 @@
 - 只识别 PR 标题中的精确版本对（支持 `4 → 5`、`3.19 → 3.20` 与三段版本）。range 升级（`from ^1.0.0 to ^2.0.0`）不产生精确版本对，脚本输出 `none`。
 - `0.x` 系列的次版本升级按 semver 归为 `minor`，不触发 major 门禁；该类破坏性变更仍需人工判断，属已知边界。
 - 该门禁只作用于 Dependabot 作者（`dependabot[bot]` / `dependabot-preview[bot]`），不改变人工 PR 的合并门槛。
+- `dependfix[bot]` 的自动合并规则同样要求 `check-success=Dependabot Major Guard`：该检查对所有 `pull_request` 运行，非 Dependabot 作者时 `is_bot=false` 恒通过，不阻断 dependfix PR；dependfix 的跨 major 默认跳过由其 `allowMajorUpgrade=false` 控制。
 - 不升级任何依赖、不调整分支保护、不引入 GitHub 原生 merge queue。
 - `pnpm ci:precheck` 不解析 workflow YAML；workflow 语法与 action 版本钉定由人工核对，合并前以 CI 实跑为准。
 

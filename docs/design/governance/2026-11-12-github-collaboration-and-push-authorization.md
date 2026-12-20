@@ -35,8 +35,8 @@
 
 ### 2.4 依赖与机器人 PR
 
-- 命中 [`.github/mergify.yml`](../../../.github/mergify.yml) 规则（`Test` 通过 + `dependencies` label + 受信作者）的 `dependabot[bot]` / `dependabot-preview[bot]` 依赖 PR 继续走自动合并，依赖升级引入的风险由 CI 门禁承担。
-- 未命中规则的机器人 PR（含 `dependfix[bot]` 及其余机器人）按常规 PR 审查、修复（rebase / 锁文件重解析）后合并。
+- 命中 [`.github/mergify.yml`](../../../.github/mergify.yml) 规则的 `dependabot[bot]` / `dependabot-preview[bot]`（`base=master`、非 draft、全部 PR 检查 job 通过 + `dependencies` label + 受信作者 + 无 `semver-major` 标签）与 `dependfix[bot]`（`base=master`、非 draft、`label!=duplicate`、全部 PR 检查 job 通过）PR 走自动合并（`method: rebase`），依赖升级引入的风险由 CI 门禁承担；dependfix 默认 `allowMajorUpgrade=false`，跨 major 默认跳过。
+- 未命中规则的机器人 PR（其余机器人或未满足条件的 PR）按常规 PR 审查、修复（rebase / 锁文件重解析）后合并。
 
 ### 2.5 推送授权
 
