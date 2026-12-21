@@ -8,7 +8,7 @@
 
 - **目标**: 覆盖率分批推进至 `90%+`（每批 1–2 个百分点），以失败 / 边界断言为主，不做低价值铺量。
 - **状态**: 长期主线持续（本批 97.1 / 97.2 已收口；branches ≥81.4% 达成）。
-- **当前基线（2026-12-13 97.1 收口）**: statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions 88.43%；干净全量 713 文件 / 6,874 例（+1 跳过）EXIT 0。
+- **当前基线（2026-12-13 97.1 收口）**: statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions 88.43%；干净全量 713 文件 / 6,874 例（+1 跳过）EXIT 0。**2026-12-20 CI 复算**（`f4600ee1` Test run 50653000083 Coverage 表）：statements **91.04%**、branches **81.4%**、functions **88.78%**（精确分子分母以立项时同源 `pnpm test:coverage` 为准）。
 - **下一次可切片方向**: `post-distribution.ts`（45 条）与 `.vue` 模板分支另立批次；`ai/tts` 余 7、TTS 直连 24、ASR 4 为结构性 / 迟到守卫，不再按铺量推进。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #1；候选与缺口明细见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)。
 
@@ -64,7 +64,7 @@
 
 - **目标**: 持续追踪核心页面 CWV（首页 > 文章详情 > 列表页 > 后台），建立跨版本回归基线。
 - **状态**: 进行中。
-- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` **27.32 / 32KB**（2026-12-17 重定标）；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。
+- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` **27.32 / 32KB**（2026-12-17 重定标）；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。**2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测**：`coreEntryJs` 256.58 / 310KB、`maxAsync` 95.01 / 100KB、`maxShared` 189.83 / 192KB、`keyCss` 27.67 / 32KB、`prIncrementJs` −37.85 / 20KB（CWV 基线仍待按当前 HEAD 复测）。
 - **2026-12-12 keyCss 重定标**: 14KB → 24KB（实测 20,500B，余约 20%），解除 Release 的 `test:perf:budget:strict` 阻断；入口 CSS 增长来源仍按 [重定标记录](../design/governance/2026-12-12-bundle-budget-recalibration.md) 跟踪，后续收紧须重新评估。
 - **2026-12-17 keyCss 重定标**: 24KB → 32KB（实测 27,973B，余约 17.1%），Nuxt 4.7 / Vite 8.4 / Rolldown 1.5 升级后组件 CSS 合并进入口样式；总 CSS gzip 133,287→127,011B、首屏 JS 308,618→262,135B，属产物归属变化而非样式增长，详见 [重定标记录](../design/governance/2026-12-17-bundle-budget-recalibration.md)。
 - **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项；`keyCss` 先定位入口增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），再评估收紧。

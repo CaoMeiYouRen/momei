@@ -1,50 +1,49 @@
-# 第九十九阶段候选草案
+# 第九十九阶段候选草案（2026-12-21 复核）
 
-> **状态**: 起草（2026-12-16，待用户选定组合）。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估与组合建议，不写入 `todo.md` / `roadmap.md`，立项须用户选定组合后另行落盘。
+> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
 
-- 起草日期: 2026-12-16
+- 起草日期: 2026-12-16；复核日期: 2026-12-21
 - 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../../plan/archive/todo-archive-phases-98.md)
-- 当前执行面（2026-12-16 快照）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `29d2e799`（wisdom 蒸馏提交）；上一提交 `f1250d38` 的 CI 五个 workflow 全 success；`29d2e799` CI 运行中（上游状态见 [Actions](https://github.com/CaoMeiYouRen/momei/actions)）
+- 当前执行面（2026-12-21 复核）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `f4600ee1`（`chore(deps): 升级 semantic-release-cmyr-config 至 1.1.2`，已推送；前序 `709be845` dependfix 口径、`2ccc11cb` caomei-ui 1.8.0）；该提交触发的 5 个 workflow 全部 success；open PR 0；open issue 仅 #262
 - 阶段主题建议: **质量与性能续航**（待组合选定后定名）
 
-## 一、前置盘点（2026-12-16）
+## 一、前置盘点（2026-12-21 复核）
 
 | 项 | 当前事实 | 对下一阶段的影响 |
 | :--- | :--- | :--- |
-| 工作区与远端同步 | `git status` 干净；`HEAD` 与 `@{u}` 同为 `29d2e799` | 基座干净，可直接进入下一阶段评估 |
-| 远端 CI | `f1250d38` 的 Test / CodeQL / Deploy VitePress / TODO-to-Issue / Publish Docker 全部 success；Test run `49579575021`（Visual Mobile 首次由 TEST_MODE 播种竞态失败后 rerun 通过）；`29d2e799` 运行中 | 无需先修 CI |
-| open PR | 0 | 无 PR 待处置 |
-| open issue | #262（`app/github-actions`，ESLint 规则债跟踪；2026-12-15 已回写第九十八阶段 98.1 结论） | 不重复评论；#262 继续承接规则债候选 |
-| 依赖安全 | `security:alerts` Pass（2026-12-15 复跑：high+ blocking 0；4 条 medium Dependabot 随 `mjml / cheerio / glob` 升级链；Code Scanning #43 dismissed false-positive 至 2027-05-15） | 无安全插队项；medium 不纳入本阶段 |
-| 审计节奏 | [audit-status.json](../../reports/audit/audit-status.json)：最近安全 / UI 审计 2026-12-12；`uiOpenBlockers = 0`、`uiFindingsPendingReverify = 0` | 无发版阻断 |
-| 工作区清洁（Step 8） | `docs:check:{line-count,planning-docs,archive-index,links,markers,source-of-truth,i18n}` 全绿；planning-docs 进度表 0/0、归档索引 20/20 分片、v1 归档块 18；治理索引 79 文档 / 77 已索引 / 2 allowlist / 未登记 0（本草案落盘后 80 / 78 / 2 / 0）；默认 `line-count` 0 warning | 新阶段闸门 Step 8 通过 |
-| 覆盖率 | 2026-12-13 97.1 收口：branches **81.43%**（22,969 / 28,208）、statements **91.00%**（37,290 / 40,980）、functions 88.43%；干净全量 713 文件 / 6,874 例（+1 跳过）EXIT 0（98 阶段未改动覆盖率基线） | 候选 A 目标 ≥81.6%：按当前分母 `ceil(0.816 × 28,208) = 23,018`，需 **+49** 分支 |
-| 覆盖率分桶（12-13 `coverage-final.json`） | 生产 TS 未覆盖分支 Top：`use-post-editor-voice.ts` **64/195**、`use-post-translation-ai.runtime.ts` 46/135、`server/database/index.ts` 45/86、`post-distribution.ts` **45/307**、其余见 [95.3 缺口记录](./2026-12-09-phase95-coverage-gap.md) | 候选 A 的主切片来源 |
-| ESLint 规则债 | 2026-12-15 98.1 收口：`no-unsafe-call` 0 命中升 error + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 0 命中升 error + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`、**测试面 365 命中 / 72 文件**（其中 `tests/` 47 命中 / 15 文件、同位 `.test.ts` 318 命中 / 57 文件）；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]` | 候选 B 只取 `tests/` 47 命中 / 15 文件小切片（低于 kill-switch 60），同位测试余量登记 |
-| 字号与暗色 tint | 2026-12-15 98.2 收口：464 声明 / token **397（85.56%）** / off-scale **65**；9 个取值 25 条待人工审查、5 个取值 17 条例外、`pages/feedback.vue:143` 1 条按视觉回退；S2 探针确认暗色 `--m-primary-50/100` 仍近白，`setting-explanation-card` 顶部近白渐变 | 候选 C 是设计确认前置项：9 档字号取舍与暗色 tint token 修复均需用户设计确认 |
-| 国际化 / 覆盖率以外复用 | `i18n:audit:duplicates` 32 组 / 74 keys / 17 跨模块，missing 0；`duplicate-code` 0.30%（38 clones / 539 行 / 1258 sources） | 剩余边际收益递减；不设独立候选 |
-| 文档与脚本 | 默认 `docs:check:line-count` 0 warning（`testing.md` 374 / `development.md` 528，candidate 阈值已并入）；`governance:check:scripts` 88 脚本 / 6 仅文档引用 / 0 临时残留 / 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报）；comment-drift 176 漂移 / 141 高复杂缺注释 / 6 复述 / 1 TODO（2026-12-15 复跑） | 候选 F 处理脚本误报与注释漂移首批；其余文档维护保持观察 |
-| 性能 / 视觉门禁 | 包体：`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 20.02 / 24KB；CWV 基线 JSON 仍为 2026-11-27 高负载快照；视觉门禁 41 路由 / 83 项，98.3.2 意图变更在 `admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` 留有 allowlist 待参考态刷新清零 | 候选 D（性能校准）与候选 G（参考态刷新）来源 |
-| 回归窗口 | `docs/reports/regression/current.md` 111 行 / **8 条**（达 `maxEntries = 8` 上限） | 下一阶段收口写新记录前须先滚动归档最旧窗口 |
+| 工作区与远端同步 | `git status` 干净；`HEAD` = `origin/master` = `f4600ee1`（0 ahead / 0 behind） | 基座干净，可直接进入下一阶段评估 |
+| 远端 CI | `f4600ee1` push 触发：Test（50653000083，9m35s，25 个 job 全 success）、CodeQL（50652999371）、Publish Docker Image（50653000164）、Deploy VitePress site to Pages（50653000182）、Run TODO to Issue（50653000183）全部 success；2026-12-21 定时 Daily Dependency Risk Audit / Security Auto Fix 亦 success | 无需先修 CI |
+| open PR / issue | open PR 0；open issue 仅 #262（`app/github-actions`，ESLint 规则债跟踪）；#1178（文档前门提案）已于 2026-12-14 关闭 | 不重复评论；#262 继续承接规则债候选；文档前门 P2 余项保留在短期候选 #5 |
+| 依赖安全 / 审计节奏 | [audit-status.json](../../reports/audit/audit-status.json)：最近安全审计 2026-12-17（`security:alerts` open 0 / blocking 0，`audit-deps` relevant risks 0，`validate-overrides` 通过）；最近 UI 审计 2026-12-12，`uiOpenBlockers = 0`、`uiFindingsPendingReverify = 0` | 无安全插队项；无发版阻断 |
+| 文档与治理门禁 | `docs:check:{line-count,planning-docs,archive-index,links,markers,source-of-truth,i18n}` 全绿；治理索引 82 文档 / 80 已索引 / 2 allowlist / 未登记 0 | 新阶段闸门 Step 8 通过 |
+| 覆盖率 | 本地 `coverage/coverage-final.json`（2026-12-13 97.1 收口）精确计数：statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions **88.43%**（8,382 / 9,479）；CI `f4600ee1` Test run 50653000083 的 Coverage 汇总（2026-12-20）：statements **91.04%**、branches **81.4%**、functions **88.78%**（98.3 / 1.8.0 后源码微调，本地 coverage 文件未重跑） | 候选 A 目标 ≥81.6%：以 CI 最新 81.4% 与本地精确计数估算需 **+50~60 分支**；**立项时必须用最新 HEAD 的 `pnpm test:coverage` 同源复算**后再锁定目标 |
+| 覆盖率分桶（12-13 `coverage-final.json`，立项时复算） | 生产 TS 未覆盖分支 Top：`use-post-editor-voice.ts` **64/195**、`use-post-translation-ai.runtime.ts` 46/135、`server/database/index.ts` 45/86、`post-distribution.ts` **45/307**；其余见 [95.3 缺口记录](./2026-12-09-phase95-coverage-gap.md) | 候选 A 的主切片来源；1.8.0 后分桶可能微调，开工先复算 |
+| ESLint 规则债 | 2026-12-15 98.1 收口：`no-unsafe-call` 0 命中升 error + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 0 命中升 error + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`、**测试面 365 命中 / 72 文件**（`tests/` 47 命中 / 15 文件、同位 `.test.ts` 318 命中 / 57 文件）；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]` | 候选 B 只取 `tests/` 47 命中 / 15 文件小切片（低于 kill-switch 60），同位测试余量登记 |
+| 字号与暗色 tint | 2026-12-15 98.2 收口：464 声明 / token **397（85.56%）** / off-scale **65**；9 个取值 25 条待人工审查、5 个取值 17 条例外、`pages/feedback.vue:143` 1 条按视觉回退；S2 探针确认暗色 `--m-primary-50/100` 仍近白 | 候选 C 是设计确认前置项：9 档字号取舍与暗色 tint token 修复均需用户设计确认 |
+| 国际化 / 复用 | `i18n:audit:duplicates` 32 组 / 74 keys / 17 跨模块，missing 0；duplicate-code 2026-12-21 复跑 **38 clones / 539 行 / 0.30%**（Pass，基线 0.5% / 48 clones） | 剩余边际收益递减；不设独立候选 |
+| 文档与脚本 | 默认 `docs:check:line-count` 0 warning；`governance:check:scripts` 88 脚本 / 6 仅文档引用 / 0 临时残留 / 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报，实际为 `scripts/ai/check-global-skills.mjs`）；comment-drift 176 漂移 / 141 高复杂缺注释 / 6 复述 / 1 TODO（2026-12-16 复跑） | 候选 F 处理脚本误报与注释漂移首批；其余文档维护保持观察 |
+| 性能 / 视觉门禁 | 包体（2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测）：`coreEntryJs` **256.58 / 310KB**、`maxAsync` **95.01 / 100KB**、`maxShared` **189.83 / 192KB**、`keyCss` **27.67 / 32KB**、`prIncrementJs` −37.85 / 20KB；`keyCss` 预算 2026-12-17 由 24KB 重定标到 32KB；CWV 基线文件更新于 2026-12-02（后续需按当前 HEAD 复测）；视觉门禁 41 路由 / 83 项，parity allowlist **8 条**（`admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` / `admin-snippets-capture` 各浅深 1 条），reference-manifest `generatedAt = 2026-12-09T07:04:51Z` | 候选 D（性能校准）与候选 G（参考态刷新/allowlist 清零）来源 |
+| 回归窗口 | `docs/reports/regression/current.md` 111 行 / **8 条**（`entryCount = 8`，达 `maxEntries = 8` 上限） | 下一阶段收口写新记录前须先滚动归档最旧窗口 |
+| caomei-ui | 当前已安装 **1.8.0**（2026-12-19 升级，见 [1.8.0 升级记录](./2026-12-19-caomei-ui-1.8.0-upgrade.md)）；**1.9.0 已于 2026-12-20T15:27Z 发布**：无破坏性 API、无新增运行时依赖；含 MultiSelect 宽度上限根声明移除（修复 1.8.0 双 token 绕过）、`registerLocale()` 运行期响应、Select/AutoComplete `required` / `aria-required`、Dialog `maximizable`、`--caomei-z-global`、DataTable `tableStyle`、Rating 半星命中区及 Vuetify / PrimeVue 迁移文档更新 | **新增候选 H**：建议作为阶段前置小条目，先于候选 G 执行，避免参考态刷新两次 |
 
 ## 二、候选评估
 
-> **候选来源**: A / B / C / D / F 来自 [长期主线](../../plan/backlog-long-term.md) #1 / #10 / #11 / #8 / #9；E 来自 [backlog 短期候选 #5](../../plan/backlog.md)；G 来自第九十八阶段 98.3.2 / 1.7.0 遗留视觉允许清单。评分沿用 `(Value + Alignment) / (Difficulty + Risk)`。
+> **候选来源**: A / B / C / D / F 来自 [长期主线](../../plan/backlog-long-term.md) #1 / #10 / #11 / #8 / #9；E 来自 [backlog 短期候选 #5](../../plan/backlog.md)；G 来自第九十八阶段 98.3.2 / 1.7.0 遗留视觉允许清单；H 为 2026-12-21 复核新增的 caomei-ui 1.9.0 依赖升级。评分沿用 `(Value + Alignment) / (Difficulty + Risk)`。
 
 ### 候选 A：覆盖率收口至 ≥81.6%（主线 #1）
 
-- **来源**: 长期主线 **#1**（测试覆盖率与有效性治理）；97.1 收口基线 81.43%。
-- **范围**: ① `server/services/post-distribution.ts` 未覆盖分支 **45**；② `composables/use-post-editor-voice.ts` 未覆盖分支 **64**（含直连 / 代理回落、取消与媒体输入失败路径）；③ 开工先按当次分母重算目标（当前口径 `ceil(0.816 × 28,208) − 22,969 = +49`）；余量不足时同批补 `use-post-translation-ai.runtime.ts` 或 `server/database/index.ts`，不铺量 `scripts/**`。
-- **验收**: 干净全量 `pnpm test:coverage` EXIT 0；同源复算 branches **≥81.6%**、statements 不低于 91.00%；新增用例覆盖真实失败 / 边界路径，不补恒真断言、不新增 `.skip` / `c8 ignore`、不放宽阈值；证据写 `artifacts/review-gate/` 与覆盖率记录。
+- **来源**: 长期主线 **#1**（测试覆盖率与有效性治理）；最新 CI 基线 81.4%（2026-12-20），本地精确基线 81.43%（22,969 / 28,208，2026-12-13）。
+- **范围**: ① `server/services/post-distribution.ts` 未覆盖分支 **45**；② `composables/use-post-editor-voice.ts` 未覆盖分支 **64**；③ 开工先在最新 HEAD 重跑同源 `pnpm test:coverage` 复算分母与目标（按当前口径约 **+50~60 分支**；余量不足时同批补 `use-post-translation-ai.runtime.ts` 或 `server/database/index.ts`，不铺量 `scripts/**`）。
+- **验收**: 干净全量 `pnpm test:coverage` EXIT 0；同源复算 branches **≥81.6%**、statements 不低于 91.0%；新增用例覆盖真实失败 / 边界路径，不补恒真断言、不新增 `.skip` / `c8 ignore`、不放宽阈值；证据写 `artifacts/review-gate/` 与回归记录。
 - **不做**: 不补 `.vue` 模板分支；不补 95.3 / 97.1 已登记结构性或迟到守卫分支；不扫 scripts；不为凑数铺量。
-- **风险**: `use-post-editor-voice` 依赖媒体 / AudioContext mock，成本过高时按 kill-switch 改用替代切片；分母漂移导致目标不可达时保留基线并退回主线 #1。**kill-switch**: 切片需改动业务行为或测试基座无法稳定在预算内 → 记录并改换切片。
+- **风险**: `use-post-editor-voice` 依赖媒体 / AudioContext mock，成本过高时按 kill-switch 改用替代切片；分母与分桶以立项时复算为准。**kill-switch**: 切片需改动业务行为或测试基座无法稳定在预算内 → 记录并改换切片。
 - **容量**: 1 大条目 / 2 小条目 / 约 3-4 commits。
 - **评分**: Value 3 / Alignment 4 / Difficulty 3 / Risk 1 → **Score 1.75**。
 
 ### 候选 B：规则债第十六批 —— `unbound-method` 测试面小切片（主线 #10）
 
-- **来源**: 长期主线 **#10**（依赖与静态规则债治理），issue #262；98.1 收口登记余量 365 命中 / 72 文件。
-- **范围**: ① 清零 `tests/**` 面 47 命中 / 15 文件（`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 318 / 57 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中/0 豁免成立）；④ 回写 issue #262。
+- **来源**: 长期主线 **#10**（依赖与静态规则债治理），issue #262；98.1 收口登记余量 365 命中 / 72 文件（2026-12-15 复算，之后未改测试源码）。
+- **范围**: ① 清零 `tests/**` 面 47 命中 / 15 文件（`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 318 / 57 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中 / 0 豁免成立）；④ 回写 issue #262。
 - **验收**: `tests/**` 面 `@typescript-eslint/unbound-method` 0 命中 / 0 新豁免；定向单测通过；`pnpm lint` / `pnpm typecheck` 通过；断言脚本负向夹具 1 → EXIT 1、还原 0；issue #262 回写。
 - **不做**: 不碰千级项（`explicit-function-return-type` / `prefer-nullish-coalescing` / `no-explicit-any` 全量）；不在本批清同位 `.test.ts` 318 命中；不把 `.vue` / `packages/*` 纳入 typed 断言面；不为清零放宽断言或删除用例。
 - **风险**: 47 命中低于 kill-switch 60，但 `expect(obj.method)` 的断言改写需保留调用断言等价性；若改写导致断言强度下降或审计连续 Reject，按 kill-switch 回退该批。**kill-switch**: 切片命中继续增长 >60 或需改动业务语义 → 退回主线 #10 重选切片。
@@ -64,76 +63,90 @@
 ### 候选 D：性能基线与包体校准（主线 #8，受控档）
 
 - **来源**: 长期主线 **#8**；98 候选 E 顺延。
-- **范围**: ① 定位入口 `keyCss` 20.02KB 增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），给出拆分或收紧结论；② 以当前产物复测并重采 `.github/perf/cwv-baseline(.mobile).json`（记录被测 commit、环境、3 次中位数）；③ 评估 `maxAsyncChunkJs`（94.49 / 100KB）与 `maxSharedChunkJs`（183.79 / 192KB）收紧可行性，任何阈值调整走性能规范三处联动。
+- **范围**: ① 定位入口 `keyCss` 当前 27.67 / 32KB 的增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），给出拆分或收紧结论；② 以当前 HEAD（含 1.8.0 / 后续 H 1.9.0）产物复测并重采 `.github/perf/cwv-baseline(.mobile).json`（记录被测 commit、环境、3 次中位数）；③ 评估 `maxAsyncChunkJs`（95.01 / 100KB）与 `maxSharedChunkJs`（189.83 / 192KB）收紧可行性，任何阈值调整走性能规范三处联动。
 - **验收**: 归因矩阵与复测证据落 `docs/design/governance/`；重采后 `pnpm test:perf:cwv:gate` 与 `pnpm test:perf:cwv:mobile` 通过（或按 kill-switch 保留旧基线并记录原因）；若调整预算，`pnpm test:perf:budget:strict` 通过且三处同步。
 - **不做**: 无复测数据时不调整阈值；不把实测值与门禁配额混写；不引入新图表库等包体扩张。
-- **风险**: Lighthouse 受共享主机与外链超时影响，本机与 CI 水位差可能无法一次对齐。**kill-switch**: 复测波动无法归因或重采后 CI 门禁持续失真 → 保留现行基线与预算，只落归因文档并回写主线 #8。
+- **风险**: Lighthouse 受共享主机与外链超时影响，本机与 CI 水位差可能无法一次对齐；1.9.0 可能改变入口 CSS/组件样式归属。**kill-switch**: 复测波动无法归因或重采后 CI 门禁持续失真 → 保留现行基线与预算，只落归因文档并回写主线 #8。
 - **容量**: 1 大条目 / 2 小条目 / 约 3-4 commits。
 - **评分**: Value 3 / Alignment 4 / Difficulty 3 / Risk 2 → **Score 1.4**（受控档）。
 
-### 候选 E：文档前门 P2 后续切片（短期候选 #5）
+### 候选 E：文档前门 P2 后续切片（短期候选 #5，受控/容量确认档）
 
-- **来源**: [backlog 短期候选 #5](../../plan/backlog.md)（issue #1178 的 P2）；[文档前门与分层设计](./2026-12-13-docs-front-door.md) §8。
+- **来源**: [backlog 短期候选 #5](../../plan/backlog.md)（issue #1178 的 P2，issue 已 2026-12-14 关闭）；[文档前门与分层设计](./2026-12-13-docs-front-door.md) §8。触发条件原文为「前门回归 ≥1 次或下一阶段有容量」；当前未发生前门回归，故是否纳入取决于用户是否给予容量。
 - **范围**: ① `check:front-door` / `check:human-docs` 脚本、测试与接线；② guide 目录迁移与 stub / redirect 方案；③ 翻译范围收敛：内部文档 `source-only` 标注、`llms.txt`、ADR 模板。
 - **验收**: 新脚本负向夹具 1 → EXIT 1、修复后 0；`docs:build`、七项 docs 门禁与 `governance:check:index:strict` 全绿；链接、i18n 目录与镜像 freshness 无漂移；涉及导航变化时 1440 / 375 浏览器核验通过。
 - **不做**: 不改博客运行时、部署配置、数据库或 i18n 业务键；不批量重写历史文档。
 - **风险**: 目录迁移牵动 23+ 镜像、链接与 rewrite；范围跨三块，需按「脚本 → 目录迁移 → 翻译收敛」分批；单批超 10 文件需拆。**kill-switch**: 链接 / 镜像联动无法在本阶段内闭环时，只收口脚本与测试，迁移退回 backlog 短期候选 #5。
-- **容量**: 2 大条目 / 4 小条目 / 约 6-8 commits（若只做脚本可缩为 1 大条目 / 2 小条目）。
+- **容量**: 全量 2 大条目 / 4 小条目 / 约 6-8 commits；最小切片（只做脚本 + 测试 + 接线）1 大条目 / 2 小条目 / 约 2-3 commits。
 - **评分**: Value 3 / Alignment 4 / Difficulty 3 / Risk 2 → **Score 1.4**（受控档，需用户确认容量）。
 
 ### 候选 F：脚本误报修正与注释漂移首批收口（主线 #9 / #3）
 
-- **来源**: 长期主线 **#9**（脚本资产治理）与 #3（注释治理）；2026-12-15 复跑 `governance:check:scripts` 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报，实际路径在 `scripts/ai/`）、`comment-drift` 176 漂移 / 141 高复杂缺注释 / 6 复述 / 1 TODO。
-- **范围**: ① 修正脚本治理文档 / 注释里对 `check-global-skills.mjs` 的过时路径，清零 documented-missing；② 对 `comment-drift` 做首批排序：优先清理 6 条疑似复述与 1 条 TODO/临时口吻，再按「高复杂导出函数缺注释」选 ≤5 文件补高价值契约 / 兼容性注释；③ 不把注释漂移一次性铺量。
+- **来源**: 长期主线 **#9**（脚本资产治理）与 #3（注释治理）；2026-12-16 复跑 `governance:check:scripts` 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报，实际路径在 `scripts/ai/`）、`comment-drift` 176 漂移 / 141 高复杂缺注释 / 6 复述 / 1 TODO。
+- **范围**: ① 修正脚本治理文档 / 注释里对 `check-global-skills.mjs` 的过时路径（涉及 `2026-12-15-phase98-candidates.md`、`docs/reports/audit/2026-12-12-weekly.md`、`scripts/ai/check-global-skills.mjs` 等引用），清零 documented-missing；② 对 `comment-drift` 做首批排序：优先清理 6 条疑似复述与 1 条 TODO/临时口吻，再按「高复杂导出函数缺注释」选 ≤5 文件补高价值契约 / 兼容性注释；③ 不把注释漂移一次性铺量。
 - **验收**: `governance:check:scripts` documented-missing 0；所选注释文件 lint / typecheck / 定向测试通过；`governance:audit:comment-drift` 复算所选候选下降，未选面积保持登记；`governance:check:scripts` / docs 门禁通过。
 - **不做**: 不批量给 141 个高复杂函数加模板化注释；不改业务逻辑；不恢复暂停的注释治理主线全量批次。
 - **风险**: 低；注释与文档路径修正可能影响 handbook 口径，需按文档规范同步。**kill-switch**: 注释改动引入 diff 噪声或无法归因 → 只保留脚本误报修正并回写主线。
 - **容量**: 1 大条目 / 2 小条目 / 约 2-3 commits。
 - **评分**: Value 2 / Alignment 3 / Difficulty 2 / Risk 1 → **Score 1.67**。
 
-### 候选 G：视觉参考态刷新与 allowlist 清零（98.3.2 / 1.7.0 遗留）
+### 候选 G：视觉参考态刷新与 allowlist 清零（98.3.2 / 1.7.0 / 1.8.0 遗留）
 
-- **来源**: 第九十八阶段 98.3.2 与 1.7.0 升级遗留；`tests/visual/parity-budget.json` 中 `admin-posts-list-*`、`admin-ai-tasks-list-*` allowlist 及 `admin-settings-theme-*` 待参考态刷新清零。
-- **范围**: ① 运行 `Refresh Visual Reference` 工作流重采 CI 参考态与 `reference-manifest.json`；② `pnpm prune:parity-allowlist -- --dry-run` 核对后清零到期 allowlist（按 testName 归零，note 保留历史）；③ 复跑 `pnpm test:visual:parity` 并同步 [偏差处置表](./visual-parity-deviation-register.md)。
+- **来源**: 第九十八阶段 98.3.2 与 1.7.0 / 1.8.0 升级遗留；`tests/visual/parity-budget.json` 中 `admin-posts-list-*`、`admin-ai-tasks-list-*`、`admin-settings-theme-*`、`admin-snippets-capture-*` 共 **8 条 allowlist** 待参考态刷新清零；reference-manifest 最后生成于 2026-12-09。
+- **范围**: ① 运行 `Refresh Visual Reference` 工作流重采 CI 参考态与 `reference-manifest.json`；② `pnpm prune:parity-allowlist -- --dry-run` 核对后清零到期 allowlist（按 testName 归零，note 保留历史）；③ 复跑 `pnpm test:visual:parity` 并同步 [偏差处置表](./visual-parity-deviation-register.md)；若同时执行候选 H（caomei-ui 1.9.0），**先完成 H 再刷新**，避免参考态刷新两次。
 - **验收**: 参考态与当前态同源、目标 allowlist 清零、parity 通过；偏差处置表与 `parity-budget.json` note 同步；不手改 note 历史语义。
 - **不做**: 不为清零放宽预算；不用本机字体渲染覆盖 CI 参考态；不顺手修改业务 UI。
 - **风险**: 低；工作流需在 ubuntu runner 执行并下载 artifact；若新参考态引入其它路由差异，按流程归因或保留 allowlist。**kill-switch**: 工作流产物与当前 HEAD 不一致或下载失败 → 保留原参考态与 allowlist，登记等待下次刷新。
 - **容量**: 0-1 大条目 / 1 小条目 / 约 1-2 commits。
 - **评分**: Value 2 / Alignment 4 / Difficulty 2 / Risk 1 → **Score 2.0**。
 
+### 候选 H（2026-12-21 新增）：caomei-ui 1.9.0 升级与 1.8.0 绕过收敛（前置小条目）
+
+- **来源**: caomei-ui 1.9.0 已于 2026-12-20 发布（当前仓库锁定 `^1.8.0`；1.8.0 升级记录见 [2026-12-19-caomei-ui-1.8.0-upgrade](./2026-12-19-caomei-ui-1.8.0-upgrade.md)）。可选版本核对：`npm view caomei-ui@1.9.0` 可解析；release notes 声明无破坏性 API、无新增运行时依赖。
+- **范围**: ① `package.json` `^1.8.0` → `^1.9.0`、lockfile 与安装；② 复核 1.9.0 变化：MultiSelect 宽度上限根声明移除（修复 1.8.0 回归；`link-governance.scss` 中 1.8.0 新增的冗余 `--caomei-multi-select-max-width: 100%` 可收敛回单一 `--caomei-select-max-width`）、`registerLocale()` 运行期响应（评估是否简化 `plugins/caomei-locale.ts` 的静态注册说明）、Dialog 头部 `.caomei-dialog__actions` DOM 包裹层（检查是否会破坏现有样式 / 测试选择器，`maximizable` 默认关闭）、Select/AutoComplete `required`（默认关闭，是否按需接线由后续条目决定）、`--caomei-z-global` / DataTable `tableStyle` / Rating 半星（momei 未用 Rating，其余为可选能力）；③ 按 1.7→1.8 的「同环境 1.8↔1.9 截图对照 + CI 等价字体环境」方法做视觉回归与（必要时）基线重采；④ 若与候选 G 同阶段，先 H 后 G。
+- **验收**: `package.json` / lockfile 升至 1.9.0；`pnpm lint` / `typecheck` / `test` / `build` / `test:visual` / `test:visual:parity` / `test:visual:mobile` / `test:perf:budget:strict` 通过，差异逐张归因；升级记录落 `docs/design/governance/` 并登记索引；不做无授权的新功能消费。
+- **不做**: 不顺手引入 Dialog maximizable / Select required 的新交互功能；不改主题 / token 设计；不放宽视觉预算与门禁。
+- **风险**: 低-中：1.9.0 为附加式小版本，主要风险是 Dialog header DOM 包裹层 / 样式钩子、Rating 未用、视觉基线若有变化需按预期归因；若需重采多张基线，先确认与基线变化一致（可复用 1.8.0 的 `FONTCONFIG_FILE` CI 等价环境方法）。**kill-switch**: 若出现无法归因的视觉/行为回归或上游包问题，停在 1.8.0 并向 caomei-ui 反馈，不阻塞主组合其余候选。
+- **容量**: 0-1 大条目 / 1-2 小条目 / 约 2-3 commits。
+- **评分**: Value 3 / Alignment 4 / Difficulty 2 / Risk 1 → **Score 2.33**（按前置小条目的排序分；用于排期顺序，不单独作为阶段主候选）。
+
 ### 不纳入本批的观察项
 
 - **Live2D `hitTest` 空值异常**: 重开条件未命中，维持仅登记。
 - **`use-post-editor-voice` 取消后回落代理 WS**: 97.2 遗留 warning；仅在候选 A 切片触及时评估。
-- **重复代码 ≤0.28%**: 认证页骨架暂停后结构性不可达。
-- **i18n 重复组 32 → 更低**: 剩余多为动态 key 与跨模块语义，边际收益递减。
+- **重复代码 ≤0.28%**: 0.30% 后剩余多为低收益小 clone，认证页骨架暂停后结构性空间有限；暂不单列。
+- **i18n 重复组 32 → 更低**: 剩余多为动态 key 拼接与跨模块对象语义，边际收益递减。
 - **caomei-ui 图表 POC / Postgres Tier 3**: 前者保留预研；后者需用户决策基础设施与成本口径。
-- **依赖 medium 告警 / Dependabot Updates run `49557994321` failure**: 2026-12-16 已修复——`css-what` 通过 pnpm override 升至 8.1.0 关闭 3 条 medium 告警并恢复 Dependabot 更新；剩余 `glob` 7 链 1 条 medium 已在 dependabot.yml 登记受控 ignore（上游移除 glob 7 依赖后复核），不占阶段容量。
-- **`admin-taxonomy-page.vue` 917 行 max-lines warn**、**分类 / 标签弹窗初始焦点**、**Live2D** 等保留在 backlog 待跟踪。
+- **Vuetify 迁移指南**: 1.9.0 上游新增该文档，但 momei 不使用 Vuetify，不构成候选；PrimeVue 迁移页的 1.8.0 注意事项可作为后续文档维护参考。
+- **依赖 medium 告警 / Dependabot 更新**: 2026-12-17 安全审计后 open high+/blocking 0；剩余受控项见 `audit-status.json`，不占阶段容量。
 
-## 三、组合建议（供审批）
+## 三、组合建议（2026-12-21 更新，供审批）
 
 | 组合 | 内容 | 容量（大 / 小 / commits） | 说明 |
 | :--- | :--- | :---: | :--- |
-| **甲（推荐）** | A + B + G | 2 / 5 / 7-9 | 覆盖率 ≥81.6% + `unbound-method` `tests/` 47 切片 + 视觉参考态/allowlist 清零；全部非受控项，无设计确认前置，风险最低；B 低于 kill-switch 60，G 为低成本维护 |
-| 乙 | A + B + F + G | 3 / 7 / 9-12 | 甲再加脚本误报与注释漂移首批；适合想同时收口治理小债的容量 |
-| 丙 | A + B + D + G | 3 / 7 / 10-13 | 甲再加性能基线与包体校准（受控档 1.4，需确认） |
-| 丁 | A + C + G | 3 / 6 / 8-12 | 覆盖率 + UI 暗色 tint / 9 档字号（受控档，需用户设计确认前置）+ 视觉清零 |
-| 戊 | C + D + E | 4 / 9 / 13-18 | 设计与性能/文档前门三线；两项受控，适合单独排期、与覆盖率解耦 |
-| 己 | A + B + F + D + E + G | 5 / 11 / 15-20 | 全量候选；受控项与容量均大，仅建议在用户确认所有设计 / 容量条件后考虑 |
+| **甲（推荐）** | **H + A + B + G**（先 H，最后 G） | 2 / 5 / 9-12 | H 作为前置小条目（2-3 commits）先收敛 1.8.0 绕过与依赖债；A 覆盖率 ≥81.6%；B `unbound-method` `tests/` 47 切片；G 参考态/allowlist 清零（在 H 之后刷新）。全部非受控项，无设计确认前置，风险最低；B 低于 kill-switch 60，G 为低成本维护，H 为低风险补丁升级 |
+| 乙 | 甲 + F | 3 / 7 / 11-15 | 加脚本误报修正与注释漂移首批（Score 1.67，低成本治理小债） |
+| 丙 | 甲 + E（最小切片） | 3 / 7 / 11-15 | 文档前门 P2 只做 `check:front-door` / `check:human-docs` 脚本 + 测试 + 接线（需用户确认容量）；全量 P2 为 4 / 9 / 15-20，建议拆出后单列 |
+| 丁 | 甲 + D | 3 / 7 / 12-16 | 加性能基线与包体/ CWV 校准（受控档 1.4，需确认 CWV 重采与阈值收紧口径；H 后产物口径更稳） |
+| 戊 | 甲 + C | 3-4 / 8-9 / 13-18 | 加 UI 暗色 tint 与 9 档字号（受控档，需用户设计确认前置） |
+| 己 | A + B + C + D + E + F + G + H | 5+ / 11+ / 18-26 | 全量候选；受控项与容量均大，仅建议在所有设计 / 容量条件确认后考虑，建议分期 |
 
-> 排除项：受控档 C / D / E 未获用户明确确认不纳入；观察项不纳入；`unbound-method` 同位 `.test.ts` 318 命中不在候选 B 范围。
+> 排除项：受控档 C / D / E 未获用户明确确认不纳入；观察项不纳入；`unbound-method` 同位 `.test.ts` 318 命中不在候选 B 范围；H 不单独成阶段。
 
-## 四、下一步
+## 四、决策清单（请用户选择）
 
-1. 用户从组合表选定一个组合（可增删候选），并确认受控档的前置条件（如选 C 需给出暗色 tint 与 9 档字号设计口径）。
-2. 选定后按 [项目规划规范 §4.5 Step 4](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 写入 `roadmap.md` / `todo.md` / `backlog*.md` 与四语 roadmap 镜像；本候选草案留在 `docs/design/governance/` 并在 [治理索引](./index.md) 登记，不迁入 `docs/plan/archive/`。
+1. **阶段准入**：是否现在立项第九十九阶段？（选项：立项 / 暂缓并保留候选；本文件不自行立项）
+2. **组合选择**：甲（推荐：H+A+B+G）/ 甲+F / 甲+E 最小切片 / 甲+D / 甲+C / 全量分期 / 自定义增删。
+3. **caomei-ui 1.9.0 定位**：推荐作为**组合内前置小条目 H**（先于 G 执行；同步收敛 1.8.0 `--caomei-multi-select-max-width` 绕过、评估 `registerLocale` 简化）；若暂不想升，则把 H 列为后续独立条目并保持 1.8.0。
+4. **文档前门 P2（候选 E）**：不纳入（默认）/ 仅脚本+测试最小切片（1 大 / 2 小，约 2-3 commits）/ 全量三块（2 大 / 4 小，约 6-8 commits，需确认容量）。
+5. **受控档 C / D 是否纳入**：若纳入 C，请给暗色 tint 目标值（如向 `--m-surface` 混合）与 9 个字号取值的取舍；若纳入 D，请确认 CWV 重采口径与可接受的预算收紧幅度。
+6. **开工前置复算（执行确认，非二选一）**：① 在选定后的最新 HEAD 运行同源 `pnpm test:coverage` 重算 A 的分支分母与目标；② H 执行完再触发 G 的 `Refresh Visual Reference`；③ 回归窗口当前 8/8 满档，阶段开工前或收口前先滚动归档最旧记录。
 
 ## 相关文档
 
-- [项目计划](../../plan/roadmap.md)
-- [待办事项](../../plan/todo.md)
-- [长期规划与积压项](../../plan/backlog.md)
-- [长期主线任务](../../plan/backlog-long-term.md)
 - [第九十八阶段候选草案](./2026-12-15-phase98-candidates.md)
-- [项目规划规范](../../standards/planning.md)
+- [文档前门与分层设计](./2026-12-13-docs-front-door.md)
+- [caomei-ui 1.8.0 升级与视觉回归记录](./2026-12-19-caomei-ui-1.8.0-upgrade.md)
+- [长期规划与积压项](../../plan/backlog.md) / [长期主线](../../plan/backlog-long-term.md)
+- [项目计划](../../plan/roadmap.md) / [待办事项](../../plan/todo.md)
+- [视觉一致性偏差处置表](./visual-parity-deviation-register.md)
