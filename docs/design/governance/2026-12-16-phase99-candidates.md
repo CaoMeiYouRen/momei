@@ -12,17 +12,17 @@
 | 项 | 当前事实 | 对下一阶段的影响 |
 | :--- | :--- | :--- |
 | 工作区与远端同步 | `git status` 干净；`HEAD` = `origin/master` = `f4600ee1`（0 ahead / 0 behind） | 基座干净，可直接进入下一阶段评估 |
-| 远端 CI | `f4600ee1` push 触发：Test（50653000083，9m35s，25 个 job 全 success）、CodeQL（50652999371）、Publish Docker Image（50653000164）、Deploy VitePress site to Pages（50653000182）、Run TODO to Issue（50653000183）全部 success；2026-12-21 定时 Daily Dependency Risk Audit / Security Auto Fix 亦 success | 无需先修 CI |
+| 远端 CI | `f4600ee1` push 触发：Test（50653000083，2026-12-20 UTC，9m35s，24 个 job 全 success）、CodeQL（50652999371）、Publish Docker Image（50653000164）、Deploy VitePress site to Pages（50653000182）、Run TODO to Issue（50653000183）全部 success；2026-12-21 定时 Daily Dependency Risk Audit / Security Auto Fix 亦 success | 无需先修 CI |
 | open PR / issue | open PR 0；open issue 仅 #262（`app/github-actions`，ESLint 规则债跟踪）；#1178（文档前门提案）已于 2026-12-14 关闭 | 不重复评论；#262 继续承接规则债候选；文档前门 P2 余项保留在短期候选 #5 |
 | 依赖安全 / 审计节奏 | [audit-status.json](../../reports/audit/audit-status.json)：最近安全审计 2026-12-17（`security:alerts` open 0 / blocking 0，`audit-deps` relevant risks 0，`validate-overrides` 通过）；最近 UI 审计 2026-12-12，`uiOpenBlockers = 0`、`uiFindingsPendingReverify = 0` | 无安全插队项；无发版阻断 |
 | 文档与治理门禁 | `docs:check:{line-count,planning-docs,archive-index,links,markers,source-of-truth,i18n}` 全绿；治理索引 82 文档 / 80 已索引 / 2 allowlist / 未登记 0 | 新阶段闸门 Step 8 通过 |
-| 覆盖率 | 本地 `coverage/coverage-final.json`（2026-12-13 97.1 收口）精确计数：statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions **88.43%**（8,382 / 9,479）；CI `f4600ee1` Test run 50653000083 的 Coverage 汇总（2026-12-20）：statements **91.04%**、branches **81.4%**、functions **88.78%**（98.3 / 1.8.0 后源码微调，本地 coverage 文件未重跑） | 候选 A 目标 ≥81.6%：以 CI 最新 81.4% 与本地精确计数估算需 **+50~60 分支**；**立项时必须用最新 HEAD 的 `pnpm test:coverage` 同源复算**后再锁定目标 |
+| 覆盖率 | 本地 `coverage/coverage-final.json`（2026-12-13 97.1 收口）精确计数：statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions **88.43%**（8,382 / 9,479）；CI `f4600ee1` Test run 50653000083 的 Coverage 汇总（2026-12-20 UTC）：statements **91.04%**、branches **81.4%**、functions **88.78%**（98.3 / 1.8.0 后源码微调，本地 coverage 文件未重跑） | 候选 A 目标 ≥81.6%：以 CI 最新 81.4% 与本地精确计数估算需 **+50~60 分支**；**立项时必须用最新 HEAD 的 `pnpm test:coverage` 同源复算**后再锁定目标 |
 | 覆盖率分桶（12-13 `coverage-final.json`，立项时复算） | 生产 TS 未覆盖分支 Top：`use-post-editor-voice.ts` **64/195**、`use-post-translation-ai.runtime.ts` 46/135、`server/database/index.ts` 45/86、`post-distribution.ts` **45/307**；其余见 [95.3 缺口记录](./2026-12-09-phase95-coverage-gap.md) | 候选 A 的主切片来源；1.8.0 后分桶可能微调，开工先复算 |
-| ESLint 规则债 | 2026-12-15 98.1 收口：`no-unsafe-call` 0 命中升 error + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 0 命中升 error + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`、**测试面 365 命中 / 72 文件**（`tests/` 47 命中 / 15 文件、同位 `.test.ts` 318 命中 / 57 文件）；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]` | 候选 B 只取 `tests/` 47 命中 / 15 文件小切片（低于 kill-switch 60），同位测试余量登记 |
+| ESLint 规则债 | 2026-12-15 98.1 收口：`no-unsafe-call` 0 命中升 error + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 0 命中升 error + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`、**2026-12-21 HEAD 复算：测试面 370 命中 / 75 文件**（`tests/` 50 命中 / 16 文件、同位 `.test.ts` 320 命中 / 59 文件；98.1 收口历史值为 365 / 72，差异来自 12-17 lint 依赖适配与测试变更，新增 `tests/client/components/post-toc-drawer.test.ts` 3 处）；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]` | 候选 B 只取 `tests/` 50 命中 / 16 文件小切片（低于 kill-switch 60，余量 10），同位测试余量登记 |
 | 字号与暗色 tint | 2026-12-15 98.2 收口：464 声明 / token **397（85.56%）** / off-scale **65**；9 个取值 25 条待人工审查、5 个取值 17 条例外、`pages/feedback.vue:143` 1 条按视觉回退；S2 探针确认暗色 `--m-primary-50/100` 仍近白 | 候选 C 是设计确认前置项：9 档字号取舍与暗色 tint token 修复均需用户设计确认 |
 | 国际化 / 复用 | `i18n:audit:duplicates` 32 组 / 74 keys / 17 跨模块，missing 0；duplicate-code 2026-12-21 复跑 **38 clones / 539 行 / 0.30%**（Pass，基线 0.5% / 48 clones） | 剩余边际收益递减；不设独立候选 |
 | 文档与脚本 | 默认 `docs:check:line-count` 0 warning；`governance:check:scripts` 88 脚本 / 6 仅文档引用 / 0 临时残留 / 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报，实际为 `scripts/ai/check-global-skills.mjs`）；comment-drift 176 漂移 / 141 高复杂缺注释 / 6 复述 / 1 TODO（2026-12-16 复跑） | 候选 F 处理脚本误报与注释漂移首批；其余文档维护保持观察 |
-| 性能 / 视觉门禁 | 包体（2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测）：`coreEntryJs` **256.58 / 310KB**、`maxAsync` **95.01 / 100KB**、`maxShared` **189.83 / 192KB**、`keyCss` **27.67 / 32KB**、`prIncrementJs` −37.85 / 20KB；`keyCss` 预算 2026-12-17 由 24KB 重定标到 32KB；CWV 基线文件更新于 2026-12-02（后续需按当前 HEAD 复测）；视觉门禁 41 路由 / 83 项，parity allowlist **8 条**（`admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` / `admin-snippets-capture` 各浅深 1 条），reference-manifest `generatedAt = 2026-12-09T07:04:51Z` | 候选 D（性能校准）与候选 G（参考态刷新/allowlist 清零）来源 |
+| 性能 / 视觉门禁 | 包体（2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测）：`coreEntryJs` **256.58 / 310KB**、`maxAsync` **95.01 / 100KB**、`maxShared` **189.83 / 192KB**、`keyCss` **27.67 / 32KB**、`prIncrementJs` −37.85 / 20KB；`keyCss` 预算 2026-12-17 由 24KB 重定标到 32KB；CWV 基线快照 `timestamp = 2026-11-27`（提交 `942b10a6`，2026-11-28；后续需按当前 HEAD 复测）；视觉门禁 41 路由 / 83 项，parity allowlist **8 条**（`admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` / `admin-snippets-capture` 各浅深 1 条），reference-manifest `generatedAt = 2026-12-09T07:04:51Z` | 候选 D（性能校准）与候选 G（参考态刷新/allowlist 清零）来源 |
 | 回归窗口 | `docs/reports/regression/current.md` 111 行 / **8 条**（`entryCount = 8`，达 `maxEntries = 8` 上限） | 下一阶段收口写新记录前须先滚动归档最旧窗口 |
 | caomei-ui | 当前已安装 **1.8.0**（2026-12-19 升级，见 [1.8.0 升级记录](./2026-12-19-caomei-ui-1.8.0-upgrade.md)）；**1.9.0 已于 2026-12-20T15:27Z 发布**：无破坏性 API、无新增运行时依赖；含 MultiSelect 宽度上限根声明移除（修复 1.8.0 双 token 绕过）、`registerLocale()` 运行期响应、Select/AutoComplete `required` / `aria-required`、Dialog `maximizable`、`--caomei-z-global`、DataTable `tableStyle`、Rating 半星命中区及 Vuetify / PrimeVue 迁移文档更新 | **新增候选 H**：建议作为阶段前置小条目，先于候选 G 执行，避免参考态刷新两次 |
 
@@ -42,11 +42,11 @@
 
 ### 候选 B：规则债第十六批 —— `unbound-method` 测试面小切片（主线 #10）
 
-- **来源**: 长期主线 **#10**（依赖与静态规则债治理），issue #262；98.1 收口登记余量 365 命中 / 72 文件（2026-12-15 复算，之后未改测试源码）。
-- **范围**: ① 清零 `tests/**` 面 47 命中 / 15 文件（`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 318 / 57 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中 / 0 豁免成立）；④ 回写 issue #262。
+- **来源**: 长期主线 **#10**（依赖与静态规则债治理），issue #262；2026-12-21 HEAD 复算测试面 **370 命中 / 75 文件**（`tests/` 50 / 16、同位 `.test.ts` 320 / 59；98.1 收口历史值 365 / 72，差异来自 12-17 lint 依赖适配与测试变更）。
+- **范围**: ① 清零 `tests/**` 面 50 命中 / 16 文件（含 `tests/client/components/post-toc-drawer.test.ts` 3 处；`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 320 / 59 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中 / 0 豁免成立）；④ 回写 issue #262。
 - **验收**: `tests/**` 面 `@typescript-eslint/unbound-method` 0 命中 / 0 新豁免；定向单测通过；`pnpm lint` / `pnpm typecheck` 通过；断言脚本负向夹具 1 → EXIT 1、还原 0；issue #262 回写。
-- **不做**: 不碰千级项（`explicit-function-return-type` / `prefer-nullish-coalescing` / `no-explicit-any` 全量）；不在本批清同位 `.test.ts` 318 命中；不把 `.vue` / `packages/*` 纳入 typed 断言面；不为清零放宽断言或删除用例。
-- **风险**: 47 命中低于 kill-switch 60，但 `expect(obj.method)` 的断言改写需保留调用断言等价性；若改写导致断言强度下降或审计连续 Reject，按 kill-switch 回退该批。**kill-switch**: 切片命中继续增长 >60 或需改动业务语义 → 退回主线 #10 重选切片。
+- **不做**: 不碰千级项（`explicit-function-return-type` / `prefer-nullish-coalescing` / `no-explicit-any` 全量）；不在本批清同位 `.test.ts` 320 命中；不把 `.vue` / `packages/*` 纳入 typed 断言面；不为清零放宽断言或删除用例。
+- **风险**: 50 命中低于 kill-switch 60（余量 10），但 `expect(obj.method)` 的断言改写需保留调用断言等价性；若改写导致断言强度下降或审计连续 Reject，按 kill-switch 回退该批。**kill-switch**: 切片命中继续增长 >60 或需改动业务语义 → 退回主线 #10 重选切片。
 - **容量**: 1 大条目 / 2 小条目 / 约 2-3 commits。
 - **评分**: Value 2 / Alignment 4 / Difficulty 2 / Risk 2 → **Score 1.5**。
 
@@ -90,9 +90,9 @@
 - **容量**: 1 大条目 / 2 小条目 / 约 2-3 commits。
 - **评分**: Value 2 / Alignment 3 / Difficulty 2 / Risk 1 → **Score 1.67**。
 
-### 候选 G：视觉参考态刷新与 allowlist 清零（98.3.2 / 1.7.0 / 1.8.0 遗留）
+### 候选 G：视觉参考态刷新与 allowlist 清零（98.3.2 / 1.7.0 遗留；1.8.0 升级另重采 3 张静态视觉基线，未新增 parity allowlist）
 
-- **来源**: 第九十八阶段 98.3.2 与 1.7.0 / 1.8.0 升级遗留；`tests/visual/parity-budget.json` 中 `admin-posts-list-*`、`admin-ai-tasks-list-*`、`admin-settings-theme-*`、`admin-snippets-capture-*` 共 **8 条 allowlist** 待参考态刷新清零；reference-manifest 最后生成于 2026-12-09。
+- **来源**: 第九十八阶段 98.3.2 与 1.7.0 升级遗留（1.8.0 升级仅重采 3 张 `__screenshots__` 静态基线，未改 `parity-budget.json`）；`tests/visual/parity-budget.json` 中 `admin-posts-list-*`、`admin-ai-tasks-list-*`、`admin-settings-theme-*`、`admin-snippets-capture-*` 共 **8 条 allowlist** 待参考态刷新清零；reference-manifest 最后生成于 2026-12-09。
 - **范围**: ① 运行 `Refresh Visual Reference` 工作流重采 CI 参考态与 `reference-manifest.json`；② `pnpm prune:parity-allowlist -- --dry-run` 核对后清零到期 allowlist（按 testName 归零，note 保留历史）；③ 复跑 `pnpm test:visual:parity` 并同步 [偏差处置表](./visual-parity-deviation-register.md)；若同时执行候选 H（caomei-ui 1.9.0），**先完成 H 再刷新**，避免参考态刷新两次。
 - **验收**: 参考态与当前态同源、目标 allowlist 清零、parity 通过；偏差处置表与 `parity-budget.json` note 同步；不手改 note 历史语义。
 - **不做**: 不为清零放宽预算；不用本机字体渲染覆盖 CI 参考态；不顺手修改业务 UI。
@@ -103,7 +103,7 @@
 ### 候选 H（2026-12-21 新增）：caomei-ui 1.9.0 升级与 1.8.0 绕过收敛（前置小条目）
 
 - **来源**: caomei-ui 1.9.0 已于 2026-12-20 发布（当前仓库锁定 `^1.8.0`；1.8.0 升级记录见 [2026-12-19-caomei-ui-1.8.0-upgrade](./2026-12-19-caomei-ui-1.8.0-upgrade.md)）。可选版本核对：`npm view caomei-ui@1.9.0` 可解析；release notes 声明无破坏性 API、无新增运行时依赖。
-- **范围**: ① `package.json` `^1.8.0` → `^1.9.0`、lockfile 与安装；② 复核 1.9.0 变化：MultiSelect 宽度上限根声明移除（修复 1.8.0 回归；`link-governance.scss` 中 1.8.0 新增的冗余 `--caomei-multi-select-max-width: 100%` 可收敛回单一 `--caomei-select-max-width`）、`registerLocale()` 运行期响应（评估是否简化 `plugins/caomei-locale.ts` 的静态注册说明）、Dialog 头部 `.caomei-dialog__actions` DOM 包裹层（检查是否会破坏现有样式 / 测试选择器，`maximizable` 默认关闭）、Select/AutoComplete `required`（默认关闭，是否按需接线由后续条目决定）、`--caomei-z-global` / DataTable `tableStyle` / Rating 半星（momei 未用 Rating，其余为可选能力）；③ 按 1.7→1.8 的「同环境 1.8↔1.9 截图对照 + CI 等价字体环境」方法做视觉回归与（必要时）基线重采；④ 若与候选 G 同阶段，先 H 后 G。
+- **范围**: ① `package.json` `^1.8.0` → `^1.9.0`、lockfile 与安装；② 复核 1.9.0 变化：MultiSelect 宽度上限根声明移除（修复 1.8.0 回归；`pages/admin/migrations/link-governance.scss` 的 `&__field, &__filters` 中 1.8.0 新增的冗余 `--caomei-multi-select-max-width: 100%` 可收敛回单一 `--caomei-select-max-width`）、`registerLocale()` 运行期响应（评估是否简化 `plugins/caomei-locale.ts` 的静态注册说明）、Dialog 头部 `.caomei-dialog__actions` DOM 包裹层（检查是否会破坏现有样式 / 测试选择器，`maximizable` 默认关闭）、Select/AutoComplete `required`（默认关闭，是否按需接线由后续条目决定）、`--caomei-z-global` / DataTable `tableStyle` / Rating 半星（momei 未用 Rating，其余为可选能力）；③ 按 1.7→1.8 的「同环境 1.8↔1.9 截图对照 + CI 等价字体环境」方法做视觉回归与（必要时）基线重采；④ 若与候选 G 同阶段，先 H 后 G。
 - **验收**: `package.json` / lockfile 升至 1.9.0；`pnpm lint` / `typecheck` / `test` / `build` / `test:visual` / `test:visual:parity` / `test:visual:mobile` / `test:perf:budget:strict` 通过，差异逐张归因；升级记录落 `docs/design/governance/` 并登记索引；不做无授权的新功能消费。
 - **不做**: 不顺手引入 Dialog maximizable / Select required 的新交互功能；不改主题 / token 设计；不放宽视觉预算与门禁。
 - **风险**: 低-中：1.9.0 为附加式小版本，主要风险是 Dialog header DOM 包裹层 / 样式钩子、Rating 未用、视觉基线若有变化需按预期归因；若需重采多张基线，先确认与基线变化一致（可复用 1.8.0 的 `FONTCONFIG_FILE` CI 等价环境方法）。**kill-switch**: 若出现无法归因的视觉/行为回归或上游包问题，停在 1.8.0 并向 caomei-ui 反馈，不阻塞主组合其余候选。
@@ -124,14 +124,16 @@
 
 | 组合 | 内容 | 容量（大 / 小 / commits） | 说明 |
 | :--- | :--- | :---: | :--- |
-| **甲（推荐）** | **H + A + B + G**（先 H，最后 G） | 2 / 5 / 9-12 | H 作为前置小条目（2-3 commits）先收敛 1.8.0 绕过与依赖债；A 覆盖率 ≥81.6%；B `unbound-method` `tests/` 47 切片；G 参考态/allowlist 清零（在 H 之后刷新）。全部非受控项，无设计确认前置，风险最低；B 低于 kill-switch 60，G 为低成本维护，H 为低风险补丁升级 |
-| 乙 | 甲 + F | 3 / 7 / 11-15 | 加脚本误报修正与注释漂移首批（Score 1.67，低成本治理小债） |
-| 丙 | 甲 + E（最小切片） | 3 / 7 / 11-15 | 文档前门 P2 只做 `check:front-door` / `check:human-docs` 脚本 + 测试 + 接线（需用户确认容量）；全量 P2 为 4 / 9 / 15-20，建议拆出后单列 |
-| 丁 | 甲 + D | 3 / 7 / 12-16 | 加性能基线与包体/ CWV 校准（受控档 1.4，需确认 CWV 重采与阈值收紧口径；H 后产物口径更稳） |
-| 戊 | 甲 + C | 3-4 / 8-9 / 13-18 | 加 UI 暗色 tint 与 9 档字号（受控档，需用户设计确认前置） |
-| 己 | A + B + C + D + E + F + G + H | 5+ / 11+ / 18-26 | 全量候选；受控项与容量均大，仅建议在所有设计 / 容量条件确认后考虑，建议分期 |
+| **甲（推荐）** | **H + A + B + G**（先 H，最后 G） | 2-4 / 6-7 / 8-12 | H 作为前置小条目（2-3 commits）先收敛 1.8.0 绕过与依赖债；A 覆盖率 ≥81.6%；B `unbound-method` `tests/` 50 切片；G 参考态/allowlist 清零（在 H 之后刷新）。全部非受控项，无设计确认前置，风险最低；B 低于 kill-switch 60，G 为低成本维护，H 为低风险补丁升级 |
+| 乙 | 甲 + F | 3-5 / 8-9 / 10-15 | 加脚本误报修正与注释漂移首批（Score 1.67，低成本治理小债） |
+| 丙 | 甲 + E（最小切片） | 3-5 / 8-9 / 10-15 | 文档前门 P2 只做 `check:front-door` / `check:human-docs` 脚本 + 测试 + 接线（需用户确认容量）；全量 P2 为 4-6 / 10-11 / 14-20，建议拆出后单列 |
+| 丁 | 甲 + D | 3-5 / 8-9 / 11-16 | 加性能基线与包体/ CWV 校准（受控档 1.4，需确认 CWV 重采与阈值收紧口径；H 后产物口径更稳） |
+| 戊 | 甲 + C | 3-6 / 9-11 / 12-18 | 加 UI 暗色 tint 与 9 档字号（受控档，需用户设计确认前置） |
+| 己 | A + B + C + D + E + F + G + H | 7-10 / 17-19 / 23-33 | 全量候选（含 E 全量）；受控项与容量均大，仅建议在所有设计 / 容量条件确认后考虑，建议分期 |
 
-> 排除项：受控档 C / D / E 未获用户明确确认不纳入；观察项不纳入；`unbound-method` 同位 `.test.ts` 318 命中不在候选 B 范围；H 不单独成阶段。
+> 容量口径：组合表 = 各纳入候选分项加总（大条目 / 小条目 / commits），区间取分项估算的最小与最大；候选分项见 §二。
+
+> 排除项：受控档 C / D / E 未获用户明确确认不纳入；观察项不纳入；`unbound-method` 同位 `.test.ts` 320 命中不在候选 B 范围；H 不单独成阶段。
 
 ## 四、决策清单（请用户选择）
 
