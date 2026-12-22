@@ -200,10 +200,10 @@
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
-    "@intlify/core-base": "^11.5.0",
+    "@intlify/core-base": "^11.5.2",
     "@intlify/eslint-plugin-vue-i18n": "4.5.1",
-    "@intlify/message-compiler": "^11.5.0",
-    "@intlify/shared": "^11.5.0",
+    "@intlify/message-compiler": "^11.5.2",
+    "@intlify/shared": "^11.5.2",
     "@lhci/cli": "^0.17.0",
     "@lint-md/cli": "3.0.0",
     "@nuxt/eslint": "^1.17.0",
