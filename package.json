@@ -127,7 +127,7 @@
     "@lucide/vue": "^1.94.0",
     "@mdi/font": "^7.4.47",
     "@microsoft/clarity": "^1.0.2",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@nuxtjs/i18n": "~10.7.0",
     "@sentry/nuxt": "^11.27.0",
     "@tokenizer/http": "^0.10.0",
