@@ -15,6 +15,7 @@ vi.mock('../logger', () => ({
     },
 }))
 
+import logger from '../logger'
 import { emailTemplateEngine, EmailTemplateEngine } from './templates'
 
 import { getLocalizedSetting, resolveSetting } from '@/server/services/setting'
@@ -299,5 +300,25 @@ describe('email template engine', () => {
         expect(result.html).toContain('http://localhost:3000/terms')
         expect(result.html).not.toContain('href="/privacy"')
         expect(result.html).not.toContain('href="/terms"')
+    })
+
+    // mjml / juice 内部使用 xmlMode 走 htmlparser2，本用例守住邮件模板引擎层的畸形输入健壮性；
+    // parse5 版本回归由 tests/security/parse5-surrogate-dos.test.ts 直接守卫。
+    it('does not crash or fall back when template data contains malformed low-surrogate pairs', async () => {
+        const result = await emailTemplateEngine.generateActionEmailTemplate({
+            headerIcon: '🔐',
+            message: '异常代理对 \uDC00\uDC00 不应导致渲染失败。',
+            buttonText: '立即验证',
+            actionUrl: 'https://momei.app/verify?token=abc',
+            reminderContent: '验证链接仅可使用一次。',
+        }, {
+            title: '异常输入回归',
+            preheader: '异常输入回归摘要',
+            locale: 'zh-CN',
+        })
+
+        expect(result.html).toContain('异常代理对')
+        expect(result.html).not.toContain('{{message}}')
+        expect(vi.mocked(logger.email.templateError)).not.toHaveBeenCalled()
     })
 })
