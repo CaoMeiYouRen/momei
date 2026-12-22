@@ -219,7 +219,7 @@ importers:
         version: 6.2.0(supports-color@10.2.2)
       js-yaml:
         specifier: ^5.5.0
-        version: 5.6.0
+        version: 5.6.1
       jszip:
         specifier: ^3.10.2
         version: 3.10.2
@@ -541,7 +541,7 @@ importers:
         version: 4.0.3
       js-yaml:
         specifier: ^5.5.0
-        version: 5.6.0
+        version: 5.6.1
       ora:
         specifier: ^10.0.0
         version: 10.0.0
@@ -7659,8 +7659,8 @@ packages:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   jscpd-darwin-arm64@5.4.3:
@@ -11788,7 +11788,7 @@ snapshots:
   '@apidevtools/json-schema-ref-parser@14.2.1(@types/json-schema@7.0.15)':
     dependencies:
       '@types/json-schema': 7.0.15
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
 
   '@aws-sdk/checksums@3.1003.0':
     dependencies:
@@ -13099,7 +13099,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -13340,7 +13340,7 @@ snapshots:
       ignore: 7.0.17
       import-fresh: 4.0.0
       is-language-code: 3.1.0
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       json5: 2.2.3
       jsonc-eslint-parser: 2.4.2
       parse5: 8.1.1
@@ -13554,7 +13554,7 @@ snapshots:
   '@lhci/utils@0.17.0(proxy-agent@8.0.3(supports-color@10.2.2))(supports-color@10.2.2)(yauzl@3.3.1)':
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       lighthouse: 13.8.0(proxy-agent@8.0.3(supports-color@10.2.2))(supports-color@10.2.2)(yauzl@3.3.1)
       tree-kill: 1.2.2
     transitivePeerDependencies:
@@ -17602,13 +17602,13 @@ snapshots:
   cosmiconfig@10.0.1:
     dependencies:
       env-paths: 2.2.1
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
 
   cosmiconfig@9.0.2(typescript@6.0.3):
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 6.0.3
@@ -19815,9 +19815,9 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
-      argparse: 3.0.4
+      argparse: 3.0.5
 
   jscpd-darwin-arm64@5.4.3:
     optional: true
