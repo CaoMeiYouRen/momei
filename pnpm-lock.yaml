@@ -233,11 +233,11 @@ importers:
         specifier: ^11.6.0
         version: 11.6.0
       markdown-it:
-        specifier: ^15.1.0
-        version: 15.1.0
+        specifier: ^15.1.1
+        version: 15.1.1
       markdown-it-anchor:
         specifier: ^10.1.0
-        version: 10.1.0(@types/markdown-it@14.2.0)(markdown-it@15.1.0)
+        version: 10.1.0(@types/markdown-it@14.2.0)(markdown-it@15.1.1)
       markdown-it-container:
         specifier: ^4.0.0
         version: 4.0.0
@@ -246,7 +246,7 @@ importers:
         version: 3.1.0
       markdown-it-github-alerts:
         specifier: ^1.0.1
-        version: 1.0.1(markdown-it@15.1.0)
+        version: 1.0.1(markdown-it@15.1.1)
       markdown-it-texmath:
         specifier: ^1.0.0
         version: 1.0.0
@@ -4971,6 +4971,9 @@ packages:
   argparse@3.0.4:
     resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
 
+  argparse@3.0.5:
+    resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
+
   args-tokenizer@0.3.0:
     resolution: {integrity: sha512-xXAd7G2Mll5W8uo37GETpQ2VrE84M181Z7ugHFGQnJZ50M2mbOv0osSZ9VsSgPfJQ+LVG0prSi0th+ELMsno7Q==}
 
@@ -8120,8 +8123,8 @@ packages:
     resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
     hasBin: true
 
-  markdown-it@15.1.0:
-    resolution: {integrity: sha512-E6taz2PK9J4gjjLUWLEbUO3l6wnlxUMY4rD221N9SQgusthhVyumVewMFdH+qSnIvD6y4Gq5pcEpIhUCeVnsCQ==}
+  markdown-it@15.1.1:
+    resolution: {integrity: sha512-WFl3qzM6UE+l16RsKrMG36JkOZKNiKWqnhDvw5ImDyMyqsxYET5IZa8sl1q2I3kal99j+9MKi8xmvIaQ4DG2xg==}
     hasBin: true
 
   markdown-table@3.1.0:
@@ -16755,6 +16758,8 @@ snapshots:
 
   argparse@3.0.4: {}
 
+  argparse@3.0.5: {}
+
   args-tokenizer@0.3.0: {}
 
   argue-cli@3.2.1: {}
@@ -20256,9 +20261,9 @@ snapshots:
 
   mark.js@8.11.1: {}
 
-  markdown-it-anchor@10.1.0(@types/markdown-it@14.2.0)(markdown-it@15.1.0):
+  markdown-it-anchor@10.1.0(@types/markdown-it@14.2.0)(markdown-it@15.1.1):
     dependencies:
-      markdown-it: 15.1.0
+      markdown-it: 15.1.1
     optionalDependencies:
       '@types/markdown-it': 14.2.0
 
@@ -20266,9 +20271,9 @@ snapshots:
 
   markdown-it-emoji@3.1.0: {}
 
-  markdown-it-github-alerts@1.0.1(markdown-it@15.1.0):
+  markdown-it-github-alerts@1.0.1(markdown-it@15.1.1):
     dependencies:
-      markdown-it: 15.1.0
+      markdown-it: 15.1.1
 
   markdown-it-image-figures@2.1.1(markdown-it@14.3.3):
     dependencies:
@@ -20289,9 +20294,9 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  markdown-it@15.1.0:
+  markdown-it@15.1.1:
     dependencies:
-      argparse: 3.0.4
+      argparse: 3.0.5
       entities: 8.1.0
       linkify-it: 6.1.2
       mdurl: 2.1.0
