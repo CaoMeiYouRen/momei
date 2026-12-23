@@ -536,6 +536,33 @@ describe('check-dependency-risk', () => {
         expect(entries.filter((entry) => !entry.reviewBy)).toEqual([])
     })
 
+    it('records bounded domutils high exceptions with upstream tracking and review dates', async () => {
+        const allowlist = JSON.parse(await readFile(resolve(process.cwd(), '.github/security/dependency-risk-allowlist.json'), 'utf8'))
+        const entries = normalizeAllowlistDefinition(allowlist)
+        const domutilsEntries = entries.filter((entry) => entry.packageName === 'domutils')
+
+        expect(domutilsEntries.map((entry) => entry.advisoryId).sort()).toEqual([
+            'GHSA-42h4-gpjh-8xhf',
+            'GHSA-67qx-9g9r-35qr',
+        ])
+
+        expect(domutilsEntries.find((entry) => entry.advisoryId === 'GHSA-42h4-gpjh-8xhf')?.reason).toContain('CVE-2026-145165')
+        expect(domutilsEntries.find((entry) => entry.advisoryId === 'GHSA-67qx-9g9r-35qr')?.reason).toContain('CVE-2026-145164')
+
+        for (const entry of domutilsEntries) {
+            expect(entry.severity).toBe('high')
+            expect(entry.reviewBy).toBe('2027-03-31')
+            expect(entry.approvedPaths).toContain('.>html-to-text>htmlparser2>domutils')
+            expect(entry.approvedPaths).toContain('.>mjml>mjml-cli>mjml-core>cheerio>domutils')
+            expect(entry.approvedPaths.length).toBeGreaterThan(100)
+            expect(entry.reason).toContain('domutils 4.1.0+')
+            expect(entry.reason).toContain('项目所有者')
+            expect(entry.reason).toContain('复审计划')
+            expect(entry.temporaryException).toContain('domutils 4.1.0+')
+            expect(entry.temporaryException).toContain('2027-03-31')
+        }
+    })
+
     it('runs main with an input snapshot and exits cleanly when all high risks are allowlisted', async () => {
         const directory = await mkdtemp(join(tmpdir(), 'dependency-risk-main-pass-'))
         const inputPath = resolve(directory, 'audit.json')
