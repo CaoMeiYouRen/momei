@@ -34,7 +34,10 @@ overrides:
   # 精确版本会让不再满足的陈旧条目失效，从而强制收敛为单一实例——这正是
   # tests/modules/nuxt-kit-version-lockstep.test.ts 要求的「kit 单一实例」不变量。
   "@nuxt/kit": "4.7.1"
-  axios: "^1.20.0"
+  # GHSA-6746-99mh-37fc / CVE-2026-139876（high）：axios >=1.7.6 <1.21.0 的 fetch 信号清理
+  # 原型链方法查找缺陷（需已存在 Object.prototype 污染 + fetch adapter + 真实 AbortSignal）。
+  # 本仓仅 dev 工具链（vitepress → @vueuse/integrations，optional peer）触达，无运行时暴露。
+  axios: "^1.21.0"
   js-cookie: "^3.0.7"
   basic-ftp: "^6.2.1"
   fast-xml-parser: "^5.8.0"
@@ -69,6 +72,12 @@ overrides:
   "parse5-htmlparser2-tree-adapter@7>parse5": "8.1.1"
   "parse5-parser-stream@7>parse5": "8.1.1"
   "@intlify/eslint-plugin-vue-i18n>parse5": "8.1.1"
+  # GHSA-67qx-9g9r-35qr / CVE-2026-145164 与 GHSA-42h4-gpjh-8xhf / CVE-2026-145165（high）：
+  # domutils <=4.0.2 的 getFeed() 嵌套 item 媒体放大与 removeSubsets() 深层/宽文档 CPU 耗尽，
+  # 4.1.0 起修复（当前最新 4.1.2）。只抬 4.x 链（sanitize-html → htmlparser2@12 → domutils，
+  # 其声明 ^4.0.2 同主版本兼容）；2.8.0 / 3.2.2 链（mjml / cheerio / html-to-text）上游尚未
+  # 支持 domutils 4，保持原样并记录残余，待上游升级后再处理。
+  "htmlparser2@12>domutils": "4.1.2"
 
   cross-spawn: "^7.1.0"
   tar: "^8.0.5"
