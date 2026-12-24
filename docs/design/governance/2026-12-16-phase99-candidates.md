@@ -1,6 +1,6 @@
-# 第九十九阶段候选草案（2026-12-21 复核）
+# 第九十九阶段候选草案（2026-12-24 复核）
 
-> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
+> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）** → **事实同步补记（2026-12-24，见 §五）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
 
 - 起草日期: 2026-12-16；复核日期: 2026-12-21
 - 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../../plan/archive/todo-archive-phases-98.md)
@@ -42,9 +42,9 @@
 
 ### 候选 B：规则债第十六批 —— `unbound-method` 测试面小切片（主线 #10）
 
-- **来源**: 长期主线 **#10**（依赖与静态规则债治理），issue #262；2026-12-21 HEAD 复算测试面 **370 命中 / 75 文件**（`tests/` 50 / 16、同位 `.test.ts` 320 / 59；98.1 收口历史值 365 / 72，差异来自 12-17 lint 依赖适配与测试变更）。
-- **范围**: ① 清零 `tests/**` 面 50 命中 / 16 文件（含 `tests/client/components/post-toc-drawer.test.ts` 3 处；`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 320 / 59 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中 / 0 豁免成立）；④ 回写 issue #262。
-- **验收**: `tests/**` 面 `@typescript-eslint/unbound-method` 0 命中 / 0 新豁免；定向单测通过；`pnpm lint` / `pnpm typecheck` 通过；断言脚本负向夹具 1 → EXIT 1、还原 0；issue #262 回写。
+- **来源**: 长期主线 **#10**（依赖与静态规则债治理）（`issue #262` 已于 2026-12-23 按 not planned 关闭，跟踪改以长期主线 #10 为准）；2026-12-21 HEAD 复算测试面 **370 命中 / 75 文件**（`tests/` 50 / 16、同位 `.test.ts` 320 / 59；98.1 收口历史值 365 / 72，差异来自 12-17 lint 依赖适配与测试变更）。
+- **范围**: ① 清零 `tests/**` 面 50 命中 / 16 文件（含 `tests/client/components/post-toc-drawer.test.ts` 3 处；`vi.mocked(obj.method)` / `expect(obj.method)` 方法引用改类型安全的 mock 别名或等价写法，不改业务行为、不使用 `eslint-disable`）；② 复算 `tests/` 与同位 `.test.ts` 分开计数，同位余量 320 / 59 继续登记不强行全清；③ 评估是否将 `governance:check:strict-rule-faces` 扩到 `tests/` 面（仅当 0 命中 / 0 豁免成立）；④ 回写 [长期主线 #10](../../plan/backlog-long-term.md) 计数口径（`issue #262` 已关闭，不回写 issue）。
+- **验收**: `tests/**` 面 `@typescript-eslint/unbound-method` 0 命中 / 0 新豁免；定向单测通过；`pnpm lint` / `pnpm typecheck` 通过；断言脚本负向夹具 1 → EXIT 1、还原 0；长期主线 #10 计数口径已同步。
 - **不做**: 不碰千级项（`explicit-function-return-type` / `prefer-nullish-coalescing` / `no-explicit-any` 全量）；不在本批清同位 `.test.ts` 320 命中；不把 `.vue` / `packages/*` 纳入 typed 断言面；不为清零放宽断言或删除用例。
 - **风险**: 50 命中低于 kill-switch 60（余量 10），但 `expect(obj.method)` 的断言改写需保留调用断言等价性；若改写导致断言强度下降或审计连续 Reject，按 kill-switch 回退该批。**kill-switch**: 切片命中继续增长 >60 或需改动业务语义 → 退回主线 #10 重选切片。
 - **容量**: 1 大条目 / 2 小条目 / 约 2-3 commits。
@@ -143,6 +143,17 @@
 4. **文档前门 P2（候选 E）**：不纳入（默认）/ 仅脚本+测试最小切片（1 大 / 2 小，约 2-3 commits）/ 全量三块（2 大 / 4 小，约 6-8 commits，需确认容量）。
 5. **受控档 C / D 是否纳入**：若纳入 C，请给暗色 tint 目标值（如向 `--m-surface` 混合）与 9 个字号取值的取舍；若纳入 D，请确认 CWV 重采口径与可接受的预算收紧幅度。
 6. **开工前置复算（执行确认，非二选一）**：① 在选定后的最新 HEAD 运行同源 `pnpm test:coverage` 重算 A 的分支分母与目标；② H 执行完再触发 G 的 `Refresh Visual Reference`；③ 回归窗口当前 8/8 满档，阶段开工前或收口前先滚动归档最旧记录。
+
+## 五、2026-12-24 事实同步补记
+
+> 仅同步 2026-12-21 复核后发生的事实变化与跟踪口径，不改变候选范围、评分、组合建议与决策清单；上文 §一 的 12-21 快照保持原样。
+
+| 项 | 2026-12-24 事实 | 对本文件的影响 |
+| :--- | :--- | :--- |
+| 执行面 | `HEAD` = `origin/master` = `29e78bb7`（`ci(workflows): 移除 TODO to Issue 工作流`）；`todo.md` 仍无进行中阶段 | 立项仍待用户选定组合（§四 决策清单未变） |
+| open issue | **0**：`#262` 于 2026-12-23 按 not planned 关闭（TODO-to-Issue workflow 误建，非真实需求，workflow 已移除） | 候选 B 的「回写 issue #262」口径失效，已改为回写长期主线 #10；规则债跟踪以 [长期主线 #10](../../plan/backlog-long-term.md) 与项目规划文档为准 |
+| open PR | 3 条 Dependabot **draft** major PR：#1229 `@vercel/blob` 3.0.0、#1221 `eslint-config-cmyr` 3.0.0、#1213 `dependfix/dependfix` 2.0.0（semver-major 排除自动合并，owner 已评论转 draft） | 无新活动、不重复评论；暂不进入本阶段组合，需专项评估 |
+| 远端 CI | `29e78bb7` 的 Test / CodeQL / VitePress Pages / Publish Docker 全 success；2026-12-24 Daily Dependency Risk Audit 与 Security Auto Fix success | 无需先修 CI |
 
 ## 相关文档
 
