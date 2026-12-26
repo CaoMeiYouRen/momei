@@ -141,7 +141,7 @@
     "better-bytes": "^1.2.6",
     "better-sqlite3": "^13.2.0",
     "canvas-nest.js": "2.0.4",
-    "caomei-ui": "^1.8.0",
+    "caomei-ui": "^1.9.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "cron": "^5.0.0",

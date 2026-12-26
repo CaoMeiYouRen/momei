@@ -29,12 +29,12 @@
 
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 99.1 caomei-ui 1.9.0 前置升级 | 0/2 | 未开始 | 待提交 | — | 2-3 → — |
+| 99.1 caomei-ui 1.9.0 前置升级 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 1 |
 | 99.2 覆盖率收口至 ≥81.6% | 0/2 | 未开始 | 待提交 | — | 3-4 → — |
 | 99.3 规则债第十六批 `unbound-method` tests 切片 | 0/2 | 未开始 | 待提交 | — | 2-3 → — |
 | 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 未开始 | 待提交 | — | 1-2 → — |
 
-- [ ] **99.1 caomei-ui 1.9.0 前置升级**
+- [x] **99.1 caomei-ui 1.9.0 前置升级**
     - **目标**: 将 `caomei-ui` 从 `^1.8.0` 升至 `^1.9.0`，收敛 1.8.0 的多选宽度 token 绕过，并完成视觉回归与升级记录。
     - **优先级**: P1。
     - **范围**: `package.json` / `pnpm-lock.yaml` 升至 `1.9.0`；`pages/admin/migrations/link-governance.scss` 收敛 `--caomei-multi-select-max-width: 100%` 绕过；复核 1.9.0 的 `MultiSelect` 宽度根声明移除、Dialog 头部 DOM 包裹层、`registerLocale()` 运行期响应、Select/AutoComplete `required`（默认关闭不接线）、`--caomei-z-global` / DataTable `tableStyle` / Rating（未用不接入）；视觉回归与升级记录。
@@ -43,8 +43,9 @@
     - **依赖**: npm `caomei-ui@1.9.0` 已发布（无破坏性 API、无新增运行时依赖）；先于 99.4 执行。
     - **交付物**: 依赖与锁文件升级、link-governance 样式收敛、视觉验证结果与 1.9.0 升级记录。
     - **风险**: 低-中：Dialog 头部 DOM 包裹层 / 样式钩子可能影响相似选择器，视觉基线可能需按预期归因；无法归因回归则停在 1.8.0 并向 caomei-ui 反馈，不阻塞其余条目。**kill-switch**: 出现无法归因的视觉/行为回归或上游包问题 → 回退 1.8.0 并登记 blocker。
-    - [ ] 99.1.1 依赖升级与 1.8.0 绕过收敛（目标：`caomei-ui@^1.9.0` 安装、link-governance 多选宽度收敛、定向测试；验收：版本为 1.9.0、`lint`/`typecheck` 通过、MultiSelect 满宽探针通过；交付物：`package.json`/lock/SCSS；依赖：无）
-    - [ ] 99.1.2 视觉验证、基线归因与升级记录（目标：`build` + `test:visual` / `parity` / `mobile` / `test:perf:budget:strict` 通过或逐张归因；验收：视觉门禁结果与归因证据、升级记录登记索引；交付物：升级记录 + 证据；依赖：99.1.1）
+    - [x] 99.1.1 依赖升级与 1.8.0 绕过收敛（目标：`caomei-ui@^1.9.0` 安装、link-governance 多选宽度收敛、定向测试；验收：版本为 1.9.0、`lint`/`typecheck` 通过、MultiSelect 满宽探针通过；交付物：`package.json`/lock/SCSS；依赖：无）
+    - [x] 99.1.2 视觉验证、基线归因与升级记录（目标：`build` + `test:visual` / `parity` / `mobile` / `test:perf:budget:strict` 通过或逐张归因；验收：视觉门禁结果与归因证据、升级记录登记索引；交付物：升级记录 + 证据；依赖：99.1.1）
+    - **完成摘要（2026-12-26）**: `caomei-ui` 升至 `1.9.0`（lock 同 peer 组合）；删除 `link-governance.scss` 冗余 `--caomei-multi-select-max-width: 100%`（`marketing-campaign-form.vue` 的直接钩子因 MultiSelect 根不带 `.caomei-select__field` 而保留）；同步 `plugins/caomei-locale.ts` 的 1.9.0 `registerLocale` 运行期响应注释；升级记录 [2026-12-26-caomei-ui-1.9.0-upgrade.md](../design/governance/2026-12-26-caomei-ui-1.9.0-upgrade.md)。质量门：`frozen-lockfile` / `lint` / `typecheck` / `test`（716 文件、6,916 用例）/ `build` / `perf:budget:strict` Pass；视觉：`test:visual` 55 passed / 2 skipped、`alignment` 8/2、`mobile` 28 passed，未重采基线；parity 82 passed / 1 failed（`user-settings-dark`，既有本机 Gravatar 不可达环境原因）；Review Gate Pass（`artifacts/review-gate/2026-12-26-caomei-ui-1.9.0-upgrade-review.md`）。未 push / 未发布。
 - [ ] **99.2 覆盖率收口至 ≥81.6%**
     - **目标**: 在最新 HEAD 同源复算覆盖率分母与分桶后，通过补测将 branches 提升至 ≥81.6%，statements 不低于 91.0%。
     - **优先级**: P1。

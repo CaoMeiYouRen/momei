@@ -58,10 +58,9 @@
         // 故设在 `&__field` / `&__filters` 上（迁移不改几何）。
         --caomei-select-max-width: 100%;
 
-        // caomei-ui 1.8.0 起 `:root` 声明了 `--caomei-multi-select-max-width: var(--caomei-select-max-width)`
-        // （在根元素即解析为默认 20rem 并向下继承），只覆盖 `--caomei-select-max-width` 不再能带动
-        // MultiSelect；在字段祖先同步声明 multi-select token 才能让执行区 / 筛选区的多选铺满单元格。
-        --caomei-multi-select-max-width: 100%;
+        // caomei-ui 1.9.0 移除 `:root` 的 `--caomei-multi-select-max-width` 根声明后，MultiSelect
+        // 回落到 `var(--caomei-multi-select-max-width, var(--caomei-select-max-width))`；只覆盖字段祖先的
+        // `--caomei-select-max-width: 100%` 即可让执行区 / 筛选区的多选铺满单元格。
     }
 
     &__label {
