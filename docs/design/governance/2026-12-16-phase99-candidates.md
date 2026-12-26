@@ -1,8 +1,8 @@
-# 第九十九阶段候选草案（2026-12-24 复核）
+# 第九十九阶段候选草案（2026-12-26 复核）
 
-> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）** → **事实同步补记（2026-12-24，见 §五）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
+> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）** → **事实同步补记（2026-12-24，见 §五）** → **下一阶段复核（2026-12-26，见 §六）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
 
-- 起草日期: 2026-12-16；复核日期: 2026-12-21
+- 起草日期: 2026-12-16；复核日期: 2026-12-21；事实同步: 2026-12-24；下一阶段复核: 2026-12-26
 - 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../../plan/archive/todo-archive-phases-98.md)
 - 当前执行面（2026-12-21 复核）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `f4600ee1`（`chore(deps): 升级 semantic-release-cmyr-config 至 1.1.2`，已推送；前序 `709be845` dependfix 口径、`2ccc11cb` caomei-ui 1.8.0）；该提交触发的 5 个 workflow 全部 success；open PR 0；open issue 仅 #262
 - 阶段主题建议: **质量与性能续航**（待组合选定后定名）
@@ -154,6 +154,54 @@
 | open issue | **0**：`#262` 于 2026-12-23 按 not planned 关闭（TODO-to-Issue workflow 误建，非真实需求，workflow 已移除） | 候选 B 的「回写 issue #262」口径失效，已改为回写长期主线 #10；规则债跟踪以 [长期主线 #10](../../plan/backlog-long-term.md) 与项目规划文档为准 |
 | open PR | 3 条 Dependabot **draft** major PR：#1229 `@vercel/blob` 3.0.0、#1221 `eslint-config-cmyr` 3.0.0、#1213 `dependfix/dependfix` 2.0.0（semver-major 排除自动合并，owner 已评论转 draft） | 无新活动、不重复评论；暂不进入本阶段组合，需专项评估 |
 | 远端 CI | `29e78bb7` 的 Test / CodeQL / VitePress Pages / Publish Docker 全 success；2026-12-24 Daily Dependency Risk Audit 与 Security Auto Fix success | 无需先修 CI |
+
+
+## 六、2026-12-26 下一阶段复核
+
+> 复核范围：只读核对最新仓库 / CI / 安全告警 / 测试 / 视觉基线 / 候选池；**不创建或启动第九十九阶段，不改 `todo.md` 当前阶段，不改 `roadmap.md` 阶段正文，不实现代码 / 配置 / 依赖**。上文 §一–§五 保持 12-21 / 12-24 历史快照原样，本节为 2026-12-26 的复核事实与建议。
+
+### 6.1 前置盘点（2026-12-26，只读）
+
+| 项 | 2026-12-26 事实 | 对下一阶段的影响 |
+| :--- | :--- | :--- |
+| 执行面 | `HEAD` = `origin/master` = `764fb9e1`（`docs(plan): 同步第九十九候选与主线 #10 的 #262 关闭事实`），`git status` 干净；`todo.md` 无进行中阶段 | 仍停留在候选评估层，立项须用户选定组合后按 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 另行落盘 |
+| open PR / issue | open issue **0**；open PR 3 条 Dependabot **draft** major PR：#1229 `@vercel/blob` 3.0.0、#1221 `eslint-config-cmyr` 3.0.0、#1213 `dependfix/dependfix` 2.0.0 | 与 12-24 一致，不进入本阶段组合，需专项评估；不重复评论 |
+| 远端 CI | `764fb9e1` 的 Test / Deploy VitePress site to Pages / Publish Docker Image / CodeQL（2026-12-25 UTC）全部 success；Weekly Regression（2026-12-25）success；Daily Dependency Risk Audit / Security Auto Fix（2026-12-26）success；`Run TODO to Issue` 已随 workflow 移除 | 无需先修 CI；`764fb9e1` 相对 12-24 仅规划文档变更 |
+| 依赖安全 / 审计节奏 | `pnpm security:audit-deps` **Pass**：relevant risks 2 均为 domutils 2.8.0/3.2.2 的受控豁免（`GHSA-42h4-gpjh-8xhf` / `GHSA-67qx-9g9r-35qr`，`reviewBy: 2027-03-31`），allowlist **8 scheduled / 0 expired / 0 due soon / 0 missing**；axios 与 domutils 4.1.2 链已修复；原始 `pnpm audit --json` 仍显示 domutils high 2 + moderate 4（受控豁免内既有残余）。`pnpm audit:cadence:check` 提示安全审计逾期 2 天（上次 2026-12-17）、UI 审计逾期 7 天（上次 2026-12-12） | 无新增 high 插队、无发版阻断；审计节奏逾期为独立观察项，建议阶段前或由定时任务补做，**不占阶段容量**；Dependabot major draft PR 维持不纳入 |
+| 测试 / 覆盖率 | 最新本地全量测试基线为 2026-12-23 移除 TODO 守卫测试后 **716 文件通过 / 1 跳过，6,916 用例通过 / 1 跳过**；本地 `coverage/coverage-final.json` 仍为 2026-12-13（statements 91.00% / branches 81.43% / functions 88.43%），12-20 CI Coverage 为 statements 91.04% / branches 81.4% / functions 88.78%；12-25 CI Test 全绿 | 候选 A 的分支分母与分桶必须在最新 HEAD 重跑同源 `pnpm test:coverage` 复算后锁定 |
+| 视觉基线 | `tests/visual/parity-budget.json` **82 项（41 路由 × 浅/深）**，非空 allowlist **8 条**（`admin-posts-list` 11,289 / 11,241、`admin-ai-tasks-list` 10,976 / 11,211、`admin-settings-theme` 17,410 / 17,360、`admin-snippets-capture` 4,928 / 4,928，浅 / 深各 1 条）；`tests/visual/parity/reference-manifest.json` 的 `generatedAt = 2026-12-09T07:04:51Z`；12-25 CI 视觉 job 全 success | 候选 G 仍有效，且必须排在候选 H（caomei-ui 1.9.0）之后刷新，避免参考态刷新两次 |
+| 性能 / 包体 | `.github/perf/bundle-baseline.json` `timestamp = 2026-12-17`；1.8.0 后 `test:perf:budget:strict` 快照 coreEntryJs 256.58 / 310KB、maxAsync 95.01 / 100KB、maxShared 189.83 / 192KB、keyCss 27.67 / 32KB；CWV 基线 `timestamp = 2026-11-27` 未重采 | 候选 D 仍有效；若纳入需按当前 HEAD（含 H）复测 CWV 与包体，不得无数据调整阈值 |
+| 回归窗口 | `docs/reports/regression/current.md` 8 条（8/8 满档，含 2026-12-15 第九十八阶段收口） | 下一阶段收口写新记录前须先滚动归档最旧窗口 |
+| caomei-ui | `package.json` 锁 `^1.8.0`；npm latest 仍为 `1.9.0`（2026-12-20T15:27Z 发布，无更新版本） | 候选 H 仍有效；建议保持阶段前置小条目 |
+| 候选池 | 短期候选 8 条（3 休眠保留池 + 5 待上收；文档前门 P2 为 #5，已列候选 E）；长期主线 12 条（#1 覆盖率、#8 性能、#9 脚本、#10 依赖 / 规则债、#11 UI、#12 高级组件等） | 候选来源与 12-21 / 12-24 一致，无新增候选；观察项保持不纳入 |
+
+### 6.2 候选复核矩阵（2026-12-26）
+
+| 候选 | 目标 / 切片 | 可证伪验收 | 依赖 / 前置 | 风险 / kill-switch | 粗估 | 复核结论 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **A 覆盖率**（主线 #1） | 干净全量 branches **≥81.6%**、statements ≥91.0%；切片 `post-distribution.ts`（45 分支）+ `use-post-editor-voice.ts`（64 分支），开工按复算缺口调整 | 干净全量 `pnpm test:coverage` EXIT 0；同源复算 branches ≥81.6%、statements ≥91.0%；新增用例覆盖失败 / 边界，无恒真断言、无新 `.skip` / `c8 ignore`、不放宽阈值；证据落 `artifacts/review-gate/` 与回归记录 | 开工在最新 HEAD 重跑 `pnpm test:coverage` 复算分母与分桶（本地文件仍为 12-13，CI 12-20 为 81.4%） | `use-post-editor-voice` 媒体 mock 成本过高 → 改换 `use-post-translation-ai.runtime.ts` 或 `server/database/index.ts` 切片；需改动业务语义或基座不稳即 kill-switch | 1 大 / 2 小 / 3-4 commits | 保留（甲内） |
+| **B 规则债 `unbound-method`**（主线 #10） | `tests/**` 50 命中 / 16 文件清零；复算 `tests/` 与同位 `.test.ts` 分开计数；评估 `strict-rule-faces` 扩面仅当 0 命中 / 0 豁免成立；回写主线 #10 | `tests/**` 面 0 命中 / 0 新豁免；定向单测通过；`lint` / `typecheck` 通过；断言脚本负向夹具 1 → EXIT 1、还原 0；主线 #10 口径同步 | 开工复算 12-21 基线（370 / 75，`tests/` 50 / 16）；`issue #262` 已关闭，不再回写 issue | 50 命中低于 kill-switch 60（余量 10）；`expect(obj.method)` 改写需保调用断言等价；命中 >60 或需改业务语义退主线 #10 | 1 大 / 2 小 / 2-3 commits | 保留（甲内） |
+| **C UI 暗色 tint 与 9 档字号**（主线 #11，受控） | 修复 `.dark` 下 `--m-primary-50/100` 近白；仅替换用户 / 设计确认的 9 档字号（25 条） | 暗色说明卡等面板不再近白、浅 / 深对比度达标（文字 ≥4.5:1、大字号 ≥3:1）；批准字号替换后 off-scale 计数下降；改动页 `test:visual` / parity 通过或逐条归因；`lint:css` 通过 | **用户 / 设计确认**暗色 tint 目标值与 9 档字号取舍；4 套主题影响面矩阵 | 全站 4 主题与暗色基线、字号影响首屏；任一主题差异无法归因或 off-scale 未下降 → 停止并回退 | 1-2 大 / 3-4 小 / 4-6 commits | 受控档，待用户确认 |
+| **D 性能基线与包体校准**（主线 #8，受控） | 定位 `keyCss` 27.67 / 32KB 增长来源；按当前 HEAD 重采 CWV 基线（记录 commit / 环境 / 3 次中位数）；评估 `maxAsync`（95.01 / 100KB）与 `maxShared`（189.83 / 192KB）收紧；本轮不得无数据调阈值 | 归因矩阵与复测证据落 `docs/design/governance/`；重采后 `test:perf:cwv:gate` 与 `test:perf:cwv:mobile` 通过（或保留旧基线并记录原因）；若调预算则 `test:perf:budget:strict` 通过且三处联动同步 | 在候选 H（caomei-ui 1.9.0）之后复测口径更稳；需用户确认 CWV 重采与预算收紧口径 | 共享主机 Lighthouse 波动 / 外链超时、1.9.0 可能改变入口 CSS 归属；复测无法归因 → 只落归因文档并回写主线 #8 | 1 大 / 2 小 / 3-4 commits | 受控档，待用户确认 |
+| **E 文档前门 P2**（短期候选 #5，受控 / 容量确认） | 最小切片：`check:front-door` / `check:human-docs` 脚本 + 测试 + 接线；全量：再加 guide 目录迁移 / stub 与翻译范围收敛 | 新脚本负向夹具 1 → EXIT 1、修复后 0；`docs:build`、七项 docs 门禁与 `governance:check:index:strict` 全绿；链接、i18n 目录与镜像 freshness 无漂移；导航变化时 1440 / 375 浏览器核验通过 | 触发条件「前门回归 ≥1 或下一阶段有容量」当前未发生回归，纳入取决于用户是否给容量 | 目录迁移牵动 23+ 镜像、链接与 rewrite；kill-switch：无法在本阶段闭环则只收口脚本与测试，迁移退回短期候选 #5 | 最小切片 1 大 / 2 小 / 2-3 commits；全量 2 大 / 4 小 / 6-8 commits | 受控 / 容量确认档，待用户确认 |
+| **F 脚本误报与注释漂移首批**（主线 #9 / #3） | 修正 `check-global-skills.mjs` 路径文案误报（documented-missing 清零）；清理 6 条疑似复述与 1 条 TODO / 临时口吻，再选 ≤5 个高复杂导出文件补契约注释 | `governance:check:scripts` documented-missing 0；所选文件 `lint` / `typecheck` / 定向测试通过；`governance:audit:comment-drift` 复算所选候选下降；`governance:check:scripts` / docs 门禁通过 | 开工复算 12-16 基线（88 脚本 / 1 documented-missing；comment-drift 176 / 141 / 6 / 1） | 低；注释改动引入 diff 噪声或无法归因 → 只保留脚本误报修正 | 1 大 / 2 小 / 2-3 commits | 可选（甲 + F） |
+| **G 视觉参考态刷新与 allowlist 清零**（98.3.2 / 1.7.0 遗留） | 运行 `Refresh Visual Reference` 重采 CI 参考态与 `reference-manifest.json`；`prune:parity-allowlist -- --dry-run` 核对后清零 8 条 allowlist；复跑 parity 并同步偏差处置表 | 参考态与当前态同源、目标 allowlist 清零、`test:visual:parity` 通过；偏差处置表与 `parity-budget.json` note 同步；不手改历史 note 语义 | **必须在候选 H（caomei-ui 1.9.0）完成后刷新**；工作流需 ubuntu runner 并下载 artifact | 低；新参考态引入其它路由差异时按流程归因或保留 allowlist；产物与 HEAD 不一致 / 下载失败 → 保留原参考态与 allowlist | 0-1 大 / 1 小 / 1-2 commits | 保留（甲末） |
+| **H caomei-ui 1.9.0 升级**（阶段前置小条目） | `package.json` `^1.8.0` → `^1.9.0`、刷新 lock 与安装；复核 MultiSelect 宽度根声明移除（收敛 1.8.0 `--caomei-multi-select-max-width: 100%` 绕过）、`registerLocale()` 运行期响应、Dialog 头部 DOM 包裹层、Select / AutoComplete `required`（默认关闭，按需不接线）、Rating 未用等；必要时按 1.8.0 方法做视觉对照与基线重采并落升级记录 | `package.json` / lock 为 1.9.0；`lint` / `typecheck` / `test` / `build` / `test:visual` / `test:visual:parity` / `test:visual:mobile` / `test:perf:budget:strict` 通过，差异逐张归因；升级记录落 `docs/design/governance/` 并登记索引；不做无授权新功能消费 | npm latest 已核为 1.9.0（无破坏性 API、无新增运行时依赖）；先于 G 执行 | 低-中：Dialog header 包裹层 / 样式钩子可能影响相似选择器、视觉基线需按预期归因；无法归因回归 → 停在 1.8.0 并向 caomei-ui 反馈，不阻塞其余候选 | 0-1 大 / 1-2 小 / 2-3 commits | 建议前置小条目（保留） |
+
+> 不纳入本批的观察项维持 §二 末「不纳入本批的观察项」：Live2D `hitTest`、`use-post-editor-voice` 取消回落代理 WS、重复代码 ≤0.28%、i18n 重复组继续降低、caomei-ui 图表 POC / Postgres Tier 3、Vuetify 迁移指南、依赖 medium 告警 / Dependabot 更新（3 条 draft major PR 需专项评估）。`pnpm audit:cadence:check` 的审计延迟提醒同样作为独立观察项，不占阶段容量。
+
+### 6.3 推荐组合与待用户裁定项（2026-12-26）
+
+- **推荐组合**：**甲 = H + A + B + G**（先 H，最后 G），容量 2-4 大 / 6-7 小 / 8-12 commits。全部为非受控项，无设计确认前置，风险最低；12-26 复核未发现需上调或下调候选的证据。
+- **备选组合**：乙（甲 + F）/ 丙（甲 + E 最小切片）/ 丁（甲 + D）/ 戊（甲 + C）/ 己（全量分期），定义与容量沿用 §三；受控档 C / D / E 未获用户明确确认不纳入。
+- **阶段主题建议**：仍为「质量与性能续航」，待用户选定组合后定名。
+- **待用户裁定项**：
+  1. 是否现在立项第九十九阶段（立项 / 暂缓保留候选；本文件不自行立项，不改 `todo.md` / `roadmap.md`）。
+  2. 组合选择：甲（推荐：H + A + B + G）/ 甲 + F / 甲 + E 最小切片 / 甲 + D / 甲 + C / 全量分期 / 自定义增删。
+  3. 候选 H（caomei-ui 1.9.0）是否作为阶段前置小条目（推荐）或保持 1.8.0。
+  4. 候选 E（文档前门 P2）容量：不纳入 / 仅脚本 + 测试最小切片 / 全量三块。
+  5. 受控档 C / D 是否纳入：C 需确认暗色 tint 目标值与 9 档字号取舍；D 需确认 CWV 重采口径与可接受预算收紧幅度。
+  6. 开工前置复算（执行确认，非二选一）：① 最新 HEAD 同源 `pnpm test:coverage` 重算 A 的分母与分桶；② H 完成后再触发 G 的 `Refresh Visual Reference`；③ 回归窗口 8/8 满档，开工前或收口前滚动归档最旧记录；④ `unbound-method` 开工复算；⑤ 安全 / UI 审计节奏已逾期（2 天 / 7 天），建议阶段前或由定时任务补做（不占阶段容量）；⑥ 3 条 Dependabot draft major PR 维持不纳入，需专项评估。
 
 ## 相关文档
 
