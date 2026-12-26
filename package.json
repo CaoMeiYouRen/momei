@@ -132,7 +132,7 @@
     "@sentry/nuxt": "^11.28.0",
     "@tokenizer/http": "^0.10.0",
     "@upstash/redis": "^1.41.1",
-    "@vercel/blob": "^2.9.0",
+    "@vercel/blob": "^3.0.0",
     "@vueuse/core": "^15.1.0",
     "@vueuse/nuxt": "^15.1.0",
     "animate.css": "^4.1.1",
