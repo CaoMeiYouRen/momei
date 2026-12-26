@@ -41,7 +41,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
-    "eslint-config-cmyr": "^2.4.0",
+    "eslint-config-cmyr": "^3.0.0",
     "tsdown": "^0.23.10",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
