@@ -44,7 +44,7 @@ describe('user notifications settings.get API handler', () => {
         }
 
         vi.mocked(requireAuth).mockResolvedValue({ user: { id: 'user-1' } } as any)
-        vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+        vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
         const result = await handler({} as any)
         const settings = result.data as { type: NotificationType, channel: NotificationChannel, isEnabled: boolean }[]

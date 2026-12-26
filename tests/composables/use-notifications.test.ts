@@ -55,6 +55,7 @@ describe('useNotifications 浏览器推送与轮询', () => {
     let permissionStatus: { state: string, onchange: (() => void) | null }
     let subscription: any
     let registration: any
+    let requestPermissionMock: ReturnType<typeof vi.fn>
 
     beforeEach(() => {
         vi.useRealTimers()
@@ -82,9 +83,10 @@ describe('useNotifications 浏览器推送与轮询', () => {
 
         vi.stubGlobal('EventSource', EventSourceMock)
         vi.stubGlobal('PushManager', class PushManager {})
+        requestPermissionMock = vi.fn().mockResolvedValue('granted')
         class NotificationMock {
             static permission: NotificationPermission = 'granted'
-            static requestPermission = vi.fn().mockResolvedValue('granted')
+            static requestPermission = requestPermissionMock
         }
         vi.stubGlobal('Notification', NotificationMock)
         Object.defineProperty(navigator, 'serviceWorker', {
@@ -107,7 +109,7 @@ describe('useNotifications 浏览器推送与轮询', () => {
 
         await expect(w.enableBrowserPush()).resolves.toBe(true)
 
-        expect(Notification.requestPermission).toHaveBeenCalled()
+        expect(requestPermissionMock).toHaveBeenCalled()
         expect(fetchMock).toHaveBeenCalledWith('/api/user/notifications/push-subscription', expect.objectContaining({ method: 'PUT' }))
     })
 

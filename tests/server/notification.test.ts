@@ -93,7 +93,7 @@ function registerNotifyAdminsSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'AdminNotificationSettings') {
                     return mockSettingsRepo as any
                 }
@@ -131,7 +131,7 @@ function registerNotifyAdminsSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'AdminNotificationSettings') {
                     return mockSettingsRepo as any
                 }
@@ -163,7 +163,7 @@ function registerNotifyAdminsSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'AdminNotificationSettings') {
                     return mockSettingsRepo as any
                 }
@@ -199,7 +199,7 @@ function registerNotifyAdminsSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'AdminNotificationSettings') {
                     return mockSettingsRepo as any
                 }
@@ -245,7 +245,7 @@ function registerCreateCampaignFromPostSuite() {
                 save: vi.fn().mockImplementation((campaign) => Promise.resolve(campaign)),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'Post') {
                     return mockPostRepo as any
                 }
@@ -294,7 +294,7 @@ function registerCreateCampaignFromPostSuite() {
                 save: vi.fn().mockImplementation((campaign) => Promise.resolve(campaign)),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'Post') {
                     return mockPostRepo as any
                 }
@@ -315,7 +315,7 @@ function registerCreateCampaignFromPostSuite() {
                 findOne: vi.fn().mockResolvedValue(null),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'Post') {
                     return mockPostRepo as any
                 }
@@ -357,7 +357,7 @@ function registerGetTargetSubscribersSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
             const result = await getTargetSubscribers({})
 
@@ -392,7 +392,7 @@ function registerGetTargetSubscribersSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
             const result = await getTargetSubscribers({ categoryIds: ['cat1'] })
 
@@ -428,7 +428,7 @@ function registerGetTargetSubscribersSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
             const result = await getTargetSubscribers({ tagIds: ['tag1'] })
 
@@ -464,7 +464,7 @@ function registerGetTargetSubscribersSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
             const result = await getTargetSubscribers({ categoryIds: ['cat1'], tagIds: ['tag1'] })
 
@@ -503,7 +503,7 @@ function registerSendMarketingCampaignSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'MarketingCampaign') {
                     return mockCampaignRepo as any
                 }
@@ -513,7 +513,7 @@ function registerSendMarketingCampaignSuite() {
                 return {} as any
             })
 
-            vi.mocked(emailService.sendMarketingEmail).mockResolvedValue(undefined)
+            vi.mocked(emailService).sendMarketingEmail.mockResolvedValue(undefined)
 
             await sendMarketingCampaign('campaign1')
 
@@ -522,7 +522,7 @@ function registerSendMarketingCampaignSuite() {
                     status: MarketingCampaignStatus.COMPLETED,
                 }),
             )
-            expect(emailService.sendMarketingEmail).toHaveBeenCalledTimes(2)
+            expect(vi.mocked(emailService).sendMarketingEmail.mock.calls).toHaveLength(2)
             expect(recordNotificationDeliveryLog).toHaveBeenCalled()
             expect(logger.info).toHaveBeenCalledWith(
                 expect.stringContaining('Success: 2, Fail: 0'),
@@ -556,7 +556,7 @@ function registerSendMarketingCampaignSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'MarketingCampaign') {
                     return mockCampaignRepo as any
                 }
@@ -566,7 +566,7 @@ function registerSendMarketingCampaignSuite() {
                 return {} as any
             })
 
-            vi.mocked(emailService.sendMarketingEmail)
+            vi.mocked(emailService).sendMarketingEmail
                 .mockResolvedValueOnce(undefined)
                 .mockRejectedValueOnce(new Error('SMTP error'))
 
@@ -577,7 +577,7 @@ function registerSendMarketingCampaignSuite() {
                     status: MarketingCampaignStatus.COMPLETED,
                 }),
             )
-            expect(emailService.sendMarketingEmail).toHaveBeenCalledTimes(2)
+            expect(vi.mocked(emailService).sendMarketingEmail.mock.calls).toHaveLength(2)
             expect(logger.info).toHaveBeenCalledWith(
                 expect.stringContaining('Success: 1, Fail: 1'),
             )
@@ -588,7 +588,7 @@ function registerSendMarketingCampaignSuite() {
                 findOne: vi.fn().mockResolvedValue(null),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockCampaignRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockCampaignRepo as any)
 
             await sendMarketingCampaign('nonexistent')
 
@@ -605,7 +605,7 @@ function registerSendMarketingCampaignSuite() {
                 findOne: vi.fn().mockResolvedValue(mockCampaign),
             }
 
-            vi.mocked(dataSource.getRepository).mockReturnValue(mockCampaignRepo as any)
+            vi.mocked(dataSource).getRepository.mockReturnValue(mockCampaignRepo as any)
 
             await sendMarketingCampaign('campaign1')
 
@@ -633,7 +633,7 @@ function registerSendMarketingCampaignSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'MarketingCampaign') {
                     return mockCampaignRepo as any
                 }
@@ -669,7 +669,7 @@ function registerInAppNotificationSuite() {
                     isEnabled: true,
                 }),
             }
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'InAppNotification') {
                     return mockNotificationRepo as any
                 }
@@ -712,7 +712,7 @@ function registerInAppNotificationSuite() {
                 }),
             }
 
-            vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+            vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
                 if (entity.name === 'InAppNotification') {
                     return mockNotificationRepo as any
                 }

@@ -51,7 +51,7 @@ describe('user notifications settings.put API handler', () => {
         }
 
         vi.mocked(requireAuth).mockResolvedValue({ user: { id: 'user-1' } } as any)
-        vi.mocked(dataSource.getRepository).mockReturnValue(mockRepo as any)
+        vi.mocked(dataSource).getRepository.mockReturnValue(mockRepo as any)
 
         const event = {
             context: {},

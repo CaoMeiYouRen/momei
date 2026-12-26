@@ -103,7 +103,7 @@ function createCampaignRepo(campaign: MarketingCampaign | null) {
 }
 
 function installCampaignRepo(repo: ReturnType<typeof createCampaignRepo>) {
-    vi.mocked(dataSource.getRepository).mockImplementation((entity: unknown) => {
+    vi.mocked(dataSource).getRepository.mockImplementation((entity: unknown) => {
         if (entity === MarketingCampaign) {
             return repo as never
         }
@@ -141,7 +141,7 @@ describe('sendMarketingCampaign（Listmonk 分发）', () => {
             listIds: [1, 2],
             lastError: null,
         })
-        expect(emailService.sendMarketingEmail).not.toHaveBeenCalled()
+        expect(vi.mocked(emailService).sendMarketingEmail.mock.calls).toHaveLength(0)
 
         const marketingLogs = vi.mocked(recordNotificationDeliveryLog).mock.calls
             .map(([entry]) => entry)
@@ -222,7 +222,7 @@ describe('sendMarketingCampaign（Listmonk 分发）', () => {
 
         await sendMarketingCampaign('campaign-1')
 
-        expect(emailService.sendMarketingEmail).not.toHaveBeenCalled()
+        expect(vi.mocked(emailService).sendMarketingEmail.mock.calls).toHaveLength(0)
         expect(repo.save).not.toHaveBeenCalled()
     })
 
@@ -379,7 +379,7 @@ describe('startMarketingCampaignDispatch 状态机', () => {
         })
         const repo = createCampaignRepo(campaign)
         installCampaignRepo(repo)
-        vi.mocked(emailService.sendMarketingEmail).mockResolvedValue(undefined)
+        vi.mocked(emailService).sendMarketingEmail.mockResolvedValue(undefined)
 
         await expect(startMarketingCampaignDispatch('campaign-1')).resolves.toEqual({
             state: 'started',
@@ -400,7 +400,7 @@ describe('createCampaignFromPost 元数据构建', () => {
     function installPost(post: Post | null) {
         const postRepo = { findOne: vi.fn().mockResolvedValue(post) }
         const campaignRepo = createCampaignRepo(null)
-        vi.mocked(dataSource.getRepository).mockImplementation((entity: unknown) => {
+        vi.mocked(dataSource).getRepository.mockImplementation((entity: unknown) => {
             if (entity === Post) {
                 return postRepo as never
             }

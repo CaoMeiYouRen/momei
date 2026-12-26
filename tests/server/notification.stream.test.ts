@@ -104,7 +104,7 @@ function installRepos(options: {
             : { isEnabled: options.webPushEnabled ?? true }),
     }
 
-    vi.mocked(dataSource.getRepository).mockImplementation((entity: any) => {
+    vi.mocked(dataSource).getRepository.mockImplementation((entity: any) => {
         if (entity.name === 'InAppNotification') {
             return notificationRepo as any
         }

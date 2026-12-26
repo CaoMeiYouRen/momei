@@ -61,7 +61,7 @@ describe('post-toc-drawer', () => {
             getBoundingClientRect: () => ({ top: 200 }),
         } as unknown as HTMLElement
         vi.spyOn(document, 'getElementById').mockReturnValue(element)
-        vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
+        const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
         vi.spyOn(window, 'getComputedStyle').mockReturnValue({ overflow: 'auto' } as CSSStyleDeclaration)
 
         await wrapper.find('.toc-trigger').trigger('click')
@@ -70,7 +70,7 @@ describe('post-toc-drawer', () => {
         await nextTick()
 
         expect(wrapper.find('.toc-drawer').attributes('data-open')).toBe('false')
-        expect(window.scrollTo).toHaveBeenCalledWith({ behavior: 'smooth', top: 120 })
+        expect(scrollSpy).toHaveBeenCalledWith({ behavior: 'smooth', top: 120 })
     })
 
     it('waits for the body scroll lock to be released before scrolling', async () => {
@@ -79,7 +79,7 @@ describe('post-toc-drawer', () => {
             getBoundingClientRect: () => ({ top: 10 }),
         } as unknown as HTMLElement
         vi.spyOn(document, 'getElementById').mockReturnValue(element)
-        vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
+        const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
         const computed = vi.spyOn(window, 'getComputedStyle')
             .mockReturnValueOnce({ overflow: 'hidden' } as CSSStyleDeclaration)
             .mockReturnValue({ overflow: 'auto' } as CSSStyleDeclaration)
@@ -94,10 +94,10 @@ describe('post-toc-drawer', () => {
         await nextTick()
         await nextTick()
 
-        expect(window.scrollTo).not.toHaveBeenCalled()
+        expect(scrollSpy).not.toHaveBeenCalled()
         expect(computed).toHaveBeenCalled()
         rafCallbacks.shift()?.(0)
-        expect(window.scrollTo).toHaveBeenCalled()
+        expect(scrollSpy).toHaveBeenCalled()
     })
 
     it('does nothing when the target heading is missing', async () => {
