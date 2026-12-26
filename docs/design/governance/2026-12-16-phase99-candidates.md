@@ -1,11 +1,11 @@
 # 第九十九阶段候选草案（2026-12-26 复核）
 
-> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）** → **事实同步补记（2026-12-24，见 §五）** → **下一阶段复核（2026-12-26，见 §六）**。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**立项须用户选定组合后另行落盘**。文件名沿用 2026-12-16 以保持既有引用稳定。
+> **状态**: 起草（2026-12-16）→ **复核更新（2026-12-21，待用户选定组合）** → **事实同步补记（2026-12-24，见 §五）** → **下一阶段复核（2026-12-26，见 §六）** → **组合甲已选定并立项（2026-12-26，用户决策卡）**。用户选择组合甲 **H + A + B + G** 立项为第九十九阶段；候选 C / D / E / F 与观察项不纳入本阶段。本文件是 [项目规划规范 §4.5](../../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门的评估结论；只做候选评估、组合建议与决策清单，不写入 `todo.md` / `roadmap.md`，**已按用户 2026-12-26 决策卡选择组合甲并另行落盘至 `todo.md` / `roadmap.md`**。文件名沿用 2026-12-16 以保持既有引用稳定。
 
-- 起草日期: 2026-12-16；复核日期: 2026-12-21；事实同步: 2026-12-24；下一阶段复核: 2026-12-26
+- 起草日期: 2026-12-16；复核日期: 2026-12-21；事实同步: 2026-12-24；下一阶段复核: 2026-12-26；立项: 2026-12-26
 - 上一阶段: 第九十八阶段已于 2026-12-15 审计归档（4/4 大条目闭环），见 [项目计划](../../plan/roadmap.md) 与 [待办归档](../../plan/archive/todo-archive-phases-98.md)
 - 当前执行面（2026-12-21 复核）: `todo.md` 无进行中阶段；`git status` 干净；`master` 与 `origin/master` 同步于 `f4600ee1`（`chore(deps): 升级 semantic-release-cmyr-config 至 1.1.2`，已推送；前序 `709be845` dependfix 口径、`2ccc11cb` caomei-ui 1.8.0）；该提交触发的 5 个 workflow 全部 success；open PR 0；open issue 仅 #262
-- 阶段主题建议: **质量与性能续航**（待组合选定后定名）
+- 阶段主题: **质量与性能续航**（组合甲 = 候选 H + A + B + G，2026-12-26 立项）
 
 ## 一、前置盘点（2026-12-21 复核）
 
@@ -168,7 +168,7 @@
 | open PR / issue | open issue **0**；open PR 3 条 Dependabot **draft** major PR：#1229 `@vercel/blob` 3.0.0、#1221 `eslint-config-cmyr` 3.0.0、#1213 `dependfix/dependfix` 2.0.0 | 与 12-24 一致，不进入本阶段组合，需专项评估；不重复评论 |
 | 远端 CI | `764fb9e1` 的 Test / Deploy VitePress site to Pages / Publish Docker Image / CodeQL（2026-12-25 UTC）全部 success；Weekly Regression（2026-12-25）success；Daily Dependency Risk Audit / Security Auto Fix（2026-12-26）success；`Run TODO to Issue` 已随 workflow 移除 | 无需先修 CI；`764fb9e1` 相对 12-24 仅规划文档变更 |
 | 依赖安全 / 审计节奏 | `pnpm security:audit-deps` **Pass**：relevant risks 2 均为 domutils 2.8.0/3.2.2 的受控豁免（`GHSA-42h4-gpjh-8xhf` / `GHSA-67qx-9g9r-35qr`，`reviewBy: 2027-03-31`），allowlist **8 scheduled / 0 expired / 0 due soon / 0 missing**；axios 与 domutils 4.1.2 链已修复；原始 `pnpm audit --json` 仍显示 domutils high 2 + moderate 4（受控豁免内既有残余）。`pnpm audit:cadence:check` 提示安全审计逾期 2 天（上次 2026-12-17）、UI 审计逾期 7 天（上次 2026-12-12） | 无新增 high 插队、无发版阻断；审计节奏逾期为独立观察项，建议阶段前或由定时任务补做，**不占阶段容量**；Dependabot major draft PR 维持不纳入 |
-| 测试 / 覆盖率 | 最新本地全量测试基线为 2026-12-23 移除 TODO 守卫测试后 **716 文件通过 / 1 跳过，6,916 用例通过 / 1 跳过**；本地 `coverage/coverage-final.json` 仍为 2026-12-13（statements 91.00% / branches 81.43% / functions 88.43%），12-20 CI Coverage 为 statements 91.04% / branches 81.4% / functions 88.78%；12-25 CI Test 全绿 | 候选 A 的分支分母与分桶必须在最新 HEAD 重跑同源 `pnpm test:coverage` 复算后锁定 |
+| 测试 / 覆盖率 | 最新本地全量测试基线为 2026-12-23 移除 TODO 守卫测试后 **716 文件通过 / 1 跳过，6,916 用例通过 / 1 跳过**；本地 `coverage/coverage-final.json` 仍为 2026-12-13（statements 91.00% / branches 81.43% / functions 88.43%），12-20 CI Coverage 为 statements 91.04% / branches 81.4% / functions 88.78%； 12-25 CI Test 全绿；**2026-12-26 weekly 复算见 [长期主线 #1](../../plan/backlog-long-term.md)（statements 91.04% / branches 81.41% / functions 88.78% / lines 91.18%）** | 候选 A 的分支分母与分桶必须在最新 HEAD 重跑同源 `pnpm test:coverage` 复算后锁定 |
 | 视觉基线 | `tests/visual/parity-budget.json` **82 项（41 路由 × 浅/深）**，非空 allowlist **8 条**（`admin-posts-list` 11,289 / 11,241、`admin-ai-tasks-list` 10,976 / 11,211、`admin-settings-theme` 17,410 / 17,360、`admin-snippets-capture` 4,928 / 4,928，浅 / 深各 1 条）；`tests/visual/parity/reference-manifest.json` 的 `generatedAt = 2026-12-09T07:04:51Z`；12-25 CI 视觉 job 全 success | 候选 G 仍有效，且必须排在候选 H（caomei-ui 1.9.0）之后刷新，避免参考态刷新两次 |
 | 性能 / 包体 | `.github/perf/bundle-baseline.json` `timestamp = 2026-12-17`；1.8.0 后 `test:perf:budget:strict` 快照 coreEntryJs 256.58 / 310KB、maxAsync 95.01 / 100KB、maxShared 189.83 / 192KB、keyCss 27.67 / 32KB；CWV 基线 `timestamp = 2026-11-27` 未重采 | 候选 D 仍有效；若纳入需按当前 HEAD（含 H）复测 CWV 与包体，不得无数据调整阈值 |
 | 回归窗口 | `docs/reports/regression/current.md` 8 条（8/8 满档，含 2026-12-15 第九十八阶段收口） | 下一阶段收口写新记录前须先滚动归档最旧窗口 |
@@ -190,18 +190,20 @@
 
 > 不纳入本批的观察项维持 §二 末「不纳入本批的观察项」：Live2D `hitTest`、`use-post-editor-voice` 取消回落代理 WS、重复代码 ≤0.28%、i18n 重复组继续降低、caomei-ui 图表 POC / Postgres Tier 3、Vuetify 迁移指南、依赖 medium 告警 / Dependabot 更新（3 条 draft major PR 需专项评估）。`pnpm audit:cadence:check` 的审计延迟提醒同样作为独立观察项，不占阶段容量。
 
-### 6.3 推荐组合与待用户裁定项（2026-12-26）
+### 6.3 已选定组合与裁定记录（2026-12-26）
 
-- **推荐组合**：**甲 = H + A + B + G**（先 H，最后 G），容量 2-4 大 / 6-7 小 / 8-12 commits。全部为非受控项，无设计确认前置，风险最低；12-26 复核未发现需上调或下调候选的证据。
-- **备选组合**：乙（甲 + F）/ 丙（甲 + E 最小切片）/ 丁（甲 + D）/ 戊（甲 + C）/ 己（全量分期），定义与容量沿用 §三；受控档 C / D / E 未获用户明确确认不纳入。
-- **阶段主题建议**：仍为「质量与性能续航」，待用户选定组合后定名。
-- **待用户裁定项**：
-  1. 是否现在立项第九十九阶段（立项 / 暂缓保留候选；本文件不自行立项，不改 `todo.md` / `roadmap.md`）。
-  2. 组合选择：甲（推荐：H + A + B + G）/ 甲 + F / 甲 + E 最小切片 / 甲 + D / 甲 + C / 全量分期 / 自定义增删。
-  3. 候选 H（caomei-ui 1.9.0）是否作为阶段前置小条目（推荐）或保持 1.8.0。
-  4. 候选 E（文档前门 P2）容量：不纳入 / 仅脚本 + 测试最小切片 / 全量三块。
-  5. 受控档 C / D 是否纳入：C 需确认暗色 tint 目标值与 9 档字号取舍；D 需确认 CWV 重采口径与可接受预算收紧幅度。
-  6. 开工前置复算（执行确认，非二选一）：① 最新 HEAD 同源 `pnpm test:coverage` 重算 A 的分母与分桶；② H 完成后再触发 G 的 `Refresh Visual Reference`；③ 回归窗口 8/8 满档，开工前或收口前滚动归档最旧记录；④ `unbound-method` 开工复算；⑤ 安全 / UI 审计节奏已逾期（2 天 / 7 天），建议阶段前或由定时任务补做（不占阶段容量）；⑥ 3 条 Dependabot draft major PR 维持不纳入，需专项评估。
+- **已选定组合**：用户 2026-12-26 决策卡（`dec_953b1794`）选择 **甲 = H + A + B + G**（先 H，最后 G），容量 2-4 大 / 6-7 小 / 8-12 commits；已立项为第九十九阶段，执行面见 [待办事项](../../plan/todo.md)，阶段主题定为 **「质量与性能续航」**。
+- **已裁定项**：
+  1. 第九十九阶段已于 2026-12-26 立项（未纳入 C / D / E / F 与观察项）。
+  2. 组合选定为甲 = H + A + B + G；候选 C / D / E / F 不纳入本阶段。
+  3. 候选 H（caomei-ui 1.9.0）作为阶段前置条目 99.1 先执行；候选 E 继续保留在 [backlog 短期候选 #5](../../plan/backlog.md)，未获本阶段容量；受控档 C / D 不纳入。
+  4. 3 条 Dependabot draft major PR（#1229 / #1221 / #1213）继续不纳入，另行专项评估。
+- **执行确认项（非待用户裁定）**：
+  1. 99.2 开工时在最新 HEAD 重跑同源 `pnpm test:coverage` 复算 A 的分母与分桶（2026-12-26 weekly 基线：branches 81.41%，22,869 / 28,089）。
+  2. 99.1 完成后执行 99.4 的 `Refresh Visual Reference`（仅非发布工作流，进入 99.4 时由用户 / 项目所有者明确确认；当前轮不触发）。
+  3. 回归窗口 8/8 满档，阶段前/收口前滚动归档最旧记录（2026-12-26 已归档 2026-12-05 窗口）。
+  4. 99.3 开工时复算 `unbound-method`（2026-12-21 基线 370 / 75，`tests/` 50 / 16）。
+  5. 安全 / UI 审计节奏提示为独立观察项，由定时任务或单独任务补做，不占阶段容量。
 
 ## 相关文档
 

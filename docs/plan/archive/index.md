@@ -11,13 +11,13 @@
 - `docs/design/governance/`：承载阶段候选草案、专项评估与治理结论；候选草案不再落 `docs/plan/`。
 - `docs/reports/regression/current.md`：独立活动窗口治理，不并回规划文档。
 
-## 2. 当前基线（2026-12-21）
+## 2. 当前基线（2026-12-26）
 
 - `roadmap.md`: `74` 行（`docs:check:line-count` 口径），摘要表 + 索引；第 71–98 阶段逐阶段一行，第 1–70 阶段按区间索引到分片。
 - `todo-archive.md`: `46` 行（`docs:check:line-count` 口径），**0 个近线归档块**，深度归档索引覆盖 **20 个 todo 分片**（`todo-archive-phases-01-10.md` ~ `todo-archive-phases-98.md`）。
 - `backlog.md`: `97` 行（`docs:check:line-count` 口径），短期候选 8 条 + 周期回归入口 + 待跟踪项；长期主线拆至 `backlog-long-term.md`。
-- `todo.md`: `36` 行（`wc -l` 口径；未纳入 `docs:check:line-count` 目标），暂无进行中阶段（第九十八阶段已于 2026-12-15 归档）。
-- `docs/reports/regression/current.md`: `111` 行（`docs:check:line-count` 口径），**8 条记录 + 固定说明节**（`entryCount = 8`，`maxEntries = 8`）。条数与长度阈值分别以 `scripts/regression/run-periodic-regression.mjs` 与 `scripts/docs/check-line-count.mjs` 为单点。
+- `todo.md`: `89` 行（`wc -l` 口径；未纳入 `docs:check:line-count` 目标），当前进行中阶段（第九十九阶段，2026-12-26 立项）。
+- `docs/reports/regression/current.md`: `112` 行（`docs:check:line-count` 口径），**8 条记录 + 固定说明节**（`entryCount = 8`，`maxEntries = 8`）。条数与长度阈值分别以 `scripts/regression/run-periodic-regression.mjs` 与 `scripts/docs/check-line-count.mjs` 为单点。
 
 ## 3. 阈值定义
 

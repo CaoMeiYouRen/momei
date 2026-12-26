@@ -7,9 +7,9 @@
 ## 1. 测试覆盖率与有效性治理
 
 - **目标**: 覆盖率分批推进至 `90%+`（每批 1–2 个百分点），以失败 / 边界断言为主，不做低价值铺量。
-- **状态**: 长期主线持续（本批 97.1 / 97.2 已收口；branches ≥81.4% 达成）。
-- **当前基线（2026-12-13 97.1 收口）**: statements **91.00%**（37,290 / 40,980）、branches **81.43%**（22,969 / 28,208）、functions 88.43%；干净全量 713 文件 / 6,874 例（+1 跳过）EXIT 0。**2026-12-20 UTC CI 复算**（`f4600ee1` Test run 50653000083 Coverage 表）：statements **91.04%**、branches **81.4%**、functions **88.78%**（精确分子分母以立项时同源 `pnpm test:coverage` 为准）。
-- **下一次可切片方向**: `post-distribution.ts`（45 条）与 `.vue` 模板分支另立批次；`ai/tts` 余 7、TTS 直连 24、ASR 4 为结构性 / 迟到守卫，不再按铺量推进。
+- **状态**: 长期主线持续（第九十九阶段 99.2 抽取 branches ≥81.6% 切片）。
+- **当前基线（2026-12-26 weekly 复算）**: statements **91.04%**（37,108 / 40,756）、branches **81.41%**（22,869 / 28,089）、functions **88.78%**（8,210 / 9,247）、lines **91.18%**（35,752 / 39,209）。
+- **下一次可切片方向**: 99.2 按 `post-distribution.ts`（45 分支）与 `use-post-editor-voice.ts`（64 分支）切片补测并锁定 ≥81.6%；`.vue` 模板分支与结构性 / 迟到守卫另立批次。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #1；候选与缺口明细见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)。
 
 ## 2. 结构复用治理：重复代码与纯函数收敛
@@ -81,23 +81,23 @@
 ## 10. 依赖与静态规则债治理
 
 - **目标**: Dependabot / Code Scanning 告警与 ESLint 未覆盖规则按「命中数 × 目录」分批清零，不为变绿放宽门禁；无补丁项进受控台账。
-- **状态**: 进行中（98.1 规则债第十五批已收口；下一批按复算选取小切片）。
+- **状态**: 进行中（第九十九阶段 99.3 抽取 `unbound-method` `tests/` 切片）。
 - **当前基线（2026-12-15 复算）**: 12 个已清零规则切片 warning 0 / 显式豁免 0；`explicit-module-boundary-types` 断言面 13 目录 0 命中；`no-unsafe-*` 面外残留 3 处已登记；`no-unsafe-call` 复算 0 命中并升 `error` + `governance:check:unsafe-call`；`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` TS（`.vue` 仅前者）适用面升 `error` + `governance:check:strict-rule-faces`；`unbound-method` 生产 TS `[1]`；测试面 2026-12-21 HEAD 复算 **370 命中 / 75 文件**（`tests/` 50 / 16、同位 320 / 59；98.1 收口历史值 365 / 72）登记为未覆盖边界；依赖告警：`css-what` 3 条 medium 已通过 8.1.0 override 关闭（Dependabot Updates 恢复），`glob` 7 链 1 条 medium 登记受控 ignore（待上游移除 glob 7 依赖后复核）；千级项 `explicit-function-return-type` 1465 / `prefer-nullish-coalescing` 1419 维持 `[0]`；Dependabot major draft PR 3 条待专项评估（#1229 `@vercel/blob` 3.0.0、#1221 `eslint-config-cmyr` 3.0.0、#1213 `dependfix/dependfix` 2.0.0，均按 semver-major 排除自动合并）。
-- **下一次可切片方向**: 千级项维持 `[0]`；`unbound-method` 测试面若继续按目录拆分需先处理 75 文件存量；下一批按复算结果选取小切片（`issue #262` 为 TODO-to-Issue workflow 误建 issue，已于 2026-12-23 按 not planned 关闭，本主线跟踪以本文件与项目规划文档为准）。
+- **下一次可切片方向**: 千级项维持 `[0]`；99.3 清 `tests/**` 50 命中 / 16 文件并评估 `strict-rule-faces` 扩面，同位 `.test.ts` 320 命中 / 59 文件继续登记；`issue #262` 已关闭，跟踪以本文件与项目规划文档为准。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #10；[typed 规则清零进度](../design/governance/2026-12-01-typed-rule-zeroing.md)。
 
 ## 11. UI 视觉质量与界面自检治理
 
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
-- **状态**: 长期主线持续（第九十八阶段 98.2 已收口）。
+- **状态**: 长期主线持续（第九十九阶段 99.4 抽取视觉参考态刷新与 allowlist 清零）。
 - **当前基线（2026-12-15 复算）**: 464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（17 取值中的 3 档计划 21 条，实替换 20 条、1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
-- **下一次可切片方向**: 9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认；U1–U6 扩展评估保留。
+- **下一次可切片方向**: 99.4 在 99.1 完成后刷新参考态并清零 8 条 parity allowlist；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认；U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
 
 - **目标**: 把富文本、图表、二维码收敛到 caomei-ui 高级组件；未使用不替换，替换前先建视觉基线。
-- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）。
+- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）；`caomei-ui` 升级（1.8.0 → 1.9.0）已按 2026-12-26 用户决策上收为第九十九阶段 99.1 前置条目（候选 H，执行与视觉记录见待办与升级记录）。
 - **当前基线**: 富文本经 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`）用于文章编辑 / 营销推送 / 协议编辑；仓库无图表库、无二维码生成；`caomei-ui` 提供 `CaomeiChart`（peer `echarts@^6`）。
 - **下一次可切片方向**: `/admin/ai` 单页图表 POC（异步面余量 5.51KB，需先评估包体）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #12；[接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md)。

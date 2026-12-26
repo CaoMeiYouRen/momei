@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-15
+last_sync: 2026-12-26
 ---
 
 # Momei 프로젝트 로드맵 (요약)
@@ -20,7 +20,8 @@ Momei는 AI 기반·네이티브 국제화 개발자 블로그 플랫폼입니�
 - **아카이브된 단계**: 98단계 「거버넌스 지속(규칙 부채, 컴포넌트 정렬, UI / 문서 수렴)」은 2026-12-15 감사 후 아카이브되었습니다(4/4 대항목 완료): 규칙 부채 제15배치(단언 고정과 세 규칙 error 승격), UI 비스케일 85 → 65(token 85.56%, feedback 1건 시각 롤백, 9개 값은 수동 검토 대기 + 다크 tint S2 등록), caomei-ui 1.7.0 소비 정렬, 문서 압축과 line-count 게이트 편입. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-98.md); 평가: [98단계 후보 초안](../../../design/governance/2026-12-15-phase98-candidates.md).
 - **아카이브된 단계**: 97단계 「품질 지속(커버리지, 음성 직결 수정, i18n 수렴)」은 2026-12-13 감사 후 아카이브되었습니다(3/3 대항목 완료): branches **81.43%**(22,969 / 28,208), `CONNECTING` 단계에서 `stop()` 호출 시 `use-asr-direct`의 멈춤 수정, 중복 메시지 그룹 **40 → 32**(74 keys / 17 교차 모듈). 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-97.md); 커버리지 재계산: [격차 기록](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6.
 - **아카이브된 단계**: 96단계 「문서 프런트 도어와 계층화」는 2026-12-13 감사 후 아카이브되었습니다(3/3 대항목 완료): README / 문서 홈 / quick-start 5개 언어 수렴, 사이드바 사용 / 개발 / 참조 / 프로젝트 4개 그룹, 프로젝트 포털과 네 가지 how-to; docs 게이트와 1440 / 375 검증 통과. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-96.md); 설계 산출물: [문서 프런트 도어와 계층화 설계](../../../design/governance/2026-12-13-docs-front-door.md).
-- **다음 단계**: 98단계 아카이브 후 후보 초안의 남은 항목을 재평가합니다(A / E는 장기 메인라인 슬라이스, G는 단기 후보 #5).
+- **99단계 진행 중(2026-12-26)**: 「품질 및 성능 지속」(조합 갑 = 후보 H + A + B + G) — caomei-ui 1.9.0 선행 업그레이드, 커버리지 branches ≥81.6%, `unbound-method` tests 슬라이스, 시각 레퍼런스 새로고침 및 allowlist 8건 정리. 계획: [todo](../../../plan/todo.md); 평가: [99단계 후보 초안](../../../design/governance/2026-12-16-phase99-candidates.md).
+- **다음 단계**: 99단계 아카이브 후 남은 후보 C / D / E / F와 장기 메인라인을 재평가합니다(이번 단계에는 포함하지 않음).
 - **후보와 백로그**: 단기 후보와 장기 메인라인은 [장기 계획과 백로그](../../../plan/backlog.md)와 [장기 메인라인](../../../plan/backlog-long-term.md)을 참고하세요.
 
 ## 3. 참조 경로
