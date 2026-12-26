@@ -31,6 +31,7 @@ describe('FeedbackEntryButton', () => {
         })
 
         expect(wrapper.find('.feedback-entry').exists()).toBe(true)
+        expect(wrapper.find('.feedback-entry').attributes('aria-label')).toBeTruthy()
 
         await wrapper.find('.feedback-entry').trigger('click')
         expect(mockOpenFeedbackEntry).toHaveBeenCalledTimes(1)

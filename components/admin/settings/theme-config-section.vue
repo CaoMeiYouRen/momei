@@ -5,7 +5,7 @@
                 <!-- 预设选择 -->
                 <div class="form-group">
                     <div class="align-items-center flex gap-2">
-                        <label>{{ $t('pages.admin.settings.theme.preset') }}</label>
+                        <label for="themePreset">{{ $t('pages.admin.settings.theme.preset') }}</label>
                         <AppTooltip v-if="isLocked('themePreset')" :content="$t('pages.admin.settings.system.locked_by_env')">
                             <Lock
                                 :size="12"
@@ -15,6 +15,7 @@
                         </AppTooltip>
                     </div>
                     <CaomeiSelect
+                        id="themePreset"
                         v-model="settings.themePreset"
                         :options="presetOptions"
                         option-label="label"

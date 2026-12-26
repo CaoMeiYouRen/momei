@@ -4,6 +4,7 @@
             variant="secondary"
             rounded
             class="feedback-entry-button__action"
+            :aria-label="$t('common.feedback')"
             @click="openFeedbackEntry"
         >
             <template #icon>

@@ -104,6 +104,13 @@ describe('theme-config-section', () => {
         expect(wrapper.find('.mourning-switch').exists()).toBe(true)
     })
 
+    it('associates the preset label with the select', () => {
+        const wrapper = mountSection()
+
+        expect(wrapper.find('label[for="themePreset"]').exists()).toBe(true)
+        expect(wrapper.find('.preset-select').attributes('id')).toBe('themePreset')
+    })
+
     it('clears manual overrides when a non-custom preset is selected', async () => {
         const settings = themeState.settings as { value: ReturnType<typeof createSettings> }
         const wrapper = mountSection()
