@@ -106,6 +106,7 @@
 
 ## 质量与覆盖率治理
 
+- **[99.2.1 覆盖率基线与切片锁定](./2026-12-26-phase99-coverage-gap)**: 第九十九阶段 99.2.1 的同源复算（branches 81.41%，22,869 / 28,089，目标 +52 分支）与 `post-distribution.ts` / `use-post-editor-voice.ts` 切片锁定。
 - **[93.4 覆盖率基线与补测](./2026-12-07-phase93-coverage-baseline)**: 6 模块补测前后对比、风险与断言计划，functions 87.94% → 88.31%。
 - **[94.4.1 覆盖率基线与模块选择](./2026-12-08-phase94-coverage-gap)**: 干净全量复算（branches 80.81% / functions 88.36%）、7 个失败优先模块与断言计划，确认走 branches ≥81.0% 口径。
 - **[typed 生产面规则清零进度](./2026-12-01-typed-rule-zeroing)**: `no-unsafe-*` / `no-unnecessary-condition` / `restrict-template-expressions` / `explicit-module-boundary-types` 的分批清零、断言面（95.1 起 13 目录）与断言面外余量登记。
