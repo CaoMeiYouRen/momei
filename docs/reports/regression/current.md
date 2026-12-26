@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:weekly:2026-12-26 -->
+## 2026-12-26 周级周期性回归（自动回填）
+
+- 执行入口: `pnpm regression:weekly`
+- 证据 artifact: `../../../artifacts/review-gate/2026-12-26-weekly-regression.md` / `../../../artifacts/review-gate/2026-12-26-weekly-regression.json`
+- 结果摘要: `Pass`；blocker=0，warning=1。
+- 已执行验证: test:coverage=PASS，security:audit-deps=PASS，docs:check:source-of-truth=PASS，docs:check:i18n=PASS，docs:check:line-count=PASS，docs:check:planning-docs=PASS，docs:check:archive-index=PASS，i18n:audit:missing=PASS，i18n:audit:field-copy=PASS，duplicate-code:check=PASS，governance:check:scripts=PASS，governance:check:index:strict=PASS，governance:audit:unused-components=PASS，governance:audit:eslint-debt=PASS，governance:audit:comment-drift=PASS，governance:audit:simple-duplicates=PASS，governance:check:unsafe-member-access=PASS，governance:check:unsafe-assignment=PASS，governance:check:unsafe-return=PASS，governance:check:unsafe-call=PASS，governance:check:unnecessary-condition=PASS，governance:check:explicit-module-boundary-types=PASS，governance:check:restrict-template-expressions=PASS，governance:check:strict-rule-faces=PASS，governance:check:token-map=PASS，probe:build-geometry=FAIL
+- 回归窗口: 112 行 / 8 条，归档判定=窗口健康。
+- Review Gate: `Pass` / `warning`；主要问题=probe:build-geometry failed。
+- 未覆盖边界: `probe:build-geometry` 因本机测试管理员登录 HTTP 429 未验证登录态构建几何（非必过步）。
+
+<!-- regression-window:end:periodic-regression:weekly:2026-12-26 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-15 -->
 ## 2026-12-15 第九十八阶段收口（人工回填）
 
@@ -43,7 +56,7 @@
 - 已执行验证: test:coverage=PASS，security:audit-deps=PASS，docs:check:source-of-truth=PASS，docs:check:i18n=PASS，docs:check:line-count=PASS，docs:check:planning-docs=PASS，docs:check:archive-index=PASS，i18n:audit:missing=PASS，i18n:audit:field-copy=PASS，duplicate-code:check=PASS，governance:check:scripts=PASS，governance:check:index:strict=PASS，governance:audit:unused-components=PASS，governance:audit:eslint-debt=PASS，governance:audit:comment-drift=PASS，governance:audit:simple-duplicates=PASS，governance:check:unsafe-member-access=PASS，governance:check:unsafe-assignment=PASS，governance:check:unsafe-return=PASS，governance:check:unnecessary-condition=PASS，governance:check:explicit-module-boundary-types=PASS，governance:check:restrict-template-expressions=PASS，governance:check:token-map=PASS，probe:build-geometry=FAIL
 - 回归窗口: 写入前 112 行 / 8 条；写入后 9 条，已把最旧 2026-12-02 发版前记录迁入 `archive/2026-12-02-pre-release.md`。
 - Review Gate: `Pass` / `warning`；主要问题=probe:build-geometry failed。
-- 未覆盖边界: 无新增未覆盖边界。
+- 未覆盖边界: `probe:build-geometry` 因本机测试管理员登录 HTTP 429 未验证登录态构建几何（非必过步）。
 
 <!-- regression-window:end:periodic-regression:weekly:2026-12-12 -->
 
@@ -96,15 +109,3 @@
 - 未覆盖边界: `explicit-module-boundary-types` 断言面仍仅 `server/services` + `composables`（全仓 546 / 208 文件）；functions 88.3% 未达（87.97%）；i18n 仍有 48 组 allowlist（17 组跨模块）；`test:visual:parity` 本机未复跑，以 CI 为准；nuxt 4.7 构建内存回归未解决
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-12-05 -->
-
-<!-- regression-window:start:item-close:ui-audit:2026-12-05 -->
-## 2026-12-05 92.5 UI 审计修复（人工回填）
-
-- 执行入口: `pnpm lint` / `pnpm typecheck` / `pnpm build` / 全量 `pnpm test` / 定向 `npx vitest run`（article-card、article-content、admin index/posts、article-sponsor、post-history、pages/index）；Playwright 探针（hydration 矩阵、暗色 hero、阅读宽度、空态、表格标题）
-- 证据 artifact: `artifacts/ui-audit/REPORT.md`、`fix1-*` / `fix2-*` 截图、`check-hydration-matrix.mjs` 输出
-- 结果摘要: **Pass（代码与功能验证）**。2 blocker + 8 warning 全部修复：暗色 hero headline 18.41:1 / eyebrow 8.91:1、浅色强调色文本约 6.17:1、正文 636px（约 72 西文 / 36 中文字符）、热门标签 / 分类空态显示「暂无数据」、390 标题省略、折叠 / 版本选择改 button、编辑器 `100dvh`；首页 light/dark × 390/768/1440 无 hydration mismatch；`pnpm typecheck` 0；`pnpm lint` 0 error（既有 warning 不变）；`pnpm build` EXIT 0；全量 696 文件 / 6,653 例通过（+1 跳过）
-- 视觉回归: 本机 `test:visual` 在未改动页面（agreements / comments / external-links / marketing 等）同样全量失败，判定为环境级字体 / 浏览器基线漂移；按项目口径以 CI 为最终裁决，未重采基线
-- Review Gate: 92.5.1–92.5.4 逐条修复；阶段文档 R1 Reject → R2 Pass
-- 未覆盖边界: `test:visual:parity` 未在本机复跑（同上环境漂移）；CI run `47482954275` 的 Visual Regression 已确认暗色 hero / 阅读宽度变更后的视觉基线与 parity allowlist 全绿
-
-<!-- regression-window:end:item-close:ui-audit:2026-12-05 -->

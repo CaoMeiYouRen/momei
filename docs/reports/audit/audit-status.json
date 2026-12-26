@@ -4,11 +4,11 @@
     "externalExposure": "public-web",
     "securityCadenceDays": 7,
     "uiCadenceDays": 7,
-    "lastSecurityAudit": "2026-12-17",
-    "lastUiAudit": "2026-12-12",
-    "lastUiAuditSummary": "docs/reports/audit/2026-12-12-weekly.md",
+    "lastSecurityAudit": "2026-12-26",
+    "lastUiAudit": "2026-12-26",
+    "lastUiAuditSummary": "docs/reports/audit/2026-12-26-weekly.md",
     "uiOpenBlockers": 0,
     "uiFindingsPendingReverify": 0,
-    "updatedAt": "2026-12-17",
-    "notes": "发版前安全审计 Pass：security:alerts open 0 / blocking 0（5 dismissed），audit-deps relevant risks 0，validate-overrides 通过，audit:release:check 通过；GHSA-5jjc-xf58-p4qh（high，CWE-918）已修复（2329d672）并随 v1.35.0 发布，公告已公开、CVE 已申请待分配；UI 沿用 2026-12-12 摘要（open blockers 0）。"
+    "updatedAt": "2026-12-26",
+    "notes": "2026-12-26 周审计 Pass：security:alerts open 6 / high+ blocking 0（domutils high ×2 受控豁免 reviewBy 2027-03-31，medium ×4 观察；Code Scanning open 0）；security:audit-deps relevant risks 2 均受控豁免；validate-overrides 通过；周回归 25 PASS / 1 warning（probe:build-geometry 本机登录 429）；UI 22 运行 0 溢出 / 0 findings，2 处可访问名称 warning 修复并复验，剩余对比度 4.49:1 / 链接文案 / CLS 为开放观察项，无 blocker。"
 }
