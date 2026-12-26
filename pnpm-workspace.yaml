@@ -207,3 +207,4 @@ overrides:
 minimumReleaseAgeExclude:
   - semantic-release-cmyr-config@1.1.2
   - conventional-changelog-cmyr-config@3.1.3
+  - caomei-ui@1.9.1

@@ -92,6 +92,7 @@
 - **[caomei-ui 1.7.0 升级与视觉回归](./2026-12-12-caomei-ui-1.7.0-upgrade)**: 同环境 1.6.0 ↔ 1.7.0 截图对照、Select 落点 / 分页文案 / 4–5px 抗锯齿归因与四类交互探针。
 - **[caomei-ui 1.8.0 升级与视觉回归](./2026-12-19-caomei-ui-1.8.0-upgrade)**: 1.7.0 ↔ 1.8.0 消费面审计（焦点表达 / Message 图标对齐）、CI 等价字体环境复现、基线重采 3 张与 MultiSelect 宽度回归修复。
 - **[caomei-ui 1.9.0 升级与视觉回归](./2026-12-26-caomei-ui-1.9.0-upgrade)**: 1.8.0 ↔ 1.9.0 消费面审计（MultiSelect 宽度根声明移除与 link-governance 绕过收敛、`registerLocale` 运行期响应、Dialog actions 包裹层）、视觉/parity/mobile 结果与已知本机 Gravatar 环境归因。
+- **[caomei-ui 1.9.1 升级与适配记录](./2026-12-26-caomei-ui-1.9.1-upgrade)**: 1.9.0 ↔ 1.9.1 消费面复核（DataTable 非受控分页回写去重、Button reduced-motion 加载指示、`@tanstack/vue-table` 9.3.4 联动、`minimumReleaseAge` 同批豁免）、workaround 复核与质量门/视觉结果。
 - **[93.3.2 字号字面量 token 化评估](./2026-12-07-phase93-type-scale-evaluation)**: 32 处 SCSS 变量 + 13 处 `0.8125rem` 的精确替换方案、`xs-wide` 取值与 inventory 预期。
 
 ## 性能、缓存与流量
