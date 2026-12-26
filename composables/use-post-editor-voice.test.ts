@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { defineComponent, nextTick } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { usePostEditorVoice } from './use-post-editor-voice'
 
@@ -73,6 +73,7 @@ class MockAudioContext {
     static lastInstance: MockAudioContext | null = null
     static workletEnabled = false
     static processorAvailable = true
+    static initialState: 'running' | 'suspended' | 'closed' = 'running'
 
     state: 'running' | 'suspended' | 'closed' = 'running'
     sampleRate = 16000
@@ -101,6 +102,7 @@ class MockAudioContext {
     createScriptProcessor = vi.fn(() => this.scriptProcessorNode)
 
     constructor(options?: { sampleRate?: number }) {
+        this.state = MockAudioContext.initialState
         if (options?.sampleRate) {
             this.sampleRate = options.sampleRate
         }
@@ -146,6 +148,7 @@ class MockWebSocket {
 }
 
 const getUserMediaMock = vi.fn()
+let lastVoiceWrapper: { unmount: () => void } | null = null
 
 async function flushVoiceUpdates() {
     await Promise.resolve()
@@ -163,7 +166,8 @@ async function mountVoice(options?: Parameters<typeof usePostEditorVoice>[0]) {
         },
     })
 
-    await mountSuspended(TestComponent)
+    const wrapper = await mountSuspended(TestComponent)
+    lastVoiceWrapper = wrapper
     await flushVoiceUpdates()
 
     if (!voice) {
@@ -183,6 +187,7 @@ describe('usePostEditorVoice', () => {
         MockAudioContext.lastInstance = null
         MockAudioContext.workletEnabled = false
         MockAudioContext.processorAvailable = true
+        MockAudioContext.initialState = 'running'
         MockWebSocket.instances = []
 
         directBatchMock.transcribeBatch.mockReset()
@@ -577,6 +582,254 @@ describe('usePostEditorVoice', () => {
         expect(directStreamMock.stop).toHaveBeenCalledTimes(1)
         expect(MockAudioContext.lastInstance?.close).toHaveBeenCalledTimes(1)
     })
+
+    it('falls back to web speech when saved cloud-batch mode lacks siliconflow config', async () => {
+        localStorage.setItem('momei_voice_mode', 'cloud-batch')
+        mockFetch.mockImplementation((url: string) => {
+            if (url === '/api/ai/asr/config') {
+                return Promise.resolve({ enabled: true, siliconflow: false, volcengine: true })
+            }
+            return Promise.reject(new Error(`unexpected fetch: ${url}`))
+        })
+
+        const voice = await mountVoice()
+
+        expect(voice.mode.value).toBe('web-speech')
+    })
+
+    it('falls back to web speech when saved cloud-stream mode lacks volcengine config', async () => {
+        localStorage.setItem('momei_voice_mode', 'cloud-stream')
+        mockFetch.mockImplementation((url: string) => {
+            if (url === '/api/ai/asr/config') {
+                return Promise.resolve({ enabled: true, siliconflow: true, volcengine: false })
+            }
+            return Promise.reject(new Error(`unexpected fetch: ${url}`))
+        })
+
+        const voice = await mountVoice()
+
+        expect(voice.mode.value).toBe('web-speech')
+    })
+
+    it('ignores late web speech callbacks after switching away from web-speech', async () => {
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-batch'
+        await nextTick()
+
+        const recognition = MockSpeechRecognition.lastInstance
+        recognition?.onresult?.({ results: [{ '0': { transcript: 'ignored' }, isFinal: true }] })
+        recognition?.onerror?.({ error: 'network' })
+        recognition?.onend?.()
+
+        expect(voice.finalTranscript.value).toBe('')
+        expect(voice.error.value).toBe('')
+        expect(voice.isListening.value).toBe(false)
+    })
+
+    it('guards repeated start, keeps unknown languages and stops web speech', async () => {
+        const voice = await mountVoice()
+
+        voice.startListening('fr')
+        const recognition = MockSpeechRecognition.lastInstance
+        expect(recognition?.lang).toBe('fr')
+
+        voice.startListening('en')
+        expect(recognition?.start).toHaveBeenCalledTimes(1)
+
+        voice.stopListening()
+        expect(recognition?.stop).toHaveBeenCalledTimes(1)
+        expect(voice.isListening.value).toBe(false)
+    })
+
+    it('watches direct stream transcript state changes only in cloud-stream mode', async () => {
+        const reactiveStream = {
+            isConnected: ref(false),
+            interimTranscript: ref(''),
+            finalTranscript: ref(''),
+            error: ref(''),
+            connect: vi.fn(() => Promise.resolve()),
+            sendAudio: vi.fn(),
+            stop: vi.fn(),
+            reset: vi.fn(),
+        }
+        useASRDirectMock
+            .mockImplementationOnce(() => directBatchMock)
+            .mockImplementationOnce(() => reactiveStream as never)
+
+        const voice = await mountVoice({ directMode: true })
+        reactiveStream.interimTranscript.value = 'ignored interim'
+        reactiveStream.finalTranscript.value = 'ignored final'
+        reactiveStream.error.value = 'ignored error'
+        await flushVoiceUpdates()
+        expect(voice.interimTranscript.value).toBe('')
+        expect(voice.finalTranscript.value).toBe('')
+        expect(voice.error.value).toBe('')
+
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        reactiveStream.interimTranscript.value = '临时文本'
+        await flushVoiceUpdates()
+        expect(voice.interimTranscript.value).toBe('临时文本')
+
+        reactiveStream.finalTranscript.value = '最终文本'
+        await flushVoiceUpdates()
+        expect(voice.finalTranscript.value).toBe('最终文本')
+        expect(reactiveStream.reset).toHaveBeenCalledTimes(1)
+        reactiveStream.finalTranscript.value = ''
+        await flushVoiceUpdates()
+
+        reactiveStream.error.value = 'direct_error'
+        await flushVoiceUpdates()
+        expect(voice.error.value).toBe('direct_error')
+        reactiveStream.error.value = ''
+        await flushVoiceUpdates()
+    })
+
+    it('uses generic proxy stream error when upstream sends no message', async () => {
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        const ws = MockWebSocket.instances[0]
+        ws?.onmessage?.({ data: JSON.stringify({ type: 'error' }) })
+        expect(voice.error.value).toBe('cloud_transcription_failed')
+        expect(ws?.closed).toBe(true)
+
+        ws?.onmessage?.({ data: JSON.stringify({ type: 'error', message: 'late_failure' }) })
+        expect(voice.error.value).toBe('late_failure')
+    })
+
+    it('keeps listening state when proxy socket closes outside cloud-stream mode', async () => {
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        const ws = MockWebSocket.instances[0]
+        ws?.onmessage?.({ data: JSON.stringify({ type: 'started' }) })
+        expect(voice.isListening.value).toBe(true)
+        voice.mode.value = 'web-speech'
+        await nextTick()
+        ws?.close?.()
+        expect(voice.isListening.value).toBe(true)
+    })
+
+    it('clears proxy start retry timer when socket is no longer open', async () => {
+        vi.useFakeTimers()
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        const ws = MockWebSocket.instances[0]
+        ws?.onopen?.()
+        if (ws) {
+            ws.readyState = 3
+        }
+        await vi.advanceTimersByTimeAsync(600)
+        expect(ws?.sent.filter((payload) => payload.includes('"type":"start"'))).toHaveLength(1)
+    })
+
+    it('sends stop frame and cleans proxy audio pipeline on stop', async () => {
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        const ws = MockWebSocket.instances[0]
+        const context = MockAudioContext.lastInstance
+        ws?.onopen?.()
+        ws?.onmessage?.({ data: JSON.stringify({ type: 'started' }) })
+        vi.useFakeTimers()
+        voice.stopListening()
+        await vi.runAllTimersAsync()
+        await flushVoiceUpdates()
+
+        expect(ws?.sent.some((payload) => payload.includes('"type":"stop"'))).toBe(true)
+        expect(context?.close).toHaveBeenCalled()
+        expect(voice.isListening.value).toBe(false)
+    })
+
+    it('resumes a suspended audio context when starting cloud stream recording', async () => {
+        MockAudioContext.initialState = 'suspended'
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        expect(MockAudioContext.lastInstance?.resume).toHaveBeenCalled()
+    })
+
+    it.each([
+        [{ name: 'NotAllowedError' }, 'permission_denied'],
+        ['denied', 'failed_to_start'],
+        [{ name: 123 }, 'failed_to_start'],
+    ])('maps getUserMedia failure %j to %s', async (cause, expectedError) => {
+        const voice = await mountVoice()
+        getUserMediaMock.mockRejectedValueOnce(cause)
+        voice.mode.value = 'cloud-batch'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+
+        expect(voice.error.value).toBe(expectedError)
+    })
+
+    it.each([
+        ['plain-string', 'cloud_transcription_failed'],
+        [null, 'cloud_transcription_failed'],
+        [{ data: { message: 'data layer failed' } }, 'data layer failed'],
+        [{ message: 'plain failure' }, 'plain failure'],
+        [{}, 'cloud_transcription_failed'],
+    ])('surfaces batch transcription failure %j as %s', async (cause, expectedError) => {
+        mockFetch
+            .mockResolvedValueOnce({ enabled: true, siliconflow: true, volcengine: true })
+            .mockRejectedValueOnce(cause)
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-batch'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+        vi.useFakeTimers()
+        voice.stopListening()
+        await vi.runAllTimersAsync()
+        await flushVoiceUpdates()
+
+        expect(voice.error.value).toBe(expectedError)
+    })
+
+    it('stops active web speech recognition on unmount', async () => {
+        const voice = await mountVoice()
+        voice.startListening('zh-CN')
+        const recognition = MockSpeechRecognition.lastInstance
+
+        lastVoiceWrapper?.unmount()
+
+        expect(recognition?.stop).toHaveBeenCalled()
+    })
+
+    it('closes open proxy socket on unmount before stream start', async () => {
+        const voice = await mountVoice()
+        voice.mode.value = 'cloud-stream'
+        await nextTick()
+        voice.startListening('zh-CN')
+        await flushVoiceUpdates()
+        const ws = MockWebSocket.instances[0]
+        expect(ws).toBeDefined()
+
+        vi.useFakeTimers()
+        lastVoiceWrapper?.unmount()
+        await vi.runAllTimersAsync()
+        await flushVoiceUpdates()
+
+        expect(ws?.closed).toBe(true)
+    })
 })
 
 describe('usePostEditorVoice - 音频采集管道', () => {
@@ -589,6 +842,7 @@ describe('usePostEditorVoice - 音频采集管道', () => {
         MockAudioContext.lastInstance = null
         MockAudioContext.workletEnabled = false
         MockAudioContext.processorAvailable = true
+        MockAudioContext.initialState = 'running'
         MockWebSocket.instances = []
 
         directStreamMock.connect.mockReset()

@@ -30,7 +30,7 @@
 | 大条目 | 小条目 | 状态 | 提交 | 审计 | 容量（计划→实际） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 99.1 caomei-ui 1.9.0 前置升级 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 1 |
-| 99.2 覆盖率收口至 ≥81.6% | 1/2 | 进行中 | 待提交 | — | 3-4 → — |
+| 99.2 覆盖率收口至 ≥81.6% | 2/2 | 已闭环 | 本提交 | Pass | 3-4 → 2 |
 | 99.3 规则债第十六批 `unbound-method` tests 切片 | 0/2 | 未开始 | 待提交 | — | 2-3 → — |
 | 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 未开始 | 待提交 | — | 1-2 → — |
 
@@ -46,7 +46,7 @@
     - [x] 99.1.1 依赖升级与 1.8.0 绕过收敛（目标：`caomei-ui@^1.9.0` 安装、link-governance 多选宽度收敛、定向测试；验收：版本为 1.9.0、`lint`/`typecheck` 通过、MultiSelect 满宽探针通过；交付物：`package.json`/lock/SCSS；依赖：无）
     - [x] 99.1.2 视觉验证、基线归因与升级记录（目标：`build` + `test:visual` / `parity` / `mobile` / `test:perf:budget:strict` 通过或逐张归因；验收：视觉门禁结果与归因证据、升级记录登记索引；交付物：升级记录 + 证据；依赖：99.1.1）
     - **完成摘要（2026-12-26）**: `caomei-ui` 升至 `1.9.0`（lock 同 peer 组合）；删除 `link-governance.scss` 冗余 `--caomei-multi-select-max-width: 100%`（`marketing-campaign-form.vue` 的直接钩子因 MultiSelect 根不带 `.caomei-select__field` 而保留）；同步 `plugins/caomei-locale.ts` 的 1.9.0 `registerLocale` 运行期响应注释；升级记录 [2026-12-26-caomei-ui-1.9.0-upgrade.md](../design/governance/2026-12-26-caomei-ui-1.9.0-upgrade.md)。质量门：`frozen-lockfile` / `lint` / `typecheck` / `test`（716 文件、6,916 用例）/ `build` / `perf:budget:strict` Pass；视觉：`test:visual` 55 passed / 2 skipped、`alignment` 8/2、`mobile` 28 passed，未重采基线；parity 82 passed / 1 failed（`user-settings-dark`，既有本机 Gravatar 不可达环境原因）；Review Gate Pass（`artifacts/review-gate/2026-12-26-caomei-ui-1.9.0-upgrade-review.md`）。未 push / 未发布。
-- [ ] **99.2 覆盖率收口至 ≥81.6%**
+- [x] **99.2 覆盖率收口至 ≥81.6%**
     - **目标**: 在最新 HEAD 同源复算覆盖率分母与分桶后，通过补测将 branches 提升至 ≥81.6%，statements 不低于 91.0%。
     - **优先级**: P1。
     - **范围**: 开工重跑 `pnpm test:coverage` 复算（当前基线 2026-12-26 weekly：statements 91.04% / branches 81.41%（22,869 / 28,089）/ functions 88.78% / lines 91.18%）；优先 `post-distribution.ts`（45 分支）与 `use-post-editor-voice.ts`（64 分支），按复算缺口调整切片；替代项 `use-post-translation-ai.runtime.ts` / `server/database/index.ts`。
@@ -56,7 +56,8 @@
     - **交付物**: 同源覆盖率复算记录、补测用例与覆盖率结果。
     - **风险**: `use-post-editor-voice` 依赖媒体 / AudioContext mock，成本过高时改用替代切片。**kill-switch**: 切片需改动业务行为或测试基座无法稳定在预算内 → 记录并改换切片，目标不降。
     - [x] 99.2.1 覆盖率同源复算与切片锁定（目标：复算分母/分子/分桶并锁定 +50~60 分支目标；验收：复算记录落 `artifacts/review-gate/` 与治理记录，切片清单明确；交付物：复算记录 + 切片清单；依赖：无）
-    - [ ] 99.2.2 补测并达 ≥81.6%（目标：按锁定切片补失败/边界用例；验收：干净全量 coverage EXIT 0、branches ≥81.6%、statements ≥91.0%、无新豁免；交付物：测试用例 + 证据；依赖：99.2.1）
+    - [x] 99.2.2 补测并达 ≥81.6%（目标：按锁定切片补失败/边界用例；验收：干净全量 coverage EXIT 0、branches ≥81.6%、statements ≥91.0%、无新豁免；交付物：测试用例 + 证据；依赖：99.2.1）
+    - **完成摘要（2026-12-26）**: 复算与切片锁定见 [2026-12-26-phase99-coverage-gap.md](../design/governance/2026-12-26-phase99-coverage-gap.md)；补测 `server/services/post-distribution.failures.test.ts` / `composables/use-post-editor-voice.test.ts`（新增 41 例）；干净全量 `test:coverage` EXIT 0：716 文件（+1 跳过）/ 6,958 例（+1 跳过），branches **81.69%**（22,947 / 28,089）、statements **91.17%**、functions 88.83%、lines 91.31%；切片分支 `post-distribution.ts` 262 → 296/307、`use-post-editor-voice.ts` 131 → 175/195；Review Gate Pass（`artifacts/review-gate/2026-12-26-phase99-9922-review.md`）。未 push / 未发布。
 - [ ] **99.3 规则债第十六批 `unbound-method` tests 切片**
     - **目标**: 清零 `tests/**` 面 `@typescript-eslint/unbound-method` 50 命中 / 16 文件，评估断言面扩面并回写主线 #10。
     - **优先级**: P1。

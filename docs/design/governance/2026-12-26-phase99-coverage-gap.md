@@ -41,6 +41,17 @@
 - 每批先跑定向 `pnpm exec vitest run <相关测试>`，收口跑干净全量 `pnpm test:coverage` 并回填本文件 §5。
 - 证据落点：`artifacts/review-gate/2026-12-26-phase99-coverage-gap.md`（含分支清单与收口复算）与回归记录。
 
-## 5. 99.2.2 补测结果（待回填）
+## 5. 99.2.2 补测结果（2026-12-26）
 
-- 收口时在此记录干净全量复算、per-file 分支增量与未覆盖余量。
+- 干净全量 `pnpm test:coverage` EXIT 0：**716 passed / 1 skipped（717 文件）**、**6,958 passed / 1 skipped（6,959 例）**，用时 525.84s。证据：`artifacts/coverage-run-2026-12-26-phase99-9922.log`、`artifacts/review-gate/2026-12-26-phase99-9922-coverage.md`、`coverage/coverage-final.json`。
+
+| 指标 | 99.2.1 基线 | 99.2.2 收口 | 目标 | 结论 |
+| :--- | :--- | :--- | :--- | :--- |
+| statements | 91.04%（37,109 / 40,757） | **91.17%**（37,160 / 40,757） | ≥91.0% | 达成 |
+| branches | 81.41%（22,869 / 28,089） | **81.69%**（22,947 / 28,089） | ≥81.6%（≥22,921） | 达成（+78，余量 26） |
+| functions | 88.78%（8,210 / 9,247） | **88.83%**（8,215 / 9,247） | 不采用 | — |
+| lines | 91.18%（35,753 / 39,210） | **91.31%**（35,804 / 39,210） | 不采用 | — |
+
+- 切片增量：`server/services/post-distribution.ts` 262 → **296 / 307**（+34，未覆盖 45 → 11）；`composables/use-post-editor-voice.ts` 131 → **175 / 195**（+44，未覆盖 64 → 20）。
+- 新增用例分布：`server/services/post-distribution.failures.test.ts` 增加 Hexo 同步归一 / Memos 返回值与链接边界 / 并发删除 404 / 更新消息 / 微信策略分类等；`composables/use-post-editor-voice.test.ts` 增加配置回退 / 识别回调模式守卫 / 直连 watcher / 代理 WS 启停与错误回落 / 权限与批处理错误形态 / 卸载清理等。合计全量用例 +41。
+- 未覆盖余量 31（11 + 20）为结构性不可达或防御守卫（`ensureDistributionMetadata` 不变量后备、`import.meta.client` 假分支、空样本兜底、未触发的 worklet / 音频上下文分支等），不新增豁免、不放宽阈值。
