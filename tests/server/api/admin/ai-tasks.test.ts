@@ -86,7 +86,7 @@ describe('admin ai tasks api', () => {
 
     it('should validate and delete ai tasks by ids query', async () => {
         const deleteMock = vi.fn().mockResolvedValue(undefined)
-        vi.mocked(dataSource.getRepository).mockReturnValue({ delete: deleteMock } as never)
+        vi.mocked(dataSource).getRepository.mockReturnValue({ delete: deleteMock } as never)
 
         const result = await deleteHandler({
             query: {

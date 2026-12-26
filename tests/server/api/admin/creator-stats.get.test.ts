@@ -73,7 +73,7 @@ function mockRepo(...qbs: QueryBuilderMock[]) {
     for (const qb of qbs) {
         mockCreateQueryBuilder.mockReturnValueOnce(qb)
     }
-    vi.mocked(dataSource.getRepository).mockReturnValue({ createQueryBuilder: mockCreateQueryBuilder } as any)
+    vi.mocked(dataSource).getRepository.mockReturnValue({ createQueryBuilder: mockCreateQueryBuilder } as any)
 }
 
 describe('GET /api/admin/creator-stats', () => {
@@ -143,7 +143,7 @@ describe('GET /api/admin/creator-stats', () => {
 
         await handler({ query: {} } as any as Parameters<typeof handler>[0])
 
-        const calls = vi.mocked(publishedCountQb.andWhere).mock.calls
+        const calls = vi.mocked(publishedCountQb).andWhere.mock.calls
         const authorIdCalls = calls.filter((call: unknown[]) =>
             typeof call[0] === 'string' && call[0].includes('authorId'),
         )
@@ -425,7 +425,7 @@ describe('GET /api/admin/creator-stats', () => {
 
         await expect(handler({ query: { range: '14' } } as any as Parameters<typeof handler>[0]))
             .rejects.toThrow()
-        expect(dataSource.getRepository).not.toHaveBeenCalled()
+        expect(vi.mocked(dataSource).getRepository.mock.calls).toHaveLength(0)
     })
 })
 

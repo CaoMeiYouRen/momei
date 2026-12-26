@@ -21,7 +21,7 @@ describe('admin friend links api', () => {
     })
 
     it('should validate and normalize friend link list query', async () => {
-        vi.mocked(friendLinkService.getFriendLinks).mockResolvedValue({
+        vi.mocked(friendLinkService).getFriendLinks.mockResolvedValue({
             items: [{ id: 'friend-link-1' }],
             total: 1,
             page: 2,
@@ -40,14 +40,14 @@ describe('admin friend links api', () => {
             },
         } as never)
 
-        expect(friendLinkService.getFriendLinks).toHaveBeenCalledWith({
+        expect(vi.mocked(friendLinkService).getFriendLinks.mock.calls).toContainEqual([{
             page: 2,
             limit: 15,
             status: 'active',
             categoryId: 'category-1',
             featured: false,
             keyword: 'example',
-        })
+        }])
         expect(result.data).toMatchObject({
             items: [{ id: 'friend-link-1' }],
             total: 1,

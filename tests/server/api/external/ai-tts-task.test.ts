@@ -59,7 +59,7 @@ describe('POST /api/external/ai/tts/task', () => {
     beforeEach(async () => {
         handler ||= (await import('@/server/api/external/ai/tts/task.post')).default
         vi.clearAllMocks()
-        vi.mocked(dataSource.getRepository).mockReturnValue(postRepo as any)
+        vi.mocked(dataSource).getRepository.mockReturnValue(postRepo as any)
         vi.mocked(validateApiKeyRequest).mockResolvedValue({
             user: { id: 'author-1', role: 'author' },
         } as any)

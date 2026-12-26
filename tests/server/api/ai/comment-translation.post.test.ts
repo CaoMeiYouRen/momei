@@ -24,7 +24,7 @@ describe('POST /api/ai/comment-translation', () => {
             commentId: '5fd0e68d1f80001',
             targetLanguage: 'en-US',
         })
-        vi.mocked(commentTranslationService.getOrCreateTranslation).mockResolvedValue({
+        vi.mocked(commentTranslationService).getOrCreateTranslation.mockResolvedValue({
             commentId: '5fd0e68d1f80001',
             targetLanguage: 'en-US',
             content: 'Translated comment',
@@ -47,12 +47,12 @@ describe('POST /api/ai/comment-translation', () => {
             },
         } as any)
 
-        expect(commentTranslationService.getOrCreateTranslation).toHaveBeenCalledWith(expect.objectContaining({
+        expect(vi.mocked(commentTranslationService).getOrCreateTranslation.mock.calls).toContainEqual([expect.objectContaining({
             actorId: 'user-1',
             viewerEmail: 'user@example.com',
             viewerId: 'user-1',
             isAdmin: false,
-        }))
+        })])
         expect(setCookieMock).not.toHaveBeenCalled()
         expect(result).toEqual({
             code: 200,
@@ -74,12 +74,12 @@ describe('POST /api/ai/comment-translation', () => {
         const event = { context: {} } as any
         await handler(event)
 
-        expect(commentTranslationService.getOrCreateTranslation).toHaveBeenCalledWith(expect.objectContaining({
+        expect(vi.mocked(commentTranslationService).getOrCreateTranslation.mock.calls).toContainEqual([expect.objectContaining({
             actorId: expect.stringMatching(/^[0-9a-f-]{36}$/),
             viewerEmail: 'guest@example.com',
             viewerId: undefined,
             isAdmin: false,
-        }))
+        })])
         expect(setCookieMock).toHaveBeenCalledWith(
             event,
             COMMENT_TRANSLATION_VISITOR_COOKIE_NAME,

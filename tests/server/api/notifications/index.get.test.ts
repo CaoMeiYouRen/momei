@@ -40,7 +40,7 @@ describe('notifications index.get API handler', () => {
         }
 
         vi.mocked(requireAuth).mockResolvedValue({ user: { id: 'user-1' } } as never)
-        vi.mocked(dataSource.getRepository).mockReturnValue({
+        vi.mocked(dataSource).getRepository.mockReturnValue({
             createQueryBuilder: vi.fn().mockReturnValue(queryBuilder),
         } as never)
 
@@ -76,7 +76,7 @@ describe('notifications index.get API handler', () => {
         }
 
         vi.mocked(requireAuth).mockResolvedValue({ user: { id: 'user-2' } } as never)
-        vi.mocked(dataSource.getRepository).mockReturnValue({
+        vi.mocked(dataSource).getRepository.mockReturnValue({
             createQueryBuilder: vi.fn().mockReturnValue(queryBuilder),
         } as never)
 

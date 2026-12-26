@@ -25,7 +25,7 @@ describe('admin marketing campaigns api', () => {
             [{ id: 'campaign-1', title: 'Launch' }],
             1,
         ])
-        vi.mocked(dataSource.getRepository).mockReturnValue({ findAndCount } as never)
+        vi.mocked(dataSource).getRepository.mockReturnValue({ findAndCount } as never)
 
         const result = await handler({
             query: {
