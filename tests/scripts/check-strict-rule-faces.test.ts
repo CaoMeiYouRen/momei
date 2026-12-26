@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseArgs, resolveExitCode, RULE_IDS, summarizeHits } from '@/scripts/governance/check-strict-rule-faces.mjs'
+import { parseArgs, resolveExitCode, RULE_IDS, summarizeHits, TEST_RULE_IDS } from '@/scripts/governance/check-strict-rule-faces.mjs'
 
 function result(
     filePath: string,
@@ -52,6 +52,43 @@ describe('check-strict-rule-faces', () => {
         expect(resolveExitCode('error', 0)).toBe(0)
         expect(resolveExitCode('error', 3)).toBe(1)
         expect(resolveExitCode('warn', 3)).toBe(0)
+    })
+
+    it('unbound-method 仅统计 tests/ 面命中与显式豁免，忽略同位 .test.ts', () => {
+        const hits = summarizeHits([
+            result('/repo/tests/server/a.test.ts', [{ ruleId: '@typescript-eslint/unbound-method', line: 3, column: 5 }]),
+            result('/repo/tests/server/b.test.ts', [], [{ ruleId: '@typescript-eslint/unbound-method', line: 8, column: 2 }]),
+            result('/repo/server/c.test.ts', [{ ruleId: '@typescript-eslint/unbound-method' }]),
+            result('/repo/utils/d.test.ts', [{ ruleId: '@typescript-eslint/unbound-method' }]),
+        ], '/repo')
+
+        expect(TEST_RULE_IDS).toEqual(['@typescript-eslint/unbound-method'])
+        expect(hits).toEqual([
+            {
+                column: 5,
+                line: 3,
+                path: 'tests/server/a.test.ts',
+                ruleId: '@typescript-eslint/unbound-method',
+                suppressed: false,
+            },
+            {
+                column: 2,
+                line: 8,
+                path: 'tests/server/b.test.ts',
+                ruleId: '@typescript-eslint/unbound-method',
+                suppressed: true,
+            },
+        ])
+
+        const productionHits = summarizeHits([
+            result('/repo/server/c.ts', [{ ruleId: '@typescript-eslint/unbound-method' }]),
+        ], '/repo')
+        expect(productionHits).toEqual([])
+
+        const windowsHits = summarizeHits([
+            result('C:\\repo\\tests\\server\\d.test.ts', [{ ruleId: '@typescript-eslint/unbound-method', line: 4, column: 2 }]),
+        ], 'C:\\repo')
+        expect(windowsHits[0]?.path).toBe('tests/server/d.test.ts')
     })
 
     it('默认 error 模式，支持 warn', () => {

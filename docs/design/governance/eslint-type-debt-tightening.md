@@ -222,9 +222,18 @@
 
 - **执行耗时与环境抖动**：全量 `governance:audit:eslint-debt` 本机约 30–40 分钟，放后台跑并记录复跑时间；首跑偶发 ELIFECYCLE（无输出）重跑即恢复，按环境瞬时抖动处理。`governance:check:strict-rule-faces` 全适用面约 4m46s；ESLint `concurrency: 'auto'` 与 `overrideConfig` 内不可序列化的 plugin 对象不兼容（cannot be cloned），不要直接开启。
 - **规则是否开工的判定**：不能只看 issue 正文的 `[0]` 或主配置块，`eslint.config.js` 的 override 面（如生产 TS `[1]` / `[2]`）才是实际生效口径；候选切片按 override 面计数。
-- **断言覆盖边界**：`no-unsafe-call` 与三条严格规则的生产面已由 `governance:check:unsafe-call` / `governance:check:strict-rule-faces` 接入 weekly；`unbound-method` 测试面余量 365 命中 / 72 文件超 kill-switch（>60），保留生产 TS `[1]` 不强行全清。
+- **断言覆盖边界**：`no-unsafe-call` 与三条严格规则的生产面已由 `governance:check:unsafe-call` / `governance:check:strict-rule-faces` 接入 weekly；99.3.2 起 `governance:check:strict-rule-faces` 额外对 `tests/**` 面强制 `unbound-method` error 断言（`TEST_RULE_IDS`，仅 `tests/` 路径计入）；`unbound-method` 同位 `.test.ts` 320 命中 / 59 文件仍登记为未覆盖边界，生产 TS `[1]` 维持既有口径。
 
-**回滚边界**：`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 的 error override 与 `governance:check:strict-rule-faces` weekly 步可独立撤下；`unbound-method` 生产 TS `[1]` 维持既有口径不动。
+**回滚边界**：`no-dynamic-delete` / `no-misused-spread` / `no-unnecessary-type-arguments` 的 error override 与 `governance:check:strict-rule-faces` weekly 步可独立撤下；`unbound-method` 生产 TS `[1]` 维持既有口径不动；`tests/**` 面的 `unbound-method` 断言块可独立撤下（与生产面互不依赖）。
+
+### 7.8 第九十九阶段（2026-12-26）：99.3 `unbound-method` tests 切片与断言扩面
+
+| 项 | 复算 / 处理 | 结论 |
+|:---|:---|:---|
+| `unbound-method`（`tests/**`） | 2026-12-21 基线 50 命中 / 16 文件 → 2026-12-26 清零至 **0 命中 / 0 豁免**（36 处 `vi.mocked(obj.method)` → `vi.mocked(obj).method`，含 1 处邻接同类改写；15 处 `expect(obj.method)` 改走本地 spy 变量 / `mock.calls`）；未删 / 未弱化用例，无 `eslint-disable` | 已收口（99.3.1） |
+| `strict-rule-faces` 扩面 | 新增 `tests/**` 面 `unbound-method` error 断言（`TEST_RULE_IDS` 仅按 `tests/` 路径计入）；负向夹具 1 → EXIT 1、移除后 EXIT 0；同位 `.test.ts` 320 命中 / 59 文件维持不纳入并登记边界 | 已收口（99.3.2） |
+
+- `unbound-method` 生产 TS 维持 `[1]`；同位 `.test.ts` 320 命中 / 59 文件继续登记为未覆盖边界。
 
 ## 8. 证据落点
 

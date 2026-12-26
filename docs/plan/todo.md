@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 99.1 caomei-ui 1.9.0 前置升级 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 1 |
 | 99.2 覆盖率收口至 ≥81.6% | 2/2 | 已闭环 | 本提交 | Pass | 3-4 → 2 |
-| 99.3 规则债第十六批 `unbound-method` tests 切片 | 1/2 | 进行中 | 待提交 | — | 2-3 → — |
+| 99.3 规则债第十六批 `unbound-method` tests 切片 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 3 |
 | 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 未开始 | 待提交 | — | 1-2 → — |
 
 - [x] **99.1 caomei-ui 1.9.0 前置升级**
@@ -58,7 +58,7 @@
     - [x] 99.2.1 覆盖率同源复算与切片锁定（目标：复算分母/分子/分桶并锁定 +50~60 分支目标；验收：复算记录落 `artifacts/review-gate/` 与治理记录，切片清单明确；交付物：复算记录 + 切片清单；依赖：无）
     - [x] 99.2.2 补测并达 ≥81.6%（目标：按锁定切片补失败/边界用例；验收：干净全量 coverage EXIT 0、branches ≥81.6%、statements ≥91.0%、无新豁免；交付物：测试用例 + 证据；依赖：99.2.1）
     - **完成摘要（2026-12-26）**: 复算与切片锁定见 [2026-12-26-phase99-coverage-gap.md](../design/governance/2026-12-26-phase99-coverage-gap.md)；补测 `server/services/post-distribution.failures.test.ts` / `composables/use-post-editor-voice.test.ts`（新增 41 例）；干净全量 `test:coverage` EXIT 0：716 文件（+1 跳过）/ 6,958 例（+1 跳过），branches **81.69%**（22,947 / 28,089）、statements **91.17%**、functions 88.83%、lines 91.31%；切片分支 `post-distribution.ts` 262 → 296/307、`use-post-editor-voice.ts` 131 → 175/195；Review Gate Pass（`artifacts/review-gate/2026-12-26-phase99-9922-review.md`）。未 push / 未发布。
-- [ ] **99.3 规则债第十六批 `unbound-method` tests 切片**
+- [x] **99.3 规则债第十六批 `unbound-method` tests 切片**
     - **目标**: 清零 `tests/**` 面 `@typescript-eslint/unbound-method` 50 命中 / 16 文件，评估断言面扩面并回写主线 #10。
     - **优先级**: P1。
     - **范围**: `tests/**` 50 命中 / 16 文件（含 `tests/client/components/post-toc-drawer.test.ts` 3 处）；复算 `tests/` 与同位 `.test.ts` 分开计数；评估 `governance:check:strict-rule-faces` 扩到 `tests/` 仅当 0 命中 / 0 豁免；同位 `.test.ts` 320 命中 / 59 继续登记。
@@ -68,7 +68,8 @@
     - **交付物**: `tests/**` 处理改动、断言脚本/测试与主线 #10 回写。
     - **风险**: 50 命中低于 kill-switch 60（余量 10）；`expect(obj.method)` 改写需保留调用断言等价性。**kill-switch**: 命中增长 >60 或需改业务语义 → 退回主线 #10 重选切片。
     - [x] 99.3.1 `tests/**` 50 命中 / 16 文件清零（目标：清零 `tests/**` 面；验收：0 命中 / 0 新豁免、定向测试与 lint/typecheck 通过；交付物：测试文件改动；依赖：无）
-    - [ ] 99.3.2 `strict-rule-faces` 扩面评估与主线 #10 回写（目标：0 命中成立时评估断言扩面并同步基线；验收：断言脚本负向夹具 1 → EXIT 1、还原 0、主线 #10 已回写；交付物：脚本/测试 + 文档；依赖：99.3.1）
+    - [x] 99.3.2 `strict-rule-faces` 扩面评估与主线 #10 回写（目标：0 命中成立时评估断言扩面并同步基线；验收：断言脚本负向夹具 1 → EXIT 1、还原 0、主线 #10 已回写；交付物：脚本/测试 + 文档；依赖：99.3.1）
+    - **完成摘要（2026-12-26）**: `tests/**` `unbound-method` 50 命中 / 16 文件清零至 0 命中 / 0 豁免（35 处基线 `vi.mocked` 改写 + 1 处邻接同类改写、15 处断言改 `mock.calls` / spy 变量；同位 `.test.ts` 320 / 59 维持登记）；`governance:check:strict-rule-faces` 新增 `tests/**` 面 `unbound-method` 断言（`TEST_RULE_IDS`），负向夹具 1 → EXIT 1、还原 0；主线 #10 已回写；Review Gate Pass（`artifacts/review-gate/2026-12-26-phase99-9931-review.md` / `...-9932-review.md`）。未 push / 未发布。
 - [ ] **99.4 视觉参考态刷新与 allowlist 清零**
     - **目标**: 在 99.1 完成后刷新 CI 视觉参考态与 `reference-manifest.json`，清零 8 条 parity allowlist。
     - **优先级**: P1。

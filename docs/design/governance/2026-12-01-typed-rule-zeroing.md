@@ -24,6 +24,8 @@
 | `explicit-module-boundary-types` | 断言面 13 目录 0 命中 | 92.2.1（`server/services` + `composables` 约 223 → 0）、93.2（`server/utils` + `utils/shared`）、94.3（服务端五目录 20 → 0、`utils/web` 21 + `lib` 5 → 0）、95.1.1（`i18n/config` 2 + `plugins` 1 → 0，断言面扩到 13 目录） | `pnpm governance:check:explicit-module-boundary-types` | 是 |
 
 > `explicit-module-boundary-types` 的断言面已于 95.1.1 扩到 **13** 个目录（94.3 的 11 个 + `i18n/config`、`plugins`）；`.vue`、`packages/*` 与 `types/` 仍为未覆盖边界。
+>
+> 第九十九阶段 99.3（2026-12-26）：`unbound-method` 的 `tests/**` 面 50 命中 / 16 文件清零至 0 命中 / 0 豁免，并由 `pnpm governance:check:strict-rule-faces` 新增 `tests/**` 专属断言；生产 TS 维持 `[1]`、同位 `.test.ts` 320 命中 / 59 文件继续登记为未覆盖边界（详见 [ESLint / 类型债与规则收紧治理](./eslint-type-debt-tightening.md) §7.8）。
 
 ## 清零口径（`no-unsafe-assignment`）
 
