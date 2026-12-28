@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **进行中阶段**：第九十九阶段「质量与性能续航」（2026-12-26 立项，组合甲 = 候选 H + A + B + G）。目标为 caomei-ui 1.9.0 前置升级、覆盖率 branches ≥81.6%、`unbound-method` `tests/` 切片清零、视觉参考态刷新与 8 条 allowlist 清零；执行面见 [待办事项](./todo.md)，候选评估见 [第九十九阶段候选草案](../design/governance/2026-12-16-phase99-candidates.md) §六；99.4 因本轮禁止 `workflow_dispatch`、无 HEAD 同源 CI 参考态产物，按 kill-switch 标记已阻塞并保留 8 条 allowlist；C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
+- **进行中阶段**：第九十九阶段「质量与性能续航」（2026-12-26 立项，组合甲 = 候选 H + A + B + G）。目标为 caomei-ui 1.9.0 前置升级、覆盖率 branches ≥81.6%、`unbound-method` `tests/` 切片清零、视觉参考态刷新与 8 条 allowlist 清零；执行面见 [待办事项](./todo.md)，候选评估见 [第九十九阶段候选草案](../design/governance/2026-12-16-phase99-candidates.md) §六；99.1–99.4 已全部闭环（99.4 于 2026-12-28 经用户授权触发 Refresh Visual Reference run 52317719933 重采参考态并清零 8 条 allowlist，待阶段归档）；C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
 - **上一阶段**：第九十八阶段「治理续航（规则债、组件库对齐与 UI / 文档收口）」已于 2026-12-15 审计归档（4 条大条目闭环）。
 - **下一阶段**：第九十九阶段归档后，按候选草案剩余项（C / D / E / F）与长期主线重新评估；C / D / E / F 与观察项不纳入本阶段。
 - **候选与积压**：短期候选与长期主线见 [长期规划与积压项](./backlog.md) 与 [长期主线](./backlog-long-term.md)。

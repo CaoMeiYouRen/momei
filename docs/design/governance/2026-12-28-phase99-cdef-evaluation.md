@@ -47,7 +47,7 @@
 - **风险 / kill-switch**：全量跨三块，链接/镜像联动可能超单批；若无法在本阶段内闭环，只收口脚本与测试，迁移退回短期候选 #5。
 - **安全 / 兼容**：仅文档/脚本，不改博客运行时、部署配置、数据库或 i18n 业务键；无安全影响。
 - **建议**：**暂不进入下一阶段首批**（优先级 P3，触发条件未满足且当前容量建议留给 D/F）。如后续出现前门回归或下一阶段有余量，只先取最小脚本切片（1 大 / 2 小 / 2-3 commits），全量 P2 单列并需 owner 确认容量。
-- **证据/追溯**：[backlog 短期候选 #5](../plan/backlog.md)、[文档前门与分层设计](./2026-12-13-docs-front-door.md)。
+- **证据/追溯**：[backlog 短期候选 #5](../../plan/backlog.md)、[文档前门与分层设计](./2026-12-13-docs-front-door.md)。
 
 ## 5. 候选 F：脚本误报修正与注释漂移首批（主线 #9 / #3）
 
@@ -59,7 +59,7 @@
 - **风险 / kill-switch**：改动低风险；若注释改动产生 diff 噪声或无法归因，只保留脚本误报修正，注释批次回退并回写主线。
 - **安全 / 兼容**：仅文档路径与注释文本，不改业务逻辑、不触碰 allowlist/门槛；无安全/兼容影响。
 - **建议**：**建议进入下一阶段首批（可与 D 并行）**，优先级 P2。切片建议：F1 清零 `scripts/check-global-skills.mjs` 全部命中引用（当前 6 个文件，目标 `governance:check:scripts` documented-missing 0）；F2 清理 6 条复述 + 1 条 TODO + 选定 ≤5 文件契约/兼容注释，跑 `comment-drift` 对比；不铺量 141 条。
-- **证据/追溯**：`artifacts/governance/script-governance-latest.json`、`artifacts/governance/comment-drift-latest.json`、`scripts/ai/check-global-skills.mjs`、[长期主线 #9 与 #3](../plan/backlog-long-term.md)。
+- **证据/追溯**：`artifacts/governance/script-governance-latest.json`、`artifacts/governance/comment-drift-latest.json`、`scripts/ai/check-global-skills.mjs`、[长期主线 #9 与 #3](../../plan/backlog-long-term.md)。
 
 ## 6. 结论与建议排序
 

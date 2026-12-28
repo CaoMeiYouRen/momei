@@ -32,7 +32,7 @@
 | 99.1 caomei-ui 1.9.0 前置升级 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 1 |
 | 99.2 覆盖率收口至 ≥81.6% | 2/2 | 已闭环 | 本提交 | Pass | 3-4 → 2 |
 | 99.3 规则债第十六批 `unbound-method` tests 切片 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 3 |
-| 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 已阻塞 | 待提交 | — | 1-2 → — |
+| 99.4 视觉参考态刷新与 allowlist 清零 | 1/1 | 已闭环 | 本提交 | Pass | 1-2 → 2 |
 
 - [x] **99.1 caomei-ui 1.9.0 前置升级**
     - **目标**: 将 `caomei-ui` 从 `^1.8.0` 升至 `^1.9.0`，收敛 1.8.0 的多选宽度 token 绕过，并完成视觉回归与升级记录。
@@ -70,7 +70,7 @@
     - [x] 99.3.1 `tests/**` 50 命中 / 16 文件清零（目标：清零 `tests/**` 面；验收：0 命中 / 0 新豁免、定向测试与 lint/typecheck 通过；交付物：测试文件改动；依赖：无）
     - [x] 99.3.2 `strict-rule-faces` 扩面评估与主线 #10 回写（目标：0 命中成立时评估断言扩面并同步基线；验收：断言脚本负向夹具 1 → EXIT 1、还原 0、主线 #10 已回写；交付物：脚本/测试 + 文档；依赖：99.3.1）
     - **完成摘要（2026-12-26）**: `tests/**` `unbound-method` 50 命中 / 16 文件清零至 0 命中 / 0 豁免（35 处基线 `vi.mocked` 改写 + 1 处邻接同类改写、15 处断言改 `mock.calls` / spy 变量；同位 `.test.ts` 320 / 59 维持登记）；`governance:check:strict-rule-faces` 新增 `tests/**` 面 `unbound-method` 断言（`TEST_RULE_IDS`），负向夹具 1 → EXIT 1、还原 0；主线 #10 已回写；Review Gate Pass（`artifacts/review-gate/2026-12-26-phase99-9931-review.md` / `...-9932-review.md`）。未 push / 未发布。
-- [ ] **99.4 视觉参考态刷新与 allowlist 清零**
+- [x] **99.4 视觉参考态刷新与 allowlist 清零**
     - **目标**: 在 99.1 完成后刷新 CI 视觉参考态与 `reference-manifest.json`，清零 8 条 parity allowlist。
     - **优先级**: P1。
     - **范围**: `Refresh Visual Reference` 参考态刷新（99.1 完成后）；`pnpm prune:parity-allowlist -- --dry-run` 核对后清零 `admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` / `admin-snippets-capture` 浅深共 8 条 allowlist；复跑 `test:visual:parity` 并同步 `visual-parity-deviation-register.md`。
@@ -79,8 +79,8 @@
     - **依赖**: 99.1（caomei-ui 1.9.0）完成后再刷新；视觉刷新工作流需在 ubuntu runner 执行且进入 99.4 时取得用户确认后触发；当前轮不触发，若产物不可得按 kill-switch 保留原参考态并登记。
     - **交付物**: `reference-manifest.json` / 参考态更新、allowlist 清零与偏差表同步。
     - **风险**: 低；新参考态若引入其它路由差异，按流程归因或保留 allowlist。**kill-switch**: 工作流产物与 HEAD 不一致或下载失败 → 保留原参考态与 allowlist，登记等待下次刷新。
-    - **阻塞原因（2026-12-28 登记）**: 当前任务边界明确禁止 `workflow_dispatch`，而 `Refresh Visual Reference`（`.github/workflows/visual-reference-refresh.yml`）仅支持 `workflow_dispatch`，仓库无 HEAD 同源 CI 参考态产物；`pnpm prune:parity-allowlist -- --dry-run` 已核对 8 条 allowlist，按 kill-switch 保留现有 reference（`generatedAt = 2026-12-09`）与 8 条 allowlist，待项目所有者确认后仅触发该非发布工作流并下载 artifact 再清零复跑 parity。C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
-    - [ ] 99.4.1 参考态刷新与 8 条 allowlist 清零（目标：参考态同源、allowlist 清零并复跑 parity；验收：manifest 更新、8 条清零、parity 通过、偏差表同步；交付物：参考态/预算/偏差表改动；依赖：99.1.2）
+    - **完成摘要（2026-12-28）**: 用户授权后触发 `Refresh Visual Reference` workflow_dispatch（run `52317719933`，head `2b27126d`，success），下载 `visual-reference-states` artifact 更新 `tests/visual/parity/reference/`（82 PNG，60 张更新）与 `reference-manifest.json`（generatedAt `2026-12-28T14:47:25.806Z`；Chromium 161.0.8219.4 / Playwright 1.66.1）；`pnpm prune:parity-allowlist -- --date=2026-12-28` 清零 8 条 allowlist（posts/ai-tasks/settings-theme/snippets-capture 浅深各 1 条，note 保留历史）；`tests/scripts/parity-budget.test.ts` 9 passed；本机 CI 等价字体环境复跑 parity 82 passed / 1 failed（仅 `user-settings-dark` 3199px，本机 Gravatar 不可达既有环境缺口，未改参考态/预算）；偏差处置表与 `parity-budget.json` note 同步；C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
+    - [x] 99.4.1 参考态刷新与 8 条 allowlist 清零（目标：参考态同源、allowlist 清零并复跑 parity；验收：manifest 更新、8 条清零、parity 通过、偏差表同步；交付物：参考态/预算/偏差表改动；依赖：99.1.2）
 
 ## 相关文档
 

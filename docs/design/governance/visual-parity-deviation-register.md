@@ -21,6 +21,8 @@
 
 ## 处置表
 
+> 2026-12-28 全量参考态刷新：`Refresh Visual Reference` run 52317719933（head `2b27126d`，workflow_dispatch，用户已授权）重采 `tests/visual/parity/reference/` 与 `reference-manifest.json`（generatedAt 2026-12-28T14:47:25.806Z；Chromium 161.0.8219.4 / Playwright 1.66.1 / ubuntu-latest runner（manifest 记录 linux 7.0.0-1024-azure））；`pnpm prune:parity-allowlist` 清零 8 条 allowlist（admin-posts-list / admin-ai-tasks-list / admin-settings-theme / admin-snippets-capture 浅深各 1 条），下列历史行保留作追溯，原「已接受（进允许清单）」条目改由同源参考态吸收。本机 CI 等价字体环境复跑 `pnpm test:visual:parity`：82 passed / 1 failed（仅 `user-settings-dark` 3199px 头像区 80x120，本机无法访问 gravatar.com 的既有环境缺口，未改参考态）。
+
 | 区域 | 迁移前（PrimeVue） | 迁移后（caomei-ui） | 差异像素（最新一次校准实测） | 通道① | 通道② | 通道③ | 通道④ | 责任人 | 状态 |
 |:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|
 | DataTable 分页器对齐（列表页底部） | 居中 | 右对齐（`justify-content: flex-end`） | submissions L1018 / D1022；comments L1177；waitlist L1168 | `--caomei-data-table-pagination-justify`（0.4.0 已交付） | 不适用 | 不需要（token 已够） | 已在 2026-09-25 反馈并交付 | `@full-stack-master` | 对齐已覆盖（token）；分页按钮自身渲染差异仍接受（同区域 comments L1177 / submissions L1018 / D1022 / waitlist L1168 进允许清单） |
@@ -67,6 +69,7 @@
 
 > 校准命令：`pnpm test:visual:parity`
 
+- 全量参考态刷新（2026-12-28，`Refresh Visual Reference` run `52317719933`，head `2b27126d`，workflow_dispatch 用户授权）：CI 重采 82 张 reference PNG 与 `reference-manifest.json`（60 张 PNG 随 Chromium 161/Playwright 1.66.1 与 1.7–1.9 后 UI 变化更新；22 张字节不变）；`pnpm prune:parity-allowlist -- --date=2026-12-28` 清零 8 条 allowlist（`admin-posts-list` / `admin-ai-tasks-list` / `admin-settings-theme` / `admin-snippets-capture` 浅深各 1 条，note 保留历史并追加清零记录）；`tests/scripts/parity-budget.test.ts` 9 passed；本机 CI 等价字体环境复跑 `test:visual:parity` 82 passed / 1 failed（`user-settings-dark` 3199px 头像区 80x120，本机 Gravatar 不可达既有环境缺口，未改参考态/预算/allowlist）。本地 HEAD `af1369ba` 相对 `2b27126d` 仅 docs/plan 与治理评估文档增量，UI 代码同源。
 - 全量门禁复跑（2026-10-28，`/admin/marketing` 弹窗宽度归位）：**34/34 通过**，未归因差异 L225px / D187px；弹窗表单四带按归位后实测重新登记（L 6432/7110/1273/2846 = 17886，D 5854/8158/2215/2820 = 19234）。根因：`pages/admin/marketing/index.vue` 的 `&__dialog` 写在 scoped 块内，而 `Dialog` 由 PrimeVue 渲染到 body，选择器带不上作用域属性 → 规则长期失效，弹窗宽度随内容固有宽度漂移（caomei 字段更窄 → 542px，参考态 679px）。改为 `:style="{ width: 'min(90vw, 680px)' }"`（与 taxonomy 弹窗同一条处置通道）后宽度归位；余下差异仍为在册族字段外壳 / 按钮与字段高度引起的弹窗内纵向位移，属已归因范围。
 - 全量门禁复跑（2026-10-16，组件型目标第三批次：`/admin/marketing`）：**34/34 通过**，未归因差异 **0px**；新增 4 条按 2 个对照面校准（默认视图 3 带 / 弹窗表单 4 带，声明值 = 各带实测值，求和 = 全图实测值：默认视图浅 10485 / 深 13450；弹窗表单浅 14000 / 深 14370——后者是首个**弹窗内**迁移面的逐像素对照）。
 - 全量门禁复跑（2026-10-16，组件型目标第二批次：`/admin/ai`）：**30/30 通过**，未归因差异 **0px**；新增 4 条按 2 个对照面校准（stats 2 带 / tasks 1 带，声明值 = 各带实测值，求和 = 全图实测值：stats 浅 26951 / 深 27788；tasks 浅 20419 / 深 24039）。

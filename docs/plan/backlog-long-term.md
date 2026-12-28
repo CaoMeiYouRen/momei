@@ -91,7 +91,7 @@
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
 - **状态**: 长期主线持续（第九十九阶段 99.4 抽取视觉参考态刷新与 allowlist 清零）。
 - **当前基线（2026-12-15 复算）**: 464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（17 取值中的 3 档计划 21 条，实替换 20 条、1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
-- **下一次可切片方向**: 99.4 在 99.1 完成后刷新参考态并清零 8 条 parity allowlist（2026-12-28 因本轮禁止 `workflow_dispatch`、无 HEAD 同源 CI 参考态产物登记阻塞，保留 8 条 allowlist 待 owner 确认刷新）；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认（候选 C 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §2）；U1–U6 扩展评估保留。
+- **下一次可切片方向**: 99.4 已于 2026-12-28 经用户授权触发 Refresh Visual Reference run 52317719933 重采参考态并清零 8 条 parity allowlist（`parity-budget.json` allowlist 0、manifest generatedAt 2026-12-28T14:47:25.806Z；本机 parity 82 passed / 1 failed 仅 `user-settings-dark` Gravatar 既有环境缺口）；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认（候选 C 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §2）；U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
