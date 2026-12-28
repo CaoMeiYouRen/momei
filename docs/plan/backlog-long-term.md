@@ -67,7 +67,7 @@
 - **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` **27.32 / 32KB**（2026-12-17 重定标）；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。**2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测**：`coreEntryJs` 256.58 / 310KB、`maxAsync` 95.01 / 100KB、`maxShared` 189.83 / 192KB、`keyCss` 27.67 / 32KB、`prIncrementJs` −37.85 / 20KB（CWV 基线仍待按当前 HEAD 复测）。
 - **2026-12-12 keyCss 重定标**: 14KB → 24KB（实测 20,500B，余约 20%），解除 Release 的 `test:perf:budget:strict` 阻断；入口 CSS 增长来源仍按 [重定标记录](../design/governance/2026-12-12-bundle-budget-recalibration.md) 跟踪，后续收紧须重新评估。
 - **2026-12-17 keyCss 重定标**: 24KB → 32KB（实测 27,973B，余约 17.1%），Nuxt 4.7 / Vite 8.4 / Rolldown 1.5 升级后组件 CSS 合并进入口样式；总 CSS gzip 133,287→127,011B、首屏 JS 308,618→262,135B，属产物归属变化而非样式增长，详见 [重定标记录](../design/governance/2026-12-17-bundle-budget-recalibration.md)。
-- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项；`keyCss` 先定位入口增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），再评估收紧。
+- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项；`keyCss` 先定位入口增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），再评估收紧；2026-12-28 复算 maxShared 余量仅 2.17KB、CWV 基线仍为 2026-11-27，候选 D 评估与建议见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §3。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #8；[CWV 门禁](../design/governance/2026-11-27-cwv-assert-gate-and-mobile-baseline.md)。
 
 ## 9. 脚本资产、量化口径与回归入口治理
@@ -75,7 +75,7 @@
 - **目标**: 让脚本成为治理事实源（计数 / 分桶 / delta / 输出落点），治理孤儿脚本与入口漂移，稳定后并入固定回归。
 - **状态**: 进行中。
 - **当前基线**: `governance:check:scripts`、`audit:simple-duplicates`、`audit:eslint-debt`、`audit:comment-drift`、`governance:check:index` 已进入 weekly warning / 必过面。
-- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly。
+- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly；2026-12-28 复算 documented-missing 1（`scripts/check-global-skills.mjs` 误报）、comment-drift 141/176，候选 F 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §5。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #9；[脚本治理设计](../design/governance/script-governance.md)。
 
 ## 10. 依赖与静态规则债治理
@@ -91,7 +91,7 @@
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
 - **状态**: 长期主线持续（第九十九阶段 99.4 抽取视觉参考态刷新与 allowlist 清零）。
 - **当前基线（2026-12-15 复算）**: 464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（17 取值中的 3 档计划 21 条，实替换 20 条、1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
-- **下一次可切片方向**: 99.4 在 99.1 完成后刷新参考态并清零 8 条 parity allowlist；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认；U1–U6 扩展评估保留。
+- **下一次可切片方向**: 99.4 在 99.1 完成后刷新参考态并清零 8 条 parity allowlist（2026-12-28 因本轮禁止 `workflow_dispatch`、无 HEAD 同源 CI 参考态产物登记阻塞，保留 8 条 allowlist 待 owner 确认刷新）；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认（候选 C 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §2）；U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）

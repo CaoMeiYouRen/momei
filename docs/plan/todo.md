@@ -32,7 +32,7 @@
 | 99.1 caomei-ui 1.9.0 前置升级 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 1 |
 | 99.2 覆盖率收口至 ≥81.6% | 2/2 | 已闭环 | 本提交 | Pass | 3-4 → 2 |
 | 99.3 规则债第十六批 `unbound-method` tests 切片 | 2/2 | 已闭环 | 本提交 | Pass | 2-3 → 3 |
-| 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 未开始 | 待提交 | — | 1-2 → — |
+| 99.4 视觉参考态刷新与 allowlist 清零 | 0/1 | 已阻塞 | 待提交 | — | 1-2 → — |
 
 - [x] **99.1 caomei-ui 1.9.0 前置升级**
     - **目标**: 将 `caomei-ui` 从 `^1.8.0` 升至 `^1.9.0`，收敛 1.8.0 的多选宽度 token 绕过，并完成视觉回归与升级记录。
@@ -79,6 +79,7 @@
     - **依赖**: 99.1（caomei-ui 1.9.0）完成后再刷新；视觉刷新工作流需在 ubuntu runner 执行且进入 99.4 时取得用户确认后触发；当前轮不触发，若产物不可得按 kill-switch 保留原参考态并登记。
     - **交付物**: `reference-manifest.json` / 参考态更新、allowlist 清零与偏差表同步。
     - **风险**: 低；新参考态若引入其它路由差异，按流程归因或保留 allowlist。**kill-switch**: 工作流产物与 HEAD 不一致或下载失败 → 保留原参考态与 allowlist，登记等待下次刷新。
+    - **阻塞原因（2026-12-28 登记）**: 当前任务边界明确禁止 `workflow_dispatch`，而 `Refresh Visual Reference`（`.github/workflows/visual-reference-refresh.yml`）仅支持 `workflow_dispatch`，仓库无 HEAD 同源 CI 参考态产物；`pnpm prune:parity-allowlist -- --dry-run` 已核对 8 条 allowlist，按 kill-switch 保留现有 reference（`generatedAt = 2026-12-09`）与 8 条 allowlist，待项目所有者确认后仅触发该非发布工作流并下载 artifact 再清零复跑 parity。C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
     - [ ] 99.4.1 参考态刷新与 8 条 allowlist 清零（目标：参考态同源、allowlist 清零并复跑 parity；验收：manifest 更新、8 条清零、parity 通过、偏差表同步；交付物：参考态/预算/偏差表改动；依赖：99.1.2）
 
 ## 相关文档
