@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-- **进行中阶段**：第九十九阶段「质量与性能续航」（2026-12-26 立项，组合甲 = 候选 H + A + B + G）。目标为 caomei-ui 1.9.0 前置升级、覆盖率 branches ≥81.6%、`unbound-method` `tests/` 切片清零、视觉参考态刷新与 8 条 allowlist 清零；执行面见 [待办事项](./todo.md)，候选评估见 [第九十九阶段候选草案](../design/governance/2026-12-16-phase99-candidates.md) §六；99.1–99.4 已全部闭环（99.4 于 2026-12-28 经用户授权触发 Refresh Visual Reference run 52317719933 重采参考态并清零 8 条 allowlist，待阶段归档）；C/D/E/F 评估见 [2026-12-28-phase99-cdef-evaluation.md](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
-- **上一阶段**：第九十八阶段「治理续航（规则债、组件库对齐与 UI / 文档收口）」已于 2026-12-15 审计归档（4 条大条目闭环）。
-- **下一阶段**：第九十九阶段归档后，按候选草案剩余项（C / D / E / F）与长期主线重新评估；C / D / E / F 与观察项不纳入本阶段。
+- **无进行中阶段**：第九十九阶段「质量与性能续航」已于 2026-12-29 审计归档（4 条大条目 / 7 小条目闭环）。
+- **上一阶段**：第九十九阶段完成 caomei-ui 1.9.0 / 1.9.1 升级、覆盖率 branches 81.69%、`unbound-method` `tests/**` 清零与 `strict-rule-faces` 扩面、Refresh Visual Reference run `52317719933` 重采参考态并清零 8 条 allowlist；候选评估见 [第九十九阶段候选草案](../design/governance/2026-12-16-phase99-candidates.md) 与 [C/D/E/F 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
+- **下一阶段**：按 [C/D/E/F 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) 建议评估下一阶段候选（D 性能基线与 CWV 重采、F 脚本误报与注释漂移建议优先；C 需设计确认；E 保留短期候选 #5），须先完成 [项目规划规范 §4.5](../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门后再立项。
 - **候选与积压**：短期候选与长期主线见 [长期规划与积压项](./backlog.md) 与 [长期主线](./backlog-long-term.md)。
 
 ## 项目概况
@@ -26,6 +26,7 @@
 
 | 阶段 | 主题 | 结果摘要 | 归档 |
 | :--- | :--- | :--- | :--- |
+| 99 | 质量与性能续航：caomei-ui 1.9.x、覆盖率 ≥81.6%、`unbound-method` tests 切片与视觉参考态刷新 | 4/4 闭环：caomei-ui 1.9.0 / 1.9.1 升级；branches 81.41% → 81.69%、statements 91.17%；`unbound-method` `tests/**` 50 命中清零 + `strict-rule-faces` 扩面；参考态重采并清零 8 条 parity allowlist | [99](./archive/todo-archive-phases-99.md) |
 | 98 | 治理续航：规则债、组件库对齐与 UI / 文档收口 | 4/4 闭环：规则债第十五批（`no-unsafe-call` / 三条规则升 error + weekly 断言）；UI 非字阶 85 → 64（token 85.78%）；caomei-ui 1.7.0 消费对齐；文档规范压缩与 line-count 门禁 | [98](./archive/todo-archive-phases-98.md) |
 | 97 | 质量续航：覆盖率、语音直连修复与 i18n 收敛 | 3/3 闭环：branches 81.43%、ASR `CONNECTING` 悬挂修复、重复组 40 → 32 | [97](./archive/todo-archive-phases-97.md) |
 | 96 | 文档前门与分层（momei 试点） | 3/3 闭环：README / 首页 / quick-start 五语收敛、侧栏 4 组、项目门户与 4 个 how-to；docs 门禁 + 1440/375 核验 | [96](./archive/todo-archive-phases-96.md) |

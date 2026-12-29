@@ -7,9 +7,9 @@
 ## 1. 测试覆盖率与有效性治理
 
 - **目标**: 覆盖率分批推进至 `90%+`（每批 1–2 个百分点），以失败 / 边界断言为主，不做低价值铺量。
-- **状态**: 长期主线持续（第九十九阶段 99.2 抽取 branches ≥81.6% 切片）。
-- **当前基线（2026-12-26 weekly 复算）**: statements **91.04%**（37,108 / 40,756）、branches **81.41%**（22,869 / 28,089）、functions **88.78%**（8,210 / 9,247）、lines **91.18%**（35,752 / 39,209）。
-- **下一次可切片方向**: 99.2 按 `post-distribution.ts`（45 分支）与 `use-post-editor-voice.ts`（64 分支）切片补测并锁定 ≥81.6%；`.vue` 模板分支与结构性 / 迟到守卫另立批次。
+- **状态**: 长期主线持续（第九十九阶段 99.2 已收口：branches 81.69%，达标 ≥81.6%）。
+- **当前基线（2026-12-26 99.2.2 干净全量复算）**: statements **91.17%**（37,160 / 40,757）、branches **81.69%**（22,947 / 28,089）、functions **88.83%**（8,215 / 9,247）、lines **91.31%**（35,804 / 39,210）。
+- **下一次可切片方向**: 99.2 切片余量 31 分支为结构性 / 防御分支（`post-distribution.ts` 11 + `use-post-editor-voice.ts` 20）；下一批可评估 `use-post-translation-ai.runtime.ts`（未覆盖 46 / 135）与 `server/database/index.ts`（未覆盖 45 / 86），`.vue` 模板分支与迟到守卫另立批次。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #1；候选与缺口明细见 [95.3 覆盖率缺口记录](../design/governance/2026-12-09-phase95-coverage-gap.md)。
 
 ## 2. 结构复用治理：重复代码与纯函数收敛
@@ -89,15 +89,15 @@
 ## 11. UI 视觉质量与界面自检治理
 
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
-- **状态**: 长期主线持续（第九十九阶段 99.4 抽取视觉参考态刷新与 allowlist 清零）。
-- **当前基线（2026-12-15 复算）**: 464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（17 取值中的 3 档计划 21 条，实替换 20 条、1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
+- **状态**: 长期主线持续（第九十九阶段 99.4 已收口：参考态刷新与 parity allowlist 清零）。
+- **当前基线（2026-12-28 99.4 收口）**: parity allowlist **8 → 0**、`reference-manifest.json` generatedAt `2026-12-28T14:47:25.806Z`（Refresh Visual Reference run `52317719933`，82 PNG 中 60 张更新）；464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（3 档计划 21 条、实替换 20 条 + 1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
 - **下一次可切片方向**: 99.4 已于 2026-12-28 经用户授权触发 Refresh Visual Reference run 52317719933 重采参考态并清零 8 条 parity allowlist（`parity-budget.json` allowlist 0、manifest generatedAt 2026-12-28T14:47:25.806Z；本机 parity 82 passed / 1 failed 仅 `user-settings-dark` Gravatar 既有环境缺口）；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认（候选 C 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §2）；U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
 
 - **目标**: 把富文本、图表、二维码收敛到 caomei-ui 高级组件；未使用不替换，替换前先建视觉基线。
-- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）；`caomei-ui` 升级（1.8.0 → 1.9.0）已按 2026-12-26 用户决策上收为第九十九阶段 99.1 前置条目（候选 H，执行与视觉记录见待办与升级记录）。
+- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）；`caomei-ui` 升级（1.8.0 → 1.9.0）已按 2026-12-26 用户决策上收为第九十九阶段 99.1 并收口（含 1.9.1 补丁；升级记录见 `docs/design/governance/2026-12-26-caomei-ui-1.9.{0,1}-upgrade.md`）。
 - **当前基线**: 富文本经 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`）用于文章编辑 / 营销推送 / 协议编辑；仓库无图表库、无二维码生成；`caomei-ui` 提供 `CaomeiChart`（peer `echarts@^6`）。
 - **下一次可切片方向**: `/admin/ai` 单页图表 POC（异步面余量 5.51KB，需先评估包体）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #12；[接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md)。
