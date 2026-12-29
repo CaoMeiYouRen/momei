@@ -94,6 +94,7 @@
 - **[caomei-ui 1.9.0 升级与视觉回归](./2026-12-26-caomei-ui-1.9.0-upgrade)**: 1.8.0 ↔ 1.9.0 消费面审计（MultiSelect 宽度根声明移除与 link-governance 绕过收敛、`registerLocale` 运行期响应、Dialog actions 包裹层）、视觉/parity/mobile 结果与已知本机 Gravatar 环境归因。
 - **[caomei-ui 1.9.1 升级与适配记录](./2026-12-26-caomei-ui-1.9.1-upgrade)**: 1.9.0 ↔ 1.9.1 消费面复核（DataTable 非受控分页回写去重、Button reduced-motion 加载指示、`@tanstack/vue-table` 9.3.4 联动、`minimumReleaseAge` 同批豁免）、workaround 复核与质量门/视觉结果。
 - **[第九十九阶段后续候选 C/D/E/F 评估](./2026-12-28-phase99-cdef-evaluation)**: 2026-12-28 评估报告（可行性/风险/成本/安全兼容/优先级；建议 D+F 下一阶段首批、C 需设计确认、E 暂缓；不自动立项/实施）。
+- **[node-forge 1.6.0 安全升级记录](./2026-12-29-node-forge-160-security-upgrade)**: 2026-12-29 将 override `node-forge` 升至 `^1.6.0`，修复 GHSA-9qhm-wq3j-j774 / GHSA-q5xr-2c22-5qfr 等 HIGH/low/moderate（仅 listhen/Nuxt dev 传递，生产 .output 不含）；含 frozen/typecheck/build/test 与 listhen HTTPS 证书冒烟。
 - **[93.3.2 字号字面量 token 化评估](./2026-12-07-phase93-type-scale-evaluation)**: 32 处 SCSS 变量 + 13 处 `0.8125rem` 的精确替换方案、`xs-wide` 取值与 inventory 预期。
 
 ## 性能、缓存与流量
