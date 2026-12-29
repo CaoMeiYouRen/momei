@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-28
+last_sync: 2026-12-29
 ---
 
 # Momei 프로젝트 로드맵 (요약)
@@ -19,9 +19,8 @@ Momei는 AI 기반·네이티브 국제화 개발자 블로그 플랫폼입니�
 
 - **아카이브된 단계**: 98단계 「거버넌스 지속(규칙 부채, 컴포넌트 정렬, UI / 문서 수렴)」은 2026-12-15 감사 후 아카이브되었습니다(4/4 대항목 완료): 규칙 부채 제15배치(단언 고정과 세 규칙 error 승격), UI 비스케일 85 → 65(token 85.56%, feedback 1건 시각 롤백, 9개 값은 수동 검토 대기 + 다크 tint S2 등록), caomei-ui 1.7.0 소비 정렬, 문서 압축과 line-count 게이트 편입. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-98.md); 평가: [98단계 후보 초안](../../../design/governance/2026-12-15-phase98-candidates.md).
 - **아카이브된 단계**: 97단계 「품질 지속(커버리지, 음성 직결 수정, i18n 수렴)」은 2026-12-13 감사 후 아카이브되었습니다(3/3 대항목 완료): branches **81.43%**(22,969 / 28,208), `CONNECTING` 단계에서 `stop()` 호출 시 `use-asr-direct`의 멈춤 수정, 중복 메시지 그룹 **40 → 32**(74 keys / 17 교차 모듈). 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-97.md); 커버리지 재계산: [격차 기록](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6.
-- **아카이브된 단계**: 96단계 「문서 프런트 도어와 계층화」는 2026-12-13 감사 후 아카이브되었습니다(3/3 대항목 완료): README / 문서 홈 / quick-start 5개 언어 수렴, 사이드바 사용 / 개발 / 참조 / 프로젝트 4개 그룹, 프로젝트 포털과 네 가지 how-to; docs 게이트와 1440 / 375 검증 통과. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-96.md); 설계 산출물: [문서 프런트 도어와 계층화 설계](../../../design/governance/2026-12-13-docs-front-door.md).
-- **99단계(2026-12-26 → 2026-12-28)**: 「품질 및 성능 지속」(조합 갑 = H + A + B + G) — 99.1 caomei-ui 1.9.0/1.9.1 업그레이드, 99.2 커버리지 branches 81.69%(≥81.6%), 99.3 `unbound-method` `tests/**` 정리, 99.4 Refresh Visual Reference run 52317719933으로 시각 레퍼런스 새로고침 및 allowlist 8건 정리(단계 아카이브 대기); C/D/E/F 평가 기록. 계획: [todo](../../../plan/todo.md); 평가: [99단계 후보 초안](../../../design/governance/2026-12-16-phase99-candidates.md) / [C/D/E/F 평가](../../../design/governance/2026-12-28-phase99-cdef-evaluation.md).
-- **다음 단계**: 99단계 아카이브 후 남은 후보 C / D / E / F와 장기 메인라인을 재평가합니다(이번 단계에는 포함하지 않음).
+- **아카이브된 단계**: 99단계 「품질 및 성능 지속」(조합 갑 = H + A + B + G)은 2026-12-29 감사 후 아카이브되었습니다(4/4 대항목 완료): caomei-ui 1.9.0 / 1.9.1 업그레이드와 MultiSelect 폭 오버라이드 정리, 커버리지 branches **81.69%**(22,947 / 28,089, ≥81.6%) 및 statements 91.17%, `unbound-method` `tests/**` 50 히트 / 16 파일 → 0과 `strict-rule-faces` 확장, Refresh Visual Reference run `52317719933`(82 PNG 중 60개 갱신, manifest `2026-12-28T14:47:25.806Z`)으로 parity allowlist 8건 정리. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-99.md); 평가: [99단계 후보 초안](../../../design/governance/2026-12-16-phase99-candidates.md) / [C/D/E/F 평가](../../../design/governance/2026-12-28-phase99-cdef-evaluation.md).
+- **다음 단계**: [C/D/E/F 평가](../../../design/governance/2026-12-28-phase99-cdef-evaluation.md)에 따라 다음 단계 후보를 재평가합니다(D와 F 우선 권장, C는 설계 확인 필요, E는 단기 후보 #5 유지).
 - **후보와 백로그**: 단기 후보와 장기 메인라인은 [장기 계획과 백로그](../../../plan/backlog.md)와 [장기 메인라인](../../../plan/backlog-long-term.md)을 참고하세요.
 
 ## 3. 참조 경로
