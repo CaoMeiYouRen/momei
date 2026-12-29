@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-29 -->
+## 2026-12-29 第九十九阶段收口（人工回填）
+
+- 执行入口: `pnpm lint`（0 error）/ `pnpm typecheck` / `pnpm lint:css` / 干净全量 `pnpm test:coverage` / `pnpm build` / `test:perf:budget:strict` / 定向 `vitest`（99.2 覆盖率切片 94 例、99.3 16 文件 94 例、WebKit E2E 1 passed）/ `test:visual`（55 passed / 2 skipped）/ `test:visual:alignment`（8/2）/ `test:visual:mobile`（28 passed）/ `test:visual:parity`（82 passed / 1 failed，唯一 `user-settings-dark` 本机 Gravatar 环境缺口）/ `governance:check:{strict-rule-faces,index:strict}` / `docs:check:{line-count,planning-docs,archive-index,links,markers,source-of-truth,i18n}` / `lint-md`；CI HEAD `01d68266`：Test `52419920310`、CodeQL `52419919706`、Deploy VitePress Pages `52419920392`、Publish Docker Image `52419920455` 全 success
+- 证据 artifact: `artifacts/review-gate/2026-12-2{6,8}-phase99-*`、`artifacts/review-gate/2026-12-29-node-forge-160-security-review.md`、`artifacts/coverage-run-2026-12-26-phase99-9922.log`、`docs/design/governance/2026-12-26-phase99-coverage-gap.md`、`docs/design/governance/2026-12-26-caomei-ui-1.9.{0,1}-upgrade.md`、`docs/design/governance/2026-12-28-phase99-cdef-evaluation.md`、`tests/visual/parity/reference-manifest.json`
+- 结果摘要: **Pass**（4/4 大条目 / 7 小条目闭环）。99.1 caomei-ui 1.9.0 → 1.9.1 升级、多选宽度绕过收敛与可访问名称补齐；99.2 同源复算 + 补测 41 例，branches 81.41% → **81.69%**（22,947 / 28,089，目标 ≥81.6%）、statements 91.04% → **91.17%**、functions 88.83%、lines 91.31%，干净全量 716 文件（+1 跳过）/ 6,958 例（+1 跳过）EXIT 0；99.3 `tests/**` `unbound-method` 50 命中 / 16 文件 → 0 并扩 `strict-rule-faces` 断言面（负向 1 → EXIT 1、还原 0）；99.4 经用户授权触发 Refresh Visual Reference run `52317719933`（head `2b27126d`，82 PNG 中 60 张更新、manifest `2026-12-28T14:47:25.806Z`），8 条 parity allowlist 清零
+- 回归窗口: 写入前 8 条，迁出最旧 2026-12-07 第九十三阶段窗口至 `archive/2026-12-07-phase93-close.md` 后 7 条，写入后 8 条（≤8 上限）
+- Review Gate: 99.1.1 R1 Pass；1.9.1 补丁 R1 Pass + 供应链安全专项 Pass；99.2.1 / 99.2.2 R1 Pass；99.3.1 deep R1 Pass；99.3.2 R1 Reject → R2 Pass；99.4 快照 / 文档 R1 Pass；C/D/E/F 评估 R1 Reject → R2 Pass；WebKit E2E 修复与 node-forge 1.6.0 R1 Pass；归档文档 R1 Pass
+- 未覆盖边界: parity 唯一失败 `user-settings-dark` 为本机 Gravatar 不可达环境缺口（以 CI 为裁决）；覆盖率切片余量 31 分支为结构性 / 防御分支，`.vue` 模板分支未纳入；`unbound-method` 同位 `.test.ts` 320 命中 / 59 文件继续登记，千级项维持 `[0]`；候选 C 需设计确认、D / F 建议下一阶段优先、E 保留短期候选 #5；1.9.x 升级记录计数口径与快照基线偏差留待后续治理批次；3 条 Dependabot major draft PR 待专项评估
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-29 -->
+
 <!-- regression-window:start:item-close:phase99-coverage:2026-12-26 -->
 ## 2026-12-26 99.2 覆盖率收口（人工回填）
 
@@ -97,16 +109,4 @@
 - 未覆盖边界: `explicit-module-boundary-types` 面外 3 命中（`i18n/config` 2、`plugins` 1）；覆盖率计划内 3 个模块未补测；移动 TBT 本机抖动，以 CI 为裁决；`governance:check:index` report 模式与 5 份历史未登记文档待清理
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-12-09 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-12-07 -->
-## 2026-12-07 第九十三阶段收口（人工回填）
-
-- 执行入口: PR #1145 / #1146 / #1147 的 CI；本地 `pnpm lint` / `lint:css` / `typecheck` / `build` / 干净全量 `test:coverage` / `governance:inventory:font-sizes` / `governance:check:explicit-module-boundary-types` / `docs:check:{planning-docs,archive-index,links,markers,source-of-truth}` / `security:alerts` / `security:audit-deps` / `test:perf:budget:strict`
-- 证据 artifact: `artifacts/review-gate/2026-12-06-phase93-*`、`artifacts/review-gate/2026-12-07-phase93-font-sizes-*`、`coverage/coverage-final.json`
-- 结果摘要: **Pass**。干净全量 `test:coverage` **703 文件 / 6,706 例（+1 跳过）EXIT 0**；functions **88.31%**（8,330 / 9,432）、statements **90.71%**、branches **80.77%**、lines **90.84%**；`pnpm lint` 0 error（10 root + 3 cli 既有 warning）、`lint:css` / `typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.94 / 14KB）；字号 token 370 / 462（80.09%），`explicit-module-boundary-types` 四目录 0 命中 / 0 显式豁免（负向 1 → EXIT 1 → 还原 0）；`security:alerts` / `security:audit-deps` Pass；PR #1145 / #1146 / #1147 与 master CI run `47728407122` 全绿
-- 回归窗口: 本条写入前把最旧 2026-11-27 第八十七阶段窗口迁入 `archive/2026-11-27-phase87-close.md`，维持 8 条上限
-- Review Gate: 93.1 / 93.2 / 93.3 / 93.4 各自 Pass；归档文档 R1 Pass
-- 未覆盖边界: `explicit-module-boundary-types` 全仓剩余约 353 命中（`.vue` / `packages/*` 未纳入）；`glob 7.2.3` medium 仅 devDependencies 受控接受；PR #1142 draft；字号剩余 90 处 off-scale；branches 80.77% 未达 81.0%；本机视觉基线字体漂移以 CI 为准；nuxt 4.7 构建内存回归未解决
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-12-07 -->
 
