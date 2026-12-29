@@ -235,7 +235,7 @@
     "cz-conventional-changelog-cmyr": "^2.0.1",
     "eslint": "^10.17.0",
     "eslint-config-cmyr": "^3.0.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vue": "^10.14.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "jscpd": "5.4.3",
