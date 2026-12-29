@@ -228,7 +228,7 @@
     "@vite-pwa/nuxt": "^2.0.5",
     "@vitest/coverage-v8": "5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "commitizen": "^6.1.0",
+    "commitizen": "^6.1.1",
     "commitlint": "^21.3.0",
     "commitlint-config-cmyr": "^1.0.1",
     "cross-env": "^10.1.0",
