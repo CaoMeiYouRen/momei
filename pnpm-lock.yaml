@@ -415,8 +415,8 @@ importers:
         specifier: ^2.6.0
         version: 2.6.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.48)(vue@3.5.48(typescript@6.0.3))
       commitizen:
-        specifier: ^6.1.0
-        version: 6.1.0(@types/node@26.6.12)
+        specifier: ^6.1.1
+        version: 6.1.1(@types/node@26.6.12)
       commitlint:
         specifier: ^21.3.0
         version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)(typescript@6.0.3)
@@ -428,7 +428,7 @@ importers:
         version: 10.1.0
       cz-conventional-changelog-cmyr:
         specifier: ^2.0.1
-        version: 2.0.1(@types/node@26.6.12)(commitizen@6.1.0(@types/node@26.6.12))(typescript@6.0.3)
+        version: 2.0.1(@types/node@26.6.12)(commitizen@6.1.1(@types/node@26.6.12))(typescript@6.0.3)
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -5721,8 +5721,8 @@ packages:
     resolution: {integrity: sha512-rKZTGo4fzKYna8UcL0isTg5wkBNla7bxTypLwZQXjIdi++IdP1OJ41rI5Mti3/jltkPujbu4i9LIARYA+zpotQ==}
     engines: {node: '>= 12.0.0'}
 
-  commitizen@6.1.0:
-    resolution: {integrity: sha512-QFw5hoAemzspQ/yI5hu+oSvMaMYU/CcVN2dMMxX/RRPDNJmnSnnsvuzmtHtDP8mLHGQwNoYYrNjGd3fvWor0og==}
+  commitizen@6.1.1:
+    resolution: {integrity: sha512-IbOwsSomNjJ8eD4ZGPvcY3wiHwRCQswkd2pnYWUphDdpiMbMrnDlS8aBb4UV7KhY9+gQsD2bHBEamGTyEFuJCg==}
     engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
 
@@ -17667,7 +17667,7 @@ snapshots:
 
   comment-parser@1.4.8: {}
 
-  commitizen@6.1.0(@types/node@26.6.12):
+  commitizen@6.1.1(@types/node@26.6.12):
     dependencies:
       '@commitizen/config': 1.0.1
       cachedir: 2.4.0
@@ -17993,13 +17993,13 @@ snapshots:
 
   csstype@3.2.4: {}
 
-  cz-conventional-changelog-cmyr@2.0.1(@types/node@26.6.12)(commitizen@6.1.0(@types/node@26.6.12))(typescript@6.0.3):
+  cz-conventional-changelog-cmyr@2.0.1(@types/node@26.6.12)(commitizen@6.1.1(@types/node@26.6.12))(typescript@6.0.3):
     dependencies:
       '@commitlint/load': 20.5.3(@types/node@26.6.12)(typescript@6.0.3)
       '@commitlint/types': 20.5.0
       '@lint-md/core': 2.5.3
       chalk: 5.6.2
-      commitizen: 6.1.0(@types/node@26.6.12)
+      commitizen: 6.1.1(@types/node@26.6.12)
       conventional-commit-types: 3.0.0
       longest: 2.0.1
       word-wrap: 1.2.5
