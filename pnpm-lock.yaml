@@ -419,8 +419,8 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       commitlint-config-cmyr:
-        specifier: ^1.0.1
-        version: 1.0.1
+        specifier: ^2.0.0
+        version: 2.0.0
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -1370,6 +1370,10 @@ packages:
 
   '@conventional-changelog/template@1.4.1':
     resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
+    engines: {node: '>=22'}
+
+  '@conventional-changelog/template@1.4.2':
+    resolution: {integrity: sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ==}
     engines: {node: '>=22'}
 
   '@cspotcode/source-map-support@0.8.1':
@@ -5712,9 +5716,9 @@ packages:
     engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
     hasBin: true
 
-  commitlint-config-cmyr@1.0.1:
-    resolution: {integrity: sha512-UQaiuH2FgOX2GI7Z2moJMdoYZS16LlrRdqS64ps74qxo8bvpsRKVgf2E1ER3fIkpz0265p03AdrXi0IgFDaVlg==}
-    engines: {node: '>=18'}
+  commitlint-config-cmyr@2.0.0:
+    resolution: {integrity: sha512-idE9EjTXQhVJStoh/1Z0w5iLF1S73oC8l/sbr20UXIojTYzLQ7KrEcp2grFv0/y9zxCn3GhfmrFR0RrFawAU+A==}
+    engines: {node: '>=26.13.0'}
 
   commitlint@21.3.0:
     resolution: {integrity: sha512-gTxY4Z98v2BpOZGilfKwEU62/2uPF4HnjqfuP4Z+KltGZUUXq9272azdNzdUkJboMGd3sUCfjqss3GLbcJt3FA==}
@@ -5795,6 +5799,10 @@ packages:
 
   conventional-changelog-conventionalcommits@10.4.1:
     resolution: {integrity: sha512-jS1LRFSbRoAr6JbhhRy1JYfNNUj5LM3+v49hRE03CgccsiYqgdVj/RTmrw4J1rylrqijHwdOlJWiJa61JHOgHg==}
+    engines: {node: '>=22'}
+
+  conventional-changelog-conventionalcommits@10.4.3:
+    resolution: {integrity: sha512-QdZaVUsgAa2TGNmpiUi+oIcqW/jL4q2N4hoG9z6qoTk7LRY7/+PLBeDEqkdVtXTan1LRF7utdp3tOONOkmb+6w==}
     engines: {node: '>=22'}
 
   conventional-changelog-writer@9.3.0:
@@ -12745,7 +12753,7 @@ snapshots:
   '@commitlint/config-conventional@21.3.0':
     dependencies:
       '@commitlint/types': 21.3.0
-      conventional-changelog-conventionalcommits: 10.4.1
+      conventional-changelog-conventionalcommits: 10.4.3
 
   '@commitlint/config-validator@20.5.0':
     dependencies:
@@ -12880,6 +12888,8 @@ snapshots:
       conventional-commits-parser: 7.1.5
 
   '@conventional-changelog/template@1.4.1': {}
+
+  '@conventional-changelog/template@1.4.2': {}
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -17616,7 +17626,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  commitlint-config-cmyr@1.0.1:
+  commitlint-config-cmyr@2.0.0:
     dependencies:
       '@commitlint/config-conventional': 21.3.0
 
@@ -17713,6 +17723,10 @@ snapshots:
   conventional-changelog-conventionalcommits@10.4.1:
     dependencies:
       '@conventional-changelog/template': 1.4.1
+
+  conventional-changelog-conventionalcommits@10.4.3:
+    dependencies:
+      '@conventional-changelog/template': 1.4.2
 
   conventional-changelog-writer@9.3.0:
     dependencies:
