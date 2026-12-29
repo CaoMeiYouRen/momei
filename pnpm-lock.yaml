@@ -108,8 +108,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       '@lucide/vue':
-        specifier: ^1.94.0
-        version: 1.94.0(vue@3.5.48(typescript@6.0.3))
+        specifier: ^1.96.0
+        version: 1.96.0(vue@3.5.48(typescript@6.0.3))
       '@mdi/font':
         specifier: ^7.4.47
         version: 7.4.47
@@ -2166,8 +2166,8 @@ packages:
     resolution: {integrity: sha512-vZd/jc89J4tvnHWr37w7YcU58ZdseCnyAwY6qKuD8cEZEmjrVdVUMlchtrGAcmsd0Cv1gOdBTAIWyVHuTJSEqw==}
     engines: {node: '>=22'}
 
-  '@lucide/vue@1.94.0':
-    resolution: {integrity: sha512-p5Zn9teNLyrZqF3hC5ZnynqXqOOmw+Ax5d1aZ8QgqvkU1tQ9sI+m2M3AQdz4q2JwGWnkY6sz1q0CpD2jsGIfZQ==}
+  '@lucide/vue@1.96.0':
+    resolution: {integrity: sha512-d7vCKQX8XcYbZHMWEn26w2hkc4uWuqKypY7ig8lt7TSixmMhM0itGukE7M7MM00Jq6ImmwsZozTzpAPRy7vjYg==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -13701,7 +13701,7 @@ snapshots:
       '@types/estree-jsx': 1.0.5
       '@types/mdast': 3.0.15
 
-  '@lucide/vue@1.94.0(vue@3.5.48(typescript@6.0.3))':
+  '@lucide/vue@1.96.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 
@@ -17396,7 +17396,7 @@ snapshots:
     dependencies:
       '@formkit/drag-and-drop': 0.9.0
       '@internationalized/date': 3.12.4
-      '@lucide/vue': 1.94.0(vue@3.5.48(typescript@6.0.3))
+      '@lucide/vue': 1.96.0(vue@3.5.48(typescript@6.0.3))
       '@tanstack/vue-table': 9.3.4(vue@3.5.48(typescript@6.0.3))
       '@vavt/cm-extension': 2.0.0(md-editor-v3@7.2.0(vue@3.5.48(typescript@6.0.3)))
       embla-carousel-vue: 8.6.0(vue@3.5.48(typescript@6.0.3))
@@ -20571,7 +20571,7 @@ snapshots:
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.44.3
       '@lezer/highlight': 1.2.5
-      '@lucide/vue': 1.94.0(vue@3.5.48(typescript@6.0.3))
+      '@lucide/vue': 1.96.0(vue@3.5.48(typescript@6.0.3))
       '@types/markdown-it': 14.2.0
       '@vavt/copy2clipboard': 1.0.3
       '@vavt/markdown-theme': 6.0.1
