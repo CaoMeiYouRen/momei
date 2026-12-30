@@ -52,13 +52,13 @@
 ## 5. 候选 F：脚本误报修正与注释漂移首批（主线 #9 / #3）
 
 - **当前事实（2026-12-28 复算）**：
-  - `pnpm governance:check:scripts`：88 脚本，documented-missing **1**：`scripts/check-global-skills.mjs` 被声明但不存在（实际脚本为 `scripts/ai/check-global-skills.mjs`）。**当前复算命中 6 个文件**（按文件计；原始引用 8 行）：既有 4 个文件为 `docs/design/governance/2026-12-15-phase98-candidates.md`、`docs/design/governance/2026-12-16-phase99-candidates.md`、`docs/reports/audit/2026-12-12-weekly.md`、`scripts/ai/check-global-skills.mjs`；本次评估与 `docs/plan/backlog-long-term.md` 登记新增 2 个文件。其余指标：长期脚本 88、稳定入口 88、缺失稳定入口 0、仅文档引用 6、临时残留 0。
+  - `pnpm governance:check:scripts`：88 脚本，documented-missing **1**：check-global-skills 上游安装提示中的仓库内路径被本地扫描器误报（实际脚本为 `scripts/ai/check-global-skills.mjs`）。**当前复算命中 6 个文件**（按文件计；原始引用 8 行）：既有 4 个文件为 `docs/design/governance/2026-12-15-phase98-candidates.md`、`docs/design/governance/2026-12-16-phase99-candidates.md`、`docs/reports/audit/2026-12-12-weekly.md`、`scripts/ai/check-global-skills.mjs`；本次评估与 `docs/plan/backlog-long-term.md` 登记新增 2 个文件。其余指标：长期脚本 88、稳定入口 88、缺失稳定入口 0、仅文档引用 6、临时残留 0。
   - `pnpm governance:audit:comment-drift`：高复杂导出函数缺注释候选 **141**、TODO/临时口吻 **1**、疑似逐行复述 **6**、疑似漂移 **176**（与 12-26 周回归一致，未反弹/未下降）。
   - 12-26 周回归/审计已复跑并通过；无安全告警新增。
 - **可行性**：路径误报修正涉及当前 6 个命中文件（既有 4 个 + 本次评估/backlog 登记新增 2 个；最小改动）；注释漂移首批可按既有排序规则选 6 条疑似复述 + 1 条 TODO + ≤5 个高复杂缺注释文件；均可本地 lint/typecheck/定向测试验证。
 - **风险 / kill-switch**：改动低风险；若注释改动产生 diff 噪声或无法归因，只保留脚本误报修正，注释批次回退并回写主线。
 - **安全 / 兼容**：仅文档路径与注释文本，不改业务逻辑、不触碰 allowlist/门槛；无安全/兼容影响。
-- **建议**：**建议进入下一阶段首批（可与 D 并行）**，优先级 P2。切片建议：F1 清零 `scripts/check-global-skills.mjs` 全部命中引用（当前 6 个文件，目标 `governance:check:scripts` documented-missing 0）；F2 清理 6 条复述 + 1 条 TODO + 选定 ≤5 文件契约/兼容注释，跑 `comment-drift` 对比；不铺量 141 条。
+- **建议**：**建议进入下一阶段首批（可与 D 并行）**，优先级 P2。切片建议：F1 清零 check-global-skills 上游安装提示路径误报的全部命中引用（当前 6 个文件，目标 `governance:check:scripts` documented-missing 0）；F2 清理 6 条复述 + 1 条 TODO + 选定 ≤5 文件契约/兼容注释，跑 `comment-drift` 对比；不铺量 141 条。
 - **证据/追溯**：`artifacts/governance/script-governance-latest.json`、`artifacts/governance/comment-drift-latest.json`、`scripts/ai/check-global-skills.mjs`、[长期主线 #9 与 #3](../../plan/backlog-long-term.md)。
 
 ## 6. 结论与建议排序

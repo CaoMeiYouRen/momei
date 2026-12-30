@@ -26,7 +26,7 @@
 | 国际化 | 2026-12-15 复跑：`i18n:audit:duplicates` **32 组 / 74 keys / 17 组跨模块**；`missing` 0；`check-sync` 五语一致 | 剩余多为动态 key 拼接与跨模块对象语义，边际收益递减 |
 | 结构复用 | 2026-12-14 复跑：`duplicate-code` **0.30%**（38 clones / 539 行 / 177,155 总行数 / 1,258 sources）；距 ≤0.28% 目标约需再削 **43** 行（≤496 行；backlog 既有 70 行估算按旧口径，切片时以复跑为准） | 认证页骨架按用户决定暂停，0.28% 仍不可达 |
 | 包体 / CWV | `bundle-baseline`（2026-12-12）：`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 20.02 / 24KB；`.github/perf/cwv-baseline(.mobile).json` 仍为 2026-11-27 高负载快照（首页 LCP 13.87s / 13.93s），94.1.3 已测得桌面 1.67s / 移动 1.68s 但未重采 | keyCss 增长来源与 CWV 基线刷新为候选 E；预算不变默认 |
-| 文档与脚本 | `docs:check:line-count:candidate` 2 warning（`testing.md` 413 > 380、`development.md` 615 > 580）；`governance:check:scripts` 86 脚本 / 6 仅文档引用 / 0 临时残留 / 1 documented-missing（`scripts/check-global-skills.mjs` 文案误报）；`comment-drift`（2026-12-12）172 drift / 141 高复杂缺注释 / 6 复述 / 1 todo | 候选 F 收口文档体量；comment-drift 与脚本误报维持观察 / 小修 |
+| 文档与脚本 | `docs:check:line-count:candidate` 2 warning（`testing.md` 413 > 380、`development.md` 615 > 580）；`governance:check:scripts` 86 脚本 / 6 仅文档引用 / 0 临时残留 / 1 documented-missing（check-global-skills 上游安装提示文案路径误报）；`comment-drift`（2026-12-12）172 drift / 141 高复杂缺注释 / 6 复述 / 1 todo | 候选 F 收口文档体量；comment-drift 与脚本误报维持观察 / 小修 |
 | 回归窗口 | `docs/reports/regression/current.md` 99 行 / 7 条（≤8 上限） | 本阶段收口写新记录前须先滚动归档最旧窗口 |
 | 归档一致性 | `docs/plan/archive/` roadmap 与 todo-archive 分片覆盖区间对齐（19/19）；`todo.md` / `roadmap.md` / `backlog.md` / `backlog-long-term.md` 无已归档阶段正文或批次流水残留 | 无归档漂移 |
 

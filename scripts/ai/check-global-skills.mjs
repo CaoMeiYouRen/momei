@@ -95,7 +95,7 @@ export function formatCheckResult(result) {
 
     if (result.missing.length > 0 || result.targets.length === 0) {
         lines.push('')
-        lines.push('提示：在 CaoMeiYouRen/cmyr-skills-agents 仓库执行 node scripts/check-global-skills.mjs --install')
+        lines.push('提示：在 CaoMeiYouRen/cmyr-skills-agents 仓库的 scripts 目录执行 node check-global-skills.mjs --install（该仓库内脚本路径）')
         lines.push('安装/覆盖全局技能需要用户明确授权；本项目不自动安装。')
     }
 

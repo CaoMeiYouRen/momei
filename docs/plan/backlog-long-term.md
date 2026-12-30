@@ -75,7 +75,7 @@
 - **目标**: 让脚本成为治理事实源（计数 / 分桶 / delta / 输出落点），治理孤儿脚本与入口漂移，稳定后并入固定回归。
 - **状态**: 进行中。
 - **当前基线**: `governance:check:scripts`、`audit:simple-duplicates`、`audit:eslint-debt`、`audit:comment-drift`、`governance:check:index` 已进入 weekly warning / 必过面。
-- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly；2026-12-28 复算 documented-missing 1（`scripts/check-global-skills.mjs` 误报）、comment-drift 141/176，候选 F 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §5。
+- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly；2026-12-28 复算 documented-missing 1（check-global-skills 上游安装提示路径误报）、comment-drift 141/176，候选 F 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §5。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #9；[脚本治理设计](../design/governance/script-governance.md)。
 
 ## 10. 依赖与静态规则债治理
