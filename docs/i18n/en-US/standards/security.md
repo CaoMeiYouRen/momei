@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-11-30
+last_sync: 2026-12-30
 translation_tier: summary-sync
 ---
 
@@ -85,6 +85,7 @@ Run `pnpm security:alerts` (Dependabot / Code Scanning) and `pnpm security:audit
 -   **Data source prerequisites**: Code Scanning requires `security-events: read` or `SECURITY_ALERTS_TOKEN`; when the official Dependabot API is unavailable the gate falls back to `pnpm audit --registry=https://registry.npmjs.org/`. Missing sources (no token, insufficient permission, unavailable API) must be recorded in the gate evidence and noted in the release record; never skip them silently.
 -   **Exemptions expire**: re-check and remove entries once the deadline passes or an upstream patch ships.
 -   **Dependency ledger review date**: every entry in `dependency-risk-allowlist.json` must carry `reviewBy` (`YYYY-MM-DD`, UTC calendar day). `security:audit-deps` prints the remaining days per entry and fails in `--mode=error` when `reviewBy` has passed **or is missing**; entries due within 30 days are reported as reminders, and `--mode=warn` only reports without failing.
+-   **dependfix v0.2 repo-v1 migration pilot (2026-12-30, momei)**: adds the machine-readable source `.github/dependfix-waivers.json` (`schemaVersion: 2`) covering 3 active High waivers (domutils `#319/#320` `no-fix` + Code Scanning `#43` `false-positive`; `owner/approvedBy: CaoMeiYouRen`, `approvedAt: 2026-12-30`). **The legacy dual ledgers (`dependency-risk-allowlist.json` / `security-alert-exceptions.json`) and legacy gate remain the release authority**; legacy gate scripts are unchanged and `release` is not switched to repo-v1 — only read-only preview/reconcile with dependfix `310f35ed` CLI was run (3 valid waivers, #39–#42 test-only observe equivalence, missing 0). Retiring the legacy ledgers and switching `release` to repo-v1 require separate authorization (equivalence double-run + approval/audit record + one release cycle or maintainer confirmation); see the [repo-v1 migration record](../../../design/governance/2026-12-30-dependfix-v02-repo-v1-migration.md).
 
 ### 5.4 Alert Pagination (2026-11-05)
 
