@@ -10,6 +10,18 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:phase-close:2026-12-30 -->
+## 2026-12-30 第一百阶段收口（人工回填）
+
+- 执行入口: `pnpm lint`（0 error，既有 warning 不变）/ `pnpm lint:css` / `pnpm typecheck` / 干净全量 `pnpm test`（716 文件 +1 跳过 / 6,960 例 +1 跳过）/ `pnpm build`（Nitro 86.95 MB）/ `test:perf:budget:strict` / `governance:check:{scripts,index:strict}` / `governance:audit:comment-drift` / `governance:inventory:font-sizes` / `docs:check:{line-count,planning-docs,archive-index,links,markers,source-of-truth,i18n}` / `lint-md` / UI 28 格真实浏览器 + Lighthouse `link-text` / CWV 基线重采（桌面 / 移动各 5 路由 × 3 次，commit `de801d05`）
+- 证据 artifact: `artifacts/review-gate/2026-12-30-{f1-script-path,f2a-comment-cleanup,f2b-docs-comment-sync,i-w05-read-more,d-cwv-refresh}-review.md`、`artifacts/review-gate/2026-12-30-cwv-refresh/`、`artifacts/ui-audit/2026-12-30-i-w05/`、`docs/design/governance/2026-12-30-{f-script-path-and-comment-cleanup,i-w05-home-read-more-link-text,cwv-baseline-refresh,next-phase-planning-evaluation}.md`
+- 结果摘要: **Pass**（3/3 大条目闭环：100.1 D + 100.2 F + 100.3 I-W05）。CWV 桌面 / 移动基线真实重采（commit `de801d05`、Node v26.15.0、`DEMO_MODE=true`/`TEST_MODE=false`；桌面首页 Perf 85 / LCP 1.66s / CLS 0.014，移动 97 / 1.67s / 0.014）；F documented-missing 1（6 文件）→ 0、comment-drift 141/1/6/176 → 136/0/0/176；I-W05 28 格 UI 验证通过、Lighthouse `link-text` 1；bundle 预算 strict Pass（`coreEntryJs` 254.31 / 310KB、`maxAsync` 92.83 / 100KB、`maxShared` 183.49 / 192KB、`keyCss` 27.78 / 32KB、`prIncrement` −40.12 / 20KB）；Review Gate 与质量门全通过
+- 回归窗口: 写入前 8 条，迁出最旧 2026-12-09 第九十四阶段窗口至 `archive/2026-12-09-phase94-close.md` 后 7 条，写入后 8 条（≤8 上限）
+- Review Gate: F1 R1 Pass；F2a R1 Pass；F2b R1 Pass；I-W05 R1 Pass；D R1 Reject → R2 Pass；归档文档 R1 Pass
+- 未覆盖边界: 候选 C（暗色 tint / 9 档字号）、G（repo-v1 发布切换）、H（Dependabot major）、E（文档前门 P2）未启动；UI-W04（全局 muted 对比度 4.49:1）与 UI-W06（首页 CLS / `llms.txt`）未启动；F 残余 136 高复杂缺注释 / 176 漂移；移动 `article-detail` TBT 424ms 与 320 既有 12px 横向溢出为观察项；CWV 为本地生产构建 + `DEMO_MODE` 采集，非线上 CWV
+
+<!-- regression-window:end:periodic-regression:phase-close:2026-12-30 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-29 -->
 ## 2026-12-29 第九十九阶段收口（人工回填）
 
@@ -96,17 +108,4 @@
 - 未覆盖边界: 95.3 branches 81.26% 未达 ≥81.4%（差 39，按用户 2026-12-10 指示延后，剩余高价值分支约 40+ 退回 backlog #1）；95.4 剩余 63 档非字阶与暗色 tint 需设计确认（backlog #11）；`use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 令 `connect()` 悬挂（backlog #1）；本地视觉基线与容器字体栅格化不一致，parity 以 CI 为裁决；`home` parity 播种竞态仍偶发
 
 <!-- regression-window:end:periodic-regression:phase-close:2026-12-10 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-12-09 -->
-## 2026-12-09 第九十四阶段收口（人工回填）
-
-- 执行入口: `pnpm test:coverage`（干净全量） / `pnpm lint` / `pnpm typecheck` / `pnpm build` / `test:perf:budget:strict` / `test:perf:cwv:gate` / `governance:check:{unsafe-return,unsafe-assignment,unsafe-member-access,explicit-module-boundary-types}` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth}`；CI `Test` run `48085981736`（`8b246e95`）
-- 证据 artifact: `artifacts/coverage-run-4.log`、`coverage/coverage-final.json`、`artifacts/review-gate/2026-12-08-phase94-*.md`、`docs/design/governance/2026-12-07-phase94-first-screen-performance.md`、`.../2026-12-08-phase94-coverage-gap.md`
-- 结果摘要: **Pass**。干净全量 `test:coverage` **707 文件 / 6,777 例通过（+1 跳过）EXIT 0**；branches **81.03%**（22,816 / 28,154）、statements **90.83%**（37,139 / 40,885）、functions **88.36%**、lines **90.96%**；`pnpm lint` 0 error（既有 warning 不变）、`typecheck` / `build` 通过；`test:perf:budget:strict` Pass（`coreEntryJs` 299.38 / 310KB、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` 10.95 / 14KB）；`test:perf:cwv:gate` Pass（桌面首页 Perf 81 / LCP 1.67s / CLS 0.014）；三条 typed 断言 0 命中（负向 1 → EXIT 1 → 还原 0）、`explicit-module-boundary-types` 11 目录 0 命中；docs 六项全绿
-- 性能: 首页 CLS **0.204 → 0.014**、桌面 Perf **61 → 81** / LCP **2.41s → 1.67s**、移动 LCP **2.41s → 1.68s**；`nitro.compressPublicAssets` 预压缩 524 个 `.br` / `.gz`，`entry.css` 60,850 → 9,538 字节
-- 回归窗口: 本条写入前把最旧 2026-11-29 第八十八阶段窗口迁入 `archive/2026-11-29-phase88-close.md`，维持 8 条上限
-- Review Gate: 94.1.3 R1 Pass；94.2 A R1+R2 Pass / B R1 Reject → R2 Pass；94.3.1 R1 Pass / 94.3.2 R1 Reject → R2 Pass；94.4.1 R1 Pass → R2 Reject → R3 Pass；94.4.2 R1 Pass
-- 未覆盖边界: `explicit-module-boundary-types` 面外 3 命中（`i18n/config` 2、`plugins` 1）；覆盖率计划内 3 个模块未补测；移动 TBT 本机抖动，以 CI 为裁决；`governance:check:index` report 模式与 5 份历史未登记文档待清理
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-12-09 -->
 

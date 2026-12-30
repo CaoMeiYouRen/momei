@@ -4,9 +4,9 @@
 
 ## 当前状态
 
-- **无进行中阶段**：第九十九阶段「质量与性能续航」已于 2026-12-29 审计归档（4 条大条目 / 7 小条目闭环）。
-- **上一阶段**：第九十九阶段完成 caomei-ui 1.9.0 / 1.9.1 升级、覆盖率 branches 81.69%、`unbound-method` `tests/**` 清零与 `strict-rule-faces` 扩面、Refresh Visual Reference run `52317719933` 重采参考态并清零 8 条 allowlist；候选评估见 [第九十九阶段候选草案](../design/governance/2026-12-16-phase99-candidates.md) 与 [C/D/E/F 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md)。
-- **下一阶段**：按 [C/D/E/F 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) 建议评估下一阶段候选（D 性能基线与 CWV 重采、F 脚本误报与注释漂移建议优先；C 需设计确认；E 保留短期候选 #5），须先完成 [项目规划规范 §4.5](../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门后再立项。
+- **无进行中阶段**：第一百阶段「性能基线刷新与治理收口」已于 2026-12-30 审计归档（3 条大条目闭环；不创建下一阶段编号）。
+- **上一阶段**：第一百阶段完成组合甲 D + F + 可选 I-W05——按 `de801d05` 真实重采 CWV 桌面 / 移动基线、F 脚本路径误报清零与首批注释漂移清理、首页文章卡片「阅读更多」链接文案与 28 格 UI 验证；记录见 [第一百阶段归档分片](./archive/todo-archive-phases-100.md)、[下一阶段规划评估](../design/governance/2026-12-30-next-phase-planning-evaluation.md)、[CWV 重采记录](../design/governance/2026-12-30-cwv-baseline-refresh.md) 与 [F 清理记录](../design/governance/2026-12-30-f-script-path-and-comment-cleanup.md)。
+- **下一阶段**：待用户按 [项目规划规范 §4.5](../standards/planning.md#45-阶段归档与下一阶段规划标准流程-phase-archive-workflow) 下一阶段闸门另行评估与授权（候选 C / G / H / E 与 UI-W04 / W06 未启动），不自动立项。
 - **候选与积压**：短期候选与长期主线见 [长期规划与积压项](./backlog.md) 与 [长期主线](./backlog-long-term.md)。
 
 ## 项目概况
@@ -26,6 +26,7 @@
 
 | 阶段 | 主题 | 结果摘要 | 归档 |
 | :--- | :--- | :--- | :--- |
+| 100 | 性能基线刷新与治理收口：CWV 基线重采、脚本误报与注释漂移、首页链接文案 | 3/3 闭环：CWV 桌面 / 移动基线按 `de801d05` 重采并记录 commit / 环境；documented-missing 1→0；comment-drift 141/1/6/176 → 136/0/0/176；I-W05 链接文案 + Lighthouse `link-text` 1 与 28 格 UI 验证 | [100](./archive/todo-archive-phases-100.md) |
 | 99 | 质量与性能续航：caomei-ui 1.9.x、覆盖率 ≥81.6%、`unbound-method` tests 切片与视觉参考态刷新 | 4/4 闭环：caomei-ui 1.9.0 / 1.9.1 升级；branches 81.41% → 81.69%、statements 91.17%；`unbound-method` `tests/**` 50 命中清零 + `strict-rule-faces` 扩面；参考态重采并清零 8 条 parity allowlist | [99](./archive/todo-archive-phases-99.md) |
 | 98 | 治理续航：规则债、组件库对齐与 UI / 文档收口 | 4/4 闭环：规则债第十五批（`no-unsafe-call` / 三条规则升 error + weekly 断言）；UI 非字阶 85 → 64（token 85.78%）；caomei-ui 1.7.0 消费对齐；文档规范压缩与 line-count 门禁 | [98](./archive/todo-archive-phases-98.md) |
 | 97 | 质量续航：覆盖率、语音直连修复与 i18n 收敛 | 3/3 闭环：branches 81.43%、ASR `CONNECTING` 悬挂修复、重复组 40 → 32 | [97](./archive/todo-archive-phases-97.md) |

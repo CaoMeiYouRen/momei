@@ -8,6 +8,7 @@
 
 | 阶段 | 主题 | 归档文件 | 归档日期 |
 | :--- | :--- | :--- | :--- |
+| 100 | 性能基线刷新与治理收口：CWV 基线重采、脚本误报与注释漂移、首页链接文案 | [todo-archive-phases-100.md](./archive/todo-archive-phases-100.md) | 2026-12-30 |
 | 99 | 质量与性能续航：caomei-ui 1.9.x 升级、覆盖率 ≥81.6%、`unbound-method` tests 切片与视觉参考态刷新 | [todo-archive-phases-99.md](./archive/todo-archive-phases-99.md) | 2026-12-29 |
 | 98 | 治理续航：规则债第十五批、组件库消费对齐、UI 非字阶与文档门禁 | [todo-archive-phases-98.md](./archive/todo-archive-phases-98.md) | 2026-12-15 |
 | 97 | 质量续航：覆盖率收口、ASR 直连悬挂修复与重复消息组收敛 | [todo-archive-phases-97.md](./archive/todo-archive-phases-97.md) | 2026-12-13 |

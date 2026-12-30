@@ -90,7 +90,7 @@
 
 - **目标**: 把界面质量收敛为可判定检查项（U1–U6）与可回归证据，驱动视觉债清偿与门禁扩容。
 - **状态**: 长期主线持续（第九十九阶段 99.4 已收口：参考态刷新与 parity allowlist 清零）。
-- **当前基线（2026-12-28 99.4 收口）**: parity allowlist **8 → 0**、`reference-manifest.json` generatedAt `2026-12-28T14:47:25.806Z`（Refresh Visual Reference run `52317719933`，82 PNG 中 60 张更新）；464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（3 档计划 21 条、实替换 20 条 + 1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；S2 暗色 tint（`--m-primary-50/100` dark 近白）登记人工审查。
+- **当前基线（2026-12-30 I-W05 收口）**: parity allowlist **8 → 0**、`reference-manifest.json` generatedAt `2026-12-28T14:47:25.806Z`（Refresh Visual Reference run `52317719933`，82 PNG 中 60 张更新）；464 条 `font-size:` / token 化 **397（85.56%）** / off-scale 65（3 档计划 21 条、实替换 20 条 + 1 条 feedback 视觉回退；9 档 25 条待人工审查、5 档 17 条例外保持原值）；视觉门禁 41 路由 / 83 项比对，`PENDING_ROUTES` 空；UI-W05 首页文章卡片 `Read More` 链接补文章标题上下文并完成 28 格 UI 验证与 Lighthouse `link-text` 1（见 [I-W05 记录](../design/governance/2026-12-30-i-w05-home-read-more-link-text.md)）；S2 暗色 tint（`--m-primary-50/100` dark 近白）与 UI-W04（全局 muted 对比度 4.49:1）、UI-W06（首页 CLS / `llms.txt`）仍开放观察。
 - **下一次可切片方向**: 99.4 已于 2026-12-28 经用户授权触发 Refresh Visual Reference run 52317719933 重采参考态并清零 8 条 parity allowlist（`parity-budget.json` allowlist 0、manifest generatedAt 2026-12-28T14:47:25.806Z；本机 parity 82 passed / 1 failed 仅 `user-settings-dark` Gravatar 既有环境缺口）；9 个待人工审查字号档位与 S2 暗色 tint token 修复需设计确认（候选 C 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §2）；U1–U6 扩展评估保留。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #11；[自检清单](../design/ui-review-checklist.md)。
 
