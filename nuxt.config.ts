@@ -364,8 +364,6 @@ export default defineNuxtConfig({
                 'sanitize-html',
                 'mjml',
                 'mjml-core',
-                'html-minifier',
-                'html-minifier-terser',
                 'cheerio',
                 'htmlparser2',
                 'entities',

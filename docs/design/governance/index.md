@@ -28,6 +28,7 @@
 - **[发布前安全门禁 dismissed 与 fail-closed 对齐](./2026-11-03-release-security-gate-dismissed-fail-closed)**: `security:alerts` 的 dismissed high+ 与数据源缺口判定口径，规范正文见 [安全开发规范 §5.3](../../standards/security.md)。
 - **[domutils 2.8.0 / 3.2.2 HIGH 受控豁免](./2026-12-23-domutils-allowlist-exception)**: `GHSA-42h4-gpjh-8xhf` / `GHSA-67qx-9g9r-35qr` 上游无补丁且强升 domutils 4 破坏 cheerio 的兼容性证据、风险边界与 `2027-03-31` 复审计划；台账见 `.github/security/dependency-risk-allowlist.json`。
 - **[momei dependfix v0.2 repo-v1 迁移落地记录](./2026-12-30-dependfix-v02-repo-v1-migration)**: 2026-12-30 新增 `.github/dependfix-waivers.json` 3 条活跃 High 豁免（domutils #319/#320 no-fix + Code Scanning #43 false-positive），只读 gate/reconcile 与 test-only observe 等价证据；旧双台账保留权威、release 未切换。
+- **[tar override 升级与 html-minifier 孤儿依赖移除记录](./2026-12-30-tar-override-upgrade-and-html-minifier-removal)**: 2026-12-30 CI 阻断修复；`tar` override `^8.0.5` → `^8.2.3`（覆盖两条 high），移除无修复且未使用的 `html-minifier`（html-minifier-terser@7.2.0）根依赖与 externals 条目；`security:audit-deps` 恢复 Pass。
 - **[包体余量与 MDI CSS 子集化](./2026-11-27-bundle-budget-mdi-subset)**：keyCss 60.49KiB → 10.92KiB gzip，删除 418KB 未使用图标 CSS；含 top 贡献者与不瘦身实测依据。
 - **[非字阶字号评估与 token 化](./2026-11-27-font-size-tokenization)**: 3 个高频非字阶字号抽为等值 token（+50 条，覆盖率 59.57% → 70.43%），其余 102 条按分组理由保留。
 - **[CWV 断言门禁与移动形态基线](./2026-11-27-cwv-assert-gate-and-mobile-baseline)**：`--assert` 双闸（绝对上限随基线 ×1.5 放大 + 相对基线 25% 回归）、fail-closed 判定、桌面与移动基线文件与共享主机环境边界。

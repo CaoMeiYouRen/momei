@@ -80,7 +80,10 @@ overrides:
   "htmlparser2@12>domutils": "4.1.2"
 
   cross-spawn: "^7.1.0"
-  tar: "^8.0.5"
+  # GHSA-q6pp-gp3x-fc7h（>=8.1.4）/ GHSA-qxp6-2fh7-hvwj（>=8.1.5）/ GHSA-q375-c72j-q2hj（>=8.2.1）：
+  # node-pre-gyp 链上的 tar 当前锁定 8.0.5，受影响区间覆盖至 <8.2.1，命中多条 high；仅构建期
+  # 使用。按修复版本抬到 8.2.3，保持区间以便后续 Dependabot 跟进 8.x 补丁。
+  tar: "^8.2.3"
   # GHSA-g3hv-75wg-m249（minimatch >=7.0.0 <11.0.1，medium）：不用裸名 override，改为按
   # 父级定向抬版，只处理声明落在受影响区间的消费者（^9 / ^10）。声明 ^3 / ^5 的消费者回落
   # 到自身安全版本（均 <7，不在受影响区间），避免把 eslint 的 ^3 链与 glob 7 链一并打断。
@@ -118,7 +121,7 @@ overrides:
   # 仅 listhen（Nuxt dev/listen 服务）传递依赖，生产 .output 不包含；下限抬到 ^1.6.0 防止回退。
   node-forge: "^1.6.0"
   # GHSA-6jpm-p5cq-9q44（medium）：terser < 5.51.3 的 sourcemap sourcesContent 泄漏；
-  # 仅构建期（html-minifier-terser / @rollup/plugin-terser）触达，按补丁位抬到 5.51.3。
+  # 仅构建期（htmlnano / @rollup/plugin-terser 等）触达，按补丁位抬到 5.51.3。
   terser: "^5.51.3"
   js-yaml: "^5.5.0"
   # gray-matter v4 在模块加载期读取 js-yaml 的 CJS 默认导出（safeLoad 桩函数），
