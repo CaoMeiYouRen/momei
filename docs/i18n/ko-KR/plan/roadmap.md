@@ -1,6 +1,6 @@
 ---
 source_branch: master
-last_sync: 2026-12-29
+last_sync: 2026-12-30
 ---
 
 # Momei 프로젝트 로드맵 (요약)
@@ -20,7 +20,8 @@ Momei는 AI 기반·네이티브 국제화 개발자 블로그 플랫폼입니�
 - **아카이브된 단계**: 98단계 「거버넌스 지속(규칙 부채, 컴포넌트 정렬, UI / 문서 수렴)」은 2026-12-15 감사 후 아카이브되었습니다(4/4 대항목 완료): 규칙 부채 제15배치(단언 고정과 세 규칙 error 승격), UI 비스케일 85 → 65(token 85.56%, feedback 1건 시각 롤백, 9개 값은 수동 검토 대기 + 다크 tint S2 등록), caomei-ui 1.7.0 소비 정렬, 문서 압축과 line-count 게이트 편입. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-98.md); 평가: [98단계 후보 초안](../../../design/governance/2026-12-15-phase98-candidates.md).
 - **아카이브된 단계**: 97단계 「품질 지속(커버리지, 음성 직결 수정, i18n 수렴)」은 2026-12-13 감사 후 아카이브되었습니다(3/3 대항목 완료): branches **81.43%**(22,969 / 28,208), `CONNECTING` 단계에서 `stop()` 호출 시 `use-asr-direct`의 멈춤 수정, 중복 메시지 그룹 **40 → 32**(74 keys / 17 교차 모듈). 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-97.md); 커버리지 재계산: [격차 기록](../../../design/governance/2026-12-09-phase95-coverage-gap.md) §6.
 - **아카이브된 단계**: 99단계 「품질 및 성능 지속」(조합 갑 = H + A + B + G)은 2026-12-29 감사 후 아카이브되었습니다(4/4 대항목 완료): caomei-ui 1.9.0 / 1.9.1 업그레이드와 MultiSelect 폭 오버라이드 정리, 커버리지 branches **81.69%**(22,947 / 28,089, ≥81.6%) 및 statements 91.17%, `unbound-method` `tests/**` 50 히트 / 16 파일 → 0과 `strict-rule-faces` 확장, Refresh Visual Reference run `52317719933`(82 PNG 중 60개 갱신, manifest `2026-12-28T14:47:25.806Z`)으로 parity allowlist 8건 정리. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-99.md); 평가: [99단계 후보 초안](../../../design/governance/2026-12-16-phase99-candidates.md) / [C/D/E/F 평가](../../../design/governance/2026-12-28-phase99-cdef-evaluation.md).
-- **다음 단계**: [C/D/E/F 평가](../../../design/governance/2026-12-28-phase99-cdef-evaluation.md)에 따라 다음 단계 후보를 재평가합니다(D와 F 우선 권장, C는 설계 확인 필요, E는 단기 후보 #5 유지).
+- **아카이브된 단계**: 100단계 「성능 기준선 갱신 및 거버넌스 수렴」(조합 갑 = D + F + 선택 I-W05)은 2026-12-30 감사 후 아카이브되었습니다(3/3 대항목 완료): commit `de801d05`에서 CWV 데스크톱 / 모바일 기준선을 재수집(홈 LCP 1.66s / 1.67s, Perf 85 / 97), 스크립트 경로 오탐 정리(`documented-missing` 1 → 0) 및 코멘트 드리프트 첫 배치(141/1/6/176 → 136/0/0/176), 홈 기사 카드 「Read More」 링크 문맥 보강과 28칸 UI 검증 및 Lighthouse `link-text` 1 달성. 아카이브: [todo 샤드](../../../plan/archive/todo-archive-phases-100.md); 평가: [다음 단계 평가](../../../design/governance/2026-12-30-next-phase-planning-evaluation.md).
+- **다음 단계**: 진행 중인 단계가 없습니다. 남은 후보(C / G / H / E 및 UI-W04 / W06)는 §4.5에 따라 사용자 평가와 승인을 기다립니다.
 - **후보와 백로그**: 단기 후보와 장기 메인라인은 [장기 계획과 백로그](../../../plan/backlog.md)와 [장기 메인라인](../../../plan/backlog-long-term.md)을 참고하세요.
 
 ## 3. 참조 경로
