@@ -84,17 +84,22 @@ overrides:
   # node-pre-gyp 链上的 tar 当前锁定 8.0.5，受影响区间覆盖至 <8.2.1，命中多条 high；仅构建期
   # 使用。按修复版本抬到 8.2.3，保持区间以便后续 Dependabot 跟进 8.x 补丁。
   tar: "^8.2.3"
-  # GHSA-g3hv-75wg-m249（minimatch >=7.0.0 <11.0.1，medium）：不用裸名 override，改为按
-  # 父级定向抬版，只处理声明落在受影响区间的消费者（^9 / ^10）。声明 ^3 / ^5 的消费者回落
-  # 到自身安全版本（均 <7，不在受影响区间），避免把 eslint 的 ^3 链与 glob 7 链一并打断。
+  # GHSA-g3hv-75wg-m249（minimatch >=7.0.0 <11.0.1，medium）与 GHSA-p9q2-3w37-w9wr
+  # （minimatch >=11.0.0 <11.0.25，medium）：不用裸名 override，改为按父级定向抬版，只处理
+  # 声明落在受影响区间的消费者（^9 / ^10）；11.x 消费者由下方版本区间 override 统一收敛。
+  # 声明 ^3 / ^5 的消费者回落到自身安全版本（均不在上述受影响区间），避免把 eslint 的 ^3 链
+  # 与 glob 7 链一并打断。
   # minimatch 11 移除 makeRe / AST / matchOne 等 API，因此 eslint-plugin-import-x 必须同批
   # 升到 4.18.1（其 no-internal-modules 从 makeRe 改为 `Minimatch`）；以下消费者只用
   # `minimatch()` / `match` / `Minimatch` / `escape`，均在 11 的稳定导出内。
-  "@typescript-eslint/typescript-estree>minimatch": "^11.0.1"
-  "editorconfig>minimatch": "^11.0.1"
-  "eslint-plugin-import-x>minimatch": "^11.0.1"
-  "mjml-cli>minimatch": "^11.0.1"
-  "readdir-glob>minimatch": "^11.0.1"
+  "@typescript-eslint/typescript-estree>minimatch": "^11.0.25"
+  "editorconfig>minimatch": "^11.0.25"
+  "eslint-plugin-import-x>minimatch": "^11.0.25"
+  "mjml-cli>minimatch": "^11.0.25"
+  "readdir-glob>minimatch": "^11.0.25"
+  # 其余 11.x 消费者（eslint / @eslint/config-array / glob@14+）声明范围兼容 11.x，
+  # 按版本区间定向抬到已修复的 ^11.0.25；3.x / 5.x 消费者不受影响。
+  "minimatch@^11.0.0": "^11.0.25"
   "@nuxt/eslint-config>eslint-plugin-import-x": "^4.18.1"
   # brace-expansion 的 DoS 补丁按主版本分别提供（1.1.20 / 2.1.7 / 3.0.9 / 4.0.1 /
   # 5.0.12）；裸名 override 会把 1.x / 2.x 的依赖也拽到 5.x，而 minimatch 3 / 5 只接受
