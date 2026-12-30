@@ -53,12 +53,10 @@ export function isValidCustomUrl(url: string | null | undefined): boolean {
         return true
     }
 
-    // 1. 本地相对路径
     if (url.startsWith('/')) {
         return true
     }
 
-    // 2. Data URL
     if (url.startsWith('data:image/')) {
         return true
     }

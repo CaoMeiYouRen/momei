@@ -200,6 +200,10 @@ export async function preloadSourcePost(options: LoadPostOptions): Promise<void>
     setTranslationWorkflowState(options)
 }
 
+/**
+ * 加载现有文章详情并回填编辑器状态：合并 API 字段默认值、同步分类/标签绑定与翻译集群，
+ * 按 sourceId 预取原文快照；结束后统一刷新翻译工作流状态并触发草稿恢复确认。
+ */
 export async function loadExistingPostDetail(options: LoadPostOptions): Promise<void> {
     try {
         const { data } = await $fetch<ApiResponse<PostTranslationSourceDetail>>(`/api/posts/${String(options.route.params.id)}`)

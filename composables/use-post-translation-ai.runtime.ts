@@ -124,6 +124,10 @@ export function getOrCreateFieldRuntime(
     return runtime
 }
 
+/**
+ * 根据各字段进度汇总整体翻译状态：按 processing > failed > cancelled 的顺序选择活跃字段，
+ * 取字段进度均值；整体状态在 processing/pending、completed、failed、cancelled 间归并。
+ */
 export function updateOverallTranslationProgress(
     runContext: Ref<TranslationRunContext | null>,
     translationProgress: Ref<PostTranslationProgress>,

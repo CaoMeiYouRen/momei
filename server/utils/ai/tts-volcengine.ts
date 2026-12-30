@@ -17,8 +17,8 @@ import { splitAndNormalizeStringList } from '@/utils/shared/string-list'
 
 export interface VolcengineTTSConfig {
     appId: string
-    accessKey: string // 即 Access Token
-    secretKey?: string // 目前 V3 接口主要使用 Access Token
+    accessKey: string // 火山引擎 V3 鉴权使用的 Access Token
+    secretKey?: string // 预留兼容字段，当前 V3 鉴权与请求构造均不使用该值
     defaultModel?: string
 }
 

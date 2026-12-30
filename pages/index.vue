@@ -190,7 +190,7 @@ usePageSeo({
 /**
  * 首页聚合端点 /api/posts/home 返回：
  * - items: 最新文章（CSR 渲染，避免 SSR 阻塞；
- *   见 wisdom.md 2026-09-03 与 docs/plan/todo.md 待排期）
+ *   历史决策见 wisdom.md 2026-09-03）
  * - popular: 全站热门（延迟渲染）
  * - hot: 近期热门（延迟渲染）
  */

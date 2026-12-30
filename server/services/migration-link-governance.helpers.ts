@@ -194,7 +194,7 @@ export function looksLikeManagedAssetPath(pathname: string): boolean {
     const normalized = pathname.replace(/^\/+/, '')
     return normalized.startsWith('avatars/')
         || normalized.startsWith('uploads/')
-        || /^posts\/[^/]+\/(image|audio|video|file)\//.test(normalized)
+        || /^posts\/[^/]+\/(image|audio|video|file)[/]/.test(normalized)
         || /\.(png|jpe?g|gif|svg|webp|mp3|wav|ogg|m4a|mp4|webm|pdf|zip|txt|json|xml)$/i.test(normalized)
 }
 

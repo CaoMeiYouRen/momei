@@ -770,7 +770,6 @@ $color-white: var(--caomei-color-bg);
     }
 }
 
-// Back link
 .back-link {
     color: $color-accent;
     text-decoration: none;

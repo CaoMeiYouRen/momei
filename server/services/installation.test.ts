@@ -624,9 +624,10 @@ describe('Installation Service', () => {
             process.env.EMAIL_HOST = 'smtp.example.com'
             process.env.AI_API_KEY = 'real-key'
 
+            // 环境变量已设置时，空配置值不应覆盖或回写 env 锁定的设置项
             await saveExtraConfig({
-                emailHost: '', // empty and env-locked → should be skipped
-                aiApiKey: '', // empty and env-locked → should be skipped
+                emailHost: '',
+                aiApiKey: '',
             })
 
             delete process.env.EMAIL_HOST

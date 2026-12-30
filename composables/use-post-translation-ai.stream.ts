@@ -36,6 +36,10 @@ export function isTranslationStreamFallbackError(error: unknown): error is Trans
     return error instanceof TranslationStreamFallbackError
 }
 
+/**
+ * 从失败的翻译流响应中提取错误信息：优先解析 JSON 的 message/statusMessage 与 fallbackMode，
+ * 文本为空时采用调用方兜底文案，非 JSON 响应按原文透传。
+ */
 export async function extractTranslationStreamFailure(response: Response, fallbackMessage: string): Promise<TranslationStreamFailure> {
     const responseText = await response.text().catch(() => '')
     if (!responseText) {

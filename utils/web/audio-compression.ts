@@ -145,7 +145,8 @@ export function float32ToPcmInt16(float32Array: Float32Array): ArrayBuffer {
 }
 
 /**
- * Int16Array 转 Float32Array
+ * 将 16 位有符号 PCM 采样线性归一到 [-1, 1]，供后续音频处理使用。
+ * 负半幅按 0x8000、正半幅按 0x7FFF 缩放，与 float32ToPcmInt16 的非对称映射互逆。
  */
 export function pcmInt16ToFloat32(int16Array: Int16Array): Float32Array {
     const float32 = new Float32Array(int16Array.length)
