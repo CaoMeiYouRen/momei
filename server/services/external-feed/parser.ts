@@ -223,6 +223,10 @@ function normalizeAtomItems(feed: Record<string, unknown>, source: ExternalFeedS
     })
 }
 
+/**
+ * 解析外部订阅 XML：RSS 走 rss.channel，Atom 走 feed 根节点，并规范化为统一条目；
+ * 不支持的格式或解析异常统一抛出 500 HTTPError，供上层按抓取失败降级。
+ */
 export function parseExternalFeedXml(xml: string, source: ExternalFeedSourceConfig): ExternalFeedItem[] {
     try {
         const parsed = xmlParser.parse(xml) as Record<string, unknown>

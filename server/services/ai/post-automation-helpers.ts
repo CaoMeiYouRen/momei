@@ -134,6 +134,10 @@ export function parseTaskResult(result: string | null | undefined): unknown {
     return result
 }
 
+/**
+ * 组装文章元数据中的音频信息：优先保留既有 metadata.audio，缺失时从旧版 audioUrl 等字段补齐；
+ * 无音频时移除 audio 键，空 metadata 返回 null；不修改入参对象。
+ */
 export function mergeAudioMetadata(source: PostTranslationSourceDetail): PostMetadata | null {
     const metadata = source.metadata && typeof source.metadata === 'object'
         ? { ...source.metadata }

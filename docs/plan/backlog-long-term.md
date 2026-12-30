@@ -23,9 +23,9 @@
 ## 3. 存量代码注释治理与注释漂移收敛
 
 - **目标**: 为复杂逻辑、兼容性兜底、跨层契约与关键副作用补高价值注释，清理失效 / 误导 / 逐行复述注释；以 `pnpm governance:audit:comment-drift` 为事实源。
-- **状态**: 暂停（自第三十九阶段后未上收切片；盘点脚本仍未补齐）。
-- **当前基线**: 无自动断言；`comment-drift` 脚本已进入 weekly warning 面。
-- **下一次可切片方向**: 先补注释盘点脚本，再按候选组 A/B/C 取 1 组。
+- **状态**: 观察中（2026-12-30 F 首批完成 1 TODO + 6 复述 + 5 契约注释；不铺量 141 条）。
+- **当前基线（2026-12-30 F 收口）**: `comment-drift` 136 高复杂缺注释 / 0 TODO / 0 复述 / 176 漂移；脚本已进入 weekly warning 面。
+- **下一次可切片方向**: 按 weekly 趋势分批治理高复杂导出函数缺注释；176 漂移候选多为历史兼容 / 迁移说明与启发式误报，逐条人工复核后再改；详见 [F 清理记录](../design/governance/2026-12-30-f-script-path-and-comment-cleanup.md)。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #3。
 
 ## 4. Postgres 查询、CPU 与连接生命周期平衡治理
@@ -74,8 +74,8 @@
 
 - **目标**: 让脚本成为治理事实源（计数 / 分桶 / delta / 输出落点），治理孤儿脚本与入口漂移，稳定后并入固定回归。
 - **状态**: 进行中。
-- **当前基线**: `governance:check:scripts`、`audit:simple-duplicates`、`audit:eslint-debt`、`audit:comment-drift`、`governance:check:index` 已进入 weekly warning / 必过面。
-- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly；2026-12-28 复算 documented-missing 1（check-global-skills 上游安装提示路径误报）、comment-drift 141/176，候选 F 评估见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §5。
+- **当前基线（2026-12-30 F 收口）**: `governance:check:scripts` 88 脚本 / 稳定入口 88 / documented-missing 0 / 临时残留 0；check-global-skills 上游安装提示路径误报已澄清；`comment-drift` 136/0/0/176（缺注释 / TODO / 复述 / 漂移）；`governance:check:scripts`、`audit:simple-duplicates`、`audit:eslint-debt`、`audit:comment-drift`、`governance:check:index` 已进入 weekly warning / 必过面。
+- **下一次可切片方向**: 按 weekly 趋势治理 comment-drift 反弹；评估 docs candidate 入口更高频化；零引用组件扫描稳定后并入 weekly；2026-12-30 F 已清零 documented-missing 与 TODO / 复述，残余 136 缺注释 / 176 漂移见 [F 清理记录](../design/governance/2026-12-30-f-script-path-and-comment-cleanup.md)。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #9；[脚本治理设计](../design/governance/script-governance.md)。
 
 ## 10. 依赖与静态规则债治理
