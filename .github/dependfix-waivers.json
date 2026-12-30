@@ -1,0 +1,70 @@
+{
+    "schemaVersion": 2,
+    "waivers": [
+        {
+            "source": "dependabot",
+            "id": "momei-allow-ghsa-42h4-gpjh-8xhf-domutils",
+            "ecosystem": "npm",
+            "package": "domutils",
+            "advisory": {
+                "ghsa": "GHSA-42h4-gpjh-8xhf",
+                "cve": "CVE-2026-145165"
+            },
+            "scope": "runtime",
+            "manifestPath": "pnpm-lock.yaml",
+            "installedVersion": "2.8.0",
+            "category": "no-fix",
+            "reason": "domutils 2.8.0/3.2.2 上游无兼容修复；强升 4.1.x 会破坏 cheerio/mjml 邮件渲染，父链 cheerio/html-to-text/mjml 尚未支持 domutils 4.1.0+。",
+            "compensatingControls": [
+                "removeSubsets 仅由 css-select 多根查询经 mjml/juice 受控邮件模板触达，不直接接收不可信外部 HTML。",
+                "4.x 链（sanitize-html 到 htmlparser2@12 到 domutils）已通过 parent-scoped override 升至 4.1.2；生产 .output/server 不含 domutils 3/2 受影响实例。"
+            ],
+            "owner": "CaoMeiYouRen",
+            "ticket": "docs/design/governance/2026-12-23-domutils-allowlist-exception.md",
+            "approvedBy": "CaoMeiYouRen",
+            "approvedAt": "2026-12-30",
+            "reviewBy": "2027-03-31",
+            "expiresAt": "2027-03-31"
+        },
+        {
+            "source": "dependabot",
+            "id": "momei-allow-ghsa-67qx-9g9r-35qr-domutils",
+            "ecosystem": "npm",
+            "package": "domutils",
+            "advisory": {
+                "ghsa": "GHSA-67qx-9g9r-35qr",
+                "cve": "CVE-2026-145164"
+            },
+            "scope": "runtime",
+            "manifestPath": "pnpm-lock.yaml",
+            "installedVersion": "2.8.0",
+            "category": "no-fix",
+            "reason": "domutils 2.8.0/3.2.2 上游无兼容修复；强升 4.1.x 会破坏 cheerio/mjml 邮件渲染，父链 cheerio/html-to-text/mjml 尚未支持 domutils 4.1.0+。",
+            "compensatingControls": [
+                "getFeed 漏洞路径不可达：本仓不调用 htmlparser2.parseFeed/getFeed，外部 feed 使用 fast-xml-parser，RSS/Atom 使用 feed@6.0.0。",
+                "mjml/cheerio 链处理受控邮件模板输入；4.x 链已通过 parent-scoped override 升至 4.1.2，生产 .output/server 不含 domutils 3/2 受影响实例。"
+            ],
+            "owner": "CaoMeiYouRen",
+            "ticket": "docs/design/governance/2026-12-23-domutils-allowlist-exception.md",
+            "approvedBy": "CaoMeiYouRen",
+            "approvedAt": "2026-12-30",
+            "reviewBy": "2027-03-31",
+            "expiresAt": "2027-03-31"
+        },
+        {
+            "source": "code-scanning",
+            "id": "momei-exc-43",
+            "ruleId": "js/bad-tag-filter",
+            "location": "scripts/docs/check-doc-markers.mjs",
+            "alertNumber": 43,
+            "category": "false-positive",
+            "reason": "原 dismiss 原因为 false positive：该正则仅用于只读文档 lint 检测孤立注释尾行，输入为仓库受信文档，不参与任何 HTML 清洗或输出 sink，不是过滤器；已修正正则接受 HTML5 注释闭合形态，按 false positive 重新分类登记。",
+            "owner": "CaoMeiYouRen",
+            "ticket": "docs/design/governance/2026-11-03-release-security-gate-dismissed-fail-closed.md",
+            "approvedBy": "CaoMeiYouRen",
+            "approvedAt": "2026-12-30",
+            "reviewBy": "2027-05-15",
+            "expiresAt": "2027-05-15"
+        }
+    ]
+}
