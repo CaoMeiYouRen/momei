@@ -64,10 +64,10 @@
 
 - **目标**: 持续追踪核心页面 CWV（首页 > 文章详情 > 列表页 > 后台），建立跨版本回归基线。
 - **状态**: 进行中。
-- **当前基线（2026-12-09 94.1 收口）**: `coreEntryJs` **299.38 / 310KB**、`maxAsync` 94.49 / 100KB、`maxShared` 183.79 / 192KB、`keyCss` **27.32 / 32KB**（2026-12-17 重定标）；首页 CLS 0.014、桌面 Perf 81、LCP 1.67s。**2026-12-19 1.8.0 升级后 `test:perf:budget:strict` 实测**：`coreEntryJs` 256.58 / 310KB、`maxAsync` 95.01 / 100KB、`maxShared` 189.83 / 192KB、`keyCss` 27.67 / 32KB、`prIncrementJs` −37.85 / 20KB（CWV 基线仍待按当前 HEAD 复测）。
+- **当前基线（2026-12-30 候选 D 收口）**: 当前 HEAD `de801d05` 重建后 `test:perf:budget:strict` Pass：`coreEntryJs` 254.31 / 310KB、`maxAsync` 92.83 / 100KB、`maxShared` 183.49 / 192KB（余约 8.51KB）、`keyCss` 27.78 / 32KB、`prIncrementJs` −40.12 / 20KB。CWV 基线已真实重采（桌面 / 移动各 5 路由 × 3 次，`environment.commit = de801d05`）：桌面 Perf 73–87、首页 LCP 1.66s / Perf 85；移动 Perf 86–99、首页 LCP 1.67s / Perf 97；`environment` 与前后对比见 [CWV 基线重采记录](../design/governance/2026-12-30-cwv-baseline-refresh.md)。
 - **2026-12-12 keyCss 重定标**: 14KB → 24KB（实测 20,500B，余约 20%），解除 Release 的 `test:perf:budget:strict` 阻断；入口 CSS 增长来源仍按 [重定标记录](../design/governance/2026-12-12-bundle-budget-recalibration.md) 跟踪，后续收紧须重新评估。
 - **2026-12-17 keyCss 重定标**: 24KB → 32KB（实测 27,973B，余约 17.1%），Nuxt 4.7 / Vite 8.4 / Rolldown 1.5 升级后组件 CSS 合并进入口样式；总 CSS gzip 133,287→127,011B、首屏 JS 308,618→262,135B，属产物归属变化而非样式增长，详见 [重定标记录](../design/governance/2026-12-17-bundle-budget-recalibration.md)。
-- **下一次可切片方向**: 收紧 `maxAsyncChunkJs` 与 shared 第二档预算；移动端 LCP 超 3s 专项；`keyCss` 先定位入口增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），再评估收紧；2026-12-28 复算 maxShared 余量仅 2.17KB、CWV 基线仍为 2026-11-27，候选 D 评估与建议见 [CDEF 评估](../design/governance/2026-12-28-phase99-cdef-evaluation.md) §3。
+- **下一次可切片方向**: 按新 CWV 基线持续追踪回归；关注移动 `article-detail` TBT 424ms（环境水位，非本批阻断）；评估收紧 `maxAsyncChunkJs` 与 shared 第二档预算（当前 `maxShared` 余约 8.51KB）；`keyCss` 先定位入口增长来源（caomei-ui 基础层 / 全局 token 桥接 / MDI 子集），再评估收紧；见 [CWV 基线重采记录](../design/governance/2026-12-30-cwv-baseline-refresh.md)。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #8；[CWV 门禁](../design/governance/2026-11-27-cwv-assert-gate-and-mobile-baseline.md)。
 
 ## 9. 脚本资产、量化口径与回归入口治理

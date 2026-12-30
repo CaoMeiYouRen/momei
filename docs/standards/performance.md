@@ -128,9 +128,9 @@ pnpm test:perf:cwv:mobile  # 移动：同上 + --form-factor=mobile，基线 .gi
 
 **Lighthouse `performance` 分数**：门禁在 `lcp` / `cls` / `tbt` 之外同时校验 `performance` 分类分数——全局下限 40，首页环境豁免下限 35；相对登记基线下降超过 25% 且跌幅 > 8 分判红。
 
-**首页环境豁免**：`home` 依赖外部统计脚本（`hm.baidu.com`），不可达时 LCP 会被外链挂起主导（登记基线处在该环境水位，见 [首页 CWV 门禁真实约束](../design/governance/2026-12-01-cwv-home-gate.md)）；因此 `home` 的 `lcp` / `cls` / `tbt` 三项登记为环境豁免（`CWV_ENVIRONMENT_EXEMPTIONS`），其真实约束由上面的 `performance` 分数承接。豁免只在 CLI 显式传入，纯函数默认不启用（fail-closed）。登记基线仍为不可达环境水位，本阶段未重采；首页的真实约束改由 `performance` 分数承担。
+**首页环境豁免**：`home` 依赖外部统计脚本（`hm.baidu.com`），不可达时 LCP 会被外链挂起主导（2026-11-27 历史基线段曾处在该水位，见 [首页 CWV 门禁真实约束](../design/governance/2026-12-01-cwv-home-gate.md)）；因此 `home` 的 `lcp` / `cls` / `tbt` 三项登记为环境豁免（`CWV_ENVIRONMENT_EXEMPTIONS`），其真实约束由上面的 `performance` 分数承接。豁免只在 CLI 显式传入，纯函数默认不启用（fail-closed）。2026-12-30 D 已按当前 HEAD 真实重采桌面 / 移动基线（见 [CWV 基线重采记录](../design/governance/2026-12-30-cwv-baseline-refresh.md)，首页水位回落至 LCP 约 1.6s）；仍保留首页环境豁免与 `performance` 分数约束，外链不可达时应重采而非放宽门禁。
 
-采集失败、指标缺失与空报告一律判失败（fail-closed），避免门禁在产物结构或 Chrome 不可用时静默通过。**不得**把 web.dev 的 "good" 线直接当门禁：本地 TEST_MODE 基线长期高于该线（LCP 3.9–4.5s、首页 CLS ≈ 0.14），按 good 判定会把既有环境基线误判为回归。
+采集失败、指标缺失与空报告一律判失败（fail-closed），避免门禁在产物结构或 Chrome 不可用时静默通过。**不得**把 web.dev 的 "good" 线直接当门禁：历史本地基线段曾明显高于该线（2026-11-27 记录 LCP 3.9–13.9s、首页 CLS ≈ 0.24）；2026-12-30 重采后首页 LCP 约 1.6s / CLS 0.014，但本地环境仍可能波动，按 good 线直接判定仍会误伤环境抖动。
 
 ## 4. 资源预算标准 (Bundle & Asset Budgets)
 
