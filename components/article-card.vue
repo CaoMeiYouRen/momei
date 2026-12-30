@@ -82,7 +82,7 @@
                     :to="postPath"
                     class="article-card__read-more"
                 >
-                    {{ $t('common.read_more') }}
+                    {{ $t('common.read_more') }}<span class="article-card__read-more-context">: {{ post.title }}</span>
                     <ArrowRight :size="14" />
                 </NuxtLink>
             </div>
@@ -291,6 +291,18 @@ const postPath = computed(() => localePath(`/posts/${props.post.slug || props.po
         &:focus-visible {
             text-decoration: underline;
         }
+    }
+
+    &__read-more-context {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
     }
 
     // Horizontal layout modifier
