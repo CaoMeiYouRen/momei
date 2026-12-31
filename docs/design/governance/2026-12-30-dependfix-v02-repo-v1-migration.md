@@ -6,8 +6,8 @@
 ## 1. 迁移范围与审批
 
 - 新增机器事实源 **`.github/dependfix-waivers.json`**（`schemaVersion: 2`，固定路径）落地 **3 条活跃 High**：
-  1. `momei-allow-ghsa-42h4-gpjh-8xhf-domutils`：Dependabot domutils `#319` / `GHSA-42h4-gpjh-8xhf` / `CVE-2026-145165`，`scope: runtime`，`manifestPath: pnpm-lock.yaml`，`installedVersion: 2.8.0`，`category: no-fix`，2 项 `compensatingControls`，`ticket: docs/design/governance/2026-12-23-domutils-allowlist-exception.md`；`owner/approvedBy: CaoMeiYouRen`，`approvedAt: 2026-12-30`，`reviewBy = expiresAt = 2027-03-31`。
-  2. `momei-allow-ghsa-67qx-9g9r-35qr-domutils`：Dependabot domutils `#320` / `GHSA-67qx-9g9r-35qr` / `CVE-2026-145164`，字段同上（`category: no-fix`，2 项 `compensatingControls` 覆盖 getFeed 不可达与受控邮件模板路径），`reviewBy = expiresAt = 2027-03-31`。
+  1. `momei-allow-ghsa-42h4-gpjh-8xhf-domutils`：Dependabot domutils `#319` / `GHSA-42h4-gpjh-8xhf` / `CVE-2026-145165`，`scope: runtime`，`manifestPath: pnpm-lock.yaml`，`installedVersion: 3.2.2`（2026-12-31 对齐当前 GitHub alert `version_requirement`，见 §5），`category: mitigated`（2026-12-31 由 `no-fix` 修正，见 §5），2 项 `compensatingControls`，`ticket: docs/design/governance/2026-12-23-domutils-allowlist-exception.md`；`owner/approvedBy: CaoMeiYouRen`，`approvedAt: 2026-12-30`，`reviewBy = expiresAt = 2027-03-31`。
+  2. `momei-allow-ghsa-67qx-9g9r-35qr-domutils`：Dependabot domutils `#320` / `GHSA-67qx-9g9r-35qr` / `CVE-2026-145164`，字段同上（`installedVersion: 3.2.2`、`category: mitigated`，2 项 `compensatingControls` 覆盖 getFeed 不可达与受控邮件模板路径），`reviewBy = expiresAt = 2027-03-31`。
   3. `momei-exc-43`：Code Scanning `#43` / `js/bad-tag-filter` / `location: scripts/docs/check-doc-markers.mjs`（`alertNumber: 43` 仅审计）、`category: false-positive`（dismissed High 唯一允许类别）、`reason` 按规范改写并去除尖括号（原文 `--!>` 不合法）、`ticket: docs/design/governance/2026-11-03-release-security-gate-dismissed-fail-closed.md`、`reviewBy = expiresAt = 2027-05-15`。
 - 审批元数据由用户 2026-12-30 明确授权：`owner = approvedBy = CaoMeiYouRen`，`approvedAt = 2026-12-30`；日期满足 `approvedAt < expiresAt <= approvedAt + 180 天` 与 `approvedAt <= reviewBy <= expiresAt`。
 - 未迁入项：5 条 stale High（extract-zip ×2 / braces / zod / picomatch，当前无 open 告警且 legacy `unusedWaiverEntries=5`）不写入新文件，留待旧门禁退役时清理；`deepmerge`（low）按 v0.2「仅 High 可登记」不纳入。
@@ -17,7 +17,7 @@
 - 告警刷新（`gh api` 只读）：Dependabot open 13 条（domutils #315–#320，含 #319/#320 high；**新增 tar #324/#325 high（GHSA-q6pp-gp3x-fc7h / GHSA-qxp6-2fh7-hvwj，版本 8.0.5，patched 8.1.4/8.1.5）**及 tar #326–#330 medium/low）；Code Scanning open 0、dismissed 5（#43 false positive + #39–#42 test-only observe）。
 - `dependfix gate --profile daily --repo CaoMeiYouRen/momei --waiver-source repo-v1 --code-scanning --fail-on high`（本地 `310f35ed` CLI，只读）：
   - 台账健康度：**有效条目 3 / 无效条目 0 / 无效文件 0**；`unusedWaiverEntries=0`、`expiredWaiverEntries=0`、`reviewDueEntries=0`；
-  - 3 条豁免全部命中（domutils #319/#320 `no-fix`，Code Scanning #43 `false-positive`）；#39–#42 命中内置 **test-only observe**（`observedAlerts=4`、`observedOutOfScope=4`，非豁免）；
+  - 3 条豁免全部命中（domutils #319/#320 当时为 `no-fix`，2026-12-31 修正为 `mitigated` 并见 §5；Code Scanning #43 `false-positive`）；#39–#42 命中内置 **test-only observe**（`observedAlerts=4`、`observedOutOfScope=4`，非豁免）；
   - 因新出现的 tar #324/#325 high 尚未处理且不在本轮授权范围，gate 结论为 `block`（effectiveUnfixed=2）；本次迁移覆盖的 3 条活跃 High 无非预期漏放行。
 - `dependfix gate-reconcile --profile daily --legacy-format momei-dual --fail-on high`：
   - 决策：legacy `momei-dual` = **block / exit 1**；repo-v1 = **block / exit 1**；**`equivalentDecision = true`**；
@@ -36,3 +36,10 @@
 - 未 push、未发布、未触发 release / tag / workflow_dispatch；未重启；未读/打印真实 secret；未改 `AGENTS.md`。
 - **残余新告警**：tar #324/#325 high（以及 #326–#330 medium/low）在本轮授权范围之外，legacy 与 repo-v1 均阻断；需另行安排 `tar` override 升级（`>=8.1.5` 覆盖两条 high）或按 §5.3 审批。`domutils` medium ×4 仍为既有观察项。
 - 后续需用户授权：推送本仓提交；由旧门禁切换到 repo-v1 发布路径（需迁移 PR + 等价双跑 + 审批/审计记录）；旧双台账与 stale 5 条退役清理。
+
+## 5. 2026-12-31 豁免字段对齐修正
+
+- **背景**：dependfix 批次报告本仓 2 个 High 未修复。只读核查确认两条 domutils waiver 的 `installedVersion: 2.8.0` 与 GitHub alert `dependency.version_requirement: 3.2.2` 不一致，且 `category: no-fix` 与已存在修复版 4.1.0（因 cheerio@1.2.0 不兼容而保留 3.2.2）语义不符。
+- **修正**（仅 `.github/dependfix-waivers.json` 两条 domutils 条目，`momei-exc-43`、旧双台账与发布门禁未改）：`installedVersion` 由 `2.8.0` 对齐为 `3.2.2`；`category` 由 `no-fix` 改为 `mitigated`；`reason` 补充“4.1.0 修复版存在但父链 cheerio@1.2.0 / html-to-text / mjml 不兼容”的说明；保留 `compensatingControls`、`owner/approvedBy: CaoMeiYouRen`、`approvedAt: 2026-12-30`、`reviewBy = expiresAt = 2027-03-31` 与 ticket。
+- **验证**（2026-12-31，dependfix CLI 2.1.0 只读）：repo-v1 gate `pass` / exit 0，`alertsWaived=3`、`effectiveUnfixed=0`、`alertsBlocking=0`、`unusedWaiverEntries=0`；legacy gate 保持 `pass`（3 waived / 0 unfixed）；`momei-exc-43` false-positive 与 #39–#42 test-only observe 不变。
+- **发布口径**：`mitigated` 用于 dependfix repo-v1 统一忽略/门禁；旧双台账仍为发布权威，release 未切换 repo-v1；如后续切换发布路径，仍需按 v0.2 受控授权与等价双跑。
