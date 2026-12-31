@@ -49,9 +49,9 @@ overrides:
   node-forge: ^1.6.0
   terser: ^5.51.3
   js-yaml: ^5.5.0
-  gray-matter>js-yaml: ^4.3.2
-  '@rollup/plugin-yaml>js-yaml': ^4.3.2
-  read-yaml-file>js-yaml: ^3.14.1
+  gray-matter>js-yaml: ^4.3.3
+  '@rollup/plugin-yaml>js-yaml': ^4.3.3
+  read-yaml-file>js-yaml: ^3.15.3
   debug: ^4.4.0
   diff: ^9.0.0
   unhead: ^3.2.2
@@ -83,7 +83,7 @@ overrides:
   yaml: ^2.8.3
   ip-address: ^10.1.1
   form-data: ^4.0.6
-  ws: ^8.21.0
+  ws: ^8.23.4
   sharp: ^0.35.5
   fast-uri: ^3.1.6
   piscina: ^5.1.4
@@ -313,8 +313,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.0(winston@3.19.0)
       ws:
-        specifier: ^8.21.0
-        version: 8.23.2
+        specifier: ^8.23.4
+        version: 8.23.4
       zhlint:
         specifier: ^0.8.2
         version: 0.8.2(supports-color@10.2.2)
@@ -7709,8 +7709,8 @@ packages:
   js-tokens@9.0.1:
     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   js-yaml@5.6.1:
@@ -11540,18 +11540,6 @@ packages:
     resolution: {integrity: sha512-dYwyZredl67GyLLIHJnRM3h2PcOmN5SkcgC7eM5DPDEOEl6dLFqVrMg3F1Ea32usj4VSVZtd2H4MtKTNOf6nPg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  ws@8.23.2:
-    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.4:
     resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
@@ -15159,7 +15147,7 @@ snapshots:
   '@rollup/plugin-yaml@4.1.2(rollup@4.68.0)':
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@4.68.0)
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       tosource: 2.0.0-alpha.3
     optionalDependencies:
       rollup: 4.68.0
@@ -19333,7 +19321,7 @@ snapshots:
 
   gray-matter@4.0.3:
     dependencies:
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       kind-of: 6.0.3
       section-matter: 1.0.0
       strip-bom-string: 1.0.0
@@ -19378,7 +19366,7 @@ snapshots:
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.23.2
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -19995,7 +19983,7 @@ snapshots:
 
   js-tokens@9.0.1: {}
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -24959,8 +24947,6 @@ snapshots:
   write-file-atomic@8.0.0:
     dependencies:
       signal-exit: 4.1.0
-
-  ws@8.23.2: {}
 
   ws@8.23.4: {}
 
