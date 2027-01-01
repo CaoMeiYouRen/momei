@@ -46,7 +46,7 @@
 - **Nuxt 4.6 / Nitro**：Node 26 下 `pnpm build` 成功（1m52s），`.output/server/index.mjs` 可启动。
 - **Docker 基础镜像**：`node:26.13.1-alpine` 可拉取（`sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5`），镜像内 `apk add python3 make g++` 与 `npm i -g pnpm@11.17.0` 正常。
 - **构建期安全校验**：Dockerfile 内的版本校验白名单未改，`26.13.1` 命中 `M===26 && (m>12 || (m===12 && p>=1))` 分支，构建通过。
-- **外部 action 的 Node 来源**：`security-auto-fix.yml` 使用 `dependfix/dependfix@v1.0.0`（composite），其内部硬编码 `actions/setup-node` + `node-version: lts/*`，消费者侧无法注入版本；当前 `lts/*` 解析为 26.13.1，与基线一致。该 workflow 因此不在本仓 22 处单点内，属上游约束。**漂移触发条件**：Node 27 进入 LTS 后上游 `lts/*` 会先于本仓漂移（引擎告警复现），届时先按上游反馈要求固定版本，或在本仓 workflow 内显式补 `setup-node` 覆盖默认。
+- **外部 action 的 Node 来源**：`security-auto-fix.yml` 使用 `dependfix/dependfix@v2.1.0`（composite，2027-01-01 自 v1.3.1 升级），其内部 `actions/setup-node` 将 Node 固定为 `26.15.0`（v1.3.1 为 `lts/*`），消费者侧仍无法注入版本；该 workflow 因此不在本仓 22 处单点内，属上游约束，但原先 `lts/*` 随 Node 27 LTS 漂移的触发条件已由上游固定版本消除。该 action 作业内的目标仓验证命令（pnpm install / lint / typecheck / build）运行在 Node 26.15.0，仍在本仓 `engines.node: 26.x` 范围内；若需与本仓 `.nvmrc` 完全同补丁位，由上游后续版本同步。
 
 ## 5. 验证证据
 
