@@ -26,6 +26,7 @@
 ## 3. 验证与边界
 
 - 本地验证：`pnpm install --frozen-lockfile` 通过（合并后及 `9f5a4f61` 后）；`pnpm typecheck` 通过；定向测试 `server/utils/email/factory.test.ts`、`server/utils/email/index.test.ts`、`server/services/post-version.test.ts`、`server/utils/storage/vercel-blob.test.ts` 共 24 例通过；运行时导入冒烟确认 `nodemailer@11.4.0`、`diff@10.0.1`、`@vercel/blob@3.0.1` 可用；`commitlint-config-cmyr@2.0.0` 提交消息校验通过。
+- 跨年视觉基线修复：`app-footer.vue` 将动态版权年份包裹为 `data-visual-mask`，消除 2026→2027 年切换导致的 `admin-comments-list-light` / `admin-external-links-list-light` 截图超 200px 阈值漂移（不改变页面视觉呈现）；`app-footer.test.ts` 补充掩码断言（6 例通过），`docs/plan/archive/index.md` 自述行数同步为 101 行。
 - 未启动候选 C 设计输入、候选 G repo-v1 切换、候选 E、UI-W04/W06；未改安全门禁豁免台账或发布权威。
 - 推送审计：`.github/workflows/release.yml` 的 `push.master` 触发已注释，仅保留 `workflow_dispatch` 与定时调度；普通 push 不会触发自动 Release / tag。本轮未手动触发 release / tag / workflow_dispatch。
 - 变更文件：`pnpm-workspace.yaml`、`pnpm-lock.yaml`（`9f5a4f61`）；本处置记录与 `docs/plan` 基线 / 待跟踪更新。
