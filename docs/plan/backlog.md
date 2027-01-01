@@ -66,6 +66,10 @@
 - **`networkidle` 依赖外网可达性**: 结论为**保留**（CI 为最终裁决，本地走 `stable: 'lenient'` 等降级路径）。重开条件：CI 出现 `networkidle` 超时类失败连续 2 次，或 `lenient` 豁免面 > 3 条。详见 [处置结论](../design/governance/2026-11-18-test-flake-waiting-and-networkidle.md)。
 - **vitest 转换缓存导致本地模块解析失败**: 干净全量跑前移走 `node_modules/.vitest-cache`；CI 未复现。重开条件：本地 `--no-cache` / 隔离缓存目录方案被证实可行，或 CI 出现同类失败。以 CI 为裁决。
 
+### 依赖与 PR 处置
+
+- **2027-01-01 Open PR 处置（2026-12-31 用户裁定）**: 全部 6 个 open PR 均来自 `app/dependabot`。合并 #1254 commitlint-config-cmyr 2.0.0、#1252 nodemailer 11.4.0、#1251 diff 10.0.1（同批以 `9f5a4f61` 修正 `diff` override 与锁文件）与 #1248 @vercel/blob 3.0.1；保留 #1237 dependfix/dependfix 2.1.0（候选 G repo-v1 切换前置，待 owner 授权与等价双跑）与 draft #1221 eslint-config-cmyr 3.0.0（子包 ESLint 10 迁移前置）；详见 [Open PR 处置记录](../design/governance/2027-01-01-open-pr-disposition.md)。候选 C/G/E/UI-W04/W06 未启动。
+
 ### 迁移收尾与视觉门禁
 
 - **`admin-taxonomy-page.vue` 越过 `max-lines` warn 线**: 现 917 行，`pnpm lint` 仍通过但已消耗预算。处置方向：外置列定义（约 70 行）与多语言弹窗表单，须同步 `CAOMEI_UI_ROUTE_SCOPES` 的 `ownedFiles`。
