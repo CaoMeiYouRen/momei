@@ -139,7 +139,9 @@ overrides:
   "@rollup/plugin-yaml>js-yaml": "^4.3.3"
   "read-yaml-file>js-yaml": "^3.15.3"
   debug: "^4.4.0"
-  diff: "^9.0.0"
+  # 与 package.json 的直接依赖对齐（Dependabot PR #1251 合并后锁文件仍被旧 override 钉在 9.0.0）；
+  # 全树 diff 消费者仅使用 diffLines / diffArrays / diffChars，10.x 保持同 API，统一收敛到 10.0.1。
+  diff: "^10.0.1"
   unhead: "^3.2.2"
   qs: "^6.16.1"
   hono: "^4.12.27"
