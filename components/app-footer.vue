@@ -120,7 +120,7 @@
                 </div>
             </div>
             <p class="footer__copyright">
-                <span>{{ footerCopyrightText }}</span>
+                <span>© <span data-visual-mask>{{ footerCopyrightYears }}</span> {{ footerCopyrightOwner }}</span>
                 <span class="footer__copyright-separator"> · </span>
 
                 <a
@@ -189,7 +189,6 @@ const footerCopyrightYears = computed(() => {
         : `${parsedStartYear}-${currentYear}`
 })
 
-const footerCopyrightText = computed(() => `© ${footerCopyrightYears.value} ${footerCopyrightOwner.value}`)
 const footerPoweredByText = computed(() => t('components.footer.powered_by', { name: t('app.name') }))
 </script>
 

@@ -130,6 +130,7 @@ describe('AppFooter', () => {
         })
 
         expect(wrapper.find('.footer__copyright').text()).toContain(`© ${currentYear - 2}-${currentYear} My Studio`)
+        expect(wrapper.find('.footer__copyright [data-visual-mask]').text()).toBe(`${currentYear - 2}-${currentYear}`)
         expect(wrapper.find('.footer__copyright a').attributes('href')).toBe('https://momei.app/')
     })
 
