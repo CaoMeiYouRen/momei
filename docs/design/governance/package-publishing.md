@@ -42,6 +42,8 @@ momei/                                    # 根包 (private, Nuxt app)
 
 ### 2.2 当前发布流程
 
+> **2027-01-02 临时变更**：按用户指示，`.github/workflows/release.yml` 的周六 12:00 UTC 定时 `on.schedule` 已注释停用，仅保留手动 `workflow_dispatch`，避免未授权时自动发布；恢复方式为取消该 workflow 中 `on.schedule` 注释并提交推送。
+
 ```
 每周六 UTC 12:00
   │
@@ -375,7 +377,7 @@ CI 中通过 `@changesets/action` 或 `changeset status --since=master` 检查 P
 发布仍按现有节奏触发：
 
 -   手动触发：`workflow_dispatch`
--   定时触发：每周六 UTC 12:00
+-   定时触发：每周六 UTC 12:00（2027-01-02 起按用户指示临时停用，`on.schedule` 已注释；恢复时取消 `.github/workflows/release.yml` 中 `on.schedule` 注释并提交推送）
 
 在 release workflow 中，semantic-release 和 changeset publish 依次执行。
 
