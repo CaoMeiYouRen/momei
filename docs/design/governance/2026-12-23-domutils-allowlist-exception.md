@@ -1,7 +1,7 @@
 # 2026-12-23 domutils 2.8.0 / 3.2.2 HIGH 受控豁免
 
 > 规范依据：[安全开发规范 §5.3](../../standards/security.md#53-发布前安全告警门禁-release-security-alert-gate)（high 仅在 `no-fix` 时可登记带期限例外）。
-> 台账：`.github/security/dependency-risk-allowlist.json`（`reviewBy: 2027-03-31`）；dependfix v0.2 迁移试点已同步登记 3 条活跃 High 中的 domutils 条目于 `.github/dependfix-waivers.json`（schemaVersion 2，`approvedAt: 2026-12-30`，2026-12-31 将 `installedVersion` 对齐为 `3.2.2`、`category` 修正为 `mitigated`——存在修复版 4.1.0 但 cheerio@1.2.0 不兼容，见迁移记录 §5），**旧 allowlist 仍为发布权威**，见 [repo-v1 迁移落地记录](./2026-12-30-dependfix-v02-repo-v1-migration)。
+> 台账：`.github/security/dependency-risk-allowlist.json`（`reviewBy: 2027-03-31`）；dependfix v0.2 迁移试点已同步登记 3 条活跃 High 中的 domutils 条目于 `.github/dependfix-waivers.json`（schemaVersion 2，`approvedAt: 2026-12-30`，`category` 于 2026-12-31 修正为 `mitigated`——存在修复版 4.1.0 但 cheerio@1.2.0 不兼容，见迁移记录 §5；`installedVersion` 2026-12-31 对齐 3.2.2，2027-01-02 发布前检查按当前 GitHub alert `version_requirement=2.8.0` 重新对齐，见迁移记录 §6），**旧 allowlist 仍为发布权威**，见 [repo-v1 迁移落地记录](./2026-12-30-dependfix-v02-repo-v1-migration)。
 
 ## 1. 告警与受影响范围
 

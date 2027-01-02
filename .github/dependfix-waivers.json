@@ -12,9 +12,9 @@
             },
             "scope": "runtime",
             "manifestPath": "pnpm-lock.yaml",
-            "installedVersion": "3.2.2",
+            "installedVersion": "2.8.0",
             "category": "mitigated",
-            "reason": "domutils 4.1.0 修复版存在，但父链 cheerio@1.2.0 / html-to-text / mjml 尚未兼容 domutils 4.1.0+，强升 4.1.x 会破坏邮件渲染；当前保留 2.8.0/3.2.2，按 GitHub alert version_requirement=3.2.2 登记并以补偿控制缓解。",
+            "reason": "domutils 4.1.0 修复版存在，但父链 cheerio@1.2.0 / html-to-text / mjml 尚未兼容 domutils 4.1.0+，强升 4.1.x 会破坏邮件渲染；当前保留 2.8.0/3.2.2，按 GitHub alert version_requirement=2.8.0 登记并以补偿控制缓解。",
             "compensatingControls": [
                 "removeSubsets 仅由 css-select 多根查询经 mjml/juice 受控邮件模板触达，不直接接收不可信外部 HTML。",
                 "4.x 链（sanitize-html 到 htmlparser2@12 到 domutils）已通过 parent-scoped override 升至 4.1.2；生产 .output/server 不含 domutils 3/2 受影响实例。"
@@ -37,9 +37,9 @@
             },
             "scope": "runtime",
             "manifestPath": "pnpm-lock.yaml",
-            "installedVersion": "3.2.2",
+            "installedVersion": "2.8.0",
             "category": "mitigated",
-            "reason": "domutils 4.1.0 修复版存在，但父链 cheerio@1.2.0 / html-to-text / mjml 尚未兼容 domutils 4.1.0+，强升 4.1.x 会破坏邮件渲染；当前保留 2.8.0/3.2.2，按 GitHub alert version_requirement=3.2.2 登记并以补偿控制缓解。",
+            "reason": "domutils 4.1.0 修复版存在，但父链 cheerio@1.2.0 / html-to-text / mjml 尚未兼容 domutils 4.1.0+，强升 4.1.x 会破坏邮件渲染；当前保留 2.8.0/3.2.2，按 GitHub alert version_requirement=2.8.0 登记并以补偿控制缓解。",
             "compensatingControls": [
                 "getFeed 漏洞路径不可达：本仓不调用 htmlparser2.parseFeed/getFeed，外部 feed 使用 fast-xml-parser，RSS/Atom 使用 feed@6.0.0。",
                 "mjml/cheerio 链处理受控邮件模板输入；4.x 链已通过 parent-scoped override 升至 4.1.2，生产 .output/server 不含 domutils 3/2 受影响实例。"
