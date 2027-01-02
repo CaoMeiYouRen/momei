@@ -1,5 +1,28 @@
 # momei
 
+## [1.35.1](https://github.com/CaoMeiYouRen/momei/compare/v1.35.0...v1.35.1) (2027-01-02)
+
+
+### 🐛 Bug 修复
+
+* **a11y:** 补齐反馈入口与主题预设选择器的可访问名称 ([cc2b355](https://github.com/CaoMeiYouRen/momei/commit/cc2b355))
+* **ci:** 修正 Playwright 就绪探针避免预热空首页缓存 ([ab6696c](https://github.com/CaoMeiYouRen/momei/commit/ab6696c))
+* **deps:** 升级 js-yaml 4.x 至 4.3.3 并统一 ws 至 8.23.4 ([47bd0b4](https://github.com/CaoMeiYouRen/momei/commit/47bd0b4))
+* **deps:** 升级 tar override 并移除未使用的 html-minifier ([c7ed4e0](https://github.com/CaoMeiYouRen/momei/commit/c7ed4e0))
+* **deps:** 同步 diff override 与锁文件至 10.0.1 ([9f5a4f6](https://github.com/CaoMeiYouRen/momei/commit/9f5a4f6))
+* **deps:** 定向升级 parse5 至 8.1.1 修复 GHSA-wp8c-jm64-5g84 ([02e74cc](https://github.com/CaoMeiYouRen/momei/commit/02e74cc))
+* **deps:** 抬升 minimatch 11.x override 至 ^11.0.25 修复 DoS 告警 ([370587e](https://github.com/CaoMeiYouRen/momei/commit/370587e))
+* **deps:** 迁移子包至 ESLint 10 与 eslint-config-cmyr 3.0.0 ([f6a9e87](https://github.com/CaoMeiYouRen/momei/commit/f6a9e87))
+* **security:** 对齐 domutils 豁免版本与分类 ([3fdc59b](https://github.com/CaoMeiYouRen/momei/commit/3fdc59b))
+* **security:** 对齐 domutils 豁免版本至 2.8.0 ([287550f](https://github.com/CaoMeiYouRen/momei/commit/287550f))
+* **test:** 遮蔽页脚动态年份以稳定跨年视觉基线 ([af8a1b6](https://github.com/CaoMeiYouRen/momei/commit/af8a1b6))
+* **ui:** 为首页文章卡片阅读更多链接补充文章标题上下文 ([de801d0](https://github.com/CaoMeiYouRen/momei/commit/de801d0))
+
+
+### 📦 代码重构
+
+* **comments:** 清理首批复述与 TODO 注释并补契约注释 ([5d3dc88](https://github.com/CaoMeiYouRen/momei/commit/5d3dc88))
+
 # [1.35.0](https://github.com/CaoMeiYouRen/momei/compare/v1.34.0...v1.35.0) (2026-12-17)
 
 
