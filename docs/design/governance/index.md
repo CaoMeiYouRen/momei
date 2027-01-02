@@ -98,6 +98,7 @@
 - **[caomei-ui 1.8.0 升级与视觉回归](./2026-12-19-caomei-ui-1.8.0-upgrade)**: 1.7.0 ↔ 1.8.0 消费面审计（焦点表达 / Message 图标对齐）、CI 等价字体环境复现、基线重采 3 张与 MultiSelect 宽度回归修复。
 - **[caomei-ui 1.9.0 升级与视觉回归](./2026-12-26-caomei-ui-1.9.0-upgrade)**: 1.8.0 ↔ 1.9.0 消费面审计（MultiSelect 宽度根声明移除与 link-governance 绕过收敛、`registerLocale` 运行期响应、Dialog actions 包裹层）、视觉/parity/mobile 结果与已知本机 Gravatar 环境归因。
 - **[caomei-ui 1.9.1 升级与适配记录](./2026-12-26-caomei-ui-1.9.1-upgrade)**: 1.9.0 ↔ 1.9.1 消费面复核（DataTable 非受控分页回写去重、Button reduced-motion 加载指示、`@tanstack/vue-table` 9.3.4 联动、`minimumReleaseAge` 同批豁免）、workaround 复核与质量门/视觉结果。
+- **[caomei-ui 1.9.2 升级与适配记录](./2027-01-02-caomei-ui-1.9.2-upgrade)**: 1.9.1 ↔ 1.9.2 消费面复核（FormItem 隐藏控件聚焦、SelectButton / Slider 窄屏边界、`reka-ui` 2.13.1 与 `@tanstack/vue-table` 9.3.8 联动、`minimumReleaseAge` 豁免更新）、包产物对照与质量门/预算结果。
 - **[第九十九阶段后续候选 C/D/E/F 评估](./2026-12-28-phase99-cdef-evaluation)**: 2026-12-28 评估报告（可行性/风险/成本/安全兼容/优先级；建议 D+F 下一阶段首批、C 需设计确认、E 暂缓；不自动立项/实施）。
 - **[下一阶段规划评估（2026-12-30）](./2026-12-30-next-phase-planning-evaluation)**: 2026-12-30 只读复核后的下一阶段候选评估（C/D/E/F 延续 + G 安全门禁 repo-v1 切换、H Dependabot major、I UI 观察项；推荐甲 D+F，含容量估算、验收标准与待用户裁定点；不立项/不改阶段状态）。
 - **[F 脚本路径误报与注释漂移首批清理（2026-12-30）](./2026-12-30-f-script-path-and-comment-cleanup)**: 2026-12-30 F 收口记录；documented-missing 1→0、comment-drift 141/1/6/176 → 136/0/0/176（1 TODO + 6 复述 + 5 契约注释），保留残余观察口径。

@@ -97,7 +97,7 @@
 ## 12. caomei-ui 高级组件接入（富文本 / 图表 / 二维码）
 
 - **目标**: 把富文本、图表、二维码收敛到 caomei-ui 高级组件；未使用不替换，替换前先建视觉基线。
-- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）；`caomei-ui` 升级（1.8.0 → 1.9.0）已按 2026-12-26 用户决策上收为第九十九阶段 99.1 并收口（含 1.9.1 补丁；升级记录见 `docs/design/governance/2026-12-26-caomei-ui-1.9.{0,1}-upgrade.md`）。
+- **状态**: 进行中（期 1 富文本已闭环；期 2 图表 POC 待评估）；`caomei-ui` 升级（1.8.0 → 1.9.0）已按 2026-12-26 用户决策上收为第九十九阶段 99.1 并收口（含 1.9.1 补丁；升级记录见 `docs/design/governance/2026-12-26-caomei-ui-1.9.{0,1}-upgrade.md`；2027-01-02 按用户指示升至 1.9.2，见 [1.9.2 升级记录](../design/governance/2027-01-02-caomei-ui-1.9.2-upgrade.md)）。
 - **当前基线**: 富文本经 `CaomeiRichTextEditor`（peer `md-editor-v3@^7.1`）用于文章编辑 / 营销推送 / 协议编辑；仓库无图表库、无二维码生成；`caomei-ui` 提供 `CaomeiChart`（peer `echarts@^6`）。
 - **下一次可切片方向**: `/admin/ai` 单页图表 POC（异步面余量 5.51KB，需先评估包体）。
 - **追溯**: [执行流水](./archive/backlog-long-term-history.md) #12；[接入评估](../design/governance/2026-12-02-caomei-advanced-components-evaluation.md)。
