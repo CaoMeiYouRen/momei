@@ -10,6 +10,19 @@
 - 超出当前窗口的历史记录应整体迁移到 [archive/index.md](./archive/index.md) 下的模块或日期分片。
 - 「在册族开口标签」统计口径（迁移期，已随路由择库机制退役）：剥离注释后按守卫的标签边界规则（`<Name` 后必须是空白 / `/` / `>`）计数**开口标签处数**，括号内给出不同的**组件名个数**；PrimeVue 卸载后由 `tests/modules/primevue-residual-guard.test.ts` 以全仓零残留口径替代。
 
+<!-- regression-window:start:periodic-regression:weekly:2027-01-02 -->
+## 2027-01-02 周级周期性回归（自动回填）
+
+- 执行入口: `pnpm regression:weekly`
+- 证据 artifact: `../../../artifacts/review-gate/2027-01-02-weekly-regression.md` / `../../../artifacts/review-gate/2027-01-02-weekly-regression.json`
+- 结果摘要: `Pass`；blocker=0，warning=2。
+- 已执行验证: test:coverage=PASS，security:audit-deps=PASS，docs:check:source-of-truth=PASS，docs:check:i18n=PASS，docs:check:line-count=PASS，docs:check:planning-docs=PASS，docs:check:archive-index=PASS，i18n:audit:missing=PASS，i18n:audit:field-copy=PASS，duplicate-code:check=PASS，governance:check:scripts=PASS，governance:check:index:strict=PASS，governance:audit:unused-components=PASS，governance:audit:eslint-debt=FAIL，governance:audit:comment-drift=PASS，governance:audit:simple-duplicates=PASS，governance:check:unsafe-member-access=PASS，governance:check:unsafe-assignment=PASS，governance:check:unsafe-return=PASS，governance:check:unsafe-call=PASS，governance:check:unnecessary-condition=PASS，governance:check:explicit-module-boundary-types=PASS，governance:check:restrict-template-expressions=PASS，governance:check:strict-rule-faces=PASS，governance:check:token-map=PASS，probe:build-geometry=FAIL
+- 回归窗口: 112 行 / 8 条，归档判定=窗口健康。
+- Review Gate: `Pass` / `warning`；主要问题=governance:audit:eslint-debt failed；probe:build-geometry failed。
+- 未覆盖边界: 无新增未覆盖边界。
+
+<!-- regression-window:end:periodic-regression:weekly:2027-01-02 -->
+
 <!-- regression-window:start:periodic-regression:phase-close:2026-12-30 -->
 ## 2026-12-30 第一百阶段收口（人工回填）
 
@@ -95,17 +108,3 @@
 - 未覆盖边界: `probe:build-geometry` 因本机测试管理员登录 HTTP 429 未验证登录态构建几何（非必过步）。
 
 <!-- regression-window:end:periodic-regression:weekly:2026-12-12 -->
-
-<!-- regression-window:start:periodic-regression:phase-close:2026-12-10 -->
-## 2026-12-10 第九十五阶段收口（人工回填）
-
-- 执行入口: `pnpm lint`（0 error）/ `lint:css` / `typecheck` / 定向 `vitest`（TTS 14 + ASR 21 + `ai/tts` 33）/ 干净全量 `test:coverage` / `governance:check:{explicit-module-boundary-types,unsafe-return,unsafe-assignment,unsafe-member-access,index:strict}` / `governance:inventory:font-sizes` / `i18n:audit:{duplicates:gate,missing}` / `i18n:check-sync` / `docs:check:{planning-docs,archive-index,line-count,links,markers,source-of-truth,i18n}`
-- 证据 artifact: `artifacts/review-gate/2026-12-09-phase95-item{1,2,4}/`、`artifacts/coverage-run-2026-12-09-phase95-item3d.log`、`docs/design/governance/2026-12-09-phase95-{coverage-gap,type-scale-adjudication}.md`；CI Test run `48363190432`（`b9179e81`）、`48365358108`（`b8c763ff`，重跑后）、`48374350500`（`bb49ef1a`）
-- 结果摘要: **Pass（4 闭环 + 1 阻塞延后）**。`explicit-module-boundary-types` 面外 3 命中清零、断言面 11 → **13 目录**；`no-unsafe-*` 面外清零 6 处、残留 3 处登记；治理索引 strict 升为 weekly / PR 必过、5 份未登记文档清零；干净全量 **709 文件 / 6,822 例（+1 跳过）EXIT 0**，statements **90.96%**、branches **81.26%**（22,903 / 28,184，+63）、functions 88.43%；非字阶字号 **90 → 85**、token **376 / 463（81.21%）**；i18n 重复组 **48 → 40**（90 keys / 17 跨模块）；`lint` / `typecheck` / `lint:css` 全 0
-- 性能/包体: 本阶段无包体 / CWV 改动；CI Visual Parity (1/2)(2/2)、Visual Regression、Visual Mobile 全 success（本地 parity 全红经抽样确认是容器字体栅格化漂移）
-- 回归窗口: 本条写入前把最旧 2026-12-02 第八十九阶段窗口迁入 `archive/2026-12-02-phase89-close.md`，维持 8 条上限
-- Review Gate: 95.1 R1 Reject → R2 Reject → R3 Pass；95.2 R1 Reject → R2 Reject → R3 Pass；95.3 R1 Reject → R2 Reject → 按「目标未达·延后」收口；95.4 R1 Reject → R2 Reject → 抽样与 CI 裁决后重做，最终 Pass（CI 视觉门禁）；95.5 R1 Reject → R2 Reject → R3 Reject → 最终 Pass
-- 未覆盖边界: 95.3 branches 81.26% 未达 ≥81.4%（差 39，按用户 2026-12-10 指示延后，剩余高价值分支约 40+ 退回 backlog #1）；95.4 剩余 63 档非字阶与暗色 tint 需设计确认（backlog #11）；`use-asr-direct` 在 `CONNECTING` 阶段 `stop()` 令 `connect()` 悬挂（backlog #1）；本地视觉基线与容器字体栅格化不一致，parity 以 CI 为裁决；`home` parity 播种竞态仍偶发
-
-<!-- regression-window:end:periodic-regression:phase-close:2026-12-10 -->
-

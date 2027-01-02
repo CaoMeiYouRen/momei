@@ -4,11 +4,11 @@
     "externalExposure": "public-web",
     "securityCadenceDays": 7,
     "uiCadenceDays": 7,
-    "lastSecurityAudit": "2026-12-26",
-    "lastUiAudit": "2026-12-26",
-    "lastUiAuditSummary": "docs/reports/audit/2026-12-26-weekly.md",
+    "lastSecurityAudit": "2027-01-02",
+    "lastUiAudit": "2027-01-02",
+    "lastUiAuditSummary": "docs/reports/audit/2027-01-02-release.md",
     "uiOpenBlockers": 0,
     "uiFindingsPendingReverify": 0,
-    "updatedAt": "2026-12-26",
-    "notes": "2026-12-26 周审计 Pass：security:alerts open 6 / high+ blocking 0（domutils high ×2 受控豁免 reviewBy 2027-03-31，medium ×4 观察；Code Scanning open 0）；security:audit-deps relevant risks 2 均受控豁免；validate-overrides 通过；周回归 25 PASS / 1 warning（probe:build-geometry 本机登录 429）；UI 22 运行 0 溢出 / 0 findings，2 处可访问名称 warning 修复并复验，剩余对比度 4.49:1 / 链接文案 / CLS 为开放观察项，无 blocker。"
+    "updatedAt": "2027-01-02",
+    "notes": "2027-01-02 发布前检查 Pass（未发布，等待用户授权）：security:alerts blocking 0（Dependabot open 8 / high #319/#320 domutils mitigated 豁免 reviewBy 2027-03-31；medium domutils ×4、glob medium/low 观察；Code Scanning open 0；Secret Scanning open 0）；security:audit-deps relevant risks 2 均 domutils 受控豁免；validate-overrides 通过；repo-v1 waiver installedVersion 对齐 2.8.0 后 repo-v1 gate pass；周回归 Pass（0 blocker / 2 non-blocking warning：eslint-debt 默认 heap OOM 已 6144MB 重跑、probe:build-geometry 本机登录 429）；UI 30 次真实浏览器矩阵 0 溢出/0 未命名按钮/0 错误，test:visual 55 passed / mobile 28 passed / parity 82 passed / 1 failed（user-settings-dark 本机 Gravatar 网络缺口，CI 通过）；UI-W04 4.49:1 对比度与 UI-W06 llms.txt 仍开放观察，无 blocker。"
 }

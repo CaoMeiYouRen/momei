@@ -18,6 +18,7 @@
 
 | 日期 | 类型 | 结论 | 摘要 | 备注 |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | Release（安全 + UI + 周回归，发布前检查） | Pass（安全 / UI / 周回归；未发布，等待授权） | [2027-01-02-release.md](./2027-01-02-release.md) | 安全：high+ blocking 0，domutils high ×2 mitigated 豁免；repo-v1 waiver `installedVersion` 对齐 2.8.0 后 repo-v1 gate pass；周回归 0 blocker / 2 非阻断 warning（eslint-debt 默认 heap OOM 已 6144MB 重跑、probe:build-geometry 本机登录 429）；UI：30 次浏览器矩阵 0 溢出/0 未命名按钮/0 错误，visual 55 passed / mobile 28 passed / parity 82 passed 1 环境失败；预期版本 1.35.1；定时 Release run `53294574976` 已取消未发布 |
 | 2026-12-26 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归） | [2026-12-26-weekly.md](./2026-12-26-weekly.md) | 安全：high+ blocking 0，domutils high ×2 受控豁免、medium ×4 观察；UI：2 处可访问名称 warning 修复并复验（反馈入口移动端按钮、主题预设选择器），2 处 label 误报排除，对比度 4.49:1 等开放观察项登记；周回归 25 PASS / 1 warning（`probe:build-geometry` 本机登录 429） |
 | 2026-12-17 | Release（安全） | Pass | [2026-12-17-release.md](./2026-12-17-release.md) | 发版前安全审计：alerts open 0 / blocking 0；audit-deps relevant risks 0；`GHSA-5jjc-xf58-p4qh`（high）已修复并随 v1.35.0 发布，公告已公开、CVE 已申请 |
 | 2026-12-12 | Weekly（安全 + UI + 周回归） | Pass（安全 / UI / 周回归） | [2026-12-12-weekly.md](./2026-12-12-weekly.md) | B01/B02 `verified`；W05 焦点环修复复验；UI-W09 按 owner 决策关闭（U5 更新为随内容列）；UI-W10 修复并复验（5 个视口 overflow 0） |
@@ -26,11 +27,11 @@
 
 ## 3. 最近一次安全记录
 
--   日期：2026-12-26
--   数据源：`pnpm security:alerts`（GitHub API）+ `pnpm audit`（release policy，registry.npmjs.org）+ `security:validate-overrides`
--   结果：high+ blocking 0（alerts total 11 / open 6 / dismissed 5；high+ relevant 7 / excepted 1 / allowlisted 2）；relevant risks 2（domutils 2.8.0/3.2.2 两条 high 受控豁免，reviewBy 2027-03-31）；allowlist 0 expired / 0 due soon / 8 scheduled / 0 missing；Dependabot open 6 为 domutils high ×2 + medium ×4；Code Scanning open 0（dismissed 5：#43 false-positive 例外、#39–#42 测试代码观察）
--   本周窗口：parse5 8.1.1 修复 GHSA-wp8c-jm64-5g84（`02e74ccd`）、axios/domutils 4.x 告警修复（`6e57a0bf`）、domutils 受控豁免登记（`f616ff5d`）、caomei-ui 1.8.0/1.9.0 升级（`2ccc11cb` / `609c4a22`）、Mergify 门禁收紧（`1e57e2d3`）；无应用鉴权 / 权限 / 输入校验变更（dev 工具链含 eslint 9→10 与 eslint-config-cmyr 2.4→3.0.0 两项 major，不进入生产运行时）
--   未覆盖：线上部署实际依赖版本；Dependabot 数据源依赖 GitHub API 权限；上游 cheerio/mjml/html-to-text 迁移 domutils 4.1+ 的后续复核。
+-   日期：2027-01-02（发布前检查）
+-   数据源：`pnpm security:alerts`（GitHub API）+ `pnpm audit`（release policy，registry.npmjs.org）+ `security:validate-overrides` + Secret Scanning（GitHub API）
+-   结果：high+ blocking 0（alerts total 13 / open 8 / dismissed 5；high+ relevant 7 / excepted 1 / allowlisted 2）；relevant risks 2（domutils 2.8.0/3.2.2 两条 high 受控豁免，reviewBy 2027-03-31）；allowlist 0 expired / 0 due soon / 8 scheduled / 0 missing；Dependabot open 8 为 domutils high ×2 + medium ×4 + glob medium/low ×2；Code Scanning open 0（dismissed 5：#43 false-positive 例外、#39–#42 测试代码观察）；Secret Scanning open 0；repo-v1 waiver `installedVersion` 对齐 2.8.0 后 repo-v1 gate pass（legacy 仍为发布权威）
+-   发布窗口（`v1.35.0..14cf97fc`，97 提交）：parse5 8.1.1、axios 1.21.0 / domutils 4.x 链 4.1.2、domutils 受控豁免与 dependfix repo-v1 迁移试点、node-forge 1.6.0、tar / minimatch / js-yaml / ws 安全 override、dependfix action 2.1.0、子包 ESLint 10（dev）、caomei-ui 1.9.1 / 1.9.2；无应用鉴权 / 权限 / 会话 / 输入校验 / 外部请求面变更；`utils/shared/validate.ts` 仅删注释
+-   未覆盖：线上部署实际依赖版本；Dependabot 数据源依赖 GitHub API 权限；上游 cheerio/mjml/html-to-text 迁移 domutils 4.1+ 的后续复核；Dependabot `version_requirement` 在 2.8.0/3.2.2 间波动的再对齐。
 
 ## 4. 调度
 
